@@ -423,6 +423,98 @@ def barra_figuras(hd, lado):
     barra.save(f"{hd}/flow/{lado}/shapes_dark.png")
 
 
+def barra_nassi(hd, lado):
+    """Figuras de Nassi-Shneiderman, redibujadas al doble. Mismo orden de celdas que barra_figuras."""
+    W, H = 544, 2048
+    celda = H / 9
+    barra = Image.new("RGBA", (W, H))
+    d = ImageDraw.Draw(barra)
+    grande, chica = (ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", n) for n in (60, 40))
+    MARINO, ROJIZO = "#000080", "#800000"
+
+    def caja(x0, y0, x1, y1, fondo, borde):
+        d.rectangle((x0, y0, x1, y1), fill=fondo, outline=borde, width=5)
+
+    def texto(x, y, s, color=MARINO, fuente=grande, ancla="mm"):
+        d.text((x, y), s, font=fuente, fill=color, anchor=ancla)
+
+    def flecha(x0, y0, x1, y1):
+        d.line((x0, y0, x1, y1), fill="#0000FF", width=6)
+        dx, dy = (1 if x1 > x0 else -1) * 22, (1 if y1 > y0 else -1) * 22
+        d.polygon(((x1, y1), (x1 - dx, y1), (x1, y1 - dy)), fill="#0000FF")
+
+    for i in range(9):
+        y = int(i * celda)
+        medio = y + celda / 2
+        if i < 4:
+            fondo, borde, s = (("#FFFFFF", "#808080", "// Bla..."), ("#FFFFD8", "#999900", "A\u2190B+i"),
+                               ("#E6FFE6", "#009900", "Escribir ..."), ("#FFE6F0", "#CC0066", "Leer ..."))[i]
+            caja(90, medio - 40, 454, medio + 40, fondo, borde)
+            texto(272, medio, s, "#808080" if i == 0 else MARINO)
+            if i == 2:
+                flecha(420, medio - 30, 478, medio - 88)
+            if i == 3:
+                flecha(478, medio - 88, 420, medio - 30)
+        elif i in (4, 5):
+            caja(82, y + 30, 462, y + 134, "#D9E5F2", "#336090")
+            caja(82, y + 134, 462, y + 200, "#FFFFFF", "#000000")
+            if i == 4:
+                d.line((82, y + 30, 282, y + 134, 462, y + 30), fill="#336090", width=5)
+                d.line((282, y + 134, 282, y + 200), fill="#000000", width=5)
+                texto(272, y + 66, "x")
+                texto(116, y + 108, "Si", ROJIZO, chica)
+                texto(430, y + 108, "No", ROJIZO, chica)
+                for x in (182, 372):
+                    texto(x, y + 158, "...")
+            else:
+                d.line((82, y + 30, 388, y + 134, 462, y + 30), fill="#336090", width=5)
+                for x in (156, 232, 388):
+                    d.line((x, y + 134, x, y + 200), fill="#000000", width=5)
+                texto(326, y + 66, "x")
+                for x, s in ((119, "1"), (194, "2"), (256, "3")):
+                    texto(x, y + 112, s, MARINO, chica)
+                texto(428, y + 112, "...", ROJIZO, chica)
+                for x in (119, 194, 300, 424):
+                    texto(x, y + 158, "...")
+        else:
+            fondo, borde, s = (("#F2CCFF", "#A000C0", "Mientras ..."), ("#CCB3FF", "#400099", "Hasta que..."),
+                               ("#F2CCFF", "#A000C0", "Para ..."))[i - 6]
+            caja(82, y + 30, 462, y + 190, fondo, borde)
+            if i == 7:
+                caja(154, y + 30, 462, y + 108, "#FFFFFF", "#000000")
+                texto(272, y + 150, s)
+            else:
+                caja(154, y + 108, 462, y + 190, "#FFFFFF", "#000000")
+                texto(96, y + 68, s, ancla="lm")
+    barra.save(f"{hd}/flow/{lado}/shapes_ns.png")
+
+
+def barra_alternativa(hd, lado):
+    """Entrada y salida "alternativas": la barra clasica con las celdas de Escribir y Leer cambiadas."""
+    for sufijo, flecha_color, linea in (("", "#1E40AF", "#1E293B"), ("_dark", "#7DB4FF", "#CBD5E1")):
+        barra = Image.open(f"{hd}/flow/{lado}/shapes{sufijo}.png").convert("RGBA")
+        celda = barra.height / 9
+        fuente = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 46)
+        for i, s in ((2, "'Hola !'"), (3, "Dato1")):
+            y = int(i * celda)
+            barra.paste((0, 0, 0, 0), (0, y, barra.width, int((i + 1) * celda)))
+            d = ImageDraw.Draw(barra)
+            d.line((272, y + 12, 272, y + 215), fill="#991B1B", width=7)
+            if i == 2:  # pantalla: punta a la izquierda, redondeada a la derecha
+                forma = [(110, y + 114), (160, y + 64), (390, y + 64), (428, y + 80), (440, y + 114),
+                         (428, y + 148), (390, y + 164), (160, y + 164)]
+            else:  # ingreso manual: borde superior inclinado
+                forma = [(120, y + 92), (424, y + 56), (424, y + 164), (120, y + 164)]
+            d.polygon(forma, fill=BLANCO)
+            d.line(forma + forma[:2], fill=linea, width=7, joint="curve")
+            d.text((272, y + 116), s, font=fuente, fill="#1D4ED8", anchor="mm")
+            punta, cola = ((482, y + 24), (428, y + 78)) if i == 2 else ((428, y + 78), (482, y + 24))
+            d.line((cola, punta), fill=flecha_color, width=8)
+            dx, dy = (26 if punta[0] > cola[0] else -26), (26 if punta[1] > cola[1] else -26)
+            d.polygon((punta, (punta[0] - dx, punta[1]), (punta[0], punta[1] - dy)), fill=flecha_color)
+        barra.save(f"{hd}/flow/{lado}/shapes_alt{sufijo}.png")
+
+
 def pestana(hd, lado):
     """Pestana cerrada de la barra de figuras, como "Comandos y Estructuras" de la ventana principal."""
     W, H = 136, 1100
@@ -449,6 +541,8 @@ def main(app):
         for nombre, dibujo in DIAGRAMA.items():
             guardar_png(dibujo, 128, f"{hd}/flow/{carpeta}/tb_{nombre}.png")
         barra_figuras(hd, carpeta)
+        barra_nassi(hd, carpeta)
+        barra_alternativa(hd, carpeta)
         pestana(hd, carpeta)
     faltan = {os.path.basename(f)[:-4] for f in glob.glob(f"{hd}/menu/*/*.png")} - set(MENU)
     if faltan:

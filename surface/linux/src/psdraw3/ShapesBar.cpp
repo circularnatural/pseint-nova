@@ -19,20 +19,18 @@ static std::string NovaTab() {
 	return wxFileName::FileExists(path.c_str()) ? path : std::string(g_constants.imgs_path)+"commands.png";
 }
 
-// barra de figuras nitida de PSeInt Nova (la arma iconos_nova.py); si falta, la original
-static std::string NovaShapes() {
+// barra de figuras nitida de PSeInt Nova (la arma iconos_nova.py); si falta, la original.
+// Nassi-Shneiderman trae sus propios fondos: una sola imagen sirve para claro y oscuro
+static std::string NovaShapes(const std::string &variant) {
 	bool dark = wxSystemSettings::GetColour(wxSYS_COLOUR_BTNFACE).GetLuminance()<0.5;
-	std::string path = "imgs-hd/"+std::string(g_constants.imgs_path).substr(5)+(dark?"shapes_dark.png":"shapes.png");
-	return wxFileName::FileExists(path.c_str()) ? path : std::string(g_constants.imgs_path)+"shapes.png";
+	std::string dir = "imgs-hd/"+std::string(g_constants.imgs_path).substr(5);
+	std::string path = dir+"shapes"+variant+(dark && variant!="_ns"?"_dark.png":".png");
+	return wxFileName::FileExists(path.c_str()) ? path : std::string(g_constants.imgs_path)+"shapes"+variant+".png";
 }
 
 ShapesBar::ShapesBar() 
 	: m_texture_retracted(NovaTab()),
-	  m_texture_extended( g_config.nassi_shneiderman 
-							? g_constants.imgs_path+"shapes_ns.png"
-							: ( g_config.alternative_io 
-								  ? g_constants.imgs_path+"shapes_alt.png"
-								  : wxString(NovaShapes().c_str()) ) ),
+	  m_texture_extended( NovaShapes(g_config.nassi_shneiderman ? "_ns" : g_config.alternative_io ? "_alt" : "") ),
 	  m_visible(true), m_extended(false), m_fixed(false), m_width(0),
 	  m_has_mouse(false), m_current_selection(NO_SELECTION)
 {
