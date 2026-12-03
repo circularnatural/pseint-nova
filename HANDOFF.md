@@ -4,7 +4,7 @@
 - Actualizador (`393bf7b`): si la API falla, lee `releases/latest` y las notas del tag; notas sin `**`; Sí / No. Visto en pantalla virtual con la API simulada caída: aviso, instalación desde un paquete local armado a mano y reinicio.
 - La 0.9.1 instalada no tiene estos arreglos: valen desde la versión que los publique.
 - − y + de la letra del código en la barra de pestañas; fuera de la barra de herramientas A−, A+ y exportar diagrama (queda el disquete del diagrama, Archivo > Exportar y menú Nova). Visto en pantalla virtual: − , +, lista de pestañas y disquete.
-- **No probado:** pestañas divididas (arrastrar), tema claro, zoom 150/170, Windows, camino con `wget`. `app/bin` no se tocó. `VERSION` sigue en 0.9.1.
+- **No probado:** pestañas divididas (arrastrar), tema claro, zoom 150/170, Windows, camino con `wget`. `app/bin` actualizado a `36f7968` (respaldo `dist/app-antes-de-36f7968.tar.gz` y `*.prev`); falta verlo en el equipo. `VERSION` sigue en 0.9.1.
 - `imgs*/letra_*` y `exportar_flujo.png` quedaron sin uso.
 
 ## Estado actual: v0.9.1 publicada (03/12/2026)
