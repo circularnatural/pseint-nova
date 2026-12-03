@@ -82,7 +82,7 @@ mxAboutWindow::mxAboutWindow(wxWindow *parent)
 		links->Add(l, wxSizerFlags().Center().Border(wxLEFT|wxRIGHT, UiPx(10)));
 		return l;
 	};
-	link(U("C\xc3\xb3""digo fuente"), "https://github.com/circularnatural/pseint-nova");
+	link("PSeInt Nova en GitHub", "https://github.com/circularnatural/pseint-nova");
 	link("PSeInt original", "https://pseint.sourceforge.net");
 	link("Licencia", "gpl.html")->Bind(wxEVT_HYPERLINK, [this](wxHyperlinkEvent &) {
 		if (!helpw) helpw = new mxHelpWindow();
