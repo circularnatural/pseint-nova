@@ -21,6 +21,10 @@ public:
 	bool HasInput();
 	bool IsPartial();
 	wxString GetInput();
+	/// menu Nova: las entradas quedan guardadas por algoritmo (ruta del archivo) para repetirlas
+	void Remember(const wxString &source_path);
+	bool Restore(const wxString &source_path); ///< false si no habia nada guardado
+	static bool Saved(const wxString &source_path);
 	DECLARE_EVENT_TABLE();
 };
 

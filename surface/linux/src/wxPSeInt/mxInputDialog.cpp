@@ -4,6 +4,9 @@
 #include <wx/bmpbuttn.h>
 #include <wx/stattext.h>
 #include <wx/checkbox.h>
+#include <wx/ffile.h>
+#include <wx/filename.h>
+#include "mxUtils.h"
 #include "mxInputDialog.h"
 #include "mxArt.h"
 #include "string_conversions.h"
@@ -111,3 +114,44 @@ void mxInputDialog::OnButtonSave (wxCommandEvent & evt) {
 	if (dlg.ShowModal() == wxID_OK) m_values->SaveFile(dlg.GetPath());
 }
 
+
+// un archivo por algoritmo: ruta, "usar continuar" y despues los valores, en UTF-8
+static wxString NovaInputFile(const wxString &source_path) {
+	const std::string key(source_path.utf8_str());
+	unsigned long long hash = 14695981039346656037ULL; // FNV-1a: estable entre versiones y sistemas
+	for (unsigned char c : key) hash = (hash^c)*1099511628211ULL;
+	return DIR_PLUS_FILE(DIR_PLUS_FILE(config->home_dir,"nova-entradas"), wxString::Format("%016llx.txt",hash));
+}
+
+bool mxInputDialog::Saved(const wxString &source_path) {
+	return wxFileName::FileExists(NovaInputFile(source_path));
+}
+
+void mxInputDialog::Remember(const wxString &source_path) {
+	const wxString file = NovaInputFile(source_path);
+	if (!m_check_use->GetValue() && m_values->IsEmpty()) {
+		if (wxFileName::FileExists(file)) wxRemoveFile(file);
+		return;
+	}
+	wxFileName::Mkdir(wxFileName(file).GetPath(), 0700, wxPATH_MKDIR_FULL);
+	wxFFile out(file,"w");
+	if (!out.IsOpened()) return;
+	out.Write(source_path+"\n"+(m_check_use->GetValue()?"1":"0")+" "+(m_check_partial->GetValue()?"1":"0")+"\n"
+	          +m_values->GetValue(), wxConvUTF8);
+}
+
+bool mxInputDialog::Restore(const wxString &source_path) {
+	wxFFile in;
+	wxString text;
+	if (!Saved(source_path) || !in.Open(NovaInputFile(source_path),"r") || !in.ReadAll(&text,wxConvUTF8)) return false;
+	if (text.BeforeFirst('\n')!=source_path) return false;
+	text = text.AfterFirst('\n');
+	const wxString flags = text.BeforeFirst('\n');
+	if (flags.length()<3) return false;
+	m_check_use->SetValue(flags[0]=='1');
+	m_check_partial->SetValue(flags[2]=='1');
+	m_values->ChangeValue(text.AfterFirst('\n'));
+	m_check_partial->Enable(flags[0]=='1');
+	m_values->Enable(flags[0]=='1');
+	return true;
+}

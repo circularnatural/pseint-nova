@@ -63,7 +63,7 @@ ${OBJS_DIR}/mxArt.o: mxArt.cpp mxArt.h mxUtils.h ConfigManager.h ../pseint/LangS
 ${OBJS_DIR}/mxPrintOut.o: mxPrintOut.cpp mxPrintOut.h mxSource.h RTSyntaxManager.h mxMainWindow.h string_conversions.h ConfigManager.h ../pseint/LangSettings.h ../pseint/Keywords.hpp ../pseint/debug.h
 	${GPP} ${CXXFLAGS} -c mxPrintOut.cpp -o $@
 
-${OBJS_DIR}/mxInputDialog.o: mxInputDialog.cpp mxInputDialog.h mxArt.h
+${OBJS_DIR}/mxInputDialog.o: mxInputDialog.cpp mxInputDialog.h mxArt.h ConfigManager.h mxUtils.h
 	${GPP} ${CXXFLAGS} -c mxInputDialog.cpp -o $@
 
 ${OBJS_DIR}/RTSyntaxManager.o: RTSyntaxManager.cpp RTSyntaxManager.h mxProcess.h mxSource.h ConfigManager.h ../pseint/LangSettings.h ../pseint/Keywords.hpp ../pseint/debug.h string_conversions.h mxMainWindow.h mxVarWindow.h ../pseint/new_memoria_inter.h ids.h Logger.h

@@ -191,6 +191,7 @@ BEGIN_EVENT_TABLE(mxMainWindow, wxFrame)
 	EVT_MENU(mxID_NOVA_AUTOSAVE, mxMainWindow::OnNovaAutosave)
 	EVT_MENU(mxID_NOVA_TYPOS, mxMainWindow::OnNovaTypos)
 	EVT_MENU(mxID_NOVA_HINTS, mxMainWindow::OnNovaHints)
+	EVT_MENU(mxID_NOVA_KEEP_INPUTS, mxMainWindow::OnNovaKeepInputs)
 	EVT_MENU_RANGE(mxID_NOVA_TEMPLATE_FIRST, mxID_NOVA_TEMPLATE_LAST, mxMainWindow::OnNovaTemplate)
 //	EVT_MENU(mxID_HELP_LOGGER, mxMainWindow::OnHelpLogger)
 	
@@ -403,6 +404,9 @@ void mxMainWindow::CreateMenus() {
 	nova->Append(mxID_NOVA_TYPOS, "Corregir palabras clave mal escritas...", "Busca errores de tipeo como Entonse y pregunta antes de cambiarlos");
 	nova->AppendCheckItem(mxID_NOVA_HINTS, "Sugerencias en los errores", "Agrega que hacer a la explicacion de cada error");
 	nova->Check(mxID_NOVA_HINTS, config->nova_hints);
+	nova->Append(mxID_RUN_SET_INPUT, "Entradas de prueba...", "Los datos que va a leer el algoritmo, para no tipearlos cada vez");
+	nova->AppendCheckItem(mxID_NOVA_KEEP_INPUTS, "Recordar las entradas de prueba", "Guarda las entradas de cada algoritmo y las repone al abrirlo");
+	nova->Check(mxID_NOVA_KEEP_INPUTS, config->nova_keep_inputs);
 	nova->AppendSeparator();
 	looks->AppendRadioItem(mxID_NOVA_THEME_LIGHT, "Tema Claro");
 	looks->AppendRadioItem(mxID_NOVA_THEME_DARK, "Tema Oscuro");
@@ -776,6 +780,10 @@ mxSource *mxMainWindow::OpenProgram(wxString path, bool is_example) {
 	source->LoadFile(path);
 	source->Analyze();
 	if (is_example) source->SetExample();
+	else if (config->nova_keep_inputs && mxInputDialog::Saved(path)) {
+		source->input = new mxInputDialog(this);
+		source->input->Restore(path);
+	}
 	if (config->rt_syntax) source->DoRealTimeSyntax();
 	source->SetStatus(STATUS_NEW_SOURCE);
 	return source;
@@ -1726,6 +1734,10 @@ wxString mxMainWindow::NovaAddHint(wxString html, int num, int line) {
 	return html;
 }
 
+void mxMainWindow::OnNovaKeepInputs(wxCommandEvent &evt) {
+	config->nova_keep_inputs = evt.IsChecked();
+}
+
 void mxMainWindow::OnNovaHints(wxCommandEvent &evt) {
 	config->nova_hints = evt.IsChecked();
 }
@@ -1943,6 +1955,7 @@ void mxMainWindow::OnRunSetInput (wxCommandEvent & evt) {
 		mxSource *src=CURRENT_SOURCE;
 		if (!src->input) src->input=new mxInputDialog(this);
 		src->input->Show();
+		if (config->nova_keep_inputs && !src->sin_titulo) src->input->Remember(src->filename);
 	}
 }
 

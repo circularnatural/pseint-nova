@@ -180,6 +180,7 @@ enum {
 		mxID_NOVA_AUTOSAVE,
 		mxID_NOVA_TYPOS,
 		mxID_NOVA_HINTS,
+		mxID_NOVA_KEEP_INPUTS,
 		mxID_LAST,
 };
 

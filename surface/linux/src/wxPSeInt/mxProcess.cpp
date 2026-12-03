@@ -311,6 +311,8 @@ wxString mxProcess::GetProfileArgs() {
 }
 
 wxString mxProcess::GetInputArgs() {
+	// aca tambien, para el algoritmo que se guardo despues de predefinir las entradas
+	if (source->input && config->nova_keep_inputs && !source->sin_titulo) source->input->Remember(source->filename);
 	if (!source->input || !source->input->HasInput()) return "";
 	wxString args(source->input->IsPartial()?"":"--noinput ");
 	wxString values=source->input->GetInput();
