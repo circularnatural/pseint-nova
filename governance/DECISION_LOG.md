@@ -35,3 +35,7 @@ Pedido del usuario: sanear, commit, push y release con GitHub Actions antes de s
 ## D-008 — Publicar 0.9.1 (03/12/2026)
 
 Elegida B: publicar ya idioma, barra y pestañas como v0.9.1. Se descartaron probarlo antes en el equipo y corregir primero el actualizador (límite de consultas, `**`, orden No / Sí).
+
+## D-009 — Publicar 0.9.1 con el menú ordenado (03/12/2026)
+
+Elegida A: publicar la 0.9.1 con el menú Nova en submenús. Se descartaron ajustar más el orden y publicar el menú anterior.

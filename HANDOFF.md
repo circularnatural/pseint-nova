@@ -1,5 +1,8 @@
 # Handoff (03/12/2026, funciones medianas en `main`) — PSeInt Nova
 
+## Menú Nova ordenado (03/12/2026, D-009)
+Submenús Pruebas y errores, Apariencia y Preferencias (`8c31ac6`). Visto en pantalla virtual el menú y Apariencia; **no probado**: los otros submenús y sus opciones. La 0.9.1 se publica con este orden.
+
 ## Publicación v0.9.1 (03/12/2026, D-008)
 Push y release de idioma, barra y pestañas. Reemplaza el "sin push" de abajo. `app/` sigue en `832a400` (mismo código, rotulado 0.9.0).
 
