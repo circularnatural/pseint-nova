@@ -19,7 +19,7 @@ Requiere `g++`, `make` y `libwxgtk3.2-dev`. Desde la raíz del repo:
 
 `build.sh` sella la versión (`VERSION`, SemVer), el commit y la fecha/hora en `nova_version.h` (se ven en el splash y en "Acerca de") y compila los siete módulos desde las fuentes. Los binarios quedan en `surface/linux/src/bin/bin`.
 
-Paquete portable: `sh surface/build/paquete-linux.sh` compila y deja el `.tar.gz` y su SHA-256 en `dist/`.
+Paquete portable: `sh surface/build/paquete-linux.sh` compila y deja el `.tar.gz` y su SHA-256 en `dist/`. El que se publica se compila en Debian 12 (como el CI) y se verifica en un contenedor limpio con `surface/build/probar-paquete-linux.sh`.
 
 Tests del intérprete (después de compilar): `sh surface/linux/src/test/interp/runall.sh`.
 

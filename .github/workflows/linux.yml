@@ -27,3 +27,20 @@ jobs:
           path: |
             dist/*.tar.gz
             dist/*.sha256
+
+  # el paquete tiene que abrir en distribuciones mas nuevas sin instalar nada raro
+  probar:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        imagen: ['ubuntu:24.04', 'debian:13', 'debian:12']
+    container: ${{ matrix.imagen }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-x86_64
+          path: dist
+      - run: sh surface/build/probar-paquete-linux.sh dist/*.tar.gz

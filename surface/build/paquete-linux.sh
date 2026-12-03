@@ -1,6 +1,7 @@
 #!/bin/sh
 # Arma dist/PSeInt-Nova-<version>-linux-x86_64.tar.gz compilando desde las fuentes del repo.
-# Incluye las bibliotecas wxWidgets; GTK 3 y el resto salen del sistema del usuario.
+# Incluye wxWidgets y las bibliotecas que cambian entre distribuciones; GTK 3, OpenGL y el resto
+# salen del sistema del usuario. Se compila en Debian 12; probar con probar-paquete-linux.sh.
 set -e
 R=$(cd "$(dirname "$0")/../.." && pwd); A=$R/surface/linux/src/bin
 "$R/build.sh"
@@ -10,7 +11,7 @@ mkdir -p "$D/bin" "$D/wxlib" "$R/dist"
 for b in wxPSeInt psterm psdraw3 psdrawE pseint pseval psexport; do cp "$A/bin/$b" "$D/bin/"; done
 for f in imgs imgs-hd help perfiles ejemplos creator.psz Inconsolata-Regular.ttf version icono.png; do cp -r "$A/$f" "$D/"; done
 cp "$R/LICENSE" "$D/"; touch "$D/pseint.dir"
-for b in "$D"/bin/*; do ldd "$b"; done | awk '/libwx/ && $3 ~ /^\// {print $3}' | sort -u | while read -r l; do cp -L "$l" "$D/wxlib/"; done
+for b in "$D"/bin/*; do ldd "$b"; done | awk '$1 ~ /^lib(wx|jpeg|pcre2-32|SM\.|ICE\.|notify|tiff|jbig|Lerc|deflate|webp|GLU\.|OpenGL\.|Xtst\.)/ && $3 ~ /^\// {print $3}' | sort -u | while read -r l; do cp -L "$l" "$D/wxlib/"; done
 cat > "$D/pseint-nova" <<'L'
 #!/bin/sh
 D=$(dirname "$(readlink -f "$0")")
