@@ -2,7 +2,7 @@
 
 Mejoras de interfaz para PSeInt 20250314 (GPL), recuperadas de Surface (`C:\Dev\pseint-nitido`) el 02/12/2026.
 
-- `zoom-hd.patch`: cambios sobre `wxPSeInt` (zoom con Ctrl +/-/0, imágenes en alta resolución, configuración propia `config-nitido`).
+- `zoom-hd.patch`: cambios sobre `wxPSeInt` (zoom con Ctrl +/-/0, imágenes en alta resolución, configuración propia `config-nova`).
 - `surface/`: copia de origen, sin versionar (fuentes, scripts, imágenes, perfil UTN, iconos).
 
 
@@ -11,15 +11,16 @@ Mejoras de interfaz para PSeInt 20250314 (GPL), recuperadas de Surface (`C:\Dev\
 Requiere `libwxgtk3.2-dev`. Sobre una copia de `surface/build/src` en `surface/linux/src`:
 
 ```bash
-make -C wxPSeInt -f Makefile ARCH=lnx CXXFLAGS="-O3 -DNDEBUG -std=c++17 -DwxDEBUG_LEVEL=0 -DFOR_WXPSEINT \`wx-config --cppflags --unicode=yes --version=3.2\` -DWX3"
+./build.sh
 ```
+
+`build.sh` sella la versión (`VERSION`, SemVer), el commit y la fecha/hora en `nova_version.h` (se ven en el splash y en "Acerca de") y agrega `-lgtk-3 -lgobject-2.0` a `configs/config.lnx`. Para publicar: subir `VERSION`, commitear, compilar e instalar (`bin/bin/wxPSeInt` a `app/bin/`). Los iconos se regeneran con `python3 icono.py surface/linux/app`.
 
 `-DwxDEBUG_LEVEL=0` es necesario: sin él falla con las wx incluidas en PSeInt (`wxTheAssertHandler`).
 
-App armada en `surface/linux/app` (copia del PSeInt instalado + binario + `imgs-hd` + perfil UTN); se abre con `./pseint`. Config: `~/.pseint/config-nitido`.
+App armada en `surface/linux/app` (copia del PSeInt instalado + binario + `imgs-hd` + perfil UTN); se abre con `./pseint`. Config: `~/.pseint/config-nova`.
 
 Estado: compila y abre en Linux. Cruces y fuentes mayores, tema claro/oscuro (menú Configurar), iconos con contraste en oscuro, icono propio (`icono.py`).
 
 Abrir con `surface/linux/app/pseint-nova` (menú: "PSeInt Nova"). Zoom actual: `ui_zoom=150`.
-Además del parche, en `configs/config.lnx` agregar `-lgtk-3 -lgobject-2.0` a `WX_LDFLAGS`.
-Sin probar: clic en el menú de tema, atajos de zoom, ejecución de algoritmos y diálogos.
+Probado: ejecución de un algoritmo (acción de F9). Sin probar: pulsar la tecla F9, clic en el botón o menú de tema, "Acerca de", atajos de zoom, paso a paso, diálogos y diagrama de flujo. La ventana de ejecución abre chica para su letra.
