@@ -1,5 +1,33 @@
 # Handoff (03/12/2026, v0.7.0) — PSeInt Nova
 
+## Relevo 03/12/2026: v0.8.1 en preparación
+Fuentes del trabajo: `PLAN-v0.9.md` y `AUDITORIA-v0.8.0.md` (sin commitear, repo público). `main` local sin push; `VERSION` sigue en 0.8.0. Push y release solo con autorización.
+
+### Hecho y commiteado
+- Auditoría 4, 5, 6, 15: `build.sh` compila los 7 módulos; los paquetes salen de `surface/linux/src/bin` (ahí están ahora `imgs-hd` e `icono.png`).
+- 7: `.github/workflows/linux.yml` (Debian 12 + `test/interp/runall.sh`, 195/195). El workflow nunca corrió en GitHub.
+- 10 y 11. Además: iconos de Paso a paso alineados; botones A- / A+ para la letra del código (`code_zoom`, compartido con Ctrl+ruedita); primer arranque maximizado.
+
+### Probado (KWin virtual, paquete portable, escala 1)
+Abrir, ejecutar, diagrama (F7), reinicio por tema que reabre un archivo recién guardado con espacios, A+, persistencia de la letra, alineación.
+**Sin probar:** botón A-, "Buscar actualizaciones" (clic), comillas en el nombre, primer arranque maximizado, Wayland real, Windows.
+
+### Pendiente, en este orden
+1. **Paquete Linux:** compilado en Debian 12 no resuelve en Ubuntu 24.04 `libjpeg.so.62`, `libpcre2-32`, `libSM`, `libnotify` (en Debian 13, las tres sin libjpeg; en imágenes mínimas, parte puede venir con un escritorio). Incluir en `wxlib` las dependencias necesarias y probar en contenedores `ubuntu:24.04` y `debian:13`.
+2. En tema claro con ventana de 800 px la barra se desborda (queda bajo una flecha).
+3. **Windows ARM64** (pedido: probar en una Surface): MSYS2 `CLANGARM64` tiene `wxwidgets3.2-msw` (visto en packages.msys2.org). Matriz en `windows.yml` (`windows-11-arm`), nombre `-windows-arm64.zip`. Compilar requiere push de la rama `windows-build`: pedir autorización. La x64 también corre emulada en Windows 11 ARM. Smart App Control bloqueó antes un exe sin firma en la Surface.
+   **32 bits:** no recomendado (la búsqueda de `mingw-w64-i686-wxwidgets` en MSYS2 no devuelve paquetes; Windows 11 no tiene 32 bits). Falta comunicárselo al usuario como cierre.
+4. **Web de GitHub para principiantes** (pedido): README que invite a aprender, guía de primer algoritmo (verificarlo con el intérprete), plantillas de issues, y texto de la página de descargas que explique cada archivo (incluidos `.sha256` y "Source code"). A prueba de distraídos: "PC con Windows 11" separado de "ARM (tablets y otros equipos Windows ARM)"; aclarar que no es Android ni iPad. Preparar local; publicar requiere OK.
+5. **Actualizador** (pedido): el menú y un chequeo al iniciar consultan los releases de nuestro repo; diálogo con changelog visible y opciones actualizar, omitir esa versión y no avisar más. Que actualice directamente desde la app, de forma canónica y estable entre versiones. Diseñarlo antes (`brainstorming`): API de GitHub `releases/latest`, comparación SemVer con `NOVA_VERSION`, nombres de asset fijos por plataforma, verificación SHA-256, reemplazo que no rompa si falla (en Windows no se puede pisar el exe en ejecución), sin perder trabajo, sin red = silencio. Cubre la función 19.
+6. Subir a 0.8.1 y proponer el release.
+7. Limpieza: 8, 12, 13, 14 (queda borrar `surface/build/imgs-hd`), 16 (documentado; falta verificar los generadores). Pulido 17-20.
+8. Funciones de la auditoría (plan, puntos 4-6).
+
+### Cuidado
+- `app/bin` NO tiene estos cambios (sigue en `b4b9f28`) y el lanzador instalado usa `app/`. Puede haber un `wxPSeInt` del usuario abierto: no cerrarlo.
+- `dist/PSeInt-Nova-0.8.0-linux-x86_64.tar.gz` local fue sobrescrito por builds de hoy; el publicado en GitHub no cambió. Subir `VERSION` antes de volver a empaquetar.
+
+
 ## Auditoría v0.8.0 y arreglos 1, 2, 3, 9 (03/12/2026, D-005)
 - Informe con 20 arreglos y 20 funciones: `AUDITORIA-v0.8.0.md` (sin commitear a propósito: el repo es **público** y describe fallos abiertos; decide el usuario).
 - Hechos: sin instalador de accesos (primer arranque ni menú); temporales en `~/.pseint/nova`; tema oscuro cae a Adwaita si no hay Breeze-Dark; "Zoom normal" usa `UiAutoZoom()`.
