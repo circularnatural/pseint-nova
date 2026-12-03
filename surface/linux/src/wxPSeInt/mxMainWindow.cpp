@@ -182,6 +182,7 @@ BEGIN_EVENT_TABLE(mxMainWindow, wxFrame)
 	EVT_MENU(mxID_NOVA_UPDATE_NOTIFY, mxMainWindow::OnNovaUpdateNotify)
 	EVT_MENU(mxID_NOVA_REPORT, mxMainWindow::OnNovaReport)
 	EVT_MENU(mxID_NOVA_FORMAT, mxMainWindow::OnNovaFormat)
+	EVT_MENU(mxID_NOVA_IMPORT, mxMainWindow::OnNovaImport)
 	EVT_MENU_RANGE(mxID_NOVA_TEMPLATE_FIRST, mxID_NOVA_TEMPLATE_LAST, mxMainWindow::OnNovaTemplate)
 //	EVT_MENU(mxID_HELP_LOGGER, mxMainWindow::OnHelpLogger)
 	
@@ -417,6 +418,7 @@ void mxMainWindow::CreateMenus() {
 	text->Check(config->ui_zoom<113?mxID_NOVA_TEXT_85:config->ui_zoom<138?mxID_NOVA_TEXT_100:config->ui_zoom<160?mxID_NOVA_TEXT_115:mxID_NOVA_TEXT_130, true);
 	nova->AppendSubMenu(text, _Z("Tamaño de la interfaz"));
 	nova->Append(mxID_CONFIG_SELECT_FONTS, "Fuentes del editor y la terminal...");
+	nova->Append(mxID_NOVA_IMPORT, "Importar fuentes y perfil de PSeInt...");
 	nova->AppendCheckItem(mxID_NOVA_UPDATE_NOTIFY, "Avisar versiones nuevas al iniciar");
 	nova->Check(mxID_NOVA_UPDATE_NOTIFY, config->nova_update_check);
 	nova->Append(mxID_NOVA_REPORT, "Reportar un problema...");
@@ -1693,6 +1695,27 @@ void mxMainWindow::OnNovaTemplate(wxCommandEvent &evt) {
 	source->SetText(wxString::FromUTF8(NovaTemplateText(n, cfg_lang[LS_PREFER_ALGORITMO], cfg_lang[LS_BASE_ZERO_ARRAYS]).c_str()));
 	source->Analyze();
 	source->SetFocus();
+}
+
+void mxMainWindow::OnNovaImport(wxCommandEvent &evt) {
+	const wxString title = "PSeInt Nova", file = config->OriginalConfigFile();
+	if (!wxFileName::FileExists(file)) {
+		wxMessageBox(_Z("No hay una configuraci\363n del PSeInt original en este equipo:\n")+file, title, wxOK|wxICON_INFORMATION, this);
+		return;
+	}
+	if (wxMessageBox(_Z("Se copian las fuentes del editor y la terminal y el perfil del lenguaje\n"
+						"del PSeInt original. Reemplazan a los actuales de Nova.\n\n"
+						"El PSeInt original no se modifica. \277Continuar?"), title, wxYES_NO|wxICON_QUESTION, this)!=wxYES) return;
+	if (!config->ImportOriginal()) {
+		wxMessageBox("No se pudo leer "+file, title, wxOK|wxICON_ERROR, this);
+		return;
+	}
+	for (unsigned int i=0;i<notebook->GetPageCount();i++)
+		((mxSource*)(notebook->GetPage(i)))->SetStyling(true);
+	ProfileChanged();
+	wxMessageBox(_Z("Listo.\n\nEditor: ")+config->wx_font_name+" "<<config->wx_font_size
+				 <<"\nTerminal: "<<config->term_font_name+" "<<config->term_font_size
+				 <<"\nPerfil: "<<_S2W(cfg_lang.name), title, wxOK|wxICON_INFORMATION, this);
 }
 
 void mxMainWindow::OnNovaReport(wxCommandEvent &evt) {

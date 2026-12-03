@@ -323,6 +323,35 @@ ConfigManager::~ConfigManager() {
 	config = NULL;
 }
 
+wxString ConfigManager::OriginalConfigFile() const {
+	return DIR_PLUS_FILE(home_dir,"config");
+}
+
+bool ConfigManager::ImportOriginal() {
+	wxTextFile fil(OriginalConfigFile());
+	if (!fil.Exists() || !fil.Open()) return false;
+	LangSettings imported(LS_INIT);
+	bool has_profile = false;
+	long l;
+	for (size_t i=0;i<fil.GetLineCount();i++) {
+		const wxString key = fil[i].BeforeFirst('='), value = fil[i].AfterFirst('=');
+		if (key=="version") { if (value.ToLong(&l)) imported.Reset(l); }
+		else if (key=="wx_font_size") { if (value.ToLong(&l) && l>=6 && l<=72) wx_font_size=l; }
+		else if (key=="print_font_size") { if (value.ToLong(&l) && l>=4 && l<=72) print_font_size=l; }
+		else if (key=="term_font_size") { if (value.ToLong(&l) && l>=6 && l<=72) term_font_size=l; }
+		else if (key=="wx_font_name") { if (!value.IsEmpty()) wx_font_name=value; }
+		else if (key=="term_font_name") { if (!value.IsEmpty()) term_font_name=value; }
+		else if (key=="profile") imported.name=_W2S(value);
+		else if (key.StartsWith("profile:")) { imported.ProcessConfigLine(_W2S(key.AfterFirst(':')),_W2S(value)); has_profile=true; }
+	}
+	fil.Close();
+	if (!has_profile) return true; // configuracion muy vieja o sin perfil: queda el actual
+	lang = imported;
+	// como en Read(): los perfiles de la lista se releen, pueden haber cambiado
+	if (lang.source==LS_LIST && !LoadListedProfile(_S2W(lang.name))) lang.Fix();
+	return true;
+}
+
 bool ConfigManager::LoadProfileFromFile(wxString path) {
 	if (!lang.Load(path,false)) return false;
 	return true;
