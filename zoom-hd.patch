@@ -1,6 +1,6 @@
-diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/Application.cpp linux/src/wxPSeInt/Application.cpp
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/Application.cpp linux/src/wxPSeInt/Application.cpp
 --- build/src-original/wxPSeInt/Application.cpp	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/Application.cpp	2026-12-02 23:46:15.178584900 -0300
++++ linux/src/wxPSeInt/Application.cpp	2026-12-03 00:05:25.959671100 -0300
 @@ -23,6 +23,7 @@
  #include "mxStatusBar.h"
  #include "osdep.h"
@@ -35,15 +35,15 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/Application.cpp linux/
  
  	/*auto splash = */new mxSplashScreen();
  	
-diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/ConfigManager.cpp linux/src/wxPSeInt/ConfigManager.cpp
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/ConfigManager.cpp linux/src/wxPSeInt/ConfigManager.cpp
 --- build/src-original/wxPSeInt/ConfigManager.cpp	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/ConfigManager.cpp	2026-11-29 23:01:34.000000000 -0300
++++ linux/src/wxPSeInt/ConfigManager.cpp	2026-12-03 00:03:24.401153500 -0300
 @@ -29,7 +29,7 @@
  	if (wxFileName::FileExists("config.here"))
  		filename="config.here";
  	else
 -		filename = DIR_PLUS_FILE(home_dir,"config");
-+		filename = DIR_PLUS_FILE(home_dir,"config-nitido");
++		filename = DIR_PLUS_FILE(home_dir,"config-nova");
  	LoadDefaults();
  	Read();
  	
@@ -107,7 +107,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/ConfigManager.cpp linu
  			else if (key=="proxy") proxy=value;
  			else if (key=="profiles_dir") profiles_dir=value;
  			else if (key=="profile") lang.name=value;
-diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/ConfigManager.h linux/src/wxPSeInt/ConfigManager.h
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/ConfigManager.h linux/src/wxPSeInt/ConfigManager.h
 --- build/src-original/wxPSeInt/ConfigManager.h	2026-11-29 22:53:07.000000000 -0300
 +++ linux/src/wxPSeInt/ConfigManager.h	2026-11-29 23:01:33.000000000 -0300
 @@ -34,7 +34,7 @@
@@ -127,7 +127,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/ConfigManager.h linux/
  	long wx_font_size, print_font_size, term_font_size;
  	wxString wx_font_name, term_font_name;
  	int tabw;
-diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/ids.h linux/src/wxPSeInt/ids.h
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/ids.h linux/src/wxPSeInt/ids.h
 --- build/src-original/wxPSeInt/ids.h	2026-11-29 22:53:07.000000000 -0300
 +++ linux/src/wxPSeInt/ids.h	2026-12-02 23:46:15.178784100 -0300
 @@ -154,6 +154,10 @@
@@ -141,7 +141,27 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/ids.h linux/src/wxPSeI
  		mxID_LAST,
  };
  
-diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxArt.cpp linux/src/wxPSeInt/mxArt.cpp
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxAboutWindow.cpp linux/src/wxPSeInt/mxAboutWindow.cpp
+--- build/src-original/wxPSeInt/mxAboutWindow.cpp	2026-11-29 22:53:07.000000000 -0300
++++ linux/src/wxPSeInt/mxAboutWindow.cpp	2026-12-03 00:03:24.402681700 -0300
+@@ -9,6 +9,7 @@
+ #include "ConfigManager.h"
+ #include "mxUtils.h"
+ #include "version.h"
++#include "nova_version.h"
+ #include <wx/html/htmlwin.h>
+ #include <wx/msgdlg.h>
+ #include <wx/textfile.h>
+@@ -90,6 +91,8 @@
+ 	}
+ 	text<<version_info;
+ 	version_info<<_Z("\n");
++	text<<"<BR><BR><B>" NOVA_LABEL "</B>";
++	version_info<<NOVA_LABEL "\n";
+ 	
+ 	if (!full) return text;
+ 	
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxArt.cpp linux/src/wxPSeInt/mxArt.cpp
 --- build/src-original/wxPSeInt/mxArt.cpp	2026-11-29 22:53:07.000000000 -0300
 +++ linux/src/wxPSeInt/mxArt.cpp	2026-11-29 23:01:34.000000000 -0300
 @@ -1,43 +1,44 @@
@@ -212,7 +232,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxArt.cpp linux/src/wx
  //	delete icons.question;
 -}
 +}
-diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxBitmapButton.cpp linux/src/wxPSeInt/mxBitmapButton.cpp
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxBitmapButton.cpp linux/src/wxPSeInt/mxBitmapButton.cpp
 --- build/src-original/wxPSeInt/mxBitmapButton.cpp	2026-11-29 22:53:07.000000000 -0300
 +++ linux/src/wxPSeInt/mxBitmapButton.cpp	2026-12-02 23:43:29.154172600 -0300
 @@ -3,6 +3,7 @@
@@ -282,7 +302,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxBitmapButton.cpp lin
 -#endif
  }
  
-diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxDebugWindow.cpp linux/src/wxPSeInt/mxDebugWindow.cpp
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxDebugWindow.cpp linux/src/wxPSeInt/mxDebugWindow.cpp
 --- build/src-original/wxPSeInt/mxDebugWindow.cpp	2026-11-29 22:53:07.000000000 -0300
 +++ linux/src/wxPSeInt/mxDebugWindow.cpp	2026-11-29 23:01:34.000000000 -0300
 @@ -8,6 +8,7 @@
@@ -310,7 +330,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxDebugWindow.cpp linu
  	
  	dp_bmps[BMP_COMENZAR]    = mxBitmapButton::GenerateButtonImage("Comenzar",&bmp_comenzar);
  	dp_bmps[BMP_PAUSAR]      = mxBitmapButton::GenerateButtonImage("Pausar",&bmp_pausar);
-diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxExportPreview.cpp linux/src/wxPSeInt/mxExportPreview.cpp
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxExportPreview.cpp linux/src/wxPSeInt/mxExportPreview.cpp
 --- build/src-original/wxPSeInt/mxExportPreview.cpp	2026-11-29 22:53:07.000000000 -0300
 +++ linux/src/wxPSeInt/mxExportPreview.cpp	2026-11-29 23:01:34.000000000 -0300
 @@ -7,6 +7,7 @@
@@ -332,7 +352,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxExportPreview.cpp li
  	main_sizer->Add(top_sizer,wxSizerFlags().Proportion(0).Expand());
  	
  	code_ctrl = new wxStyledTextCtrl(this,wxID_ANY);
-diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxHelpWindow.cpp linux/src/wxPSeInt/mxHelpWindow.cpp
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxHelpWindow.cpp linux/src/wxPSeInt/mxHelpWindow.cpp
 --- build/src-original/wxPSeInt/mxHelpWindow.cpp	2026-11-29 22:53:07.000000000 -0300
 +++ linux/src/wxPSeInt/mxHelpWindow.cpp	2026-11-29 23:01:34.000000000 -0300
 @@ -1,203 +1,204 @@
@@ -837,9 +857,9 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxHelpWindow.cpp linux
  	} else {
  		for(size_t i=0;i<s.size();++i) 
  			s2[s.size()-1-( (s.size()/2)*(1-i%2)+i/2 )] = s[i];
-diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxMainWindow.cpp linux/src/wxPSeInt/mxMainWindow.cpp
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxMainWindow.cpp linux/src/wxPSeInt/mxMainWindow.cpp
 --- build/src-original/wxPSeInt/mxMainWindow.cpp	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/mxMainWindow.cpp	2026-12-02 23:55:29.805387400 -0300
++++ linux/src/wxPSeInt/mxMainWindow.cpp	2026-12-03 00:06:01.003671500 -0300
 @@ -11,6 +11,9 @@
  #include "mxMainWindow.h"
  #include "ids.h"
@@ -890,7 +910,15 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxMainWindow.cpp linux
  	utils->AddTool(toolbar,mxID_FILE_NEW,_Z("Nuevo"),"nuevo.png","");
  	utils->AddTool(toolbar,mxID_FILE_OPEN,_Z("Abrir..."),"abrir.png","");
  	utils->AddTool(toolbar,mxID_FILE_SAVE,_Z("Guardar"),"guardar.png","");
-@@ -437,6 +450,7 @@
+@@ -395,6 +408,7 @@
+ 	utils->AddTool(toolbar,mxID_FILE_EDIT_FLOW,_Z("Dibujar Diagrama de Flujo..."),"flujo.png","");
+ 	toolbar->AddSeparator();
+ 	utils->AddTool(toolbar,mxID_HELP_INDEX,_Z("Ayuda..."),"ayuda.png","");
++utils->AddTool(toolbar,mxID_CONFIG_THEME, config->use_dark_theme?"Cambiar a tema claro":"Cambiar a tema oscuro", "tema.png","");
+ //	utils->AddTool(toolbar,mxID_FILE_EXIT,"Salir","salir.png","");
+ 	toolbar->Realize();
+ 	wxAuiPaneInfo info; info.Name("toolbar").Caption("Toolbar").ToolbarPane().Top().Layer(ptlb[0]).Row(ptlb[1]).Position(ptlb[2]).LeftDockable(false).RightDockable(false).Layer(ptlb[0]).Row(ptlb[1]).Position(ptlb[2]);
+@@ -437,6 +451,7 @@
  	} else {
  		info_win.Hide(); info_helper.Show();
  	}
@@ -898,7 +926,15 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxMainWindow.cpp linux
  	aui_manager.AddPane(commands, info_win);
  	aui_manager.AddPane(new mxPanelHelper(this,mxID_HELPER_COMMANDS,DIR_PLUS_FILE_3(config->images_path,"panels",config->big_icons?"24":"16","commands.png"),"Comandos y Estructuras"), info_helper);
  }
-@@ -498,6 +512,8 @@
+@@ -445,6 +460,7 @@
+ 	vars_window=new mxVarWindow(this);
+ 	wxAuiPaneInfo info_helper,info_win;
+ 	info_win.Name("vars_panel").Caption(_Z("Variables")).Left().Layer(pvar[0]).Row(pvar[1]).Position(pvar[2]);
++	info_win.BestSize(UiPx(130),-1).MinSize(UiPx(130),-1); // que entren los nombres de las variables
+ 	info_helper.Name("helper_vars").CaptionVisible(false).PaneBorder(false).Resizable(false).Left().Layer(hvar[0]).Row(hvar[1]).Position(hvar[2]);
+ 	if (config->show_vars) {
+ 		info_win.Show(); info_helper.Hide();
+@@ -498,6 +514,8 @@
  void mxMainWindow::CreateNotebook() {
  //	wxSize client_size = GetClientSize();
  	notebook = new wxAuiNotebook(this, wxID_ANY, wxDefaultPosition,wxDefaultSize, wxAUI_NB_DEFAULT_STYLE | wxAUI_NB_TAB_EXTERNAL_MOVE | wxNO_BORDER | wxAUI_NB_WINDOWLIST_BUTTON);
@@ -907,7 +943,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxMainWindow.cpp linux
  //	wxBitmap page_bmp = wxArtProvider::GetBitmap(wxART_NORMAL_FILE, wxART_OTHER, wxSize(16,16));
  	aui_manager.AddPane(notebook, wxAuiPaneInfo().Name("notebook_sources").CenterPane().PaneBorder(false));
  }
-@@ -866,6 +882,7 @@
+@@ -866,6 +884,7 @@
  		config->maximized=false;
  	}	
  	config->Save();
@@ -915,7 +951,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxMainWindow.cpp linux
  	er_uninit();
  	delete find_replace_dialog; find_replace_dialog=NULL;
  	delete help; help=NULL;
-@@ -877,11 +894,12 @@
+@@ -877,11 +896,12 @@
  void mxMainWindow::CreateResultsTree() {
  	results_tree_ctrl = new wxTreeCtrl(this, wxID_ANY, wxPoint(0,0), wxSize(160,250), wxTR_DEFAULT_STYLE | wxNO_BORDER );
  	int isize = config->big_icons?24:16;
@@ -931,7 +967,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxMainWindow.cpp linux
  	results_root = results_tree_ctrl->AddRoot(wxString(_Z("PSeInt "))<<VERSION, 0);
  	aui_manager.AddPane(results_tree_ctrl, wxAuiPaneInfo().Name("results_tree").Caption(_Z("Resultados")).Bottom().CloseButton(true).MaximizeButton(true).Hide().Layer(prtr[0]).Row(prtr[1]).Position(prtr[2]));	
  	
-@@ -2367,3 +2385,32 @@
+@@ -2367,3 +2387,32 @@
  	aui_manager.Update();
  	ShowFullScreen(on,wxFULLSCREEN_ALL&(~wxFULLSCREEN_NOMENUBAR));
  }
@@ -964,7 +1000,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxMainWindow.cpp linux
 +		config->use_dark_theme = old_dark; config->use_dark_psdraw = old_draw; config->use_dark_psterm = old_term;
 +	}
 +}
-diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxMainWindow.h linux/src/wxPSeInt/mxMainWindow.h
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxMainWindow.h linux/src/wxPSeInt/mxMainWindow.h
 --- build/src-original/wxPSeInt/mxMainWindow.h	2026-11-29 22:53:07.000000000 -0300
 +++ linux/src/wxPSeInt/mxMainWindow.h	2026-11-29 23:01:36.000000000 -0300
 @@ -142,6 +142,8 @@
@@ -976,7 +1012,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxMainWindow.h linux/s
  	void OnConfigUseDarkTheme(wxCommandEvent &evt);
  	void OnConfigFullScreen(wxCommandEvent &evt);
  	void OnConfigUseDarkPSTerm(wxCommandEvent &evt);
-diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxPanelHelper.cpp linux/src/wxPSeInt/mxPanelHelper.cpp
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxPanelHelper.cpp linux/src/wxPSeInt/mxPanelHelper.cpp
 --- build/src-original/wxPSeInt/mxPanelHelper.cpp	2026-11-29 22:53:07.000000000 -0300
 +++ linux/src/wxPSeInt/mxPanelHelper.cpp	2026-12-02 23:43:29.153998600 -0300
 @@ -3,6 +3,7 @@
@@ -1009,7 +1045,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxPanelHelper.cpp linu
  	
  	wxClientDC dc(this);
  	dc.SetFont(font);
-diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxSource.cpp linux/src/wxPSeInt/mxSource.cpp
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxSource.cpp linux/src/wxPSeInt/mxSource.cpp
 --- build/src-original/wxPSeInt/mxSource.cpp	2026-11-29 22:53:07.000000000 -0300
 +++ linux/src/wxPSeInt/mxSource.cpp	2026-11-29 23:01:35.000000000 -0300
 @@ -19,6 +19,7 @@
@@ -1092,7 +1128,79 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxSource.cpp linux/src
  	float nzm = sh*(fs+czm)/ch-fs;
  	SetZoom(std::max(-fs+1,nzm));
  	SetFirstVisibleLine(sl0);
-diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxStatusBar.cpp linux/src/wxPSeInt/mxStatusBar.cpp
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxSplashScreen.cpp linux/src/wxPSeInt/mxSplashScreen.cpp
+--- build/src-original/wxPSeInt/mxSplashScreen.cpp	2026-11-29 22:53:07.000000000 -0300
++++ linux/src/wxPSeInt/mxSplashScreen.cpp	2026-12-03 00:05:14.005541000 -0300
+@@ -1,11 +1,14 @@
+ #include <wx/dcclient.h>
+-#include <wx/clrpicker.h>
+-#include <wx/timer.h>
+ #include <wx/dcmemory.h>
++#include <wx/dcgraph.h>
++#include <wx/image.h>
++#include <wx/filename.h>
+ 
+ #include "mxSplashScreen.h"
+ #include "ConfigManager.h"
+ #include "mxUtils.h"
++#include "ui_scale.h"
++#include "nova_version.h"
+ 
+ mxSplashScreen *splash_screen = nullptr;
+ 
+@@ -16,6 +19,40 @@
+ 	EVT_CLOSE(mxSplashScreen::OnClose)
+ END_EVENT_TABLE()
+ 
++// Se dibuja por codigo, a la escala de la pantalla (independiente del zoom)
++static wxBitmap DrawSplash(bool dark) {
++	auto px = [](int v) { return int(v*UiDpiFactor()+0.5); };
++	int w = px(640), h = px(360);
++	wxBitmap bmp(w,h,24);
++	{
++		wxMemoryDC mem(bmp);
++		wxGCDC dc(mem);
++		wxColour back = dark ? wxColour(24,32,44) : wxColour(248,250,252);
++		wxColour ink  = dark ? wxColour(248,250,252) : wxColour(15,23,42);
++		wxColour soft = dark ? wxColour(148,163,184) : wxColour(71,85,105);
++		wxColour blue(37,99,235);
++		dc.GradientFillLinear(wxRect(0,0,w,h), back, back.ChangeLightness(dark?108:96), wxSOUTH);
++		dc.SetPen(*wxTRANSPARENT_PEN);
++		dc.SetBrush(wxBrush(blue));
++		dc.DrawRectangle(0,h-px(8),w,px(8));
++		wxImage icon;
++		if (wxFileName::FileExists("icono.png") && icon.LoadFile("icono.png",wxBITMAP_TYPE_PNG))
++			dc.DrawBitmap(wxBitmap(icon.Rescale(px(160),px(160),wxIMAGE_QUALITY_HIGH)), px(48), px(72), true);
++		auto text = [&](const wxString &t, int pixels, const wxColour &c, int x, int y, bool bold) {
++			wxFont f(wxFontInfo(wxSize(0,px(pixels))).Family(wxFONTFAMILY_SWISS));
++			if (bold) f.MakeBold();
++			dc.SetFont(f); dc.SetTextForeground(c); dc.DrawText(t,x,y);
++		};
++		text("PSeInt", 66, ink, px(244), px(70), true);
++		text("Nova", 66, dark?wxColour(96,175,255):blue, px(244), px(144), true);
++		text(wxString::FromUTF8("Pseudoc\xc3\xb3" "digo claro y legible"), 20, soft, px(248), px(232), false);
++		text("v" NOVA_VERSION, 18, ink, px(48), px(286), true);
++		text("commit " NOVA_COMMIT "  |  " NOVA_DATE, 15, soft, px(48), px(314), false);
++		text("Basado en PSeInt (GPL)", 15, soft, px(448), px(314), false);
++	}
++	return bmp;
++}
++
+ mxSplashScreen::mxSplashScreen() : 
+ 	wxFrame(nullptr,wxID_ANY,_T("Cargando PSeInt..."),wxDefaultPosition,wxDefaultSize, wxNO_BORDER | wxSTAY_ON_TOP | wxFRAME_NO_TASKBAR),
+ 	m_timer(this->GetEventHandler(),wxID_ANY)
+@@ -31,9 +68,7 @@
+ 
+ 	splash_screen = this;
+ 	
+-	m_bmp = wxBitmap(DIR_PLUS_FILE(config->images_path, (config->use_dark_theme 
+-														 ? "splash_dark.png" 
+-														 : "splash_light.png") ),wxBITMAP_TYPE_PNG);
++	m_bmp = DrawSplash(config->use_dark_theme);
+ 	SetSize(m_bmp.GetWidth(),m_bmp.GetHeight());
+ 	if (config->IsFirstRun() or config->maximized) CenterOnScreen(); 
+ 	else Move(config->pos_x+(config->size_x-m_bmp.GetWidth() )/2,
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxStatusBar.cpp linux/src/wxPSeInt/mxStatusBar.cpp
 --- build/src-original/wxPSeInt/mxStatusBar.cpp	2026-11-29 22:53:07.000000000 -0300
 +++ linux/src/wxPSeInt/mxStatusBar.cpp	2026-12-02 23:42:19.289023400 -0300
 @@ -6,6 +6,7 @@
@@ -1124,7 +1232,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxStatusBar.cpp linux/
  	dc.Clear();
  	dc.SetFont(font);
  //	wxString text;
-diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxUtils.cpp linux/src/wxPSeInt/mxUtils.cpp
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxUtils.cpp linux/src/wxPSeInt/mxUtils.cpp
 --- build/src-original/wxPSeInt/mxUtils.cpp	2026-11-29 22:53:07.000000000 -0300
 +++ linux/src/wxPSeInt/mxUtils.cpp	2026-11-29 23:01:34.000000000 -0300
 @@ -8,6 +8,7 @@
@@ -1176,7 +1284,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxUtils.cpp linux/src/
  	return btn;
  }
  
-diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxVarWindow.cpp linux/src/wxPSeInt/mxVarWindow.cpp
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxVarWindow.cpp linux/src/wxPSeInt/mxVarWindow.cpp
 --- build/src-original/wxPSeInt/mxVarWindow.cpp	2026-11-29 22:53:07.000000000 -0300
 +++ linux/src/wxPSeInt/mxVarWindow.cpp	2026-11-29 23:01:34.000000000 -0300
 @@ -3,6 +3,7 @@
@@ -1210,7 +1318,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxVarWindow.cpp linux/
  	tree_root=tree_current=tree->AddRoot("");
  	tree->SetToolTip(tooltip=utils->FixTooltip(_Z("En esta sección se listan las variables que utiliza un algoritmo. El ícono a la izquierda del nombre indica los potenciales tipos de datos que determina el intérprete en caso de que el tipo de variable pueda deducirse antes de ejecutar el algoritmo. Puede seleccionar una para resaltarla en el pseudocódigo.")));
  	sizer->Add(tree,wxSizerFlags().Proportion(1).Expand());
-diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/string_conversions.h linux/src/wxPSeInt/string_conversions.h
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/string_conversions.h linux/src/wxPSeInt/string_conversions.h
 --- build/src-original/wxPSeInt/string_conversions.h	2026-11-29 22:53:07.000000000 -0300
 +++ linux/src/wxPSeInt/string_conversions.h	2026-11-29 23:01:31.000000000 -0300
 @@ -12,7 +12,7 @@
@@ -1222,7 +1330,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/string_conversions.h l
  #define _C(wxchar) ((wxchar).GetValue())
  #define _wxEvtTimer_to_wxTimerPtr(evt) &(evt.GetTimer())
  
-diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/ui_art.h linux/src/wxPSeInt/ui_art.h
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/ui_art.h linux/src/wxPSeInt/ui_art.h
 --- build/src-original/wxPSeInt/ui_art.h	1969-12-31 21:00:00.000000000 -0300
 +++ linux/src/wxPSeInt/ui_art.h	2026-12-02 23:58:16.468570200 -0300
 @@ -0,0 +1,65 @@
@@ -1291,9 +1399,9 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/ui_art.h linux/src/wxP
 +	}
 +};
 +#endif
-diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/ui_scale.h linux/src/wxPSeInt/ui_scale.h
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/ui_scale.h linux/src/wxPSeInt/ui_scale.h
 --- build/src-original/wxPSeInt/ui_scale.h	1969-12-31 21:00:00.000000000 -0300
-+++ linux/src/wxPSeInt/ui_scale.h	2026-12-02 23:56:14.420091700 -0300
++++ linux/src/wxPSeInt/ui_scale.h	2026-12-03 00:03:24.401367200 -0300
 @@ -0,0 +1,104 @@
 +// Escalado de la interfaz (DPI de la pantalla x zoom elegido por el usuario).
 +#ifndef UI_SCALE_H
@@ -1375,7 +1483,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/ui_scale.h linux/src/w
 +		double max_h = wxDisplay(0u).GetClientArea().GetHeight() * 0.088;
 +		if (img.GetHeight() * f > max_h) f = max_h / img.GetHeight();
 +	}
-+	if (config->use_dark_theme) UiDarken(img, p);
++	if (config->use_dark_theme && !p.Contains("/vars/")) UiDarken(img, p); // las etiquetas de variables ya traen su fondo
 +	img.Rescale(std::max(1, int(img.GetWidth() * f + 0.5)), std::max(1, int(img.GetHeight() * f + 0.5)), wxIMAGE_QUALITY_HIGH);
 +	return wxBitmap(img);
 +}
