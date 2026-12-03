@@ -21,6 +21,7 @@ jobs:
       - run: git config --global --add safe.directory "$(pwd)"
       - run: sh surface/build/paquete-linux.sh
       - run: sh surface/linux/src/test/interp/runall.sh
+      - run: sh surface/linux/src/test/nova/run.sh
       - uses: actions/upload-artifact@v4
         with:
           name: linux-x86_64

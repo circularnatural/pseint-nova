@@ -95,6 +95,8 @@ void ConfigManager::LoadDefaults() {
 	use_dark_psdraw = use_dark_theme;
 	use_dark_psterm = use_dark_theme;
 	check_for_updates = false; // las actualizaciones de PSeInt pisarian este fork
+	nova_update_check = true;
+	nova_update_skip = "";
 	last_update_check = 0;
 	fixed_port = false;
 	rt_syntax = true;
@@ -197,7 +199,9 @@ void ConfigManager::Save() {
 	fil.AddLine(wxString("opers_first=")<<(opers_first?1:0));
 	fil.AddLine(wxString("pane_zoom=")<<pane_zoom);
 	fil.AddLine(wxString("code_zoom=")<<code_zoom);
-	fil.AddLine(wxString("check_for_updates=")<<(check_for_updates?1:0));	
+	fil.AddLine(wxString("check_for_updates=")<<(check_for_updates?1:0));
+	fil.AddLine(wxString("nova_update_check=")<<(nova_update_check?1:0));
+	fil.AddLine(wxString("nova_update_skip=")<<nova_update_skip);	
 	fil.AddLine(wxString("last_update_check=")<<last_update_check);	
 	fil.AddLine(wxString("fixed_port=")<<(fixed_port?1:0));	
 	for (unsigned int i=0;i<last_files.GetCount();i++)
@@ -251,6 +255,8 @@ void ConfigManager::Read() {
 			else if (key=="use_dark_psdraw") use_dark_psdraw=utils->IsTrue(value);
 			else if (key=="use_dark_psterm") use_dark_psterm=utils->IsTrue(value);
 			else if (key=="check_for_updates") check_for_updates=utils->IsTrue(value);
+			else if (key=="nova_update_check") nova_update_check=utils->IsTrue(value);
+			else if (key=="nova_update_skip") nova_update_skip=value;
 			else if (key=="last_update_check") value.ToLong(&last_update_check);
 			else if (key=="fixed_port") fixed_port=utils->IsTrue(value);
 			else if (key=="stepstep_tspeed") { value.ToLong(&l); stepstep_tspeed=l; }

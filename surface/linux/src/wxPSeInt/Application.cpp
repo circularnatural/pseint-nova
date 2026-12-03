@@ -4,6 +4,7 @@
 #include <wx/filename.h>
 #include <wx/msgdlg.h>
 #include <wx/textfile.h>
+#include "nova_update.h"
 #include "Logger.h"
 #include "string_conversions.h"
 #include "Application.h"
@@ -159,6 +160,9 @@ bool mxApplication::OnInit() {
 	comm_manager=new CommunicationsManager();
 	
 	RecoverFromError();
+	
+	NovaCleanUpdate();
+	if (config->nova_update_check) NovaCheckUpdates(false);
 	
 	return true;
 	

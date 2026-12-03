@@ -126,6 +126,8 @@ public:
 	void OnHelpExamples(wxCommandEvent &evt);
 //	void OnHelpLogger (wxCommandEvent &event);
 	void OnHelpUpdates (wxCommandEvent &event);
+	void OnNovaUpdateNotify (wxCommandEvent &event);
+	void NovaRestart(); ///< cierra (preguntando por cambios) y vuelve a abrir
 
 	void OnViewNotebookNext (wxCommandEvent &event);
 	void OnViewNotebookPrev (wxCommandEvent &event);

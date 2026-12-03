@@ -1,3 +1,4 @@
+#include "nova_update.h"
 #include <wx/menu.h>
 #include <wx/aui/auibook.h>
 #include <wx/toolbar.h>
@@ -176,6 +177,7 @@ BEGIN_EVENT_TABLE(mxMainWindow, wxFrame)
 	EVT_MENU(mxID_HELP_ABOUT, mxMainWindow::OnHelpAbout)
 	EVT_MENU(mxID_HELP_EXAMPLES, mxMainWindow::OnHelpExamples)
 	EVT_MENU(mxID_HELP_UPDATES, mxMainWindow::OnHelpUpdates)
+	EVT_MENU(mxID_NOVA_UPDATE_NOTIFY, mxMainWindow::OnNovaUpdateNotify)
 //	EVT_MENU(mxID_HELP_LOGGER, mxMainWindow::OnHelpLogger)
 	
 	EVT_MENU(mxID_VIEW_NOTEBOOK_PREV, mxMainWindow::OnViewNotebookPrev)
@@ -375,7 +377,7 @@ void mxMainWindow::CreateMenus() {
 //	help->AppendSeparator();
 //	utils->AddItemToMenu(help,mxID_HELP_LOGGER, _Z("Reiniciar en modo \"Logging\"...\t"),_Z("Reinicia PSeInt de un modo especial que recaba información para depuración en un archivo de texto"),"");
 	help->AppendSeparator();
-	utils->AddItemToMenu(help,mxID_HELP_UPDATES, _Z("&Buscar actualizaciones...\t"),_Z("Abre la pagina de descargas de PSeInt Nova"),"updates.png");
+	utils->AddItemToMenu(help,mxID_HELP_UPDATES, _Z("&Buscar actualizaciones...\t"),_Z("Consulta si hay una version nueva de PSeInt Nova"),"updates.png");
 	utils->AddItemToMenu(help,mxID_HELP_ABOUT, _Z("Acerca de..."),"","acerca_de.png");
 	// Menu propio: aca van las funciones que el PSeInt original no tiene
 	wxMenu *nova = new wxMenu, *looks = new wxMenu;
@@ -404,6 +406,8 @@ void mxMainWindow::CreateMenus() {
 	text->Check(config->ui_zoom<113?mxID_NOVA_TEXT_85:config->ui_zoom<138?mxID_NOVA_TEXT_100:config->ui_zoom<160?mxID_NOVA_TEXT_115:mxID_NOVA_TEXT_130, true);
 	nova->AppendSubMenu(text, _Z("Tamaño de la interfaz"));
 	nova->Append(mxID_CONFIG_SELECT_FONTS, "Fuentes del editor y la terminal...");
+	nova->AppendCheckItem(mxID_NOVA_UPDATE_NOTIFY, "Avisar versiones nuevas al iniciar");
+	nova->Check(mxID_NOVA_UPDATE_NOTIFY, config->nova_update_check);
 	menu->Append(nova, "&Nova");
 	
 	menu->Append(help, _Z("A&yuda"));
@@ -927,8 +931,9 @@ void mxMainWindow::OnClose(wxCloseEvent &evt) {
 		m_restart = false;
 		std::wstring exe = wxStandardPaths::Get().GetExecutablePath().ToStdWstring();
 		// si se instalo una version nueva con el programa abierto, Linux agrega " (deleted)" a la ruta
-		const std::wstring gone = L" (deleted)";
-		if (exe.size()>gone.size() && exe.compare(exe.size()-gone.size(),gone.size(),gone)==0) exe.erase(exe.size()-gone.size());
+		// y el actualizador renombra el programa en uso a *.nova-old
+		for (const std::wstring gone : { std::wstring(L" (deleted)"), std::wstring(L".nova-old") })
+			if (exe.size()>gone.size() && exe.compare(exe.size()-gone.size(),gone.size(),gone)==0) exe.erase(exe.size()-gone.size());
 		std::vector<const wchar_t*> argv(1,exe.c_str());
 		for (const std::wstring &f : reopen) argv.push_back(f.c_str());
 		argv.push_back(nullptr);
@@ -1642,9 +1647,20 @@ void mxMainWindow::ResetInLogMode() {
 #endif
 }
 	
+void mxMainWindow::OnNovaUpdateNotify(wxCommandEvent &evt) {
+	config->nova_update_check = evt.IsChecked();
+	if (evt.IsChecked()) config->nova_update_skip = "";
+}
+
+void mxMainWindow::NovaRestart() {
+	m_restart = true;
+	Close();
+	m_restart = false; // si se cancelo el cierre
+}
+
 void mxMainWindow::OnHelpUpdates(wxCommandEvent &evt) {
 	// el buscador original compara contra PSeInt: Nova publica sus versiones en GitHub
-	wxLaunchDefaultBrowser("https://github.com/circularnatural/pseint-nova/releases/latest");
+	NovaCheckUpdates(true);
 }
 
 void mxMainWindow::OnConfigLanguage(wxCommandEvent &evt) {

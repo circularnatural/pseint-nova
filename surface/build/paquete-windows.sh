@@ -16,6 +16,6 @@ N=PSeInt-Nova-$V-windows-$A; P=$R/dist/$N
 rm -rf "$P" "$P.zip"; mkdir -p "$P"
 for b in wxPSeInt pseint psexport pseval psterm psdraw3 psdrawE; do cp "$SRC/bin/$b.exe" "$P/"; done
 for f in help ejemplos perfiles imgs imgs-hd creator.psz Inconsolata-Regular.ttf icono.png; do cp -r "$SRC/bin/$f" "$P/"; done
-cp "$R/LICENSE" "$P/"; echo 20250314 > "$P/version"; touch "$P/pseint.dir"
+cp "$R/LICENSE" "$P/"; echo 20250314 > "$P/version"; touch "$P/pseint.dir" "$P/nova-paquete"
 for b in "$P"/*.exe; do ldd "$b"; done | awk -v p="$MSYSTEM_PREFIX/bin/" 'index($3,p)==1 {print $3}' | sort -u | while read -r l; do cp "$l" "$P/"; done
 (cd "$R/dist" && zip -qr "$N.zip" "$N" && sha256sum "$N.zip" > "$N.zip.sha256")

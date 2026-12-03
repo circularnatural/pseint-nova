@@ -19,6 +19,8 @@ public:
 	int debug_port;
 	bool fixed_port;
 	bool check_for_updates;
+	bool nova_update_check; ///< avisar al iniciar si hay una version nueva de Nova
+	wxString nova_update_skip; ///< version que se pidio no volver a avisar
 	long last_update_check;
 	wxString pseint_dir;
 	wxString home_dir;

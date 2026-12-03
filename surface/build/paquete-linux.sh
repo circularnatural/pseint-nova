@@ -10,7 +10,7 @@ T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; D=$T/$N
 mkdir -p "$D/bin" "$D/wxlib" "$R/dist"
 for b in wxPSeInt psterm psdraw3 psdrawE pseint pseval psexport; do cp "$A/bin/$b" "$D/bin/"; done
 for f in imgs imgs-hd help perfiles ejemplos creator.psz Inconsolata-Regular.ttf version icono.png; do cp -r "$A/$f" "$D/"; done
-cp "$R/LICENSE" "$D/"; touch "$D/pseint.dir"
+cp "$R/LICENSE" "$D/"; touch "$D/pseint.dir" "$D/nova-paquete"
 for b in "$D"/bin/*; do ldd "$b"; done | awk '$1 ~ /^lib(wx|jpeg|pcre2-32|SM\.|ICE\.|notify|tiff|jbig|Lerc|deflate|webp|GLU\.|OpenGL\.|Xtst\.)/ && $3 ~ /^\// {print $3}' | sort -u | while read -r l; do cp -L "$l" "$D/wxlib/"; done
 cat > "$D/pseint-nova" <<'L'
 #!/bin/sh
