@@ -19,3 +19,5 @@ Versionar bien `surface/`; probar paso a paso, diálogos, diagrama de flujo, Ctr
 flechas azules de Escribir/Leer con poco contraste en oscuro. Sin remoto ni push.
 
 Pendiente nuevo: ventana de ejecución (psterm) abre chica (550x350) para su letra.
+
+Convención: toda función que PSeInt original no tenía va en el menú **Nova** (v0.2.0).
