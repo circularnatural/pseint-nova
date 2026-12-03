@@ -1,3 +1,4 @@
+#include "nova_ask.h"
 #include <wx/textdlg.h>
 #include <wx/msgdlg.h>
 #include <wx/clipbrd.h>
@@ -62,7 +63,7 @@ void mxDesktopTestGrid::OnLabelDblClick(wxGridEvent &event) {
 void mxDesktopTestGrid::OnLabelRightClick(wxGridEvent &event) {
 	if (!editable || event.GetCol()<PRECOLS) return;
 	
-	int res=wxMessageBox(wxString("¿Eliminar la columna \"")<<GetColLabelValue(event.GetCol())<<"\" de la tabla?", "Prueba de escritorio", wxYES_NO,main_window);
+	int res=NovaAsk(wxString("¿Eliminar la columna \"")<<GetColLabelValue(event.GetCol())<<"\" de la tabla?", "Prueba de escritorio", wxYES_NO,main_window);
 	if (res==wxYES) {
 		variables.RemoveAt(event.GetCol()-PRECOLS);
 		SetCols();

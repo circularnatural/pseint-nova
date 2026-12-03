@@ -1,3 +1,4 @@
+#include "nova_ask.h"
 #include <wx/textfile.h>
 #include <wx/stattext.h>
 #include <wx/textdlg.h>
@@ -150,7 +151,7 @@ void mxUpdatesChecker::OnCloseButton(wxCommandEvent &evt) {
 
 void mxUpdatesChecker::OnChangesButton(wxCommandEvent &evt) {
 #ifdef __WIN3__
-	bool do_exit = wxMessageBox(_Z("Si decide actualizar PSeInt ahora, deberá cerrar \n"
+	bool do_exit = NovaAsk(_Z("Si decide actualizar PSeInt ahora, deberá cerrar \n"
 								   "esta instancia antes de ejecutar el nuevo instalador.\n\n"
 								   "¿Desea cerrar PSeInt ahora?"),_Z("Actualización"),wxYES_NO|wxICON_QUESTION,this)==wxYES;
 #else

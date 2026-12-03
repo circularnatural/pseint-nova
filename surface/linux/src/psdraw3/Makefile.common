@@ -6,7 +6,7 @@ ${OBJS_DIR}/Load.o: Load.cpp Load.h Global.h Entity.h EntityLinking.h Vector.h .
 ${OBJS_DIR}/Canvas.o: Canvas.cpp GLstuff.h gl_lite.h Events.h Global.h Entity.h EntityLinking.h Vector.h ../pseint/LangSettings.h ../pseint/Keywords.hpp ../pseint/debug.h ../wxPSeInt/string_conversions.h Textures.h Canvas.h
 	${GPP} ${CXXFLAGS} -c Canvas.cpp -o $@
 
-${OBJS_DIR}/MainWindow.o: MainWindow.cpp ../wxPSeInt/string_conversions.h MainWindow.h ToolBar.h Canvas.h Global.h Entity.h EntityLinking.h Vector.h ../pseint/LangSettings.h ../pseint/Keywords.hpp ../pseint/debug.h Load.h Events.h Comm.h
+${OBJS_DIR}/MainWindow.o: MainWindow.cpp ../wxPSeInt/string_conversions.h MainWindow.h ToolBar.h Canvas.h Global.h Entity.h EntityLinking.h Vector.h ../pseint/LangSettings.h ../pseint/Keywords.hpp ../pseint/debug.h Load.h Events.h Comm.h ../wxPSeInt/nova_ask.h
 	${GPP} ${CXXFLAGS} -c MainWindow.cpp -o $@
 
 ${OBJS_DIR}/Comm.o: Comm.cpp GLstuff.h gl_lite.h ../pseint/zockets.h Comm.h Global.h Entity.h EntityLinking.h Vector.h ../pseint/LangSettings.h ../pseint/Keywords.hpp ../pseint/debug.h ../wxPSeInt/string_conversions.h Events.h Load.h MainWindow.h

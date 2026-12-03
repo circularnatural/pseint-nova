@@ -12,7 +12,7 @@ ${OBJS_DIR}/mxSingleCaseWindow.o: mxSingleCaseWindow.cpp Application.h Package.h
 ${OBJS_DIR}/mxMainWindow.o: mxMainWindow.cpp mxMainWindow.h Package.h mxSingleCaseWindow.h Application.h version.h ../pseint/version_common.h
 	${GPP} ${CXXFLAGS} -c mxMainWindow.cpp -o $@
 
-${OBJS_DIR}/mxCreatorWindow.o: mxCreatorWindow.cpp mxCreatorWindow.h Package.h mxMainWindow.h Application.h
+${OBJS_DIR}/mxCreatorWindow.o: mxCreatorWindow.cpp mxCreatorWindow.h Package.h mxMainWindow.h Application.h ../wxPSeInt/nova_ask.h
 	${GPP} ${CXXFLAGS} -c mxCreatorWindow.cpp -o $@
 
 ${OBJS_DIR}/osdep.o: ../wxPSeInt/osdep.cpp ../wxPSeInt/osdep.h

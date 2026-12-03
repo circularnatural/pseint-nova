@@ -7,11 +7,11 @@
 #include <wx/filename.h>
 #include <wx/log.h>
 #include <wx/menu.h>
-#include <wx/msgdlg.h>
 #include <wx/process.h>
 #include <wx/textfile.h>
 #include <wx/utils.h>
 #include <wx/aui/auibook.h>
+#include "nova_ask.h"
 #include "nova_autosave.h"
 #include "ConfigManager.h"
 #include "error_recovery.h"
@@ -87,13 +87,12 @@ void NovaAutosaveRecover(mxMainWindow *window, bool already_recovered) {
 			copies.push_back(base);
 		}
 	if (!copies.empty() && !already_recovered) {
-		wxMessageDialog ask(window, wxString::Format(wxString::FromUTF8(
+		const int answer = NovaAsk(wxString::Format(wxString::FromUTF8(
 			"La vez anterior PSeInt Nova no se cerr\xc3\xb3 bien y quedaron %d algoritmo(s) sin guardar,"
-			" copiados autom\xc3\xa1ticamente."), int(copies.size())), "PSeInt Nova - Autoguardado", wxYES_NO|wxCANCEL|wxICON_QUESTION);
-		ask.SetYesNoCancelLabels("Recuperar", "Descartar", wxString::FromUTF8("M\xc3\xa1s tarde"));
-		const int answer = ask.ShowModal();
-		if (answer==wxID_CANCEL) return;
-		if (answer==wxID_YES)
+			" copiados autom\xc3\xa1ticamente."), int(copies.size())), "PSeInt Nova - Autoguardado", wxYES_NO|wxCANCEL|wxICON_QUESTION, window,
+			"Recuperar", "Descartar", wxString::FromUTF8("M\xc3\xa1s tarde"));
+		if (answer==wxCANCEL) return;
+		if (answer==wxYES)
 			for (const wxString &base : copies) {
 				wxString title = "recuperado";
 				wxTextFile meta(base+".txt");

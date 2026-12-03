@@ -1,3 +1,4 @@
+#include "nova_ask.h"
 #include "nova_update.h"
 #include "nova_format.h"
 #include "nova_theme.h"
@@ -689,7 +690,7 @@ void mxMainWindow::OnFileClose(wxCommandEvent &evt) {
 	IF_THERE_IS_SOURCE {
 		mxSource *source=CURRENT_SOURCE;
 		if (source->GetModify()) {
-			int res=wxMessageBox(_Z("Hay cambios sin guardar. ¿Desea guardarlos antes de cerrar?"), source->filename, wxYES_NO|wxCANCEL|wxICON_QUESTION,this);
+			int res=NovaAsk(_Z("Hay cambios sin guardar. ¿Desea guardarlos antes de cerrar?"), source->filename, wxYES_NO|wxCANCEL|wxICON_QUESTION,this);
 			if (res==wxCANCEL)
 				return;
 			else if (res==wxYES) {
@@ -922,7 +923,7 @@ void mxMainWindow::OnClose(wxCloseEvent &evt) {
 			mxSource *source = (mxSource*)(notebook->GetPage(i));
 			if (source->GetModify()) {
 				notebook->SetSelection(i);
-				int res=wxMessageBox(_Z("Hay cambios sin guardar. ¿Desea guardarlos antes de salir?"), source->filename, wxYES_NO|wxCANCEL|wxICON_QUESTION,this);
+				int res=NovaAsk(_Z("Hay cambios sin guardar. ¿Desea guardarlos antes de salir?"), source->filename, wxYES_NO|wxCANCEL|wxICON_QUESTION,this);
 				if (res&wxYES) {
 					if (!source->sin_titulo)
 						source->SaveFile(source->filename);
@@ -1596,7 +1597,7 @@ void mxMainWindow::OnPaneClose(wxAuiManagerEvent& event) {
 void mxMainWindow::OnNotebookPageClose(wxAuiNotebookEvent& event)  {
 	mxSource *source = (mxSource*)notebook->GetPage(event.GetSelection());
 	if (source->GetModify()) {
-		int res=wxMessageBox(_Z("Hay cambios sin guardar. ¿Desea guardarlos antes de cerrar el archivo?"), source->filename, wxYES_NO|wxCANCEL|wxICON_QUESTION,this);
+		int res=NovaAsk(_Z("Hay cambios sin guardar. ¿Desea guardarlos antes de cerrar el archivo?"), source->filename, wxYES_NO|wxCANCEL|wxICON_QUESTION,this);
 		if (res==wxCANCEL) {
 			event.Veto();
 			return;
@@ -1764,7 +1765,7 @@ void mxMainWindow::OnNovaTypos(wxCommandEvent &evt) {
 			list << wxString::Format(wxString::FromUTF8("L\xc3\xadnea %d: %s \xe2\x86\x92 %s\n"),
 			                         typos[i].line+1, wxString(typos[i].wrong), wxString(typos[i].right));
 		if (typos.size()>15) list << wxString::Format(wxString::FromUTF8("... y %d m\xc3\xa1s\n"), int(typos.size()-15));
-		if (wxMessageBox(list + wxString::FromUTF8("\n\xc2\xbf" "Corregir?"), "Palabras clave mal escritas", wxYES_NO|wxICON_QUESTION, this)!=wxYES) return;
+		if (NovaAsk(list + wxString::FromUTF8("\n\xc2\xbf" "Corregir?"), "Palabras clave mal escritas", wxYES_NO|wxICON_QUESTION, this)!=wxYES) return;
 		source->BeginUndoAction();
 		for (size_t i=typos.size();i-->0;) { // de atras para adelante: las posiciones siguen valiendo
 			const NovaTypo &t = typos[i];
@@ -1818,7 +1819,7 @@ void mxMainWindow::OnNovaImport(wxCommandEvent &evt) {
 		wxMessageBox(_Z("No hay una configuraci\363n del PSeInt original en este equipo:\n")+file, title, wxOK|wxICON_INFORMATION, this);
 		return;
 	}
-	if (wxMessageBox(_Z("Se copian las fuentes del editor y la terminal y el perfil del lenguaje\n"
+	if (NovaAsk(_Z("Se copian las fuentes del editor y la terminal y el perfil del lenguaje\n"
 						"del PSeInt original. Reemplazan a los actuales de Nova.\n\n"
 						"El PSeInt original no se modifica. \277Continuar?"), title, wxYES_NO|wxICON_QUESTION, this)!=wxYES) return;
 	if (!config->ImportOriginal()) {

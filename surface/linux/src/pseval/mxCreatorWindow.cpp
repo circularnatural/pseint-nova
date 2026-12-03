@@ -1,3 +1,4 @@
+#include "../wxPSeInt/nova_ask.h"
 #include <wx/sizer.h>
 #include <wx/textctrl.h>
 #include <wx/button.h>
@@ -138,7 +139,7 @@ void mxCreatorWindow::OnCreate (wxCommandEvent & event) {
 	}
 	
 	if (all_output.IsEmpty()) {
-		if (wxNO==wxMessageBox(_Z("Las soluciones están vacías. ¿Continuar igualmente?"),_Z("Advertencia"),wxYES_NO|wxICON_ERROR,this))
+		if (wxNO==NovaAsk(_Z("Las soluciones están vacías. ¿Continuar igualmente?"),_Z("Advertencia"),wxYES_NO|wxICON_ERROR,this))
 			return;
 	}
 	
