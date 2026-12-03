@@ -401,6 +401,7 @@ void mxMainWindow::CreateMenus() {
 		templates->Append(mxID_NOVA_TEMPLATE_FIRST+i, wxString::FromUTF8(NOVA_TEMPLATES[i].menu));
 	nova->AppendSubMenu(templates, "Nuevo con plantilla");
 	nova->Append(mxID_NOVA_FORMAT, "Formatear algoritmo\tCtrl+Shift+I", "Corrige el sangrado y las mayusculas de las palabras clave");
+	nova->Append(mxID_FILE_EXPORT_PNG, "Exportar diagrama como imagen...", "Guarda el diagrama de flujo como imagen (svg, png, bmp o jpg)");
 	nova->Append(mxID_NOVA_TYPOS, "Corregir palabras clave mal escritas...", "Busca errores de tipeo como Entonse y pregunta antes de cambiarlos");
 	nova->AppendCheckItem(mxID_NOVA_HINTS, "Sugerencias en los errores", "Agrega que hacer a la explicacion de cada error");
 	nova->Check(mxID_NOVA_HINTS, config->nova_hints);
@@ -476,6 +477,7 @@ void mxMainWindow::CreateToolbars() {
 	utils->AddTool(toolbar,mxID_RUN_RUN,_Z("Ejecutar..."),"ejecutar.png","");
 	utils->AddTool(toolbar,mxID_RUN_STEP_STEP,_Z("Ejecutar paso a paso..."),"paso.png","");
 	utils->AddTool(toolbar,mxID_FILE_EDIT_FLOW,_Z("Dibujar Diagrama de Flujo..."),"flujo.png","");
+	utils->AddTool(toolbar,mxID_FILE_EXPORT_PNG,"Exportar el diagrama de flujo como imagen...","exportar_flujo.png","");
 	toolbar->AddSeparator();
 	utils->AddTool(toolbar,mxID_NOVA_CODE_SMALLER,"Achicar la letra del codigo (Ctrl+ruedita)","letra_menos.png","");
 	utils->AddTool(toolbar,mxID_NOVA_CODE_BIGGER,"Agrandar la letra del codigo (Ctrl+ruedita)","letra_mas.png","");

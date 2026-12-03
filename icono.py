@@ -88,3 +88,17 @@ for nombre, mas in (("letra_mas", True), ("letra_menos", False)):
     for carpeta in ("imgs", "imgs-hd"):
         for folder, n in (("24", 24 if carpeta == "imgs" else 192), ("32", 32 if carpeta == "imgs" else 256)):
             t.resize((n, n), Image.LANCZOS).save(f"{app}/{carpeta}/tools/{folder}/{nombre}.png")
+
+# Boton de la barra: exportar el diagrama de flujo como imagen
+t = Image.new("RGBA", (512, 512))
+td = ImageDraw.Draw(t)
+azul, verde = (59, 130, 246), (34, 197, 94)
+td.rounded_rectangle((40, 48, 296, 192), radius=24, outline=azul, width=40)
+td.line(((168, 192), (168, 296)), fill=azul, width=40)
+td.polygon(((168, 280), (296, 372), (168, 464), (40, 372)), outline=azul, width=40)
+td.line(((396, 216), (396, 396)), fill=verde, width=52)
+td.line(((324, 332), (396, 408), (468, 332)), fill=verde, width=52, joint="curve")
+td.line(((320, 468), (472, 468)), fill=verde, width=44)
+for carpeta in ("imgs", "imgs-hd"):
+    for folder, n in (("24", 24 if carpeta == "imgs" else 192), ("32", 32 if carpeta == "imgs" else 256)):
+        t.resize((n, n), Image.LANCZOS).save(f"{app}/{carpeta}/tools/{folder}/exportar_flujo.png")

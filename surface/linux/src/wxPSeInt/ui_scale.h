@@ -102,7 +102,7 @@ inline void UiApplyTheme(bool dark) {
 	static bool css_done = false;
 	if (!css_done && gdk_screen_get_default()) {
 		_GtkCssProvider *css = gtk_css_provider_new();
-		gtk_css_provider_load_from_data(css, "toolbar toolbutton button { padding: 3px; min-width: 0; min-height: 0; }", -1, nullptr);
+		gtk_css_provider_load_from_data(css, "toolbar toolbutton button { padding: 3px 1px; min-width: 0; min-height: 0; }", -1, nullptr);
 		gtk_style_context_add_provider_for_screen(gdk_screen_get_default(), css, 600); // prioridad "application"
 		css_done = true;
 	}
