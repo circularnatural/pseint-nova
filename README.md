@@ -10,9 +10,9 @@ Mejoras de interfaz para PSeInt 20250314 (GPL), recuperadas de Surface (`C:\Dev\
 - Un clon compila con `sh build.sh`, pero no trae la app armada (`surface/linux/app`).
 
 
-## Linux (vivobook, 02/12/2026)
+## Linux
 
-Requiere `libwxgtk3.2-dev`. Sobre una copia de `surface/build/src` en `surface/linux/src`:
+Requiere `libwxgtk3.2-dev`. Desde la raíz del repo:
 
 ```bash
 ./build.sh

@@ -1,5 +1,7 @@
 # Auditoría de PSeInt Nova v0.5.0 (03/12/2026)
 
+Foto de la v0.5.0: parte quedó superada (por ejemplo, `build.sh` ya compila `psdraw3`). El estado actual está en `HANDOFF.md`.
+
 Alcance: `zoom-hd.patch`, `build.sh`, `icono.py`, lanzador, docs y capturas de la app. Las auditorías no incluyen correcciones.
 
 ## Mapa de escala y fuentes

@@ -7,3 +7,5 @@ Queda como "nice to have" para cuando Nova esté más pulida. Dónde compilar (G
 ## D-002 — Repo público (03/12/2026)
 
 Se publica este repo con su historial, con la autoría "Circular Natural" y `LICENSE` (GPL v2) en la raíz. Se descartaron un repo limpio sin historial y dejarlo privado.
+
+Estado al 03/12/2026: sin ejecutar, el repo sigue privado (el cambio de visibilidad fue rechazado).

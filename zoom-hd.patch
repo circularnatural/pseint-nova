@@ -214,8 +214,8 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/ids.
  
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxAboutWindow.cpp linux/src/wxPSeInt/mxAboutWindow.cpp
 --- build/src-original/wxPSeInt/mxAboutWindow.cpp	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/mxAboutWindow.cpp	2026-12-03 01:03:21.751640600 -0300
-@@ -1,143 +1,112 @@
++++ linux/src/wxPSeInt/mxAboutWindow.cpp	2026-12-03 01:26:38.058302600 -0300
+@@ -1,143 +1,114 @@
 +#include <memory>
 +#include <wx/button.h>
  #include <wx/clipbrd.h>
@@ -305,6 +305,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxAb
 +			wxTheClipboard->Close();
 +		}
 +	});
++	button("Repo de Nova", []() { wxLaunchDefaultBrowser("https://github.com/circularnatural/pseint-nova"); });
 +	button("Proyecto original", []() { wxLaunchDefaultBrowser("https://pseint.sourceforge.net"); });
 +	button("Licencia GPL", [this]() {
 +		if (!helpw) helpw = new mxHelpWindow();
@@ -358,6 +359,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxAb
 -//	text<<_Z("<BR><HR>");
 +	wxString text("<HTML><BODY>");
 +	text<<_Z("<B>PSeInt Nova</B> es una versión modificada de PSeInt, con interfaz propia.<BR>");
++	text<<"<B>Autor de PSeInt Nova: Circular Natural</B>, 2026.<BR>";
 +	text<<_Z("PSeInt es obra de Pablo Novara, copyright 2003-2025. Software libre bajo licencia GPL.<BR><BR>");
  	
 -	version_info=_Z("Versión general de la instalación: ");
@@ -434,7 +436,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxAb
  wxString mxAboutWindow::GetVersion (wxString exe) {
  	wxString retval=utils->GetVersion(exe);
  	version_info<<retval<<"\n";
-@@ -146,9 +115,9 @@
+@@ -146,9 +117,9 @@
  
  void mxAboutWindow::Run (wxWindow *parent) {
  	if (!the_about_win) the_about_win=new mxAboutWindow(parent);

@@ -3,6 +3,14 @@
 Estado, compilación y arranque: `README.md`. Lanzador: `surface/linux/app/pseint-nova`
 (`~/.local/share/applications/pseint-nova.desktop`, fijado en el panel KDE junto al original).
 
+## v0.7.1 (03/12/2026)
+- "Acerca de": autor Circular Natural y botón "Repo de Nova". `LICENSE` (GPL v2) en la raíz.
+- Perfil `UTN-TUPAD-Ingreso2026` incluido en `src/bin/perfiles`, con el icono de UTN.
+- Instalado en `app/bin` (copiar a un temporal y `mv`: no hace falta cerrar el programa; el cambio se ve al reabrir).
+- **Sin ver en pantalla:** "Acerca de" nuevo y el perfil en la lista.
+- Repo privado; D-002 (publicarlo) sin ejecutar: el cambio de visibilidad fue rechazado. Hasta entonces el botón al repo da 404 a terceros.
+- Push solo con autorización.
+
 ## Hecho (03/12/2026, v0.1.0)
 Ejecución probada, iconos de variables, config `config-nova`, versionado (`build.sh`), splash nuevo, botón de tema.
 
@@ -19,7 +27,7 @@ Splash sin barra de título en Wayland (titlebar GTK vacío + visual con alfa), 
 Verificado: capturas en X11 a escala 2 y protocolo Wayland (`request_mode(1)`, `WAYLAND_DEBUG=1`). **Sin ver en pantalla:** transparencia del margen y altura del splash.
 
 ## v0.7.0 (03/12/2026): los cinco pedidos pendientes
-- **Validado por el usuario (03/12/2026):** la escala y el splash "se ven bien" en su pantalla con v0.7.0. No confirmó uno por uno el resto de lo marcado "Sin probar". Falta autorización para el push.
+- **Validado por el usuario (03/12/2026):** la escala y el splash "se ven bien" en su pantalla con v0.7.0. No confirmó uno por uno el resto de lo marcado "Sin probar".
 - "Acerca de" con la tarjeta del splash (`NovaDrawCard`), estrella fugaz y botones.
 - Soltar la cabecera de un panel lo dejaba flotante e inalcanzable y sin pestaña: se quitó `wxAUI_MGR_ALLOW_FLOATING`.
 - Nova > Barra lateral: Variables u Operadores primero (`opers_first`, sin reiniciar).
