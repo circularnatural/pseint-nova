@@ -1,4 +1,33 @@
-# Handoff (03/12/2026, funciones chicas en `main`) — PSeInt Nova
+# Handoff (03/12/2026, funciones medianas en `main`) — PSeInt Nova
+
+## Funciones medianas de la auditoría (sin push ni publicar)
+`main` local; `VERSION` sigue en 0.8.1 (vale el aviso de abajo sobre publicar: 0.8.1 probada = `6b557b4`).
+
+- 7, autoguardado cada 60 s (`nova_autosave_secs`) en `~/.pseint/nova/autoguardado/<pid>`; ofrece Recuperar / Descartar / Más tarde. El original solo guardaba al fallar (se conserva). `885bc1f`.
+- 2, Nova > Corregir palabras clave mal escritas (pregunta antes; solo primera palabra y Entonces/Hacer finales). `8ed9dbe`.
+- 1, Nova > Sugerencias en los errores: se suma a la ayuda de error original. `fd811ae`.
+- 6, entradas de prueba recordadas por ruta en `~/.pseint/nova-entradas`. El original ya predefinía y cargaba/guardaba a mano. Al reabrir queda tildado "Utilizar entrada predefinida" como se dejó. `234c12a`.
+- 15, botón de barra y Nova > Exportar diagrama (usa la exportación original: svg, png, bmp, jpg). Se achicó el relleno de la barra para que entre en 800 px. `abe7aa9`.
+- 13, Nova > Apariencia > Alto contraste (sobre claro u oscuro; reinicia). `ba272ab`.
+- 16, figuras de Nassi-Shneiderman y de entrada/salida alternativa redibujadas al doble. Las líneas ya salían nítidas a escala 2: no se tocaron. `efe46a7`.
+- 17, `surface/build/appimage.sh` (parte del `.tar.gz`); reiniciar reabre `$APPIMAGE`. `b92d98e`.
+- 18, **ya existía**: `linux.yml` compila en Debian 12 y prueba en 3 imágenes. Sin cambios.
+- 19, ya estaba.
+
+Verificado en el último build: `./build.sh`, intérprete 195/195, `test/nova` (nuevo `test_suggest.cpp`). Cada función se vio en KWin virtual + Xwayland con HOME temporal.
+
+### No probado
+- Windows entero (nada compilado desde `cb07049`; hay `.cpp` nuevo: `nova_autosave.cpp`, y `ui_scale.h` usa `config` en `UiGtkTheme`, solo GTK).
+- Compilar en Debian 12 y correr el CI con estos commits. Wayland real, GNOME.
+- Autoguardado: intervalo real de 60 s, botones Descartar y Más tarde, dos instancias a la vez, apagarlo desde el menú, convivencia con la recuperación por fallo.
+- Tipeos: Ctrl+Z tras corregir, algoritmos reales de cursada (falsos positivos). No detecta tipeos de menos de 4 letras.
+- Sugerencias: en pantalla solo con el error 106 y tipeos; las pistas por número de error, solo en test unitario (y no cada número contra el intérprete).
+- Entradas: Cancelar, "Guardar como" después de predefinir, apagar "Recordar", archivo renombrado (pierde las entradas).
+- Exportar: png/bmp/jpg (se guardó svg), entrada del menú Nova, tema claro y zoom 150/170 de la barra.
+- Alto contraste: activarlo y quitarlo desde el menú (reinicio), terminal y diagrama con el tema.
+- Diagrama: hover real sobre la barra de figuras (en la pantalla virtual solo se expandió fijándola con Tab), arrastrar figuras nuevas, tema claro.
+- AppImage: **montaje FUSE** (acá `fusermount` lo negó; se probó con `APPIMAGE_EXTRACT_AND_RUN=1`: abre, ejecuta, archivo relativo, reinicio por tema). El probado se compiló en este equipo, no en Debian 12, y no está en `dist/`. No está en el CI ni en README; no registra icono ni accesos en el sistema.
+- Las funciones nuevas no están en `README.md` ni en las notas de release. `app/bin` no se tocó.
 
 ## Windows compilado (03/12/2026)
 `windows-build` = `cb07049` en GitHub: x64 y ARM64 compilan (run 47142108086); zips con SHA-256 verificado, copiados a `dist/`. Incluyen las funciones chicas. **Nadie los ejecutó todavía.** Antes habían fallado en `5d3e0d0` por `nova_theme.h` (corregido).
