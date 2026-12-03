@@ -1224,7 +1224,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/string_conversions.h l
  
 diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/ui_art.h linux/src/wxPSeInt/ui_art.h
 --- build/src-original/wxPSeInt/ui_art.h	1969-12-31 21:00:00.000000000 -0300
-+++ linux/src/wxPSeInt/ui_art.h	2026-12-02 23:55:29.789261700 -0300
++++ linux/src/wxPSeInt/ui_art.h	2026-12-02 23:57:28.595387300 -0300
 @@ -0,0 +1,62 @@
 +// Cruces de cierre, titulos de panel y pestanas a la escala de la interfaz
 +#ifndef UI_ART_H
@@ -1273,7 +1273,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/ui_art.h linux/src/wxP
 +
 +class UiTabArt : public wxAuiGenericTabArt {
 +	void Apply() {
-+		m_activeCloseBmp = UiCloseBitmap(wxSystemSettings::GetColour(wxSYS_COLOUR_BTNTEXT));
++		m_activeCloseBmp = m_disabledCloseBmp = UiCloseBitmap(wxSystemSettings::GetColour(wxSYS_COLOUR_BTNTEXT)); // "disabled" es la que se ve en reposo
 +		m_normalFont = m_selectedFont = m_measuringFont = UiSideFont();
 +	}
 +public:
