@@ -164,6 +164,7 @@ public:
 	bool m_restart = false; ///< al cerrar, reabrir el programa (cambio de tema o tamano)
 	wxTimer *m_autosave_timer = nullptr;
 	void OnNovaAutosave(wxCommandEvent &evt);
+	void OnNovaTypos(wxCommandEvent &evt);
 	void OnConfigUseDarkTheme(wxCommandEvent &evt);
 	void OnConfigFullScreen(wxCommandEvent &evt);
 	void OnConfigUseDarkPSTerm(wxCommandEvent &evt);

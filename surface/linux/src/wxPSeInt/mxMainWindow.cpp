@@ -63,6 +63,7 @@
 #include <wx/button.h>
 #include "mxBacktrace.h"
 #include "nova_autosave.h"
+#include "nova_suggest.h"
 
 mxMainWindow *main_window = NULL;
 
@@ -188,6 +189,7 @@ BEGIN_EVENT_TABLE(mxMainWindow, wxFrame)
 	EVT_MENU(mxID_NOVA_PRESENTATION, mxMainWindow::OnNovaPresentation)
 	EVT_MENU(mxID_NOVA_IMPORT, mxMainWindow::OnNovaImport)
 	EVT_MENU(mxID_NOVA_AUTOSAVE, mxMainWindow::OnNovaAutosave)
+	EVT_MENU(mxID_NOVA_TYPOS, mxMainWindow::OnNovaTypos)
 	EVT_MENU_RANGE(mxID_NOVA_TEMPLATE_FIRST, mxID_NOVA_TEMPLATE_LAST, mxMainWindow::OnNovaTemplate)
 //	EVT_MENU(mxID_HELP_LOGGER, mxMainWindow::OnHelpLogger)
 	
@@ -397,6 +399,7 @@ void mxMainWindow::CreateMenus() {
 		templates->Append(mxID_NOVA_TEMPLATE_FIRST+i, wxString::FromUTF8(NOVA_TEMPLATES[i].menu));
 	nova->AppendSubMenu(templates, "Nuevo con plantilla");
 	nova->Append(mxID_NOVA_FORMAT, "Formatear algoritmo\tCtrl+Shift+I", "Corrige el sangrado y las mayusculas de las palabras clave");
+	nova->Append(mxID_NOVA_TYPOS, "Corregir palabras clave mal escritas...", "Busca errores de tipeo como Entonse y pregunta antes de cambiarlos");
 	nova->AppendSeparator();
 	looks->AppendRadioItem(mxID_NOVA_THEME_LIGHT, "Tema Claro");
 	looks->AppendRadioItem(mxID_NOVA_THEME_DARK, "Tema Oscuro");
@@ -1694,6 +1697,37 @@ void mxMainWindow::OnNovaAutosave(wxCommandEvent &evt) {
 	config->nova_autosave_secs = evt.IsChecked() ? 60 : 0;
 	StartAutosave();
 	if (!evt.IsChecked()) NovaAutosaveClear();
+}
+
+void mxMainWindow::OnNovaTypos(wxCommandEvent &evt) {
+	IF_THERE_IS_SOURCE {
+		mxSource *source = CURRENT_SOURCE;
+		if (source->GetReadOnly()) return source->MessageReadOnly();
+		const std::vector<NovaTypo> typos = NovaFindTypos(source->GetText().ToStdWstring());
+		if (typos.empty()) {
+			wxMessageBox("No se encontraron palabras clave mal escritas.", "PSeInt Nova", wxOK|wxICON_INFORMATION, this);
+			return;
+		}
+		wxString list;
+		for (size_t i=0;i<typos.size() && i<15;i++)
+			list << wxString::Format(wxString::FromUTF8("L\xc3\xadnea %d: %s \xe2\x86\x92 %s\n"),
+			                         typos[i].line+1, wxString(typos[i].wrong), wxString(typos[i].right));
+		if (typos.size()>15) list << wxString::Format(wxString::FromUTF8("... y %d m\xc3\xa1s\n"), int(typos.size()-15));
+		if (wxMessageBox(list + wxString::FromUTF8("\n\xc2\xbf" "Corregir?"), "Palabras clave mal escritas", wxYES_NO|wxICON_QUESTION, this)!=wxYES) return;
+		source->BeginUndoAction();
+		for (size_t i=typos.size();i-->0;) { // de atras para adelante: las posiciones siguen valiendo
+			const NovaTypo &t = typos[i];
+			const int from = source->PositionFromLine(t.line), to = source->GetLineEndPosition(t.line);
+			std::wstring line = source->GetTextRange(from,to).ToStdWstring();
+			line.replace(t.pos, t.wrong.size(), t.right);
+			source->SetTargetStart(from);
+			source->SetTargetEnd(to);
+			source->ReplaceTarget(wxString(line));
+		}
+		source->EndUndoAction();
+		source->Analyze();
+		source->SetFocus();
+	}
 }
 
 void mxMainWindow::OnNovaFormat(wxCommandEvent &evt) {
