@@ -122,6 +122,7 @@ inline void UiApplyTheme(bool dark) {
 	}
 }
 #else
+inline const char *UiGtkTheme(bool) { return ""; } // el tema por GTK_THEME es solo de GTK
 inline void UiApplyTheme(bool) {}
 #endif
 
