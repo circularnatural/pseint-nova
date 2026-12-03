@@ -1,5 +1,12 @@
 # Handoff (03/12/2026, funciones medianas en `main`) — PSeInt Nova
 
+## Estado actual: v0.9.1 publicada (03/12/2026)
+- Release `v0.9.1` desde `f54433b` (6 archivos, CI en verde): idioma, barra, pestañas, menú Nova en submenús y splash de 2 s. `surface/linux/app` tiene el mismo código.
+- **Reemplaza todo lo de abajo que diga "sin push" o "sin publicar".**
+- Sin probar: Windows (compila, nadie lo ejecutó), cambio de idioma desde el menú, submenús Pruebas y errores y Preferencias, actualizador 0.9.0 a 0.9.1 desde la app.
+- Pendiente del actualizador: límite de 60 consultas por hora por IP (falla en silencio), `**` crudos en las notas, pregunta de reinicio en orden No / Sí.
+- Compilar con la app abierta desde `src/bin` rompe (NTFS): compilar en una copia.
+
 ## Menú Nova ordenado (03/12/2026, D-009)
 Submenús Pruebas y errores, Apariencia y Preferencias (`8c31ac6`). Visto en pantalla virtual el menú y Apariencia; **no probado**: los otros submenús y sus opciones. La 0.9.1 se publica con este orden.
 
