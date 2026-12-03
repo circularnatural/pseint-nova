@@ -18,4 +18,4 @@ make -C wxPSeInt -f Makefile ARCH=lnx CXXFLAGS="-O3 -DNDEBUG -std=c++17 -DwxDEBU
 
 App armada en `surface/linux/app` (copia del PSeInt instalado + binario + `imgs-hd` + perfil UTN); se abre con `./pseint`. Config: `~/.pseint/config-nitido`.
 
-Estado: compila y abre. Sin probar: zoom Ctrl +/-/0, ejecución de algoritmos. Visto: etiquetas del panel derecho chicas y barra de estado con poco contraste.
+Estado: compila y abre; escala corregida con el DPI real (`Xft.dpi`) y barra de estado legible en oscuro. Sin probar: zoom Ctrl +/-/0, ejecución, diálogos. Chicos todavía: pestaña del editor y título del panel Comandos.
