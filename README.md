@@ -20,7 +20,7 @@ Requiere `libwxgtk3.2-dev`. Sobre una copia de `surface/build/src` en `surface/l
 
 App armada en `surface/linux/app` (copia del PSeInt instalado + binario + `imgs-hd` + perfil UTN); se abre con `./pseint`. Config: `~/.pseint/config-nova`.
 
-Estado: compila y abre en Linux. Cruces y fuentes mayores, tema claro/oscuro (menú Configurar), iconos con contraste en oscuro, icono propio (`icono.py`).
+Estado: compila y abre en Linux. Cruces y fuentes mayores, tema claro/oscuro y zoom (menú Nova > Apariencia; las funciones propias van en ese menú), botón de tema en la barra, iconos con contraste en oscuro, icono propio (`icono.py`).
 
 Abrir con `surface/linux/app/pseint-nova` (menú: "PSeInt Nova"). Zoom actual: `ui_zoom=150`.
 Probado: ejecución de un algoritmo (acción de F9). Sin probar: pulsar la tecla F9, clic en el botón o menú de tema, "Acerca de", atajos de zoom, paso a paso, diálogos y diagrama de flujo. La ventana de ejecución abre chica para su letra.
