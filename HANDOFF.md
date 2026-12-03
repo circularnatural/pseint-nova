@@ -1,5 +1,10 @@
 # Handoff (03/12/2026, funciones chicas en `main`) — PSeInt Nova
 
+## Windows compilado (03/12/2026)
+`windows-build` = `cb07049` en GitHub: x64 y ARM64 compilan (run 47142108086); zips con SHA-256 verificado, copiados a `dist/`. Incluyen las funciones chicas. **Nadie los ejecutó todavía.** Antes habían fallado en `5d3e0d0` por `nova_theme.h` (corregido).
+El `.tar.gz` de `dist/` es de `0d402e6` (sin funciones chicas): rearmarlo en Debian 12 desde el commit que se publique. `6b557b4` (0.8.1 sin funciones) también compiló en Windows (run 47138603820).
+Esto reemplaza lo de abajo que dice que Windows no se compiló y el paso 1 de "Publicar". `main` sigue sin push.
+
 ## Funciones chicas de la auditoría (después de v0.8.1, sin publicar)
 **Ojo al publicar v0.8.1:** `main` ya tiene estas funciones y `VERSION` sigue en 0.8.1. Para publicar 0.8.1 tal como se probó, usar el commit `6b557b4` (no `HEAD`) para `windows-build` y para `main`; o subir la versión (0.9.0) y rearmar los paquetes. Decide el usuario. `dist/` es el build de `0d402e6`.
 
