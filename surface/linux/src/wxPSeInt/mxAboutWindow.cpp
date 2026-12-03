@@ -57,6 +57,7 @@ mxAboutWindow::mxAboutWindow(wxWindow *parent)
 			wxTheClipboard->Close();
 		}
 	});
+	button("Repo de Nova", []() { wxLaunchDefaultBrowser("https://github.com/circularnatural/pseint-nova"); });
 	button("Proyecto original", []() { wxLaunchDefaultBrowser("https://pseint.sourceforge.net"); });
 	button("Licencia GPL", [this]() {
 		if (!helpw) helpw = new mxHelpWindow();
