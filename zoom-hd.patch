@@ -1,6 +1,6 @@
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/Application.cpp linux/src/wxPSeInt/Application.cpp
 --- build/src-original/wxPSeInt/Application.cpp	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/Application.cpp	2026-12-03 00:05:25.959671100 -0300
++++ linux/src/wxPSeInt/Application.cpp	2026-12-03 00:07:35.430460300 -0300
 @@ -23,6 +23,7 @@
  #include "mxStatusBar.h"
  #include "osdep.h"
@@ -129,8 +129,8 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/Conf
  	int tabw;
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/ids.h linux/src/wxPSeInt/ids.h
 --- build/src-original/wxPSeInt/ids.h	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/ids.h	2026-12-02 23:46:15.178784100 -0300
-@@ -154,6 +154,10 @@
++++ linux/src/wxPSeInt/ids.h	2026-12-03 00:07:23.302314800 -0300
+@@ -154,6 +154,12 @@
  		mxID_WELCOME_NONE,
  		mxID_WELCOME_NEW,
  		mxID_PROF_LIST,
@@ -138,6 +138,8 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/ids.
 +		mxID_CONFIG_ZOOM_OUT,
 +		mxID_CONFIG_ZOOM_RESET,
 +		mxID_CONFIG_THEME,
++		mxID_NOVA_THEME_LIGHT,
++		mxID_NOVA_THEME_DARK,
  		mxID_LAST,
  };
  
@@ -859,7 +861,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxHe
  			s2[s.size()-1-( (s.size()/2)*(1-i%2)+i/2 )] = s[i];
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxMainWindow.cpp linux/src/wxPSeInt/mxMainWindow.cpp
 --- build/src-original/wxPSeInt/mxMainWindow.cpp	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/mxMainWindow.cpp	2026-12-03 00:06:01.003671500 -0300
++++ linux/src/wxPSeInt/mxMainWindow.cpp	2026-12-03 00:07:23.301770100 -0300
 @@ -11,6 +11,9 @@
  #include "mxMainWindow.h"
  #include "ids.h"
@@ -870,7 +872,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxMa
  #include "mxProcess.h"
  #include "version.h"
  #include "HelpManager.h"
-@@ -131,6 +134,10 @@
+@@ -131,6 +134,12 @@
  	EVT_MENU(mxID_CONFIG_USE_DARK_THEME, mxMainWindow::OnConfigUseDarkTheme)
  	EVT_MENU(mxID_CONFIG_FULLSCREEN, mxMainWindow::OnConfigFullScreen)
  	EVT_MENU(mxID_CONFIG_BIG_ICONS, mxMainWindow::OnConfigBigIcons)
@@ -878,10 +880,12 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxMa
 +	EVT_MENU(mxID_CONFIG_ZOOM_OUT, mxMainWindow::OnConfigZoom)
 +	EVT_MENU(mxID_CONFIG_ZOOM_RESET, mxMainWindow::OnConfigZoom)
 +	EVT_MENU(mxID_CONFIG_THEME, mxMainWindow::OnConfigZoom)
++	EVT_MENU(mxID_NOVA_THEME_LIGHT, mxMainWindow::OnConfigZoom)
++	EVT_MENU(mxID_NOVA_THEME_DARK, mxMainWindow::OnConfigZoom)
  	EVT_MENU(mxID_CONFIG_USE_DARK_PSTERM, mxMainWindow::OnConfigUseDarkPSTerm)
  	EVT_MENU(mxID_CONFIG_USE_DARK_PSDRAW, mxMainWindow::OnConfigUseDarkPSDraw)
  	EVT_MENU(mxID_CONFIG_SELECT_FONTS, mxMainWindow::OnConfigSelectFonts)
-@@ -192,6 +199,7 @@
+@@ -192,6 +201,7 @@
  	: wxFrame(NULL, wxID_ANY, "PSeInt", pos, size, wxDEFAULT_FRAME_STYLE)
  {
  	m_lambda_func = NULL; m_lambda_timer = new wxTimer(GetEventHandler(),mxID_LAMBDA_TIMER);
@@ -889,19 +893,26 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxMa
  	aui_manager.GetArtProvider()->SetColour(wxAUI_DOCKART_BACKGROUND_COLOUR,wxSystemSettings::GetColour(wxSYS_COLOUR_FRAMEBK));
  	
  	wxTheColourDatabase->AddColour("Z LIGHT GRAY",wxColour(240,240,240));
-@@ -332,6 +340,11 @@
- 	mi_big_icons = utils->AddCheckToMenu(cfg_pres,mxID_CONFIG_BIG_ICONS, _Z("Íconos más grandes (p/pantallas HiDPI)"),"",config->big_icons);
- 	utils->AddItemToMenu(cfg_pres,mxID_CONFIG_SELECT_FONTS, _Z("Seleccionar fuentes..."),"","fuentes.png");
- 	cfg->AppendSubMenu(cfg_pres,_Z("Presentación"));
-+	utils->AddItemToMenu(cfg,mxID_CONFIG_ZOOM_IN, "Acercar interfaz\tCtrl++","","");
-+	utils->AddItemToMenu(cfg,mxID_CONFIG_ZOOM_OUT, "Alejar interfaz\tCtrl+-","","");
-+	utils->AddItemToMenu(cfg,mxID_CONFIG_ZOOM_RESET, "Zoom normal\tCtrl+0","","");
-+	utils->AddItemToMenu(cfg,mxID_CONFIG_THEME, config->use_dark_theme?"Cambiar a tema claro":"Cambiar a tema oscuro","","");
-+	cfg->AppendSeparator();
+@@ -360,6 +370,18 @@
+ 	help->AppendSeparator();
+ 	utils->AddItemToMenu(help,mxID_HELP_UPDATES, _Z("&Buscar actualizaciones...\t"),_Z("Comprueba a traves de Internet si hay versiones mas recientes de PSeInt disponibles..."),"updates.png");
+ 	utils->AddItemToMenu(help,mxID_HELP_ABOUT, _Z("Acerca de..."),"","acerca_de.png");
++	// Menu propio: aca van las funciones que el PSeInt original no tiene
++	wxMenu *nova = new wxMenu, *looks = new wxMenu;
++	looks->AppendRadioItem(mxID_NOVA_THEME_LIGHT, "Tema Claro");
++	looks->AppendRadioItem(mxID_NOVA_THEME_DARK, "Tema Oscuro");
++	looks->Check(config->use_dark_theme?mxID_NOVA_THEME_DARK:mxID_NOVA_THEME_LIGHT, true);
++	looks->AppendSeparator();
++	looks->Append(mxID_CONFIG_ZOOM_IN, "Acercar interfaz\tCtrl++");
++	looks->Append(mxID_CONFIG_ZOOM_OUT, "Alejar interfaz\tCtrl+-");
++	looks->Append(mxID_CONFIG_ZOOM_RESET, "Zoom normal\tCtrl+0");
++	nova->AppendSubMenu(looks, "Apariencia");
++	menu->Append(nova, "&Nova");
++	
+ 	menu->Append(help, _Z("A&yuda"));
  	
- 	utils->AddItemToMenu(cfg,mxID_CONFIG_LANGUAGE, _Z("Opciones del Lenguaje (perfiles)..."),"","lenguaje.png");
- 	mi_nassi_shne = utils->AddCheckToMenu(cfg,mxID_CONFIG_NASSI_SHNEIDERMAN, _Z("Utilizar diagramas Nassi-Shneiderman"),"",cfg_lang[LS_USE_NASSI_SHNEIDERMAN]);
-@@ -370,7 +383,7 @@
+ 	SetMenuBar(menu);
+@@ -370,7 +392,7 @@
  	
  	toolbar = CreateToolBar(wxTB_FLAT | wxTB_NODIVIDER, wxID_ANY);
  	int isize = config->big_icons ? 32 : 24;
@@ -910,7 +921,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxMa
  	utils->AddTool(toolbar,mxID_FILE_NEW,_Z("Nuevo"),"nuevo.png","");
  	utils->AddTool(toolbar,mxID_FILE_OPEN,_Z("Abrir..."),"abrir.png","");
  	utils->AddTool(toolbar,mxID_FILE_SAVE,_Z("Guardar"),"guardar.png","");
-@@ -395,6 +408,7 @@
+@@ -395,6 +417,7 @@
  	utils->AddTool(toolbar,mxID_FILE_EDIT_FLOW,_Z("Dibujar Diagrama de Flujo..."),"flujo.png","");
  	toolbar->AddSeparator();
  	utils->AddTool(toolbar,mxID_HELP_INDEX,_Z("Ayuda..."),"ayuda.png","");
@@ -918,7 +929,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxMa
  //	utils->AddTool(toolbar,mxID_FILE_EXIT,"Salir","salir.png","");
  	toolbar->Realize();
  	wxAuiPaneInfo info; info.Name("toolbar").Caption("Toolbar").ToolbarPane().Top().Layer(ptlb[0]).Row(ptlb[1]).Position(ptlb[2]).LeftDockable(false).RightDockable(false).Layer(ptlb[0]).Row(ptlb[1]).Position(ptlb[2]);
-@@ -437,6 +451,7 @@
+@@ -437,6 +460,7 @@
  	} else {
  		info_win.Hide(); info_helper.Show();
  	}
@@ -926,7 +937,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxMa
  	aui_manager.AddPane(commands, info_win);
  	aui_manager.AddPane(new mxPanelHelper(this,mxID_HELPER_COMMANDS,DIR_PLUS_FILE_3(config->images_path,"panels",config->big_icons?"24":"16","commands.png"),"Comandos y Estructuras"), info_helper);
  }
-@@ -445,6 +460,7 @@
+@@ -445,6 +469,7 @@
  	vars_window=new mxVarWindow(this);
  	wxAuiPaneInfo info_helper,info_win;
  	info_win.Name("vars_panel").Caption(_Z("Variables")).Left().Layer(pvar[0]).Row(pvar[1]).Position(pvar[2]);
@@ -934,7 +945,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxMa
  	info_helper.Name("helper_vars").CaptionVisible(false).PaneBorder(false).Resizable(false).Left().Layer(hvar[0]).Row(hvar[1]).Position(hvar[2]);
  	if (config->show_vars) {
  		info_win.Show(); info_helper.Hide();
-@@ -498,6 +514,8 @@
+@@ -498,6 +523,8 @@
  void mxMainWindow::CreateNotebook() {
  //	wxSize client_size = GetClientSize();
  	notebook = new wxAuiNotebook(this, wxID_ANY, wxDefaultPosition,wxDefaultSize, wxAUI_NB_DEFAULT_STYLE | wxAUI_NB_TAB_EXTERNAL_MOVE | wxNO_BORDER | wxAUI_NB_WINDOWLIST_BUTTON);
@@ -943,7 +954,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxMa
  //	wxBitmap page_bmp = wxArtProvider::GetBitmap(wxART_NORMAL_FILE, wxART_OTHER, wxSize(16,16));
  	aui_manager.AddPane(notebook, wxAuiPaneInfo().Name("notebook_sources").CenterPane().PaneBorder(false));
  }
-@@ -866,6 +884,7 @@
+@@ -866,6 +893,7 @@
  		config->maximized=false;
  	}	
  	config->Save();
@@ -951,7 +962,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxMa
  	er_uninit();
  	delete find_replace_dialog; find_replace_dialog=NULL;
  	delete help; help=NULL;
-@@ -877,11 +896,12 @@
+@@ -877,11 +905,12 @@
  void mxMainWindow::CreateResultsTree() {
  	results_tree_ctrl = new wxTreeCtrl(this, wxID_ANY, wxPoint(0,0), wxSize(160,250), wxTR_DEFAULT_STYLE | wxNO_BORDER );
  	int isize = config->big_icons?24:16;
@@ -967,7 +978,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxMa
  	results_root = results_tree_ctrl->AddRoot(wxString(_Z("PSeInt "))<<VERSION, 0);
  	aui_manager.AddPane(results_tree_ctrl, wxAuiPaneInfo().Name("results_tree").Caption(_Z("Resultados")).Bottom().CloseButton(true).MaximizeButton(true).Hide().Layer(prtr[0]).Row(prtr[1]).Position(prtr[2]));	
  	
-@@ -2367,3 +2387,32 @@
+@@ -2367,3 +2396,34 @@
  	aui_manager.Update();
  	ShowFullScreen(on,wxFULLSCREEN_ALL&(~wxFULLSCREEN_NOMENUBAR));
  }
@@ -979,7 +990,8 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxMa
 +	else if (evt.GetId()==mxID_CONFIG_ZOOM_RESET) zoom = 125;
 +	if (zoom<70) zoom = 70;
 +	if (zoom>170) zoom = 170;
-+	bool theme = evt.GetId()==mxID_CONFIG_THEME, old_dark = config->use_dark_theme;
++	bool old_dark = config->use_dark_theme;
++	bool theme = evt.GetId()==mxID_CONFIG_THEME || evt.GetId()==(old_dark?mxID_NOVA_THEME_LIGHT:mxID_NOVA_THEME_DARK);
 +	bool old_draw = config->use_dark_psdraw, old_term = config->use_dark_psterm;
 +	if (!theme && zoom==old_zoom) return;
 +	// los paneles se arman al iniciar, asi que se reinicia reabriendo los archivos guardados
@@ -998,6 +1010,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxMa
 +		m_restart_command.Clear();
 +		config->ui_zoom = old_zoom;
 +		config->use_dark_theme = old_dark; config->use_dark_psdraw = old_draw; config->use_dark_psterm = old_term;
++		if (theme) GetMenuBar()->Check(old_dark?mxID_NOVA_THEME_DARK:mxID_NOVA_THEME_LIGHT, true);
 +	}
 +}
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxMainWindow.h linux/src/wxPSeInt/mxMainWindow.h
