@@ -19,3 +19,12 @@ for n in (16, 32, 64, 128):
     for folder in ("imgs", "imgs-hd"):
         im.resize((n, n), Image.LANCZOS).save(f"{app}/{folder}/icon{n}.png")
 im.resize((256, 256), Image.LANCZOS).save(f"{app}/icono.png")
+
+# Panel de variables: proceso y subproceso (los originales son dibujos chicos ampliados)
+for name, text, color in (("proc", "Pro", (29, 78, 216)), ("sub", "Sub", (109, 40, 217))):
+    for folder, n in (("16", 64), ("24", 96)):
+        b = Image.new("RGBA", (384, 384))
+        bd = ImageDraw.Draw(b)
+        bd.rounded_rectangle((8, 8, 376, 376), 72, fill=color)
+        bd.text((192, 192), text, font=ImageFont.truetype("DejaVuSans-Bold.ttf", 164), fill=(255, 255, 255), anchor="mm")
+        b.resize((n, n), Image.LANCZOS).save(f"{app}/imgs-hd/vars/{folder}/{name}.png")
