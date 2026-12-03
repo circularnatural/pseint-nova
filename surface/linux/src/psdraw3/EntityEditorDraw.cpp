@@ -132,7 +132,7 @@ void EntityEditor::Draw() {
 	bool found=false;
 	g_constants.line_width_flechas = 2*g_view.d_zoom<1?1:int(g_view.d_zoom*2);
 	g_constants.line_width_bordes = 1*g_view.d_zoom<1?1:int(g_view.d_zoom*1);
-	glLineWidth(g_constants.line_width_flechas);
+	glLineWidth(g_constants.line_width_flechas*g_config.px);
 	glPushMatrix();
 	glScalef(g_view.d_zoom,g_view.d_zoom,1);
 	do {
@@ -201,7 +201,7 @@ void EntityEditor::Draw() {
 	}
 	glPopMatrix();
 	// dibujar menues y demases
-	glLineWidth(2);
+	glLineWidth(2*g_config.px);
 	g_shapes_bar->Draw(); 
 	g_toolbar->Draw(); 
 	g_trash->Draw();
@@ -236,7 +236,7 @@ void EntityEditor::Draw() {
 	}
 	// dibujar la seleccion para que quede delante de todo
 	if (g_state.mouse and (not g_trash)) {
-		glLineWidth(g_view.zoom*2);
+		glLineWidth(g_view.zoom*2*g_config.px);
 		glPushMatrix();
 		glScalef(g_view.d_zoom,g_view.d_zoom,1);
 		g_state.mouse->Draw();

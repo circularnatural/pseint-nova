@@ -268,6 +268,7 @@ bool mxProcess::DrawAndEdit(wxString file, bool check_first) {
 	command<<config->psdraw3_command;
 	command<<" --port="<<comm_manager->GetServerPort()<<" --id="<<source->GetId();
 	if (config->big_icons) command<<" --bigicons";
+	command<<" --uizoom="<<config->ui_zoom<<" --uitext="<<config->ui_text;
 	if (config->use_dark_psdraw) command<<" --darktheme";
 	if (source->GetReadOnly()) command<<" --noedit";
 	command<<" "<<GetDrawPostArgs();

@@ -4,14 +4,9 @@
 #include <wx/dialog.h>
 #include <wx/bitmap.h>
 
-class mxHtmlWindow;
-
 class mxAboutWindow : public wxDialog {
-	wxString version_info;
 	wxBitmap m_icon;
-	mxHtmlWindow *html;
-	wxString GetVersion(wxString exe);
-	wxString MakePageText(bool full);
+	wxString VersionInfo(); ///< lo que copia "Copiar informacion"
 	static mxAboutWindow *the_about_win;
 public:
 	mxAboutWindow(wxWindow *parent);

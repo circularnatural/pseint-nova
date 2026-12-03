@@ -44,8 +44,8 @@ void GlobalInitPre( ) {
 }
 
 void GlobalInitPost() {
-	g_view.win_h = g_config.big_icons ? 800 : 600;
-	g_view.win_w = g_config.big_icons ? 1200 : 800; // tamaño de la ventana
+	g_view.win_h = int((g_config.big_icons ? 800 : 600)*g_config.ui);
+	g_view.win_w = int((g_config.big_icons ? 1200 : 800)*g_config.ui); // tamaño de la ventana
 	g_constants.imgs_path = g_config.big_icons ? "imgs/flow/32/" : "imgs/flow/24/";
 }
 

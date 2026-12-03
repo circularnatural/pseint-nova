@@ -9,7 +9,7 @@ import glob
 import os
 import sys
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 TINTA, AZUL, VERDE, ROJO, AMBAR, BLANCO = "#334155", "#2563EB", "#16A34A", "#DC2626", "#F59E0B", "#FFFFFF"
 K = 40  # pixeles por unidad de grilla (se reduce al guardar)
@@ -388,6 +388,20 @@ def barra_figuras(hd, lado):
     barra.save(f"{hd}/flow/{lado}/shapes_dark.png")
 
 
+def pestana(hd, lado):
+    """Pestana cerrada de la barra de figuras, como "Comandos y Estructuras" de la ventana principal."""
+    W, H = 136, 1100
+    fuente = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 66)
+    for sufijo, tinta in (("", "#1E293B"), ("_dark", "#F1F5F9")):
+        im = Image.new("RGBA", (W, H))
+        d = ImageDraw.Draw(im)
+        d.line((68, 14, 122, 68, 68, 122, 14, 68, 68, 14, 122, 68), fill=AMBAR, width=15, joint="curve")
+        texto = Image.new("RGBA", (H - 170, W))
+        ImageDraw.Draw(texto).text((0, W // 2), "Comandos y Estructuras", font=fuente, fill=tinta, anchor="lm")
+        im.alpha_composite(texto.rotate(-90, expand=True), (0, 170))
+        im.save(f"{hd}/flow/{lado}/commands{sufijo}.png")
+
+
 def main(app):
     hd = os.path.join(app, "imgs-hd")
     for carpeta, lado in (("16", 64), ("24", 96)):
@@ -397,6 +411,7 @@ def main(app):
         for nombre, dibujo in DIAGRAMA.items():
             guardar_png(dibujo, 128, f"{hd}/flow/{carpeta}/tb_{nombre}.png")
         barra_figuras(hd, carpeta)
+        pestana(hd, carpeta)
     faltan = {os.path.basename(f)[:-4] for f in glob.glob(f"{hd}/menu/*/*.png")} - set(MENU)
     if faltan:
         sys.exit(f"iconos de menu sin redibujar: {sorted(faltan)}")

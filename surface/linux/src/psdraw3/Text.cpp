@@ -17,8 +17,8 @@ void DrawTextRaster(const float *color, int x, int y, const char *t) {
 	glColor3fv(color);
 	glPushMatrix();
 	glTranslated(x,y,0);
-	if (g_config.big_icons) glScaled(.12,.15,0);
-	else                    glScaled(.09,.11,0);
+	if (g_config.big_icons) glScaled(.12*g_config.ui,.15*g_config.ui,0);
+	else                    glScaled(.09*g_config.ui,.11*g_config.ui,0);
 	begin_texto();
 	for(int i=0;t[i]!='\0';++i)
 		dibujar_caracter(t[i]);
@@ -147,6 +147,6 @@ void dibujar_caracter(const char chr) {
 }
 
 double get_char_width( ) {
-	return (800.0/7.0)*(g_config.big_icons ? .12 : .09);
+	return (800.0/7.0)*(g_config.big_icons ? .12 : .09)*g_config.ui;
 }
 

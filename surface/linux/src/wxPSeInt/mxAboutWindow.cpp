@@ -3,12 +3,15 @@
 #include <wx/clipbrd.h>
 #include <wx/dataobj.h>
 #include <wx/dcclient.h>
+#include <wx/filename.h>
 #include <wx/graphics.h>
+#include <wx/hyperlink.h>
 #include <wx/sizer.h>
+#include <wx/statline.h>
+#include <wx/stattext.h>
 #include <wx/textfile.h>
 
 #include "mxAboutWindow.h"
-#include "mxHtmlWindow.h"
 #include "mxHelpWindow.h"
 #include "mxSplashScreen.h"
 #include "mxUtils.h"
@@ -19,100 +22,107 @@
 
 mxAboutWindow *mxAboutWindow::the_about_win = NULL;
 
-// la tarjeta se dibuja sin la franja de progreso del splash
-static const int ABOUT_W = 640, ABOUT_CARD_H = 336, ABOUT_TEXT_H = 190;
+static const int ABOUT_W = 480; // medida logica, sigue al zoom de la interfaz
 
-static int AboutPx(double v) { return int(v*UiDpiFactor()+0.5); }
+static wxString U(const char *s) { return wxString::FromUTF8(s); }
+
+static wxString BaseVersion() {
+	wxTextFile fil("version");
+	return fil.Exists() && fil.Open() ? fil.GetFirstLine() : wxString("desconocida");
+}
 
 mxAboutWindow::mxAboutWindow(wxWindow *parent) 
 	: wxDialog(parent, wxID_ANY, "Acerca de PSeInt Nova") 
 {
 	if (wxFileName::FileExists("icono.png")) m_icon.LoadFile("icono.png",wxBITMAP_TYPE_PNG);
+	const int width = UiPx(ABOUT_W), pad = UiPx(24);
+	const bool dark = config->use_dark_theme;
+	const wxColour soft = dark ? wxColour(148,163,184) : wxColour(100,116,139);
 	
-	wxBoxSizer *mySizer = new wxBoxSizer(wxVERTICAL);
+	wxBoxSizer *main = new wxBoxSizer(wxVERTICAL);
 	
-	wxPanel *card = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(AboutPx(ABOUT_W),AboutPx(ABOUT_CARD_H)));
+	// cabecera: la misma tarjeta del splash, ajustada al ancho del dialogo
+	wxPanel *card = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(width, width*NOVA_HEADER_H/640));
 	card->SetMinSize(card->GetSize());
 	card->Bind(wxEVT_PAINT, [this,card](wxPaintEvent &) {
 		wxPaintDC dc(card);
 		std::unique_ptr<wxGraphicsContext> gc(wxGraphicsContext::Create(dc));
-		if (gc) NovaDrawCard(*gc, m_icon, 0);
+		if (!gc) return;
+		double s = card->GetClientSize().x / (640*UiDpiFactor());
+		gc->Scale(s,s);
+		NovaDrawCard(*gc, m_icon, 0, true);
 	});
-	mySizer->Add(card);
+	main->Add(card, wxSizerFlags().Expand());
 	
-	html = new mxHtmlWindow(this, wxID_ANY, wxDefaultPosition, wxSize(AboutPx(ABOUT_W),AboutPx(ABOUT_TEXT_H)));
-	html->SetStandardFonts(UiTextPoints(), UiFont().GetFaceName());
-	html->SetBorders(AboutPx(16));
-	mySizer->Add(html, wxSizerFlags().Proportion(1).Expand());
-	
-	wxBoxSizer *buttons = new wxBoxSizer(wxHORIZONTAL);
-	auto button = [&](const wxString &label, std::function<void()> action) {
-		wxButton *b = new wxButton(this, wxID_ANY, label);
-		b->Bind(wxEVT_BUTTON, [action](wxCommandEvent &) { action(); });
-		buttons->Add(b, wxSizerFlags().Border(wxRIGHT, AboutPx(8)));
+	auto text = [&](const wxString &t, double points, const wxColour *color, bool bold, int top) {
+		wxStaticText *st = new wxStaticText(this, wxID_ANY, t);
+		wxFont f = UiFont();
+		f.SetPixelSize(wxSize(0, UiTextPx(points)));
+		if (bold) f.SetWeight(wxFONTWEIGHT_BOLD);
+		st->SetFont(f);
+		if (color) st->SetForegroundColour(*color);
+		main->Add(st, wxSizerFlags().Center().Border(wxTOP, UiPx(top)));
+		return st;
 	};
-	button(_Z("Copiar información"), [this]() {
-		if (wxTheClipboard->Open()) {
-			wxTheClipboard->SetData(new wxTextDataObject(version_info));
-			wxTheClipboard->Close();
-		}
-	});
-	button("Repo de Nova", []() { wxLaunchDefaultBrowser("https://github.com/circularnatural/pseint-nova"); });
-	button("Proyecto original", []() { wxLaunchDefaultBrowser("https://pseint.sourceforge.net"); });
-	button("Licencia GPL", [this]() {
+	text(U("Versi\xc3\xb3n " NOVA_VERSION), 21, nullptr, true, 18);
+	text(U("Compilaci\xc3\xb3n " NOVA_COMMIT " \xc2\xb7 " NOVA_DATE " \xc2\xb7 base PSeInt ") + BaseVersion(), 15, &soft, false, 4);
+	
+	main->Add(new wxStaticLine(this), wxSizerFlags().Expand().Border(wxLEFT|wxRIGHT, pad).Border(wxTOP, UiPx(16)));
+	
+	text(U("PSeInt es una creaci\xc3\xb3n de Pablo Novara."), 17, nullptr, false, 16);
+	text(U("Dise\xc3\xb1o de interfaz Nova: Circular Natural."), 16, &soft, false, 6);
+	text(U("Software libre bajo licencia GPL v2."), 16, &soft, false, 6);
+	
+	wxBoxSizer *links = new wxBoxSizer(wxHORIZONTAL);
+	auto link = [&](const wxString &label, const wxString &url) {
+		wxHyperlinkCtrl *l = new wxHyperlinkCtrl(this, wxID_ANY, label, url, wxDefaultPosition, wxDefaultSize, wxBORDER_NONE|wxHL_ALIGN_CENTRE);
+		wxFont f = UiFont(); f.SetPixelSize(wxSize(0, UiTextPx(16))); l->SetFont(f);
+		wxColour c = dark ? wxColour(103,194,255) : wxColour(37,99,235);
+		l->SetNormalColour(c); l->SetVisitedColour(c); l->SetHoverColour(c);
+		links->Add(l, wxSizerFlags().Center().Border(wxLEFT|wxRIGHT, UiPx(10)));
+		return l;
+	};
+	link(U("C\xc3\xb3""digo fuente"), "https://github.com/circularnatural/pseint-nova");
+	link("PSeInt original", "https://pseint.sourceforge.net");
+	link("Licencia", "gpl.html")->Bind(wxEVT_HYPERLINK, [this](wxHyperlinkEvent &) {
 		if (!helpw) helpw = new mxHelpWindow();
 		Close(); wxYield();
 		helpw->ShowHelp("gpl.html");
 	});
-	buttons->AddStretchSpacer();
+	main->Add(links, wxSizerFlags().Center().Border(wxTOP, UiPx(16)));
+	
+	wxBoxSizer *buttons = new wxBoxSizer(wxHORIZONTAL);
+	wxButton *copy = new wxButton(this, wxID_ANY, U("Copiar detalles"));
+	copy->Bind(wxEVT_BUTTON, [this,copy](wxCommandEvent &) {
+		if (!wxTheClipboard->Open()) return;
+		wxTheClipboard->SetData(new wxTextDataObject(VersionInfo()));
+		wxTheClipboard->Close();
+		copy->SetLabel(U("Copiado"));
+	});
 	wxButton *ok_button = new wxButton(this, wxID_OK, "Cerrar");
+	buttons->Add(copy);
+	buttons->AddStretchSpacer();
+	buttons->Add(ok_button);
+	main->Add(buttons, wxSizerFlags().Expand().Border(wxALL, pad));
+	
 	ok_button->SetDefault(); 
 	SetEscapeId(wxID_OK);
-	buttons->Add(ok_button);
-	mySizer->Add(buttons, wxSizerFlags().Expand().Border(wxALL, AboutPx(12)));
-	
 	Bind(wxEVT_BUTTON, [this](wxCommandEvent &) { Destroy(); }, wxID_OK);
 	Bind(wxEVT_CLOSE_WINDOW, [this](wxCloseEvent &) { Destroy(); });
 	
-	SetSizerAndFit(mySizer);
+	SetSizerAndFit(main);
 	CentreOnParent();
-	html->SetPage(MakePageText(false));
-	Show(); wxYield();
-	html->SetPage(MakePageText(true));
+	ok_button->SetFocus();
+	Show();
 }
 
-wxString mxAboutWindow::MakePageText(bool full) {
-	wxString text("<HTML><BODY>");
-	text<<_Z("<B>PSeInt Nova</B> es una versión modificada de PSeInt, con interfaz propia.<BR>");
-	text<<"<B>Autor de PSeInt Nova: Circular Natural</B>, 2026.<BR>";
-	text<<_Z("PSeInt es obra de Pablo Novara, copyright 2003-2025. Software libre bajo licencia GPL.<BR><BR>");
-	
-	wxString base = "Base: PSeInt ";
-	wxTextFile fil("version"); 
-	if (fil.Exists()) {
-		fil.Open();
-		base<<fil.GetFirstLine();
-		fil.Close();
-	} else {
-		base<<_Z("Error: No se pudo determinar.");
-	}
-	text<<base<<"<BR>" NOVA_LABEL;
-	version_info = base + "\n" NOVA_LABEL "\n";
-	
-	if (full) { // consultar la version de cada componente lanza procesos: va despues de mostrar
-		text<<"<BR><BR><B>Componentes (base PSeInt)</B><BR>";
-		text<<"wxPSeInt "<<VERSION<<"-" ARCHITECTURE ARCH_EXTRA"<BR>";
-		for (const wxString &exe : { config->pseint_command, config->psterm_command, config->psdraw3_command,
-		                             config->psdrawe_command, config->psexport_command, config->pseval_command })
-			text<<GetVersion(exe)<<"<BR>";
-	}
-	return text<<"</BODY></HTML>";
-}
-
-wxString mxAboutWindow::GetVersion (wxString exe) {
-	wxString retval=utils->GetVersion(exe);
-	version_info<<retval<<"\n";
-	return retval;
+wxString mxAboutWindow::VersionInfo() {
+	wxString info = "Base: PSeInt " + BaseVersion() + "\n" NOVA_LABEL "\n";
+	info << "wxPSeInt " << VERSION << "-" ARCHITECTURE ARCH_EXTRA "\n";
+	for (const wxString &exe : { config->pseint_command, config->psterm_command, config->psdraw3_command,
+	                             config->psdrawe_command, config->psexport_command, config->pseval_command })
+		info << utils->GetVersion(exe) << "\n";
+	return info;
 }
 
 void mxAboutWindow::Run (wxWindow *parent) {

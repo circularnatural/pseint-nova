@@ -71,13 +71,11 @@ mxSplashScreen::mxSplashScreen() : m_timer(this,wxID_ANY) {
 	if (wxFileName::FileExists("icono.png") && icon.LoadFile("icono.png",wxBITMAP_TYPE_PNG))
 		m_icon = wxBitmap(icon);
 
-	// En Wayland el programa no puede elegir la posicion: el margen transparente
-	// de abajo hace que la tarjeta quede por encima del centro.
-	int lift = IsTransparentBackgroundSupported() ? SplashPx(220) : 0;
-	SetClientSize(SplashPx(640),SplashPx(360)+lift);
+	// En Wayland la posicion la decide el compositor
+	SetClientSize(SplashPx(640),SplashPx(360));
 	if (config->IsFirstRun() or config->maximized) CenterOnScreen(); 
 	else Move(config->pos_x+(config->size_x-SplashPx(640))/2,
-			  config->pos_y +(config->size_y-SplashPx(360)-lift)/2 );
+			  config->pos_y +(config->size_y-SplashPx(360))/2 );
 
 	Show(true);
 	Update(); // Without this, you see a blank screen for an instant (from wxSplashScreen, for WIN32)
@@ -88,10 +86,10 @@ mxSplashScreen::mxSplashScreen() : m_timer(this,wxID_ANY) {
 }
 
 // se dibuja en vectores: queda nitido con cualquier escala. Lo comparten el splash y "Acerca de"
-void NovaDrawCard(wxGraphicsContext &gc, const wxBitmap &icon, double radius) {
+void NovaDrawCard(wxGraphicsContext &gc, const wxBitmap &icon, double radius, bool header) {
 	bool dark = config->use_dark_theme;
 	auto px = [](double v) { return v*UiDpiFactor(); };
-	const double w = px(640), h = px(360), r = px(radius);
+	const double w = px(640), h = px(header?NOVA_HEADER_H:360), r = px(radius);
 	wxColour top  = dark ? wxColour(17,24,39)    : wxColour(255,255,255);
 	wxColour bot  = dark ? wxColour(30,27,75)    : wxColour(238,242,255);
 	wxColour ink  = dark ? wxColour(248,250,252) : wxColour(15,23,42);
@@ -136,11 +134,13 @@ void NovaDrawCard(wxGraphicsContext &gc, const wxBitmap &icon, double radius) {
 	double tw = text("PSeInt ", 62, ink, px(204), px(70), true);
 	text("Nova", 62, dark?cyan:wxColour(37,99,235), px(204)+tw, px(70), true);
 	text(wxString::FromUTF8("Int\xc3\xa9rprete de pseudoc\xc3\xb3""digo en espa\xc3\xb1ol"), 20, soft, px(208), px(150), false);
-	text(wxString::FromUTF8("La misma esencia, con una interfaz renovada."), 21, ink, px(44), px(232), false);
-
-	text("v" NOVA_VERSION, 16, ink, px(44), px(280), true);
-	text("commit " NOVA_COMMIT "  |  " NOVA_DATE, 13, soft, px(44), px(304), false);
-	text("Basado en PSeInt, de Pablo Novara (GPL)", 13, soft, px(356), px(304), false);
+	if (!header) {
+		text(wxString::FromUTF8("La misma esencia, con una interfaz renovada."), 21, ink, px(44), px(232), false);
+	
+		text("v" NOVA_VERSION, 16, ink, px(44), px(280), true);
+		text("commit " NOVA_COMMIT "  |  " NOVA_DATE, 13, soft, px(44), px(304), false);
+		text("Basado en PSeInt, de Pablo Novara (GPL)", 13, soft, px(356), px(304), false);
+	}
 
 	// estrella fugaz: Nova
 	const double sx = px(452), sy = px(42);

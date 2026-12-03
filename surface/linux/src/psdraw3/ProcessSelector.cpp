@@ -19,7 +19,7 @@ void ProcessSelector::Draw ( ) {
 	glClearColor(g_colors.menu_back[0],g_colors.menu_back[1],g_colors.menu_back[2],1);
 	glClear(GL_COLOR_BUFFER_BIT);
 	
-	glLineWidth(g_constants.menu_line_width);
+	glLineWidth(g_constants.menu_line_width*g_config.px);
 	DrawTextRaster(g_colors.menu_front,10,g_view.win_h-25,
 				   (g_lang[LS_PREFER_FUNCION]
 					? (g_lang[LS_PREFER_ALGORITMO]

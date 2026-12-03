@@ -27,7 +27,9 @@ extern mxSplashScreen *splash_screen;
 
 class wxGraphicsContext;
 // tarjeta de 640x360 (por el factor de DPI) que usan el splash y "Acerca de"
-void NovaDrawCard(wxGraphicsContext &gc, const wxBitmap &icon, double radius);
+// header: solo la cabecera (icono, nombre y subtitulo), sin textos de version
+const int NOVA_HEADER_H = 240;
+void NovaDrawCard(wxGraphicsContext &gc, const wxBitmap &icon, double radius, bool header = false);
 
 #endif
 

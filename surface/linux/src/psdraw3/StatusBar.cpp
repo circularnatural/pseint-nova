@@ -26,7 +26,7 @@ void StatusBar::Clear ( ) {
 void StatusBar::Draw ( ) const {
 	if (not status_color) return;
 	glColor3fv(g_colors.back);
-	int w=status_text.size()*get_char_width(),bh=10,bw=10,h=15;
+	int w=status_text.size()*get_char_width(),bh=10,bw=10,h=int(15*g_config.ui);
 	bw-=3; w+=6; h+=6; bh-=6;
 	glBegin(GL_QUADS);
 		glVertex2i(bw,bh);

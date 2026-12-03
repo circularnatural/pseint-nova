@@ -12,6 +12,13 @@
 
 ShapesBar *g_shapes_bar = nullptr;
 
+// pestana cerrada de PSeInt Nova (la arma iconos_nova.py)
+static std::string NovaTab() {
+	bool dark = wxSystemSettings::GetColour(wxSYS_COLOUR_BTNFACE).GetLuminance()<0.5;
+	std::string path = "imgs-hd/"+std::string(g_constants.imgs_path).substr(5)+(dark?"commands_dark.png":"commands.png");
+	return wxFileName::FileExists(path.c_str()) ? path : std::string(g_constants.imgs_path)+"commands.png";
+}
+
 // barra de figuras nitida de PSeInt Nova (la arma iconos_nova.py); si falta, la original
 static std::string NovaShapes() {
 	bool dark = wxSystemSettings::GetColour(wxSYS_COLOUR_BTNFACE).GetLuminance()<0.5;
@@ -20,7 +27,7 @@ static std::string NovaShapes() {
 }
 
 ShapesBar::ShapesBar() 
-	: m_texture_retracted(g_constants.imgs_path+"commands.png"),
+	: m_texture_retracted(NovaTab()),
 	  m_texture_extended( g_config.nassi_shneiderman 
 							? g_constants.imgs_path+"shapes_ns.png"
 							: ( g_config.alternative_io 
@@ -29,8 +36,8 @@ ShapesBar::ShapesBar()
 	  m_visible(true), m_extended(false), m_fixed(false), m_width(0),
 	  m_has_mouse(false), m_current_selection(NO_SELECTION)
 {
-	shapebar_size_min = g_config.big_icons ? 34 : 25;
-	shapebar_size_max = g_config.big_icons ? 200 : 150;
+	shapebar_size_min = int((g_config.big_icons ? 34 : 25)*g_config.ui);
+	shapebar_size_max = int((g_config.big_icons ? 200 : 150)*g_config.ui);
 }
 
 void ShapesBar::ProcessMotion (int x, int y) {
@@ -88,7 +95,7 @@ bool ShapesBar::ProcessMouse (int button, int state, int x, int y) {
 
 void ShapesBar::Draw() {
 	if (m_width == 0) return;
-	glLineWidth(g_constants.menu_line_width);
+	glLineWidth(g_constants.menu_line_width*g_config.px);
 	glColor3fv(g_colors.menu_back);
 	// shapebar
 	glBegin(GL_QUADS);
@@ -156,10 +163,12 @@ void ShapesBar::Draw() {
 		m_texture_retracted.Select();
 		glColor3f(1,1,1);
 		glBegin(GL_QUADS);
-		glTexCoord2f(0*m_texture_retracted.max_s,0*m_texture_retracted.max_t); glVertex2i(g_view.win_w-m_width,(g_view.win_h-m_texture_retracted.h)/2);
-		glTexCoord2f(1*m_texture_retracted.max_s,0*m_texture_retracted.max_t); glVertex2i(g_view.win_w-m_width+m_texture_retracted.w,(g_view.win_h-m_texture_retracted.h)/2);
-		glTexCoord2f(1*m_texture_retracted.max_s,1*m_texture_retracted.max_t); glVertex2i(g_view.win_w-m_width+m_texture_retracted.w,(g_view.win_h+m_texture_retracted.h)/2);
-		glTexCoord2f(0*m_texture_retracted.max_s,1*m_texture_retracted.max_t); glVertex2i(g_view.win_w-m_width,(g_view.win_h+m_texture_retracted.h)/2);
+		// la imagen se ajusta al ancho de la pestana, no a sus pixeles
+		int tx = g_view.win_w-m_width, tw = shapebar_size_min, th = int(tw/m_texture_retracted.r), ty = (g_view.win_h-th)/2;
+		glTexCoord2f(0*m_texture_retracted.max_s,0*m_texture_retracted.max_t); glVertex2i(tx,ty);
+		glTexCoord2f(1*m_texture_retracted.max_s,0*m_texture_retracted.max_t); glVertex2i(tx+tw,ty);
+		glTexCoord2f(1*m_texture_retracted.max_s,1*m_texture_retracted.max_t); glVertex2i(tx+tw,ty+th);
+		glTexCoord2f(0*m_texture_retracted.max_s,1*m_texture_retracted.max_t); glVertex2i(tx,ty+th);
 		glEnd();
 		glDisable(GL_TEXTURE_2D);
 	}

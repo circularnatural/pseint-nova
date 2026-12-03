@@ -2,6 +2,7 @@
 #include "GLstuff.h"
 #include "glRenderer.h"
 #include "Text.h"
+#include "Global.h"
 
 glRenderer rndr;
 
@@ -24,7 +25,7 @@ glRenderer &glRenderer::setColor(const float * color) {
 
 glRenderer &glRenderer::setWidth(float line_width) {
 	endLines();
-	glLineWidth(line_width);
+	glLineWidth(line_width*g_config.px);
 	return *this;
 }
 

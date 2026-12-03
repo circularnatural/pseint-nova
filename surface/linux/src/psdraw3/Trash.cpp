@@ -5,8 +5,8 @@
 
 Trash *g_trash = nullptr;
 
-#define trash_size_max 100
-#define trash_size_min 30
+#define trash_size_max int(100*g_config.ui)
+#define trash_size_min int(30*g_config.ui)
 
 Trash::Trash() 
 	: m_texture(g_constants.imgs_path+"trash.png"),
@@ -23,7 +23,7 @@ void Trash::Draw ( ) {
 		g_mouse_cursor = Z_CURSOR_DESTROY;
 	}
 	
-	glLineWidth(g_constants.menu_line_width);
+	glLineWidth(g_constants.menu_line_width*g_config.px);
 	glColor3fv(g_colors.menu_back);
 	glBegin(GL_QUADS);
 	// trash

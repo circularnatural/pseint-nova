@@ -38,6 +38,8 @@ bool mxApplication::OnInit() {
 		else if (a=="--noedit") g_state.edit_on=false;
 		else if (a=="--nocroplabels") g_config.enable_partial_text=false;
 		else if (a=="--bigicons") g_config.big_icons=true;
+		else if (a.compare(0,9,"--uizoom=")==0) g_config.ui=std::max(70,std::min(170,atoi(a.c_str()+9)))/100.0;
+		else if (a.compare(0,9,"--uitext=")==0) g_config.ui_text=std::max(70,std::min(200,atoi(a.c_str()+9)))/100.0;
 		else if (a.size()>=5 && a.substr(0,5)=="--id=") {
 			id=atoi(a.substr(5).c_str());
 		} else if (a.size()>=7 && a.substr(0,7)=="--port=") {
@@ -60,7 +62,7 @@ bool mxApplication::OnInit() {
 	if (fname.length()) Load(fname.c_str());
 	else Load();
 	
-	new MainWindow(wxString("PSDraw - ")<<g_code.start->label.c_str());
+	new MainWindow(wxString("PSeInt Nova - Diagrama de flujo: ")<<g_code.start->label.c_str());
 	
 	return true;
 	

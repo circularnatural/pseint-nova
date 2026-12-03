@@ -14,6 +14,10 @@
 #include <wx/icon.h>
 #include <wx/image.h>
 #include <wx/filename.h>
+#include <wx/display.h>
+
+// misma medida que los iconos de la ventana principal
+static int NovaToolSide() { return int(std::max(g_config.big_icons?28.0:22.0, 26*g_config.ui)+0.5); }
 
 // icono de la barra: dibujo grande de imgs-hd reducido a la escala real de la pantalla
 static wxBitmap NovaToolBitmap(const wxString &name, double scale) {
@@ -27,12 +31,27 @@ static wxBitmap NovaToolBitmap(const wxString &name, double scale) {
 			if (d[0]<70 && d[1]<85 && d[2]<110) { d[0]=203; d[1]=213; d[2]=225; }
 			else if (d[2]>150 && d[0]<90 && d[1]<140) { d[0]=96; d[1]=175; d[2]=255; }
 	}
-	int side = int((g_config.big_icons?28:22)*scale+0.5);
+	int side = int(NovaToolSide()*scale+0.5);
 	img.Rescale(side,side,wxIMAGE_QUALITY_HIGH);
 	return wxBitmap(img,-1,scale);
 }
 
 MainWindow *g_main_window = nullptr;
+
+#ifdef __WXGTK__
+extern "C" { struct _GtkSettings; _GtkSettings *gtk_settings_get_default(void); void g_object_set(void*, const char*, ...); }
+#endif
+static void NovaApplyTheme() {
+#ifdef __WXGTK__
+	if (_GtkSettings *s = gtk_settings_get_default()) {
+		bool dark = g_config.dark_theme;
+		g_object_set(s, "gtk-theme-name", dark?"Breeze-Dark":"Adwaita", "gtk-application-prefer-dark-theme", dark?1:0, (const char*)nullptr);
+		wxString font = wxSystemSettings::GetFont(wxSYS_DEFAULT_GUI_FONT).GetFaceName();
+		font << " " << int(9*g_config.ui*g_config.ui_text+0.5);
+		g_object_set(s, "gtk-font-name", (const char*)font.utf8_str(), (const char*)nullptr);
+	}
+#endif
+}
 
 enum { MID_MAIN = wxID_HIGHEST, MID_ZOOM, MID_FULLSCREEN, MID_STYLE, MID_COMMENTS, MID_CROPLABEL, MID_COLORS, MID_SUB, MID_RUN, MID_DEBUG, MID_EXPORT, MID_CLOSE, MID_HELP };
 
@@ -49,19 +68,24 @@ END_EVENT_TABLE()
 
 MainWindow::MainWindow(wxString title):wxFrame(nullptr,wxID_ANY,title,wxDefaultPosition,wxSize(g_view.win_w,g_view.win_h),wxDEFAULT_FRAME_STYLE) {
 	
+	wxRect area = wxDisplay(0u).GetClientArea();
+	SetSize(std::min(g_view.win_w,area.width), std::min(g_view.win_h,area.height));
+	
 	wxIconBundle bundle;
 	wxIcon icon24; icon24.CopyFromBitmap(wxBitmap("imgs/tools/24/flujo.png",wxBITMAP_TYPE_PNG)); bundle.AddIcon(icon24);
 	wxIcon icon32; icon32.CopyFromBitmap(wxBitmap("imgs/tools/32/flujo.png",wxBITMAP_TYPE_PNG)); bundle.AddIcon(icon32);
+	if (wxFileName::FileExists("icono.png")) { wxIcon nova; nova.CopyFromBitmap(wxBitmap("icono.png",wxBITMAP_TYPE_PNG)); bundle = wxIconBundle(nova); }
 	SetIcons(bundle);
 	
 	g_main_window=this;
+	NovaApplyTheme();
 	wxSizer *sizer=new wxBoxSizer(wxVERTICAL);
 	
 	wxToolBar *toolbar = CreateToolBar(wxTB_HORIZONTAL|wxNO_BORDER|wxTB_FLAT,wxID_ANY);
 	SetColors(toolbar->GetBackgroundColour(),
 			  wxSystemSettings::GetColour(wxSYS_COLOUR_HIGHLIGHT));
 	double sf = toolbar->GetContentScaleFactor();
-	int side = g_config.big_icons?28:22;
+	int side = NovaToolSide();
 	toolbar->SetToolBitmapSize(wxSize(side,side));
 //	toolbar->AddTool(MID_SETTINGS,"",g_constants.imgs_path+"tb_settings.png");
 	if (g_lang[LS_ENABLE_USER_FUNCTIONS]) {
@@ -85,6 +109,7 @@ MainWindow::MainWindow(wxString title):wxFrame(nullptr,wxID_ANY,title,wxDefaultP
 	toolbar->AddTool(MID_CLOSE,"",NovaToolBitmap("tb_close.png",sf));
 	toolbar->Realize();
 	sizer->Add(new Canvas(this),wxSizerFlags().Expand().Proportion(1));
+	g_config.px = g_canvas->GetContentScaleFactor();
 	SetSizer(sizer);
 	g_canvas->SetFocusFromKbd();
 	Show();
