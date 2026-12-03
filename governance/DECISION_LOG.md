@@ -39,3 +39,7 @@ Elegida B: publicar ya idioma, barra y pestañas como v0.9.1. Se descartaron pro
 ## D-009 — Publicar 0.9.1 con el menú ordenado (03/12/2026)
 
 Elegida A: publicar la 0.9.1 con el menú Nova en submenús. Se descartaron ajustar más el orden y publicar el menú anterior.
+
+## D-010 — Botones de letra y exportar fuera de la barra (03/12/2026)
+
+Pedido del usuario: − y + junto a las pestañas del código, como en los paneles; quitar A−, A+ y exportar diagrama de la barra de herramientas (exportar ya está en la ventana del diagrama). Se descartó sumar iconos repetidos.

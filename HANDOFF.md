@@ -1,4 +1,11 @@
-# Handoff (03/12/2026, funciones medianas en `main`) — PSeInt Nova
+# Handoff (03/12/2026, actualizador y barra, sin push) — PSeInt Nova
+
+## Actualizador y botones (03/12/2026, D-010, sin push ni publicar)
+- Actualizador (`393bf7b`): si la API falla, lee `releases/latest` y las notas del tag; notas sin `**`; Sí / No. Visto en pantalla virtual con la API simulada caída: aviso, instalación desde un paquete local armado a mano y reinicio.
+- La 0.9.1 instalada no tiene estos arreglos: valen desde la versión que los publique.
+- − y + de la letra del código en la barra de pestañas; fuera de la barra de herramientas A−, A+ y exportar diagrama (queda el disquete del diagrama, Archivo > Exportar y menú Nova). Visto en pantalla virtual: − , +, lista de pestañas y disquete.
+- **No probado:** pestañas divididas (arrastrar), tema claro, zoom 150/170, Windows, camino con `wget`. `app/bin` no se tocó. `VERSION` sigue en 0.9.1.
+- `imgs*/letra_*` y `exportar_flujo.png` quedaron sin uso.
 
 ## Estado actual: v0.9.1 publicada (03/12/2026)
 - Release `v0.9.1` desde `f54433b` (6 archivos, CI en verde): idioma, barra, pestañas, menú Nova en submenús y splash de 2 s. `surface/linux/app` tiene el mismo código.

@@ -2,6 +2,8 @@
 
 ## Sin publicar
 
+- La letra del código se achica y agranda con − y + en la barra de pestañas; se fueron A− y A+ de la barra de herramientas.
+- Exportar el diagrama salió de la barra de herramientas: queda en la ventana del diagrama, en Archivo > Exportar y en el menú Nova.
 - El aviso de versiones nuevas funciona aunque la API de GitHub rechace la consulta (muchas máquinas con la misma IP).
 - Las notas de la actualización se ven sin marcas de formato.
 - Las preguntas del actualizador salen en orden Sí / No.

@@ -1,5 +1,6 @@
 #ifndef MXMAINWINDOW_H
 #define MXMAINWINDOW_H
+#include <set>
 #include <vector>
 #include <wx/frame.h>
 #include <wx/aui/aui.h>
@@ -217,6 +218,8 @@ public:
 	void OnPaneClose(wxAuiManagerEvent& event);
 	void OnNovaSideOrder(wxCommandEvent &evt);
 	void OnNotebookPageChange(wxAuiNotebookEvent& event);
+	std::set<wxWindow*> nova_tab_bars; ///< barras de pestanas que ya tienen - y +
+	void NovaTabButtons();
 	void OnNotebookPageClose(wxAuiNotebookEvent& event);
 	
 //	const wxArrayString &GetDesktopVars();

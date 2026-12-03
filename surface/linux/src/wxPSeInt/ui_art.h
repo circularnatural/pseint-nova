@@ -120,10 +120,19 @@ class UiTabArt : public wxAuiGenericTabArt {
 		m_activeWindowListBmp = m_disabledWindowListBmp = UiChevronBitmap(wxSystemSettings::GetColour(wxSYS_COLOUR_BTNTEXT));
 	}
 public:
+	int minus_id = wxID_NONE, plus_id = wxID_NONE; // botones propios de la barra de pestanas
 	wxAuiTabArt *Clone() override { return new UiTabArt(*this); }
 	void DrawButton(wxDC &dc, wxWindow *w, const wxRect &in, int id, int state, int orientation, wxRect *out) override {
 		Apply();
-		wxAuiGenericTabArt::DrawButton(dc,w,in,id,state,orientation,out);
+		if (id!=minus_id && id!=plus_id) { wxAuiGenericTabArt::DrawButton(dc,w,in,id,state,orientation,out); return; }
+		// - y + iguales a los de las cabeceras de panel
+		const int side = UiPx(20), arm = side/4;
+		const wxRect r(orientation==wxLEFT ? in.x : in.x+in.width-side-UiPx(4), in.y+(in.height-side)/2, side, side);
+		const int cx = r.x+side/2, cy = r.y+side/2;
+		dc.SetPen(wxPen(wxSystemSettings::GetColour(wxSYS_COLOUR_BTNTEXT), std::max(2,UiPx(2))));
+		dc.DrawLine(cx-arm, cy, cx+arm, cy);
+		if (id==plus_id) dc.DrawLine(cx, cy-arm, cx, cy+arm);
+		*out = wxRect(r.x, in.y, side+UiPx(4), in.height);
 	}
 	void DrawTab(wxDC &dc, wxWindow *w, const wxAuiNotebookPage &page, const wxRect &in, int close_state, wxRect *out_tab, wxRect *out_button, int *extent) override {
 		Apply();

@@ -504,9 +504,6 @@ void mxMainWindow::CreateToolbars() {
 	utils->AddTool(toolbar,mxID_HELP_INDEX,_Z("Ayuda..."),"ayuda.png","");
 	// lo de Nova va al final: lo original queda en su lugar
 	toolbar->AddSeparator();
-	utils->AddTool(toolbar,mxID_FILE_EXPORT_PNG,NovaT("Exportar el diagrama de flujo como imagen...","Export the flowchart as an image..."),"exportar_flujo.png","");
-	utils->AddTool(toolbar,mxID_NOVA_CODE_SMALLER,NovaT("Achicar la letra del codigo (Ctrl+ruedita)","Smaller code font (Ctrl+wheel)"),"letra_menos.png","");
-	utils->AddTool(toolbar,mxID_NOVA_CODE_BIGGER,NovaT("Agrandar la letra del codigo (Ctrl+ruedita)","Bigger code font (Ctrl+wheel)"),"letra_mas.png","");
 	utils->AddTool(toolbar,mxID_CONFIG_THEME, config->use_dark_theme?NovaT("Cambiar a tema claro","Switch to light theme"):NovaT("Cambiar a tema oscuro","Switch to dark theme"), "tema.png","");
 //	utils->AddTool(toolbar,mxID_FILE_EXIT,"Salir","salir.png","");
 	toolbar->Realize();
@@ -613,7 +610,10 @@ void mxMainWindow::CreateDebugControlsPanel() {
 void mxMainWindow::CreateNotebook() {
 //	wxSize client_size = GetClientSize();
 	notebook = new wxAuiNotebook(this, wxID_ANY, wxDefaultPosition,wxDefaultSize, wxAUI_NB_DEFAULT_STYLE | wxAUI_NB_TAB_EXTERNAL_MOVE | wxNO_BORDER | wxAUI_NB_WINDOWLIST_BUTTON);
-	notebook->SetArtProvider(new UiTabArt());
+	UiTabArt *tab_art = new UiTabArt();
+	tab_art->minus_id = mxID_NOVA_CODE_SMALLER; tab_art->plus_id = mxID_NOVA_CODE_BIGGER;
+	notebook->SetArtProvider(tab_art);
+	notebook->Bind(wxEVT_AUINOTEBOOK_DRAG_DONE, [this](wxAuiNotebookEvent &evt) { evt.Skip(); CallAfter(&mxMainWindow::NovaTabButtons); });
 	notebook->SetFont(UiFont());
 //	wxBitmap page_bmp = wxArtProvider::GetBitmap(wxART_NORMAL_FILE, wxART_OTHER, wxSize(16,16));
 	aui_manager.AddPane(notebook, wxAuiPaneInfo().Name("notebook_sources").CenterPane().PaneBorder(false));
@@ -2094,7 +2094,29 @@ mxSource * mxMainWindow::GetCurrentSource ( ) {
 	else return NULL;
 }
 
+// - y + de la letra del codigo, junto a la lista de pestanas (cada division tiene su propia barra)
+void mxMainWindow::NovaTabButtons() {
+	for (wxWindow *child : notebook->GetChildren()) {
+		wxAuiTabCtrl *tabs = dynamic_cast<wxAuiTabCtrl*>(child);
+		if (!tabs || nova_tab_bars.count(tabs)) continue;
+		nova_tab_bars.insert(tabs);
+		tabs->Bind(wxEVT_DESTROY, [this,tabs](wxWindowDestroyEvent &evt) { evt.Skip(); nova_tab_bars.erase(tabs); });
+		// la lista se vuelve a agregar para que quede a la derecha
+		tabs->RemoveButton(wxAUI_BUTTON_WINDOWLIST);
+		tabs->AddButton(mxID_NOVA_CODE_SMALLER, wxRIGHT);
+		tabs->AddButton(mxID_NOVA_CODE_BIGGER, wxRIGHT);
+		tabs->AddButton(wxAUI_BUTTON_WINDOWLIST, wxRIGHT);
+		tabs->Bind(wxEVT_AUINOTEBOOK_BUTTON, [this](wxAuiNotebookEvent &evt) {
+			if (evt.GetInt()==mxID_NOVA_CODE_SMALLER) StepCodeZoom(-2);
+			else if (evt.GetInt()==mxID_NOVA_CODE_BIGGER) StepCodeZoom(2);
+			else evt.Skip();
+		});
+		tabs->Refresh();
+	}
+}
+
 void mxMainWindow::OnNotebookPageChange (wxAuiNotebookEvent & event) {
+	CallAfter(&mxMainWindow::NovaTabButtons);
 	event.Skip(); 
 	// para que se actualice la lista de variables
 	if (notebook->GetPageCount()) {
