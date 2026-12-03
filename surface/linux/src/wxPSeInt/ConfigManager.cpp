@@ -4,6 +4,8 @@
 #include <wx/msgdlg.h>
 #include <wx/stc/stc.h>
 #include <wx/fontenum.h>
+#include <wx/display.h>
+#include "ui_scale.h"
 #include "ConfigManager.h"
 #include "mxUtils.h"
 #include "version.h"
@@ -32,6 +34,7 @@ ConfigManager::ConfigManager(wxString apath) : lang(LS_INIT) {
 		filename = DIR_PLUS_FILE(home_dir,"config-nova");
 	LoadDefaults();
 	Read();
+	if (!ui_zoom) ui_zoom = UiAutoZoom();
 	
 #ifdef __APPLE__
 	if (version<20210407)
@@ -76,13 +79,13 @@ void ConfigManager::LoadDefaults() {
 	calltip_helps = true;
 	auto_quickhelp = true;
 	size_x = size_y = 0;
-	images_path = "imgs";
+	images_path = "imgs-hd";
 	tabw = 4;
 	stepstep_tspeed = 50;
 	debug_port  =55374;
 	comm_port=55375;
 	big_icons = OSDep::GetDPI()>=120;
-	ui_zoom = 125;
+	ui_zoom = 0; // 0: se elige segun la pantalla
 	ui_text = 100;
 	wxColour ref_color = wxSystemSettings::GetColour(wxSYS_COLOUR_BTNFACE);
 	use_dark_theme = (ref_color.Red()/255.f+ref_color.Green()/255.f+ref_color.Blue()/255.f)/3.f < 0.5f;

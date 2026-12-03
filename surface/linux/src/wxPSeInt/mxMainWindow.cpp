@@ -1,6 +1,7 @@
 #include <wx/menu.h>
 #include <wx/aui/auibook.h>
 #include <wx/toolbar.h>
+#include <wx/dcclient.h>
 #include <wx/filename.h>
 #include <wx/html/htmlwin.h>
 #include <wx/imaglist.h>
@@ -139,6 +140,7 @@ BEGIN_EVENT_TABLE(mxMainWindow, wxFrame)
 	EVT_MENU(mxID_CONFIG_ZOOM_OUT, mxMainWindow::OnConfigZoom)
 	EVT_MENU(mxID_CONFIG_ZOOM_RESET, mxMainWindow::OnConfigZoom)
 	EVT_MENU(mxID_CONFIG_THEME, mxMainWindow::OnConfigZoom)
+	EVT_MENU(mxID_NOVA_RESET, mxMainWindow::OnConfigZoom)
 	EVT_MENU(mxID_NOVA_THEME_LIGHT, mxMainWindow::OnConfigZoom)
 	EVT_MENU(mxID_NOVA_THEME_DARK, mxMainWindow::OnConfigZoom)
 	EVT_MENU_RANGE(mxID_NOVA_TEXT_85, mxID_NOVA_TEXT_130, mxMainWindow::OnConfigZoom)
@@ -383,6 +385,8 @@ void mxMainWindow::CreateMenus() {
 	looks->Append(mxID_CONFIG_ZOOM_IN, "Acercar interfaz\tCtrl++");
 	looks->Append(mxID_CONFIG_ZOOM_OUT, "Alejar interfaz\tCtrl+-");
 	looks->Append(mxID_CONFIG_ZOOM_RESET, "Zoom normal\tCtrl+0");
+	looks->AppendSeparator();
+	looks->Append(mxID_NOVA_RESET, "Restablecer apariencia");
 	nova->AppendSubMenu(looks, "Apariencia");
 	wxMenu *text = new wxMenu;
 	text->AppendRadioItem(mxID_NOVA_TEXT_85, "Chico");
@@ -2420,6 +2424,16 @@ void mxMainWindow::AddZoomButtons() {
 		if (pane.name!="quick_html" && (UiDockArt::HasZoom(pane.name) || art->zoomable.count(pane.window)) && UiPaneZoom(pane.name)!=100)
 			UiZoomWindow(pane.window, UiPaneZoom(pane.name));
 	}
+	// los paneles laterales no se achican mas que su titulo con los botones
+	wxClientDC dc(this); dc.SetFont(UiSideFont());
+	for (size_t i=0;i<panes.GetCount();i++) {
+		wxAuiPaneInfo &pane = panes.Item(i);
+		if (!art->zoomable.count(pane.window)) continue;
+		int need = dc.GetTextExtent(pane.caption).x + UiDockArt::ButtonsWidth(pane) + UiPx(10);
+		pane.MinSize(std::max(need,pane.min_size.x), pane.min_size.y);
+		if (pane.best_size.x<need) pane.BestSize(need, pane.best_size.y);
+	}
+	aui_manager.Update();
 	aui_manager.Bind(wxEVT_LEFT_DOWN, &mxMainWindow::OnPaneZoom, this);
 }
 
@@ -2451,7 +2465,15 @@ void mxMainWindow::OnConfigZoom(wxCommandEvent &evt) {
 	long preset = evt.GetId()==mxID_NOVA_TEXT_85 ? 100 : evt.GetId()==mxID_NOVA_TEXT_100 ? 125 :
 	              evt.GetId()==mxID_NOVA_TEXT_115 ? 150 : evt.GetId()==mxID_NOVA_TEXT_130 ? 170 : 0;
 	if (preset) { zoom = preset; text = 100; }
-	if (!theme && zoom==old_zoom && text==old_text) return;
+	// restablecer: tamanos, tema, iconos y zoom de cada panel; los paneles vuelven a su lugar al reiniciar
+	bool reset = evt.GetId()==mxID_NOVA_RESET;
+	wxString old_panes = config->pane_zoom, old_images = config->images_path;
+	bool old_big = config->big_icons;
+	if (reset) {
+		zoom = UiAutoZoom(); text = 100; theme = !old_dark; // vuelve al tema oscuro
+		config->pane_zoom.Clear(); config->images_path = "imgs-hd"; config->big_icons = true;
+	}
+	if (!reset && !theme && zoom==old_zoom && text==old_text) return;
 	// los paneles se arman al iniciar, asi que se reinicia reabriendo los archivos guardados
 	wxString command = wxString("\"")+wxStandardPaths::Get().GetExecutablePath()+"\"";
 	for (unsigned int i=0;i<notebook->GetPageCount();i++) {
@@ -2461,6 +2483,7 @@ void mxMainWindow::OnConfigZoom(wxCommandEvent &evt) {
 	config->ui_zoom = zoom;
 	config->ui_text = text;
 	if (theme) config->use_dark_theme = config->use_dark_psdraw = config->use_dark_psterm = !old_dark;
+	if (reset) config->use_dark_theme = config->use_dark_psdraw = config->use_dark_psterm = true;
 	// GTK solo toma bien el tema si lo recibe antes de arrancar: lo hereda el programa reiniciado
 	wxSetEnv("GTK_THEME", config->use_dark_theme ? "Breeze-Dark" : "Adwaita:light");
 	m_restart_command = command;
@@ -2469,6 +2492,7 @@ void mxMainWindow::OnConfigZoom(wxCommandEvent &evt) {
 		m_restart_command.Clear();
 		config->ui_zoom = old_zoom;
 		config->ui_text = old_text;
+		config->pane_zoom = old_panes; config->images_path = old_images; config->big_icons = old_big;
 		config->use_dark_theme = old_dark; config->use_dark_psdraw = old_draw; config->use_dark_psterm = old_term;
 		if (theme) GetMenuBar()->Check(old_dark?mxID_NOVA_THEME_DARK:mxID_NOVA_THEME_LIGHT, true);
 	}

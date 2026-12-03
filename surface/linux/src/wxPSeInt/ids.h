@@ -164,6 +164,7 @@ enum {
 		mxID_NOVA_TEXT_100,
 		mxID_NOVA_TEXT_115,
 		mxID_NOVA_TEXT_130,
+		mxID_NOVA_RESET,
 		mxID_LAST,
 };
 

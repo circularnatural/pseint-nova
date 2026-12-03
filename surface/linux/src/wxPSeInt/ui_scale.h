@@ -3,6 +3,7 @@
 #define UI_SCALE_H
 #include <algorithm>
 #include <cstdlib>
+#include <string>
 #include <wx/bitmap.h>
 #include <wx/image.h>
 #include <wx/font.h>
@@ -15,7 +16,12 @@
 #ifdef __WXGTK__
 // en X11 el DPI real esta en Xft.dpi; wxScreenDC no lo refleja
 extern "C" { struct _XDisplay; _XDisplay *XOpenDisplay(const char*); char *XGetDefault(_XDisplay*,const char*,const char*); int XCloseDisplay(_XDisplay*); }
+extern "C" { struct _GdkDisplay; _GdkDisplay *gdk_display_get_default(void); const char *gdk_display_get_name(_GdkDisplay*); }
 inline double UiReadDpi() {
+	// en Wayland el compositor ya escala la ventana: usar Xft.dpi escalaria dos veces
+	_GdkDisplay *gd = gdk_display_get_default();
+	const char *name = gd ? gdk_display_get_name(gd) : nullptr;
+	if (name && std::string(name).compare(0,7,"wayland")==0) return 96;
 	double dpi = 0;
 	if (_XDisplay *d = XOpenDisplay(nullptr)) {
 		if (const char *v = XGetDefault(d,"Xft","dpi")) dpi = atof(v);
@@ -30,6 +36,12 @@ inline double UiReadDpi() { return wxScreenDC().GetPPI().y; }
 inline double UiDpiFactor() {
 	static const double f = UiReadDpi() / 96.0;
 	return f > 0 ? f : 1.0;
+}
+
+// zoom recomendado segun el alto util en medidas logicas (720p/1080p: 100, 1440p: 125, 4K sin escalar: 170)
+inline long UiAutoZoom() {
+	double h = wxDisplay(0u).GetClientArea().GetHeight() / UiDpiFactor();
+	return h<1250 ? 100 : (h<1850 ? 125 : 170);
 }
 
 inline double UiFactor() { return UiDpiFactor() * config->ui_zoom / 100.0; }

@@ -37,6 +37,8 @@ inline wxBitmap UiCloseBitmap(const wxColour &colour) {
 }
 
 // Se impone en cada dibujo: al cambiar el tema, wx restaura sus cruces y fuentes chicas
+#include <wx/control.h>
+
 class UiDockArt : public wxAuiDefaultDockArt {
 	void Apply() {
 		m_activeCloseBitmap = m_inactiveCloseBitmap = UiCloseBitmap(wxSystemSettings::GetColour(wxSYS_COLOUR_BTNTEXT));
@@ -56,8 +58,14 @@ public:
 	}
 	void DrawCaption(wxDC &dc, wxWindow *w, const wxString &text, const wxRect &rect, wxAuiPaneInfo &pane) override {
 		Apply();
-		wxAuiDefaultDockArt::DrawCaption(dc,w,text,rect,pane);
-		if (!HasZoom(pane.name) && !zoomable.count(pane.window)) return;
+		if (!HasZoom(pane.name) && !zoomable.count(pane.window)) { wxAuiDefaultDockArt::DrawCaption(dc,w,text,rect,pane); return; }
+		// el titulo se recorta antes de llegar a los botones
+		dc.SetFont(m_captionFont);
+		int taken = ButtonsWidth(pane);
+		wxAuiDefaultDockArt::DrawCaption(dc,w,wxEmptyString,rect,pane);
+		wxString title = wxControl::Ellipsize(text,dc,wxELLIPSIZE_END,std::max(0,rect.width-taken-UiPx(6)));
+		dc.SetTextForeground(wxSystemSettings::GetColour(wxSYS_COLOUR_BTNTEXT));
+		dc.DrawText(title, rect.x+UiPx(4), rect.y+(rect.height-dc.GetCharHeight())/2);
 		int side = UiPx(20), used = (pane.HasCloseButton()?side:0) + (pane.HasMaximizeButton()?side:0) + UiPx(8);
 		Zoom z;
 		z.plus = wxRect(rect.GetRight()-used-side, rect.y+(rect.height-side)/2, side, side);
@@ -68,6 +76,11 @@ public:
 		for (const wxRect &r : { z.minus, z.plus }) dc.DrawLine(r.x+r.width/2-arm, r.y+r.height/2, r.x+r.width/2+arm, r.y+r.height/2);
 		dc.DrawLine(z.plus.x+side/2, z.plus.y+side/2-arm, z.plus.x+side/2, z.plus.y+side/2+arm);
 		zoom[pane.name] = z;
+	}
+	// ancho de los botones de la cabecera: - + , maximizar y cerrar
+	static int ButtonsWidth(const wxAuiPaneInfo &pane) {
+		int side = UiPx(20);
+		return 2*side + UiPx(12) + (pane.HasCloseButton()?side:0) + (pane.HasMaximizeButton()?side:0);
 	}
 	void DrawPaneButton(wxDC &dc, wxWindow *w, int button, int state, const wxRect &rect, wxAuiPaneInfo &pane) override {
 		if (button!=wxAUI_BUTTON_CLOSE) { wxAuiDefaultDockArt::DrawPaneButton(dc,w,button,state,rect,pane); return; }

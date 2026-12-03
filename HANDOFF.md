@@ -6,6 +6,14 @@ Estado, compilación y arranque: `README.md`. Lanzador: `surface/linux/app/psein
 ## Hecho (03/12/2026, v0.1.0)
 Ejecución probada, iconos de variables, config `config-nova`, versionado (`build.sh`), splash nuevo, botón de tema.
 
+## v0.6.3 (03/12/2026)
+- Doble escala en Wayland corregida (`UiReadDpi` devuelve 96; Xft.dpi solo en X11). Splash 5 s.
+- Zoom por defecto según alto útil lógico (`UiAutoZoom`): <1250 100, <1850 125, resto 170. Instalación sin config usa `imgs-hd` (antes `imgs`: iconos de 1 px).
+- Nova > Apariencia > Restablecer apariencia (tamaño, tema oscuro, iconos, zoom de paneles; reinicia).
+- Cabeceras con − + recortan el título y los paneles tienen ancho mínimo.
+- Capturas sin config en KWin virtual + Xwayland a 720p, 1080p y 4K (script de la sesión, no versionado).
+- **Sin probar:** clic en "Restablecer apariencia", splash y escala en Wayland real, 1440p y 4K con escala del sistema.
+
 ## v0.6.1 (03/12/2026)
 Splash sin barra de título en Wayland (titlebar GTK vacío + visual con alfa), frase "La misma esencia, con una interfaz renovada." (también en "Acerca de"), comandos, paso a paso y pestañas laterales a resolución real (`imgs-hd` a 8x en tools, inst, panels, paso). `build.sh` enlaza `-lgdk-3`.
 Verificado: capturas en X11 a escala 2 y protocolo Wayland (`request_mode(1)`, `WAYLAND_DEBUG=1`). **Sin ver en pantalla:** transparencia del margen y altura del splash.
@@ -15,8 +23,7 @@ Verificado: capturas en X11 a escala 2 y protocolo Wayland (`request_mode(1)`, `
 2. Bug: arrastrar y soltar la pestaña "Lista de Variables" hace que se pierda. Investigar la causa (`mxPanelHelper`, `aui_manager` en `mxMainWindow.cpp`) antes de tocar.
 3. Poder elegir el orden Variables / Operadores en la barra lateral al desplegarlos (menú Nova).
 4. Mejorar el dibujador de diagramas de flujo (PSDraw: barra de iconos diminutos y viejos, barra de figuras). Fuentes en `surface/linux/src/psdraw3`; `build.sh` hoy no lo compila y `app/bin/psdraw3` es el binario original. Primero verificar que compile.
-
-Visto al pasar: en la cabecera "Paso a paso" los botones − + tapan el título.
+5. Modernizar los iconos de los menús (`imgs-hd/menu/16` y `24`): varios siguen siendo ampliaciones de los originales; además cargan a 1x (`mxUtils::AddItemToMenu`).
 
 ## v0.6.0 (03/12/2026)
 Splash vectorial (6 s, tarjeta sobre el centro, frase nueva, también en "Acerca de") e iconos de la barra a resolución real: la app corre en Wayland nativo con escala 2 y los bitmaps 1x se estiraban. `imgs-hd/tools` quedó a 8x.
