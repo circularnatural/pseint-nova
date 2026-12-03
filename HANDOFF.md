@@ -3,6 +3,13 @@
 Estado, compilación y arranque: `README.md`. Lanzador: `surface/linux/app/pseint-nova`
 (`~/.local/share/applications/pseint-nova.desktop`, fijado en el panel KDE junto al original).
 
+## Pendiente abierto (03/12/2026): editor de diagramas (PSDraw)
+Pedido del usuario: "el botón del diagrama de flujo parece no abrir / andar"; "no respeta la lógica del rediseño: interfaz chica, íconos no sé si son los modernos"; "revisá todas las mejoras que hicimos a la GUI y trasladalas ahí".
+- Botón: barra "Dibujar Diagrama de Flujo" / Archivo > F7 -> `mxMainWindow::OnFileEditFlow` -> `mxProcess::DrawAndEdit` -> `app/bin/psdraw3`. **Causa no identificada.** Hipótesis sin probar: si ya hay un PSDraw conectado solo manda `raise`, que en Wayland puede no traerlo al frente.
+- `psdraw3` suelto abre y sigue vivo en X11 y Wayland. Captura X11 a escala 1 (800x600): barra con íconos nuevos; pestaña lateral "comandos y estructuras" con dibujo viejo. No se probó el clic desde Nova (no hay xdotool; hay python Xlib para XTEST).
+- `app/bin/psdraw3.orig` no arranca (symbol lookup error): no sirve como respaldo.
+- Mejoras de Nova a revisar en PSDraw: escala HiDPI y `ui_zoom`/`ui_text`, fuentes, tema claro/oscuro, íconos (`iconos_nova.py`, `imgs-hd/flow`), variantes `shapes_ns`/`shapes_alt`, líneas de 1 px, título y marca, "Acerca de"/ayuda. Referencia: `git diff 4827192 -- surface/linux/src/wxPSeInt` (`ui_scale.h`, `ui_art.h`).
+
 ## v0.7.1 (03/12/2026)
 - "Acerca de": autor Circular Natural y botón "Repo de Nova". `LICENSE` (GPL v2) en la raíz.
 - Perfil `UTN-TUPAD-Ingreso2026` incluido en `src/bin/perfiles`, con el icono de UTN.
