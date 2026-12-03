@@ -7,7 +7,7 @@ Estado, compilación y arranque: `README.md`. Lanzador: `surface/linux/app/psein
 Ejecución probada, iconos de variables, config `config-nova`, versionado (`build.sh`), splash nuevo, botón de tema.
 
 ## Cómo trabajar
-- Fuentes vivas: `surface/linux/src/wxPSeInt` (sin versionar). `zoom-hd.patch` se regenera con
+- Fuentes vivas: `surface/linux/src` (versionadas). `zoom-hd.patch` se regenera con
   `cd surface && for m in wxPSeInt psterm; do diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/$m linux/src/$m; done > ../zoom-hd.patch`.
 - Varios .cpp son Latin-1 con CRLF posible: editar por bytes.
 - Compilar con `./build.sh` (hace clean).

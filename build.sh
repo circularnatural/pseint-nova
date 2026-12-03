@@ -13,6 +13,7 @@ cat > "$SRC/wxPSeInt/nova_version.h" <<EOF
 EOF
 grep -q lgtk-3 "$SRC/configs/config.lnx" || sed -i 's/ -lX11/ -lX11 -lgtk-3 -lgobject-2.0/' "$SRC/configs/config.lnx"
 cd "$SRC"
+mkdir -p bin/bin
 for m in wxPSeInt psterm; do make -C $m -f Makefile ARCH=lnx clean >/dev/null 2>&1 || true; done
 rm -rf temp
 : > ../build.log

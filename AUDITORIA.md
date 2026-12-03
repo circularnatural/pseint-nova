@@ -28,7 +28,7 @@ Clic real en − +, Ctrl+rueda, submenú "Texto de menus y paneles" y su reinici
 
 ## Hallazgos
 
-- **Fuentes sin versionar:** `surface/` (190 MB) está ignorado y no hay remoto. Solo `zoom-hd.patch` respalda los cambios; imágenes `imgs-hd` y perfil UTN no están en Git.
+- **Sin copia externa:** las fuentes ya están en Git (`4827192` base, `e71df5d` Nova), pero no hay remoto.
 - **Build no reproducible:** `build.sh` modifica `configs/config.lnx` con `sed` y el parche no lo incluye. El sello `-dirty` ignora cambios dentro de `surface/`.
 - **Parche desactualizable a mano:** se regenera con un comando copiado de `HANDOFF.md`; nada comprueba que coincida con lo compilado.
 - **Sin instalación en script:** copiar los binarios a `app/bin` es manual. `app/bin/psterm.orig` es el original.
@@ -46,7 +46,7 @@ Clic real en − +, Ctrl+rueda, submenú "Texto de menus y paneles" y su reinici
 
 | # | Mejora | Evidencia | Esfuerzo | Beneficio |
 |---|---|---|---|---|
-| 1 | Versionar las fuentes (árbol original + cambios) y un remoto privado | `.gitignore` = `surface/` | Medio | Evita perder el trabajo |
+| 1 | Remoto privado (las fuentes ya están versionadas) | `git remote` vacío | Bajo | Evita perder el trabajo |
 | 2 | `install.sh`: compilar, respaldar, instalar y regenerar el parche | pasos manuales en `HANDOFF.md` | Bajo | Menos errores |
 | 3 | Probar a mano la lista "Sin probar" | sección anterior | Bajo | Confianza en lo entregado |
 | 4 | Ventana de ejecución proporcional a su letra y que recuerde tamaño | captura 550x350 | Bajo | Uso diario |

@@ -3,7 +3,9 @@
 Mejoras de interfaz para PSeInt 20250314 (GPL), recuperadas de Surface (`C:\Dev\pseint-nitido`) el 02/12/2026.
 
 - `zoom-hd.patch`: cambios sobre `wxPSeInt` y `psterm` (zoom con Ctrl +/-/0, imágenes en alta resolución, configuración propia `config-nova`).
-- `surface/`: copia de origen, sin versionar (fuentes, scripts, imágenes, perfil UTN, iconos).
+- `surface/linux/src`: fuentes vivas, versionadas. El commit `4827192` es el árbol original de PSeInt 20250314; `git diff 4827192 -- surface/linux/src` muestra los cambios de Nova.
+- También versionados: `surface/linux/app/imgs-hd`, `surface/extras` (perfil UTN) y `surface/build` (imágenes y scripts). Fuera de Git: la app armada, `build/src*` y la configuración personal.
+- Un clon compila con `sh build.sh`, pero no trae la app armada (`surface/linux/app`).
 
 
 ## Linux (vivobook, 02/12/2026)
