@@ -2,6 +2,7 @@
 
 ## 0.9.1 (03/12/2026)
 
+- La pantalla de inicio dura 2 segundos.
 - Menú **Nova** ordenado: lo de uso diario arriba y los ajustes en submenús (Pruebas y errores, Apariencia, Preferencias).
 - **Idioma:** Nova > Preferencias > Idioma / Language (español por defecto, o inglés) cambia el menú Nova, las preguntas y los títulos de los selectores de archivo. El resto de la app sigue en español.
 - Nova > Novedades de cada versión abre la lista de cambios.
