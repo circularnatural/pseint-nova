@@ -1,5 +1,6 @@
 #!/bin/sh
-# En MSYS2 UCRT64: compila y arma dist/PSeInt-Nova-<version>-windows-x64.zip (portable).
+# En MSYS2 UCRT64 (x64) o CLANGARM64 (ARM64): compila y arma el .zip portable en dist/.
+# En ARM64, gcc y windres son los alias de clang (paquetes gcc-compat y llvm-tools).
 set -e
 R=$(cd "$(dirname "$0")/../.." && pwd); SRC=$R/surface/linux/src
 V=$(cat "$R/VERSION"); H=$(git -C "$R" rev-parse --short HEAD); D=$(date '+%d/%m/%Y %H:%M')
@@ -10,7 +11,8 @@ for m in pseint psexport hoewrap wxPSeInt pseval psterm psdraw3 psdrawE; do
 	echo "== $m"
 	make -C "$SRC/$m" -f Makefile ARCH=winci WXCFG="$WXCFG" -j4
 done
-N=PSeInt-Nova-$V-windows-x64; P=$R/dist/$N
+case $MSYSTEM in CLANGARM64) A=arm64 ;; *) A=x64 ;; esac
+N=PSeInt-Nova-$V-windows-$A; P=$R/dist/$N
 rm -rf "$P" "$P.zip"; mkdir -p "$P"
 for b in wxPSeInt pseint psexport pseval psterm psdraw3 psdrawE; do cp "$SRC/bin/$b.exe" "$P/"; done
 for f in help ejemplos perfiles imgs imgs-hd creator.psz Inconsolata-Regular.ttf icono.png; do cp -r "$SRC/bin/$f" "$P/"; done

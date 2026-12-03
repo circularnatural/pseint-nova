@@ -45,4 +45,4 @@ Config: `~/.pseint/config-nova`.
 
 Auditoría y mejoras propuestas: [`AUDITORIA.md`](../AUDITORIA.md).
 
-Paquete portable Windows x64: lo arma GitHub Actions (`.github/workflows/windows.yml`, se dispara a mano o con push a `windows-build`) con `surface/build/paquete-windows.sh`.
+Paquetes portables Windows x64 y ARM64: los arma GitHub Actions (`.github/workflows/windows.yml`, se dispara a mano o con push a `windows-build`) con `surface/build/paquete-windows.sh`.

@@ -1,4 +1,4 @@
-# Windows x64 con MSYS2 UCRT64 (lo usa surface/build/paquete-windows.sh)
+# Windows con MSYS2 UCRT64 (x64) o CLANGARM64 (ARM64) (lo usa surface/build/paquete-windows.sh)
 ARCH=winci
 WINDOWS=1
 TEMP=temp/winci_release
