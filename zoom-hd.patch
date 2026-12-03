@@ -214,24 +214,26 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/ids.
  
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxAboutWindow.cpp linux/src/wxPSeInt/mxAboutWindow.cpp
 --- build/src-original/wxPSeInt/mxAboutWindow.cpp	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/mxAboutWindow.cpp	2026-12-03 01:26:38.058302600 -0300
-@@ -1,143 +1,114 @@
++++ linux/src/wxPSeInt/mxAboutWindow.cpp	2026-12-03 01:36:50.507774000 -0300
+@@ -1,154 +1,135 @@
 +#include <memory>
 +#include <wx/button.h>
  #include <wx/clipbrd.h>
 +#include <wx/dataobj.h>
 +#include <wx/dcclient.h>
++#include <wx/filename.h>
 +#include <wx/graphics.h>
++#include <wx/hyperlink.h>
  #include <wx/sizer.h>
 -#include <wx/textctrl.h>
 -#include <wx/button.h>
 -#include <wx/statbmp.h>
--#include <wx/stattext.h>
++#include <wx/statline.h>
+ #include <wx/stattext.h>
 +#include <wx/textfile.h>
  
  #include "mxAboutWindow.h"
 -#include "ConfigManager.h"
-+#include "mxHtmlWindow.h"
 +#include "mxHelpWindow.h"
 +#include "mxSplashScreen.h"
  #include "mxUtils.h"
@@ -249,10 +251,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxAb
  mxAboutWindow *mxAboutWindow::the_about_win = NULL;
  
 -BEGIN_EVENT_TABLE(mxAboutWindow, wxDialog)
-+// la tarjeta se dibuja sin la franja de progreso del splash
-+static const int ABOUT_W = 640, ABOUT_CARD_H = 336, ABOUT_TEXT_H = 190;
-+
-+static int AboutPx(double v) { return int(v*UiDpiFactor()+0.5); }
++static const int ABOUT_W = 480; // medida logica, sigue al zoom de la interfaz
  
 -	EVT_BUTTON(wxID_OK,mxAboutWindow::OnCloseButton)
 -	EVT_HTML_LINK_CLICKED(wxID_ANY, mxAboutWindow::OnLink)
@@ -268,81 +267,40 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxAb
 -	"\t\t\t9: Escribir \" H A .         @@           ##########\";\n\t\t\t10: Escribir \" A C C     @@@@@@@@@@     ##  ######  ##\";\n\t\t\t3: Escribir \" U   O                          ##\";\n" \
 -	"\t\t\t12: Escribir \"   N M     @@@@@@@@@@     ##    ##    ##\";\n\t\t\t7: Escribir \" A   O       @@@@@@         ##########\";\n\t\tFinSegun\n\tFinPara\n\tEscribir \"\";\nFinProceso"
 -	
- mxAboutWindow::mxAboutWindow(wxWindow *parent) 
+-mxAboutWindow::mxAboutWindow(wxWindow *parent) 
 -	: wxDialog(parent, wxID_ANY, "Acerca de...", wxDefaultPosition, wxDefaultSize, wxALWAYS_SHOW_SB | wxALWAYS_SHOW_SB | wxDEFAULT_FRAME_STYLE | wxSUNKEN_BORDER) 
-+	: wxDialog(parent, wxID_ANY, "Acerca de PSeInt Nova") 
- {
+-{
 -		
-+	if (wxFileName::FileExists("icono.png")) m_icon.LoadFile("icono.png",wxBITMAP_TYPE_PNG);
-+	
- 	wxBoxSizer *mySizer = new wxBoxSizer(wxVERTICAL);
--
+-	wxBoxSizer *mySizer = new wxBoxSizer(wxVERTICAL);
++static wxString U(const char *s) { return wxString::FromUTF8(s); }
+ 
 -	wxButton *ok_button = new wxButton (this, wxID_OK, "Cerrar");
-+	
-+	wxPanel *card = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(AboutPx(ABOUT_W),AboutPx(ABOUT_CARD_H)));
-+	card->SetMinSize(card->GetSize());
-+	card->Bind(wxEVT_PAINT, [this,card](wxPaintEvent &) {
-+		wxPaintDC dc(card);
-+		std::unique_ptr<wxGraphicsContext> gc(wxGraphicsContext::Create(dc));
-+		if (gc) NovaDrawCard(*gc, m_icon, 0);
-+	});
-+	mySizer->Add(card);
-+	
-+	html = new mxHtmlWindow(this, wxID_ANY, wxDefaultPosition, wxSize(AboutPx(ABOUT_W),AboutPx(ABOUT_TEXT_H)));
-+	html->SetStandardFonts(UiTextPoints(), UiFont().GetFaceName());
-+	html->SetBorders(AboutPx(16));
-+	mySizer->Add(html, wxSizerFlags().Proportion(1).Expand());
-+	
-+	wxBoxSizer *buttons = new wxBoxSizer(wxHORIZONTAL);
-+	auto button = [&](const wxString &label, std::function<void()> action) {
-+		wxButton *b = new wxButton(this, wxID_ANY, label);
-+		b->Bind(wxEVT_BUTTON, [action](wxCommandEvent &) { action(); });
-+		buttons->Add(b, wxSizerFlags().Border(wxRIGHT, AboutPx(8)));
-+	};
-+	button(_Z("Copiar información"), [this]() {
-+		if (wxTheClipboard->Open()) {
-+			wxTheClipboard->SetData(new wxTextDataObject(version_info));
-+			wxTheClipboard->Close();
-+		}
-+	});
-+	button("Repo de Nova", []() { wxLaunchDefaultBrowser("https://github.com/circularnatural/pseint-nova"); });
-+	button("Proyecto original", []() { wxLaunchDefaultBrowser("https://pseint.sourceforge.net"); });
-+	button("Licencia GPL", [this]() {
-+		if (!helpw) helpw = new mxHelpWindow();
-+		Close(); wxYield();
-+		helpw->ShowHelp("gpl.html");
-+	});
-+	buttons->AddStretchSpacer();
-+	wxButton *ok_button = new wxButton(this, wxID_OK, "Cerrar");
- 	ok_button->SetDefault(); 
- 	SetEscapeId(wxID_OK);
-+	buttons->Add(ok_button);
-+	mySizer->Add(buttons, wxSizerFlags().Expand().Border(wxALL, AboutPx(12)));
-+	
-+	Bind(wxEVT_BUTTON, [this](wxCommandEvent &) { Destroy(); }, wxID_OK);
-+	Bind(wxEVT_CLOSE_WINDOW, [this](wxCloseEvent &) { Destroy(); });
- 	
+-	ok_button->SetDefault(); 
+-	SetEscapeId(wxID_OK);
+-	
 -	mySizer->Add(
 -		//new wxStaticBitmap(this,wxID_ANY, wxBitmap(DIR_PLUS_FILE(config->Files.skin_dir,"about.png"), wxBITMAP_TYPE_PNG))
 -		html = new wxHtmlWindow(this, wxID_ANY, wxDefaultPosition, wxSize(600,300))
 -		,wxSizerFlags().Proportion(1).Expand());
 -	mySizer->Add(ok_button,wxSizerFlags().Expand());
- 	SetSizerAndFit(mySizer);
-+	CentreOnParent();
- 	html->SetPage(MakePageText(false));
- 	Show(); wxYield();
- 	html->SetPage(MakePageText(true));
- }
- 
--void mxAboutWindow::OnCloseButton(wxCommandEvent &event){
--	Hide();
+-	SetSizerAndFit(mySizer);
+-	html->SetPage(MakePageText(false));
+-	Show(); wxYield();
+-	html->SetPage(MakePageText(true));
 -}
 -
+-void mxAboutWindow::OnCloseButton(wxCommandEvent &event){
+-	Hide();
++static wxString BaseVersion() {
++	wxTextFile fil("version");
++	return fil.Exists() && fil.Open() ? fil.GetFirstLine() : wxString("desconocida");
+ }
+ 
 -void mxAboutWindow::OnClose(wxCloseEvent &event){
 -	Hide();
 -}
 -
- wxString mxAboutWindow::MakePageText(bool full) {
+-wxString mxAboutWindow::MakePageText(bool full) {
 -	wxString text("<HTML><HEAD><TITLE>PSeInt</TITLE></HEAD><BODY>");
 -	text<<_Z("<CENTER><TABLE><TR><TD>");
 -	text<<_Z("<A href=\"lala\"><IMG src=\"")<<DIR_PLUS_FILE(config->images_path,"logo.png")<<_Z("\"/></A>");
@@ -357,23 +315,16 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxAb
 -//	text<<_Z("<A href=\"about\">Click aqui</A> para ver información más detallada sobre la ");
 -//	text<<_Z("licencia de PSeInt y de las bibliotecas y otros componentes de terceros que utiliza.");
 -//	text<<_Z("<BR><HR>");
-+	wxString text("<HTML><BODY>");
-+	text<<_Z("<B>PSeInt Nova</B> es una versión modificada de PSeInt, con interfaz propia.<BR>");
-+	text<<"<B>Autor de PSeInt Nova: Circular Natural</B>, 2026.<BR>";
-+	text<<_Z("PSeInt es obra de Pablo Novara, copyright 2003-2025. Software libre bajo licencia GPL.<BR><BR>");
- 	
+-	
 -	version_info=_Z("Versión general de la instalación: ");
-+	wxString base = "Base: PSeInt ";
- 	wxTextFile fil("version"); 
- 	if (fil.Exists()) {
- 		fil.Open();
+-	wxTextFile fil("version"); 
+-	if (fil.Exists()) {
+-		fil.Open();
 -		version_info<<fil.GetFirstLine();;
-+		base<<fil.GetFirstLine();
- 		fil.Close();
- 	} else {
+-		fil.Close();
+-	} else {
 -		version_info<<_Z("Error: No se pudo determinar.");
-+		base<<_Z("Error: No se pudo determinar.");
- 	}
+-	}
 -	text<<version_info;
 -	version_info<<_Z("\n");
 -	
@@ -389,9 +340,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxAb
 -	text<<"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"<<GetVersion(config->psdrawe_command)<<"<BR>";
 -	text<<"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"<<GetVersion(config->psexport_command)<<"<BR>";
 -	text<<"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"<<GetVersion(config->pseval_command)<<"<BR>";
-+	text<<base<<"<BR>" NOVA_LABEL;
-+	version_info = base + "\n" NOVA_LABEL "\n";
- 	
+-	
 -	text<<_Z("<BR><A href=\"copy\">click aquí para copiar esta información al portapapeles</A>");
 -	text<<_Z("<BR><BR>");
 -	return text;
@@ -405,9 +354,63 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxAb
 -		Close(); wxYield();
 -		helpw->ShowHelp("about.html");
 -	} else if (event.GetLinkInfo().GetHref()=="gpl") {
--		if (!helpw) helpw = new mxHelpWindow();
--		Close(); wxYield();
--		helpw->ShowHelp("gpl.html");
++mxAboutWindow::mxAboutWindow(wxWindow *parent) 
++	: wxDialog(parent, wxID_ANY, "Acerca de PSeInt Nova") 
++{
++	if (wxFileName::FileExists("icono.png")) m_icon.LoadFile("icono.png",wxBITMAP_TYPE_PNG);
++	const int width = UiPx(ABOUT_W), pad = UiPx(24);
++	const bool dark = config->use_dark_theme;
++	const wxColour soft = dark ? wxColour(148,163,184) : wxColour(100,116,139);
++	
++	wxBoxSizer *main = new wxBoxSizer(wxVERTICAL);
++	
++	// cabecera: la misma tarjeta del splash, ajustada al ancho del dialogo
++	wxPanel *card = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(width, width*NOVA_HEADER_H/640));
++	card->SetMinSize(card->GetSize());
++	card->Bind(wxEVT_PAINT, [this,card](wxPaintEvent &) {
++		wxPaintDC dc(card);
++		std::unique_ptr<wxGraphicsContext> gc(wxGraphicsContext::Create(dc));
++		if (!gc) return;
++		double s = card->GetClientSize().x / (640*UiDpiFactor());
++		gc->Scale(s,s);
++		NovaDrawCard(*gc, m_icon, 0, true);
++	});
++	main->Add(card, wxSizerFlags().Expand());
++	
++	auto text = [&](const wxString &t, double points, const wxColour *color, bool bold, int top) {
++		wxStaticText *st = new wxStaticText(this, wxID_ANY, t);
++		wxFont f = UiFont();
++		f.SetPixelSize(wxSize(0, UiTextPx(points)));
++		if (bold) f.SetWeight(wxFONTWEIGHT_BOLD);
++		st->SetFont(f);
++		if (color) st->SetForegroundColour(*color);
++		main->Add(st, wxSizerFlags().Center().Border(wxTOP, UiPx(top)));
++		return st;
++	};
++	text(U("Versi\xc3\xb3n " NOVA_VERSION), 21, nullptr, true, 18);
++	text(U("Compilaci\xc3\xb3n " NOVA_COMMIT " \xc2\xb7 " NOVA_DATE " \xc2\xb7 base PSeInt ") + BaseVersion(), 15, &soft, false, 4);
++	
++	main->Add(new wxStaticLine(this), wxSizerFlags().Expand().Border(wxLEFT|wxRIGHT, pad).Border(wxTOP, UiPx(16)));
++	
++	text(U("PSeInt es una creaci\xc3\xb3n de Pablo Novara."), 17, nullptr, false, 16);
++	text(U("Dise\xc3\xb1o de interfaz Nova: Circular Natural."), 16, &soft, false, 6);
++	text(U("Software libre bajo licencia GPL v2."), 16, &soft, false, 6);
++	
++	wxBoxSizer *links = new wxBoxSizer(wxHORIZONTAL);
++	auto link = [&](const wxString &label, const wxString &url) {
++		wxHyperlinkCtrl *l = new wxHyperlinkCtrl(this, wxID_ANY, label, url, wxDefaultPosition, wxDefaultSize, wxBORDER_NONE|wxHL_ALIGN_CENTRE);
++		wxFont f = UiFont(); f.SetPixelSize(wxSize(0, UiTextPx(16))); l->SetFont(f);
++		wxColour c = dark ? wxColour(103,194,255) : wxColour(37,99,235);
++		l->SetNormalColour(c); l->SetVisitedColour(c); l->SetHoverColour(c);
++		links->Add(l, wxSizerFlags().Center().Border(wxLEFT|wxRIGHT, UiPx(10)));
++		return l;
++	};
++	link("PSeInt Nova en GitHub", "https://github.com/circularnatural/pseint-nova");
++	link("PSeInt original", "https://pseint.sourceforge.net");
++	link("Licencia", "gpl.html")->Bind(wxEVT_HYPERLINK, [this](wxHyperlinkEvent &) {
+ 		if (!helpw) helpw = new mxHelpWindow();
+ 		Close(); wxYield();
+ 		helpw->ShowHelp("gpl.html");
 -	} else if (event.GetLinkInfo().GetHref()=="lala") {
 -		static int clicks=0;
 -		if (++clicks==42) {
@@ -419,24 +422,52 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxAb
 -			wxTheClipboard->SetData(new wxTextDataObject(version_info));
 -			wxTheClipboard->Close();
 -		}
-+	if (full) { // consultar la version de cada componente lanza procesos: va despues de mostrar
-+		text<<"<BR><BR><B>Componentes (base PSeInt)</B><BR>";
-+		text<<"wxPSeInt "<<VERSION<<"-" ARCHITECTURE ARCH_EXTRA"<BR>";
-+		for (const wxString &exe : { config->pseint_command, config->psterm_command, config->psdraw3_command,
-+		                             config->psdrawe_command, config->psexport_command, config->pseval_command })
-+			text<<GetVersion(exe)<<"<BR>";
- 	}
-+	return text<<"</BODY></HTML>";
+-	}
+-}
+-
+-
+-
++	});
++	main->Add(links, wxSizerFlags().Center().Border(wxTOP, UiPx(16)));
+ 	
+-
+-wxString mxAboutWindow::GetVersion (wxString exe) {
+-	wxString retval=utils->GetVersion(exe);
+-	version_info<<retval<<"\n";
+-	return retval;
++	wxBoxSizer *buttons = new wxBoxSizer(wxHORIZONTAL);
++	wxButton *copy = new wxButton(this, wxID_ANY, U("Copiar detalles"));
++	copy->Bind(wxEVT_BUTTON, [this,copy](wxCommandEvent &) {
++		if (!wxTheClipboard->Open()) return;
++		wxTheClipboard->SetData(new wxTextDataObject(VersionInfo()));
++		wxTheClipboard->Close();
++		copy->SetLabel(U("Copiado"));
++	});
++	wxButton *ok_button = new wxButton(this, wxID_OK, "Cerrar");
++	buttons->Add(copy);
++	buttons->AddStretchSpacer();
++	buttons->Add(ok_button);
++	main->Add(buttons, wxSizerFlags().Expand().Border(wxALL, pad));
++	
++	ok_button->SetDefault(); 
++	SetEscapeId(wxID_OK);
++	Bind(wxEVT_BUTTON, [this](wxCommandEvent &) { Destroy(); }, wxID_OK);
++	Bind(wxEVT_CLOSE_WINDOW, [this](wxCloseEvent &) { Destroy(); });
++	
++	SetSizerAndFit(main);
++	CentreOnParent();
++	ok_button->SetFocus();
++	Show();
++}
++
++wxString mxAboutWindow::VersionInfo() {
++	wxString info = "Base: PSeInt " + BaseVersion() + "\n" NOVA_LABEL "\n";
++	info << "wxPSeInt " << VERSION << "-" ARCHITECTURE ARCH_EXTRA "\n";
++	for (const wxString &exe : { config->pseint_command, config->psterm_command, config->psdraw3_command,
++	                             config->psdrawe_command, config->psexport_command, config->pseval_command })
++		info << utils->GetVersion(exe) << "\n";
++	return info;
  }
- 
--
--
--	
--
- wxString mxAboutWindow::GetVersion (wxString exe) {
- 	wxString retval=utils->GetVersion(exe);
- 	version_info<<retval<<"\n";
-@@ -146,9 +117,9 @@
  
  void mxAboutWindow::Run (wxWindow *parent) {
  	if (!the_about_win) the_about_win=new mxAboutWindow(parent);
@@ -450,22 +481,19 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxAb
 -
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxAboutWindow.h linux/src/wxPSeInt/mxAboutWindow.h
 --- build/src-original/wxPSeInt/mxAboutWindow.h	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/mxAboutWindow.h	2026-12-03 01:03:21.754784000 -0300
-@@ -2,24 +2,21 @@
++++ linux/src/wxPSeInt/mxAboutWindow.h	2026-12-03 01:34:07.305755900 -0300
+@@ -2,24 +2,16 @@
  #define MX_ABOUT_WINDOW_H
  
  #include <wx/dialog.h>
 -#include <wx/html/htmlwin.h>
 +#include <wx/bitmap.h>
-+
-+class mxHtmlWindow;
  
  class mxAboutWindow : public wxDialog {
- 	wxString version_info;
+-	wxString version_info;
+-	wxString GetVersion(wxString exe);
 +	wxBitmap m_icon;
-+	mxHtmlWindow *html;
- 	wxString GetVersion(wxString exe);
-+	wxString MakePageText(bool full);
++	wxString VersionInfo(); ///< lo que copia "Copiar informacion"
  	static mxAboutWindow *the_about_win;
  public:
  	mxAboutWindow(wxWindow *parent);
@@ -1250,7 +1278,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxHt
  #endif
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxMainWindow.cpp linux/src/wxPSeInt/mxMainWindow.cpp
 --- build/src-original/wxPSeInt/mxMainWindow.cpp	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/mxMainWindow.cpp	2026-12-03 01:02:51.220573400 -0300
++++ linux/src/wxPSeInt/mxMainWindow.cpp	2026-12-03 01:38:59.918588900 -0300
 @@ -1,6 +1,7 @@
  #include <wx/menu.h>
  #include <wx/aui/auibook.h>
@@ -1464,7 +1492,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxMa
  	m_quick_help.m_aui = &aui_manager;
  	aui_manager.AddPane(m_quick_help.m_ctrl, wxAuiPaneInfo().Name("quick_html").Caption(_Z("Ayuda Rápida")).Bottom().CloseButton(true).MaximizeButton(true).Hide().Layer(phlp[0]).Row(phlp[1]).Position(phlp[2]));	
  }
-@@ -2367,3 +2419,100 @@
+@@ -2367,3 +2419,103 @@
  	aui_manager.Update();
  	ShowFullScreen(on,wxFULLSCREEN_ALL&(~wxFULLSCREEN_NOMENUBAR));
  }
@@ -1543,7 +1571,10 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxMa
 +	}
 +	if (!reset && !theme && zoom==old_zoom && text==old_text) return;
 +	// los paneles se arman al iniciar, asi que se reinicia reabriendo los archivos guardados
-+	wxString command = wxString("\"")+wxStandardPaths::Get().GetExecutablePath()+"\"";
++	wxString exe = wxStandardPaths::Get().GetExecutablePath();
++	// si se instalo una version nueva con el programa abierto, Linux agrega " (deleted)" a la ruta
++	if (exe.EndsWith(" (deleted)")) exe.RemoveLast(10);
++	wxString command = wxString("\"")+exe+"\"";
 +	for (unsigned int i=0;i<notebook->GetPageCount();i++) {
 +		mxSource *source = (mxSource*)(notebook->GetPage(i));
 +		if (!source->sin_titulo) command << " \"" << source->filename << "\"";
@@ -1629,6 +1660,17 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxPa
 -	dc.DrawRotatedText(label,text_x,bmp.GetHeight()+10,270);
 +	dc.DrawRotatedText(label,text_x,int(bmp.GetScaledHeight())+10,270);
  }
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxProcess.cpp linux/src/wxPSeInt/mxProcess.cpp
+--- build/src-original/wxPSeInt/mxProcess.cpp	2026-11-29 22:53:07.000000000 -0300
++++ linux/src/wxPSeInt/mxProcess.cpp	2026-12-03 01:32:18.180864300 -0300
+@@ -268,6 +268,7 @@
+ 	command<<config->psdraw3_command;
+ 	command<<" --port="<<comm_manager->GetServerPort()<<" --id="<<source->GetId();
+ 	if (config->big_icons) command<<" --bigicons";
++	command<<" --uizoom="<<config->ui_zoom<<" --uitext="<<config->ui_text;
+ 	if (config->use_dark_psdraw) command<<" --darktheme";
+ 	if (source->GetReadOnly()) command<<" --noedit";
+ 	command<<" "<<GetDrawPostArgs();
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxSource.cpp linux/src/wxPSeInt/mxSource.cpp
 --- build/src-original/wxPSeInt/mxSource.cpp	2026-11-29 22:53:07.000000000 -0300
 +++ linux/src/wxPSeInt/mxSource.cpp	2026-11-29 23:01:35.000000000 -0300
@@ -1714,7 +1756,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxSo
  	SetFirstVisibleLine(sl0);
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxSplashScreen.cpp linux/src/wxPSeInt/mxSplashScreen.cpp
 --- build/src-original/wxPSeInt/mxSplashScreen.cpp	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/mxSplashScreen.cpp	2026-12-03 01:03:21.870119800 -0300
++++ linux/src/wxPSeInt/mxSplashScreen.cpp	2026-12-03 01:34:07.308881400 -0300
 @@ -1,14 +1,35 @@
  #include <wx/dcclient.h>
 -#include <wx/clrpicker.h>
@@ -1798,33 +1840,29 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxSp
 +	if (wxFileName::FileExists("icono.png") && icon.LoadFile("icono.png",wxBITMAP_TYPE_PNG))
 +		m_icon = wxBitmap(icon);
 +
-+	// En Wayland el programa no puede elegir la posicion: el margen transparente
-+	// de abajo hace que la tarjeta quede por encima del centro.
-+	int lift = IsTransparentBackgroundSupported() ? SplashPx(220) : 0;
-+	SetClientSize(SplashPx(640),SplashPx(360)+lift);
++	// En Wayland la posicion la decide el compositor
++	SetClientSize(SplashPx(640),SplashPx(360));
  	if (config->IsFirstRun() or config->maximized) CenterOnScreen(); 
 -	else Move(config->pos_x+(config->size_x-m_bmp.GetWidth() )/2,
 -			  config->pos_y +(config->size_y-m_bmp.GetHeight())/2 );
 -	
 -	
 +	else Move(config->pos_x+(config->size_x-SplashPx(640))/2,
-+			  config->pos_y +(config->size_y-SplashPx(360)-lift)/2 );
++			  config->pos_y +(config->size_y-SplashPx(360))/2 );
 +
  	Show(true);
  	Update(); // Without this, you see a blank screen for an instant (from wxSplashScreen, for WIN32)
  	wxYield();
--	
--	m_timer.Start(3000,true);
 +
 +	m_start = wxGetLocalTimeMillis();
 +	m_timer.Start(30);
 +}
 +
 +// se dibuja en vectores: queda nitido con cualquier escala. Lo comparten el splash y "Acerca de"
-+void NovaDrawCard(wxGraphicsContext &gc, const wxBitmap &icon, double radius) {
++void NovaDrawCard(wxGraphicsContext &gc, const wxBitmap &icon, double radius, bool header) {
 +	bool dark = config->use_dark_theme;
 +	auto px = [](double v) { return v*UiDpiFactor(); };
-+	const double w = px(640), h = px(360), r = px(radius);
++	const double w = px(640), h = px(header?NOVA_HEADER_H:360), r = px(radius);
 +	wxColour top  = dark ? wxColour(17,24,39)    : wxColour(255,255,255);
 +	wxColour bot  = dark ? wxColour(30,27,75)    : wxColour(238,242,255);
 +	wxColour ink  = dark ? wxColour(248,250,252) : wxColour(15,23,42);
@@ -1869,11 +1907,14 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxSp
 +	double tw = text("PSeInt ", 62, ink, px(204), px(70), true);
 +	text("Nova", 62, dark?cyan:wxColour(37,99,235), px(204)+tw, px(70), true);
 +	text(wxString::FromUTF8("Int\xc3\xa9rprete de pseudoc\xc3\xb3""digo en espa\xc3\xb1ol"), 20, soft, px(208), px(150), false);
-+	text(wxString::FromUTF8("La misma esencia, con una interfaz renovada."), 21, ink, px(44), px(232), false);
-+
-+	text("v" NOVA_VERSION, 16, ink, px(44), px(280), true);
-+	text("commit " NOVA_COMMIT "  |  " NOVA_DATE, 13, soft, px(44), px(304), false);
-+	text("Basado en PSeInt, de Pablo Novara (GPL)", 13, soft, px(356), px(304), false);
++	if (!header) {
++		text(wxString::FromUTF8("La misma esencia, con una interfaz renovada."), 21, ink, px(44), px(232), false);
+ 	
+-	m_timer.Start(3000,true);
++		text("v" NOVA_VERSION, 16, ink, px(44), px(280), true);
++		text("commit " NOVA_COMMIT "  |  " NOVA_DATE, 13, soft, px(44), px(304), false);
++		text("Basado en PSeInt, de Pablo Novara (GPL)", 13, soft, px(356), px(304), false);
++	}
 +
 +	// estrella fugaz: Nova
 +	const double sx = px(452), sy = px(42);
@@ -1938,7 +1979,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxSp
  void mxSplashScreen::OnMouse(wxMouseEvent &evt) {
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxSplashScreen.h linux/src/wxPSeInt/mxSplashScreen.h
 --- build/src-original/wxPSeInt/mxSplashScreen.h	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/mxSplashScreen.h	2026-12-03 01:03:21.870396200 -0300
++++ linux/src/wxPSeInt/mxSplashScreen.h	2026-12-03 01:34:07.307680300 -0300
 @@ -9,7 +9,8 @@
  **/
  class mxSplashScreen : public wxFrame {
@@ -1949,7 +1990,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxSp
  	wxTimer m_timer;
  public:
  	mxSplashScreen();
-@@ -18,10 +19,15 @@
+@@ -18,10 +19,17 @@
  	void OnTimer(wxTimerEvent &evt); 
  	void OnClose(wxCloseEvent &evt);
  	void DestroyNow();
@@ -1961,7 +2002,9 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxSp
  
 +class wxGraphicsContext;
 +// tarjeta de 640x360 (por el factor de DPI) que usan el splash y "Acerca de"
-+void NovaDrawCard(wxGraphicsContext &gc, const wxBitmap &icon, double radius);
++// header: solo la cabecera (icono, nombre y subtitulo), sin textos de version
++const int NOVA_HEADER_H = 240;
++void NovaDrawCard(wxGraphicsContext &gc, const wxBitmap &icon, double radius, bool header = false);
 +
  #endif
  
@@ -2411,6 +2454,57 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/psterm/mxFram
  			  wxDefaultPosition, wxSize(props.width,props.height),
  			  wxDEFAULT_FRAME_STYLE|(props.always_on_top?wxSTAY_ON_TOP:0)) 
  {
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/psdraw3/Application.cpp linux/src/psdraw3/Application.cpp
+--- build/src-original/psdraw3/Application.cpp	2026-11-29 22:53:05.000000000 -0300
++++ linux/src/psdraw3/Application.cpp	2026-12-03 01:32:18.176200400 -0300
+@@ -38,6 +38,8 @@
+ 		else if (a=="--noedit") g_state.edit_on=false;
+ 		else if (a=="--nocroplabels") g_config.enable_partial_text=false;
+ 		else if (a=="--bigicons") g_config.big_icons=true;
++		else if (a.compare(0,9,"--uizoom=")==0) g_config.ui=std::max(70,std::min(170,atoi(a.c_str()+9)))/100.0;
++		else if (a.compare(0,9,"--uitext=")==0) g_config.ui_text=std::max(70,std::min(200,atoi(a.c_str()+9)))/100.0;
+ 		else if (a.size()>=5 && a.substr(0,5)=="--id=") {
+ 			id=atoi(a.substr(5).c_str());
+ 		} else if (a.size()>=7 && a.substr(0,7)=="--port=") {
+@@ -60,7 +62,7 @@
+ 	if (fname.length()) Load(fname.c_str());
+ 	else Load();
+ 	
+-	new MainWindow(wxString("PSDraw - ")<<g_code.start->label.c_str());
++	new MainWindow(wxString("PSeInt Nova - Diagrama de flujo: ")<<g_code.start->label.c_str());
+ 	
+ 	return true;
+ 	
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/psdraw3/EntityEditorDraw.cpp linux/src/psdraw3/EntityEditorDraw.cpp
+--- build/src-original/psdraw3/EntityEditorDraw.cpp	2026-11-29 22:53:05.000000000 -0300
++++ linux/src/psdraw3/EntityEditorDraw.cpp	2026-12-03 01:32:18.180249900 -0300
+@@ -132,7 +132,7 @@
+ 	bool found=false;
+ 	g_constants.line_width_flechas = 2*g_view.d_zoom<1?1:int(g_view.d_zoom*2);
+ 	g_constants.line_width_bordes = 1*g_view.d_zoom<1?1:int(g_view.d_zoom*1);
+-	glLineWidth(g_constants.line_width_flechas);
++	glLineWidth(g_constants.line_width_flechas*g_config.px);
+ 	glPushMatrix();
+ 	glScalef(g_view.d_zoom,g_view.d_zoom,1);
+ 	do {
+@@ -201,7 +201,7 @@
+ 	}
+ 	glPopMatrix();
+ 	// dibujar menues y demases
+-	glLineWidth(2);
++	glLineWidth(2*g_config.px);
+ 	g_shapes_bar->Draw(); 
+ 	g_toolbar->Draw(); 
+ 	g_trash->Draw();
+@@ -236,7 +236,7 @@
+ 	}
+ 	// dibujar la seleccion para que quede delante de todo
+ 	if (g_state.mouse and (not g_trash)) {
+-		glLineWidth(g_view.zoom*2);
++		glLineWidth(g_view.zoom*2*g_config.px);
+ 		glPushMatrix();
+ 		glScalef(g_view.d_zoom,g_view.d_zoom,1);
+ 		g_state.mouse->Draw();
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/psdraw3/Events.cpp linux/src/psdraw3/Events.cpp
 --- build/src-original/psdraw3/Events.cpp	2026-11-29 22:53:05.000000000 -0300
 +++ linux/src/psdraw3/Events.cpp	2026-12-03 01:08:47.534909700 -0300
@@ -2425,15 +2519,66 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/psdraw3/Event
  	glMatrixMode (GL_PROJECTION);
  	glLoadIdentity ();
  	gluOrtho2D(0,w,0,h);
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/psdraw3/Global.cpp linux/src/psdraw3/Global.cpp
+--- build/src-original/psdraw3/Global.cpp	2026-11-29 22:53:05.000000000 -0300
++++ linux/src/psdraw3/Global.cpp	2026-12-03 01:32:18.176536100 -0300
+@@ -44,8 +44,8 @@
+ }
+ 
+ void GlobalInitPost() {
+-	g_view.win_h = g_config.big_icons ? 800 : 600;
+-	g_view.win_w = g_config.big_icons ? 1200 : 800; // tamaño de la ventana
++	g_view.win_h = int((g_config.big_icons ? 800 : 600)*g_config.ui);
++	g_view.win_w = int((g_config.big_icons ? 1200 : 800)*g_config.ui); // tamaño de la ventana
+ 	g_constants.imgs_path = g_config.big_icons ? "imgs/flow/32/" : "imgs/flow/24/";
+ }
+ 
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/psdraw3/Global.h linux/src/psdraw3/Global.h
+--- build/src-original/psdraw3/Global.h	2026-11-29 22:53:05.000000000 -0300
++++ linux/src/psdraw3/Global.h	2026-12-03 01:32:18.175882200 -0300
+@@ -19,6 +19,9 @@
+ 	bool enable_partial_text = true; ///< acortar labels largos
+ 	bool show_comments = true; ///< mostrar entidades de tipo ET_COMENTARIO
+ 	bool big_icons = false;
++	double ui = 1.0; ///< zoom de interfaz de PSeInt Nova (ui_zoom/100)
++	double ui_text = 1.0; ///< tamano del texto de menus y dialogos (ui_text/100)
++	double px = 1.0; ///< pixeles reales por unidad logica (pantallas escaladas)
+ };
+ 
+ struct GConstants {
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/psdraw3/glRenderer.cpp linux/src/psdraw3/glRenderer.cpp
+--- build/src-original/psdraw3/glRenderer.cpp	2026-11-29 22:53:05.000000000 -0300
++++ linux/src/psdraw3/glRenderer.cpp	2026-12-03 01:32:25.023070200 -0300
+@@ -2,6 +2,7 @@
+ #include "GLstuff.h"
+ #include "glRenderer.h"
+ #include "Text.h"
++#include "Global.h"
+ 
+ glRenderer rndr;
+ 
+@@ -24,7 +25,7 @@
+ 
+ glRenderer &glRenderer::setWidth(float line_width) {
+ 	endLines();
+-	glLineWidth(line_width);
++	glLineWidth(line_width*g_config.px);
+ 	return *this;
+ }
+ 
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/psdraw3/MainWindow.cpp linux/src/psdraw3/MainWindow.cpp
 --- build/src-original/psdraw3/MainWindow.cpp	2026-11-29 22:53:05.000000000 -0300
-+++ linux/src/psdraw3/MainWindow.cpp	2026-12-03 01:08:47.540774900 -0300
-@@ -12,6 +12,25 @@
++++ linux/src/psdraw3/MainWindow.cpp	2026-12-03 01:32:18.178112400 -0300
+@@ -12,9 +12,47 @@
  #include "Events.h"
  #include "Comm.h"
  #include <wx/icon.h>
 +#include <wx/image.h>
 +#include <wx/filename.h>
++#include <wx/display.h>
++
++// misma medida que los iconos de la ventana principal
++static int NovaToolSide() { return int(std::max(g_config.big_icons?28.0:22.0, 26*g_config.ui)+0.5); }
 +
 +// icono de la barra: dibujo grande de imgs-hd reducido a la escala real de la pantalla
 +static wxBitmap NovaToolBitmap(const wxString &name, double scale) {
@@ -2447,21 +2592,55 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/psdraw3/MainW
 +			if (d[0]<70 && d[1]<85 && d[2]<110) { d[0]=203; d[1]=213; d[2]=225; }
 +			else if (d[2]>150 && d[0]<90 && d[1]<140) { d[0]=96; d[1]=175; d[2]=255; }
 +	}
-+	int side = int((g_config.big_icons?28:22)*scale+0.5);
++	int side = int(NovaToolSide()*scale+0.5);
 +	img.Rescale(side,side,wxIMAGE_QUALITY_HIGH);
 +	return wxBitmap(img,-1,scale);
 +}
  
  MainWindow *g_main_window = nullptr;
  
-@@ -41,28 +60,29 @@
++#ifdef __WXGTK__
++extern "C" { struct _GtkSettings; _GtkSettings *gtk_settings_get_default(void); void g_object_set(void*, const char*, ...); }
++#endif
++static void NovaApplyTheme() {
++#ifdef __WXGTK__
++	if (_GtkSettings *s = gtk_settings_get_default()) {
++		bool dark = g_config.dark_theme;
++		g_object_set(s, "gtk-theme-name", dark?"Breeze-Dark":"Adwaita", "gtk-application-prefer-dark-theme", dark?1:0, (const char*)nullptr);
++		wxString font = wxSystemSettings::GetFont(wxSYS_DEFAULT_GUI_FONT).GetFaceName();
++		font << " " << int(9*g_config.ui*g_config.ui_text+0.5);
++		g_object_set(s, "gtk-font-name", (const char*)font.utf8_str(), (const char*)nullptr);
++	}
++#endif
++}
++
+ enum { MID_MAIN = wxID_HIGHEST, MID_ZOOM, MID_FULLSCREEN, MID_STYLE, MID_COMMENTS, MID_CROPLABEL, MID_COLORS, MID_SUB, MID_RUN, MID_DEBUG, MID_EXPORT, MID_CLOSE, MID_HELP };
+ 
+ BEGIN_EVENT_TABLE(MainWindow, wxFrame)
+@@ -30,41 +68,48 @@
+ 
+ MainWindow::MainWindow(wxString title):wxFrame(nullptr,wxID_ANY,title,wxDefaultPosition,wxSize(g_view.win_w,g_view.win_h),wxDEFAULT_FRAME_STYLE) {
+ 	
++	wxRect area = wxDisplay(0u).GetClientArea();
++	SetSize(std::min(g_view.win_w,area.width), std::min(g_view.win_h,area.height));
++	
+ 	wxIconBundle bundle;
+ 	wxIcon icon24; icon24.CopyFromBitmap(wxBitmap("imgs/tools/24/flujo.png",wxBITMAP_TYPE_PNG)); bundle.AddIcon(icon24);
+ 	wxIcon icon32; icon32.CopyFromBitmap(wxBitmap("imgs/tools/32/flujo.png",wxBITMAP_TYPE_PNG)); bundle.AddIcon(icon32);
++	if (wxFileName::FileExists("icono.png")) { wxIcon nova; nova.CopyFromBitmap(wxBitmap("icono.png",wxBITMAP_TYPE_PNG)); bundle = wxIconBundle(nova); }
+ 	SetIcons(bundle);
+ 	
+ 	g_main_window=this;
++	NovaApplyTheme();
+ 	wxSizer *sizer=new wxBoxSizer(wxVERTICAL);
+ 	
  	wxToolBar *toolbar = CreateToolBar(wxTB_HORIZONTAL|wxNO_BORDER|wxTB_FLAT,wxID_ANY);
  	SetColors(toolbar->GetBackgroundColour(),
  			  wxSystemSettings::GetColour(wxSYS_COLOUR_HIGHLIGHT));
 -	wxBitmap abmp(g_constants.imgs_path+"tb_sub.png",wxBITMAP_TYPE_PNG);
 -	toolbar->SetToolBitmapSize(wxSize(abmp.GetWidth(),abmp.GetHeight()));
 +	double sf = toolbar->GetContentScaleFactor();
-+	int side = g_config.big_icons?28:22;
++	int side = NovaToolSide();
 +	toolbar->SetToolBitmapSize(wxSize(side,side));
  //	toolbar->AddTool(MID_SETTINGS,"",g_constants.imgs_path+"tb_settings.png");
  	if (g_lang[LS_ENABLE_USER_FUNCTIONS]) {
@@ -2497,10 +2676,25 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/psdraw3/MainW
 +	toolbar->AddTool(MID_CLOSE,"",NovaToolBitmap("tb_close.png",sf));
  	toolbar->Realize();
  	sizer->Add(new Canvas(this),wxSizerFlags().Expand().Proportion(1));
++	g_config.px = g_canvas->GetContentScaleFactor();
  	SetSizer(sizer);
+ 	g_canvas->SetFocusFromKbd();
+ 	Show();
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/psdraw3/ProcessSelector.cpp linux/src/psdraw3/ProcessSelector.cpp
+--- build/src-original/psdraw3/ProcessSelector.cpp	2026-11-29 22:53:05.000000000 -0300
++++ linux/src/psdraw3/ProcessSelector.cpp	2026-12-03 01:32:18.180573500 -0300
+@@ -19,7 +19,7 @@
+ 	glClearColor(g_colors.menu_back[0],g_colors.menu_back[1],g_colors.menu_back[2],1);
+ 	glClear(GL_COLOR_BUFFER_BIT);
+ 	
+-	glLineWidth(g_constants.menu_line_width);
++	glLineWidth(g_constants.menu_line_width*g_config.px);
+ 	DrawTextRaster(g_colors.menu_front,10,g_view.win_h-25,
+ 				   (g_lang[LS_PREFER_FUNCION]
+ 					? (g_lang[LS_PREFER_ALGORITMO]
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/psdraw3/ShapesBar.cpp linux/src/psdraw3/ShapesBar.cpp
 --- build/src-original/psdraw3/ShapesBar.cpp	2026-11-29 22:53:05.000000000 -0300
-+++ linux/src/psdraw3/ShapesBar.cpp	2026-12-03 01:08:47.535613300 -0300
++++ linux/src/psdraw3/ShapesBar.cpp	2026-12-03 01:32:18.179144200 -0300
 @@ -1,4 +1,6 @@
  #include <cstddef>
 +#include <wx/filename.h>
@@ -2508,10 +2702,17 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/psdraw3/Shape
  #include "ShapesBar.h"
  #include "Canvas.h"
  #include "Entity.h"
-@@ -10,13 +12,20 @@
+@@ -10,18 +12,32 @@
  
  ShapesBar *g_shapes_bar = nullptr;
  
++// pestana cerrada de PSeInt Nova (la arma iconos_nova.py)
++static std::string NovaTab() {
++	bool dark = wxSystemSettings::GetColour(wxSYS_COLOUR_BTNFACE).GetLuminance()<0.5;
++	std::string path = "imgs-hd/"+std::string(g_constants.imgs_path).substr(5)+(dark?"commands_dark.png":"commands.png");
++	return wxFileName::FileExists(path.c_str()) ? path : std::string(g_constants.imgs_path)+"commands.png";
++}
++
 +// barra de figuras nitida de PSeInt Nova (la arma iconos_nova.py); si falta, la original
 +static std::string NovaShapes() {
 +	bool dark = wxSystemSettings::GetColour(wxSYS_COLOUR_BTNFACE).GetLuminance()<0.5;
@@ -2520,7 +2721,8 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/psdraw3/Shape
 +}
 +
  ShapesBar::ShapesBar() 
- 	: m_texture_retracted(g_constants.imgs_path+"commands.png"),
+-	: m_texture_retracted(g_constants.imgs_path+"commands.png"),
++	: m_texture_retracted(NovaTab()),
  	  m_texture_extended( g_config.nassi_shneiderman 
  							? g_constants.imgs_path+"shapes_ns.png"
  							: ( g_config.alternative_io 
@@ -2530,3 +2732,93 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/psdraw3/Shape
  	  m_visible(true), m_extended(false), m_fixed(false), m_width(0),
  	  m_has_mouse(false), m_current_selection(NO_SELECTION)
  {
+-	shapebar_size_min = g_config.big_icons ? 34 : 25;
+-	shapebar_size_max = g_config.big_icons ? 200 : 150;
++	shapebar_size_min = int((g_config.big_icons ? 34 : 25)*g_config.ui);
++	shapebar_size_max = int((g_config.big_icons ? 200 : 150)*g_config.ui);
+ }
+ 
+ void ShapesBar::ProcessMotion (int x, int y) {
+@@ -79,7 +95,7 @@
+ 
+ void ShapesBar::Draw() {
+ 	if (m_width == 0) return;
+-	glLineWidth(g_constants.menu_line_width);
++	glLineWidth(g_constants.menu_line_width*g_config.px);
+ 	glColor3fv(g_colors.menu_back);
+ 	// shapebar
+ 	glBegin(GL_QUADS);
+@@ -147,10 +163,12 @@
+ 		m_texture_retracted.Select();
+ 		glColor3f(1,1,1);
+ 		glBegin(GL_QUADS);
+-		glTexCoord2f(0*m_texture_retracted.max_s,0*m_texture_retracted.max_t); glVertex2i(g_view.win_w-m_width,(g_view.win_h-m_texture_retracted.h)/2);
+-		glTexCoord2f(1*m_texture_retracted.max_s,0*m_texture_retracted.max_t); glVertex2i(g_view.win_w-m_width+m_texture_retracted.w,(g_view.win_h-m_texture_retracted.h)/2);
+-		glTexCoord2f(1*m_texture_retracted.max_s,1*m_texture_retracted.max_t); glVertex2i(g_view.win_w-m_width+m_texture_retracted.w,(g_view.win_h+m_texture_retracted.h)/2);
+-		glTexCoord2f(0*m_texture_retracted.max_s,1*m_texture_retracted.max_t); glVertex2i(g_view.win_w-m_width,(g_view.win_h+m_texture_retracted.h)/2);
++		// la imagen se ajusta al ancho de la pestana, no a sus pixeles
++		int tx = g_view.win_w-m_width, tw = shapebar_size_min, th = int(tw/m_texture_retracted.r), ty = (g_view.win_h-th)/2;
++		glTexCoord2f(0*m_texture_retracted.max_s,0*m_texture_retracted.max_t); glVertex2i(tx,ty);
++		glTexCoord2f(1*m_texture_retracted.max_s,0*m_texture_retracted.max_t); glVertex2i(tx+tw,ty);
++		glTexCoord2f(1*m_texture_retracted.max_s,1*m_texture_retracted.max_t); glVertex2i(tx+tw,ty+th);
++		glTexCoord2f(0*m_texture_retracted.max_s,1*m_texture_retracted.max_t); glVertex2i(tx,ty+th);
+ 		glEnd();
+ 		glDisable(GL_TEXTURE_2D);
+ 	}
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/psdraw3/StatusBar.cpp linux/src/psdraw3/StatusBar.cpp
+--- build/src-original/psdraw3/StatusBar.cpp	2026-11-29 22:53:05.000000000 -0300
++++ linux/src/psdraw3/StatusBar.cpp	2026-12-03 01:32:18.179565200 -0300
+@@ -26,7 +26,7 @@
+ void StatusBar::Draw ( ) const {
+ 	if (not status_color) return;
+ 	glColor3fv(g_colors.back);
+-	int w=status_text.size()*get_char_width(),bh=10,bw=10,h=15;
++	int w=status_text.size()*get_char_width(),bh=10,bw=10,h=int(15*g_config.ui);
+ 	bw-=3; w+=6; h+=6; bh-=6;
+ 	glBegin(GL_QUADS);
+ 		glVertex2i(bw,bh);
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/psdraw3/Text.cpp linux/src/psdraw3/Text.cpp
+--- build/src-original/psdraw3/Text.cpp	2026-11-29 22:53:05.000000000 -0300
++++ linux/src/psdraw3/Text.cpp	2026-12-03 01:32:18.179449400 -0300
+@@ -17,8 +17,8 @@
+ 	glColor3fv(color);
+ 	glPushMatrix();
+ 	glTranslated(x,y,0);
+-	if (g_config.big_icons) glScaled(.12,.15,0);
+-	else                    glScaled(.09,.11,0);
++	if (g_config.big_icons) glScaled(.12*g_config.ui,.15*g_config.ui,0);
++	else                    glScaled(.09*g_config.ui,.11*g_config.ui,0);
+ 	begin_texto();
+ 	for(int i=0;t[i]!='\0';++i)
+ 		dibujar_caracter(t[i]);
+@@ -147,6 +147,6 @@
+ }
+ 
+ double get_char_width( ) {
+-	return (800.0/7.0)*(g_config.big_icons ? .12 : .09);
++	return (800.0/7.0)*(g_config.big_icons ? .12 : .09)*g_config.ui;
+ }
+ 
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/psdraw3/Trash.cpp linux/src/psdraw3/Trash.cpp
+--- build/src-original/psdraw3/Trash.cpp	2026-11-29 22:53:05.000000000 -0300
++++ linux/src/psdraw3/Trash.cpp	2026-12-03 01:32:18.178397800 -0300
+@@ -5,8 +5,8 @@
+ 
+ Trash *g_trash = nullptr;
+ 
+-#define trash_size_max 100
+-#define trash_size_min 30
++#define trash_size_max int(100*g_config.ui)
++#define trash_size_min int(30*g_config.ui)
+ 
+ Trash::Trash() 
+ 	: m_texture(g_constants.imgs_path+"trash.png"),
+@@ -23,7 +23,7 @@
+ 		g_mouse_cursor = Z_CURSOR_DESTROY;
+ 	}
+ 	
+-	glLineWidth(g_constants.menu_line_width);
++	glLineWidth(g_constants.menu_line_width*g_config.px);
+ 	glColor3fv(g_colors.menu_back);
+ 	glBegin(GL_QUADS);
+ 	// trash

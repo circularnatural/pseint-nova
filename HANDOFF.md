@@ -3,12 +3,14 @@
 Estado, compilación y arranque: `README.md`. Lanzador: `surface/linux/app/pseint-nova`
 (`~/.local/share/applications/pseint-nova.desktop`, fijado en el panel KDE junto al original).
 
-## Pendiente abierto (03/12/2026): editor de diagramas (PSDraw)
-Pedido del usuario: "el botón del diagrama de flujo parece no abrir / andar"; "no respeta la lógica del rediseño: interfaz chica, íconos no sé si son los modernos"; "revisá todas las mejoras que hicimos a la GUI y trasladalas ahí".
-- Botón: barra "Dibujar Diagrama de Flujo" / Archivo > F7 -> `mxMainWindow::OnFileEditFlow` -> `mxProcess::DrawAndEdit` -> `app/bin/psdraw3`. **Causa no identificada.** Hipótesis sin probar: si ya hay un PSDraw conectado solo manda `raise`, que en Wayland puede no traerlo al frente.
-- `psdraw3` suelto abre y sigue vivo en X11 y Wayland. Captura X11 a escala 1 (800x600): barra con íconos nuevos; pestaña lateral "comandos y estructuras" con dibujo viejo. No se probó el clic desde Nova (no hay xdotool; hay python Xlib para XTEST).
-- `app/bin/psdraw3.orig` no arranca (symbol lookup error): no sirve como respaldo.
-- Mejoras de Nova a revisar en PSDraw: escala HiDPI y `ui_zoom`/`ui_text`, fuentes, tema claro/oscuro, íconos (`iconos_nova.py`, `imgs-hd/flow`), variantes `shapes_ns`/`shapes_alt`, líneas de 1 px, título y marca, "Acerca de"/ayuda. Referencia: `git diff 4827192 -- surface/linux/src/wxPSeInt` (`ui_scale.h`, `ui_art.h`).
+## v0.8.0 (03/12/2026)
+- **Diagrama de flujo (botón y F7):** causa raíz: el lanzador usaba `./pseint`, que antepone `app/lib` (wx viejas del PSeInt oficial) y `psdraw3` (compilado contra las del sistema) moría con `symbol lookup error`. `pseint-nova` ahora ejecuta `bin/wxPSeInt`; copiarlo a `app/` si se rearma la app. `app/lib` quedó sin uso (todos los binarios resuelven con las del sistema; exportar imagen con `psdrawE` sin probar).
+- PSDraw recibe `--uizoom`/`--uitext`: barra, ventana, panel de figuras, pestaña lateral nueva (`iconos_nova.py`), papelera, texto de estado, líneas, tema GTK y título.
+- "Acerca de" rediseñado (cabecera compacta, enlaces, crédito discreto). Splash sin el margen que lo corría hacia arriba.
+- Reinicio por tema/tamaño: reabre aunque se haya reinstalado el binario.
+- Probado en KWin virtual + Xwayland propio con XTEST, escala 1 y PSDraw a escala 2. **Sin probar:** Wayland real (centrado del splash incluido), arrastrar figuras y papelera, Nassi-Shneiderman, enlaces y "Copiar detalles".
+- Pendiente menor: figuras `shapes_ns`/`shapes_alt` con dibujo viejo; la ventana de ayuda conserva iconos viejos en su barra.
+- Push solo con autorización (5+ commits locales; repo privado).
 
 ## v0.7.1 (03/12/2026)
 - "Acerca de": autor Circular Natural y botón "Repo de Nova". `LICENSE` (GPL v2) en la raíz.
