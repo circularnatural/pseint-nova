@@ -1,4 +1,4 @@
-# pseint-ui
+# PSeInt Nova
 
 Mejoras de interfaz para PSeInt 20250314 (GPL), recuperadas de Surface (`C:\Dev\pseint-nitido`) el 02/12/2026.
 
@@ -20,6 +20,6 @@ App armada en `surface/linux/app` (copia del PSeInt instalado + binario + `imgs-
 
 Estado: compila y abre en Linux. Cruces y fuentes mayores, tema claro/oscuro (menú Configurar), iconos con contraste en oscuro, icono propio (`icono.py`).
 
-Abrir con `surface/linux/app/pseint-nitido` (menú: "PSeInt Nítido"). Zoom actual: `ui_zoom=150`.
+Abrir con `surface/linux/app/pseint-nova` (menú: "PSeInt Nova"). Zoom actual: `ui_zoom=150`.
 Además del parche, en `configs/config.lnx` agregar `-lgtk-3 -lgobject-2.0` a `WX_LDFLAGS`.
 Sin probar: clic en el menú de tema, atajos de zoom, ejecución de algoritmos y diálogos.
