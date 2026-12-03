@@ -41,7 +41,7 @@ Config: `~/.pseint/config-nova`.
 
 ## Texto y paneles (v0.5.0)
 
-- Menú Nova > "Tamaño de la interfaz": escala todo (barra, íconos, comandos, paneles, menús y editor) vía `ui_zoom`: 100 / 125 / 150 / 170.
+- Menú Nova > Apariencia > "Tamaño de la interfaz": escala todo (barra, íconos, comandos, paneles, menús y editor) vía `ui_zoom`: 100 / 125 / 150 / 170.
 - Ayuda Rápida, Resultados, Prueba de Escritorio, Variables, Operadores y Paso a Paso: botones − + en la cabecera (`pane_zoom`); la Ayuda también con Ctrl + rueda. Sin probar con clic real.
 - Búsqueda automática de actualizaciones desactivada por defecto.
 
