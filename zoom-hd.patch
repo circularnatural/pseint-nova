@@ -1,7 +1,15 @@
 diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/Application.cpp linux/src/wxPSeInt/Application.cpp
 --- build/src-original/wxPSeInt/Application.cpp	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/Application.cpp	2026-11-29 23:01:31.000000000 -0300
-@@ -42,7 +42,7 @@
++++ linux/src/wxPSeInt/Application.cpp	2026-12-02 23:46:15.178584900 -0300
+@@ -23,6 +23,7 @@
+ #include "mxStatusBar.h"
+ #include "osdep.h"
+ #include "mxSplashScreen.h"
++#include "ui_scale.h"
+ 
+ IMPLEMENT_APP(mxApplication)
+ 
+@@ -42,7 +43,7 @@
  //		wxMessageBox("foo fm");	
  	
  	utils = new mxUtils;
@@ -10,7 +18,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/Application.cpp linux/
  #ifdef FORCE_LOG
  	new Logger(DIR_PLUS_FILE(wxFileName::GetHomeDir(),"pseint-log.txt"));
  #endif
-@@ -69,7 +69,7 @@
+@@ -69,7 +70,7 @@
  			zpath = DIR_PLUS_FILE(zpath,_T("../Resources"));
  			wxSetWorkingDirectory(zpath);
  		}
@@ -19,6 +27,14 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/Application.cpp linux/
  		else if ( (flag=(wxFileName::FileExists(DIR_PLUS_FILE(zpath,_T("../pseint.dir"))) ||wxFileName::FileExists(DIR_PLUS_FILE(zpath,_T("../PSeInt.dir")))) ) ) {
  			zpath = DIR_PLUS_FILE(zpath,_T(".."));
  			wxSetWorkingDirectory(zpath);
+@@ -91,6 +92,7 @@
+ 	// load config
+ 	config = new ConfigManager(zpath);
+ 	if (logger) config->Log();
++	UiApplyTheme(config->use_dark_theme);
+ 
+ 	/*auto splash = */new mxSplashScreen();
+ 	
 diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/ConfigManager.cpp linux/src/wxPSeInt/ConfigManager.cpp
 --- build/src-original/wxPSeInt/ConfigManager.cpp	2026-11-29 22:53:07.000000000 -0300
 +++ linux/src/wxPSeInt/ConfigManager.cpp	2026-11-29 23:01:34.000000000 -0300
@@ -113,14 +129,15 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/ConfigManager.h linux/
  	int tabw;
 diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/ids.h linux/src/wxPSeInt/ids.h
 --- build/src-original/wxPSeInt/ids.h	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/ids.h	2026-11-29 23:01:36.000000000 -0300
-@@ -154,6 +154,9 @@
++++ linux/src/wxPSeInt/ids.h	2026-12-02 23:46:15.178784100 -0300
+@@ -154,6 +154,10 @@
  		mxID_WELCOME_NONE,
  		mxID_WELCOME_NEW,
  		mxID_PROF_LIST,
 +		mxID_CONFIG_ZOOM_IN,
 +		mxID_CONFIG_ZOOM_OUT,
 +		mxID_CONFIG_ZOOM_RESET,
++		mxID_CONFIG_THEME,
  		mxID_LAST,
  };
  
@@ -822,38 +839,49 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxHelpWindow.cpp linux
  			s2[s.size()-1-( (s.size()/2)*(1-i%2)+i/2 )] = s[i];
 diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxMainWindow.cpp linux/src/wxPSeInt/mxMainWindow.cpp
 --- build/src-original/wxPSeInt/mxMainWindow.cpp	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/mxMainWindow.cpp	2026-12-02 23:44:12.456171600 -0300
-@@ -11,6 +11,8 @@
++++ linux/src/wxPSeInt/mxMainWindow.cpp	2026-12-02 23:55:29.805387400 -0300
+@@ -11,6 +11,9 @@
  #include "mxMainWindow.h"
  #include "ids.h"
  #include "ConfigManager.h"
 +#include "ui_scale.h"
++#include "ui_art.h"
 +#include <wx/stdpaths.h>
  #include "mxProcess.h"
  #include "version.h"
  #include "HelpManager.h"
-@@ -131,6 +133,9 @@
+@@ -131,6 +134,10 @@
  	EVT_MENU(mxID_CONFIG_USE_DARK_THEME, mxMainWindow::OnConfigUseDarkTheme)
  	EVT_MENU(mxID_CONFIG_FULLSCREEN, mxMainWindow::OnConfigFullScreen)
  	EVT_MENU(mxID_CONFIG_BIG_ICONS, mxMainWindow::OnConfigBigIcons)
 +	EVT_MENU(mxID_CONFIG_ZOOM_IN, mxMainWindow::OnConfigZoom)
 +	EVT_MENU(mxID_CONFIG_ZOOM_OUT, mxMainWindow::OnConfigZoom)
 +	EVT_MENU(mxID_CONFIG_ZOOM_RESET, mxMainWindow::OnConfigZoom)
++	EVT_MENU(mxID_CONFIG_THEME, mxMainWindow::OnConfigZoom)
  	EVT_MENU(mxID_CONFIG_USE_DARK_PSTERM, mxMainWindow::OnConfigUseDarkPSTerm)
  	EVT_MENU(mxID_CONFIG_USE_DARK_PSDRAW, mxMainWindow::OnConfigUseDarkPSDraw)
  	EVT_MENU(mxID_CONFIG_SELECT_FONTS, mxMainWindow::OnConfigSelectFonts)
-@@ -332,6 +337,10 @@
+@@ -192,6 +199,7 @@
+ 	: wxFrame(NULL, wxID_ANY, "PSeInt", pos, size, wxDEFAULT_FRAME_STYLE)
+ {
+ 	m_lambda_func = NULL; m_lambda_timer = new wxTimer(GetEventHandler(),mxID_LAMBDA_TIMER);
++	aui_manager.SetArtProvider(new UiDockArt());
+ 	aui_manager.GetArtProvider()->SetColour(wxAUI_DOCKART_BACKGROUND_COLOUR,wxSystemSettings::GetColour(wxSYS_COLOUR_FRAMEBK));
+ 	
+ 	wxTheColourDatabase->AddColour("Z LIGHT GRAY",wxColour(240,240,240));
+@@ -332,6 +340,11 @@
  	mi_big_icons = utils->AddCheckToMenu(cfg_pres,mxID_CONFIG_BIG_ICONS, _Z("Íconos más grandes (p/pantallas HiDPI)"),"",config->big_icons);
  	utils->AddItemToMenu(cfg_pres,mxID_CONFIG_SELECT_FONTS, _Z("Seleccionar fuentes..."),"","fuentes.png");
  	cfg->AppendSubMenu(cfg_pres,_Z("Presentación"));
 +	utils->AddItemToMenu(cfg,mxID_CONFIG_ZOOM_IN, "Acercar interfaz\tCtrl++","","");
 +	utils->AddItemToMenu(cfg,mxID_CONFIG_ZOOM_OUT, "Alejar interfaz\tCtrl+-","","");
 +	utils->AddItemToMenu(cfg,mxID_CONFIG_ZOOM_RESET, "Zoom normal\tCtrl+0","","");
++	utils->AddItemToMenu(cfg,mxID_CONFIG_THEME, config->use_dark_theme?"Cambiar a tema claro":"Cambiar a tema oscuro","","");
 +	cfg->AppendSeparator();
  	
  	utils->AddItemToMenu(cfg,mxID_CONFIG_LANGUAGE, _Z("Opciones del Lenguaje (perfiles)..."),"","lenguaje.png");
  	mi_nassi_shne = utils->AddCheckToMenu(cfg,mxID_CONFIG_NASSI_SHNEIDERMAN, _Z("Utilizar diagramas Nassi-Shneiderman"),"",cfg_lang[LS_USE_NASSI_SHNEIDERMAN]);
-@@ -370,7 +379,7 @@
+@@ -370,7 +383,7 @@
  	
  	toolbar = CreateToolBar(wxTB_FLAT | wxTB_NODIVIDER, wxID_ANY);
  	int isize = config->big_icons ? 32 : 24;
@@ -862,7 +890,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxMainWindow.cpp linux
  	utils->AddTool(toolbar,mxID_FILE_NEW,_Z("Nuevo"),"nuevo.png","");
  	utils->AddTool(toolbar,mxID_FILE_OPEN,_Z("Abrir..."),"abrir.png","");
  	utils->AddTool(toolbar,mxID_FILE_SAVE,_Z("Guardar"),"guardar.png","");
-@@ -437,6 +446,7 @@
+@@ -437,6 +450,7 @@
  	} else {
  		info_win.Hide(); info_helper.Show();
  	}
@@ -870,15 +898,16 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxMainWindow.cpp linux
  	aui_manager.AddPane(commands, info_win);
  	aui_manager.AddPane(new mxPanelHelper(this,mxID_HELPER_COMMANDS,DIR_PLUS_FILE_3(config->images_path,"panels",config->big_icons?"24":"16","commands.png"),"Comandos y Estructuras"), info_helper);
  }
-@@ -498,6 +508,7 @@
+@@ -498,6 +512,8 @@
  void mxMainWindow::CreateNotebook() {
  //	wxSize client_size = GetClientSize();
  	notebook = new wxAuiNotebook(this, wxID_ANY, wxDefaultPosition,wxDefaultSize, wxAUI_NB_DEFAULT_STYLE | wxAUI_NB_TAB_EXTERNAL_MOVE | wxNO_BORDER | wxAUI_NB_WINDOWLIST_BUTTON);
++	notebook->SetArtProvider(new UiTabArt());
 +	notebook->SetFont(UiFont());
  //	wxBitmap page_bmp = wxArtProvider::GetBitmap(wxART_NORMAL_FILE, wxART_OTHER, wxSize(16,16));
  	aui_manager.AddPane(notebook, wxAuiPaneInfo().Name("notebook_sources").CenterPane().PaneBorder(false));
  }
-@@ -866,6 +877,7 @@
+@@ -866,6 +882,7 @@
  		config->maximized=false;
  	}	
  	config->Save();
@@ -886,7 +915,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxMainWindow.cpp linux
  	er_uninit();
  	delete find_replace_dialog; find_replace_dialog=NULL;
  	delete help; help=NULL;
-@@ -877,11 +889,12 @@
+@@ -877,11 +894,12 @@
  void mxMainWindow::CreateResultsTree() {
  	results_tree_ctrl = new wxTreeCtrl(this, wxID_ANY, wxPoint(0,0), wxSize(160,250), wxTR_DEFAULT_STYLE | wxNO_BORDER );
  	int isize = config->big_icons?24:16;
@@ -902,7 +931,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxMainWindow.cpp linux
  	results_root = results_tree_ctrl->AddRoot(wxString(_Z("PSeInt "))<<VERSION, 0);
  	aui_manager.AddPane(results_tree_ctrl, wxAuiPaneInfo().Name("results_tree").Caption(_Z("Resultados")).Bottom().CloseButton(true).MaximizeButton(true).Hide().Layer(prtr[0]).Row(prtr[1]).Position(prtr[2]));	
  	
-@@ -2367,3 +2380,26 @@
+@@ -2367,3 +2385,32 @@
  	aui_manager.Update();
  	ShowFullScreen(on,wxFULLSCREEN_ALL&(~wxFULLSCREEN_NOMENUBAR));
  }
@@ -911,10 +940,12 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxMainWindow.cpp linux
 +	long old_zoom = config->ui_zoom, zoom = old_zoom;
 +	if (evt.GetId()==mxID_CONFIG_ZOOM_IN) zoom += 15;
 +	else if (evt.GetId()==mxID_CONFIG_ZOOM_OUT) zoom -= 15;
-+	else zoom = 125;
++	else if (evt.GetId()==mxID_CONFIG_ZOOM_RESET) zoom = 125;
 +	if (zoom<70) zoom = 70;
 +	if (zoom>170) zoom = 170;
-+	if (zoom==old_zoom) return;
++	bool theme = evt.GetId()==mxID_CONFIG_THEME, old_dark = config->use_dark_theme;
++	bool old_draw = config->use_dark_psdraw, old_term = config->use_dark_psterm;
++	if (!theme && zoom==old_zoom) return;
 +	// los paneles se arman al iniciar, asi que se reinicia reabriendo los archivos guardados
 +	wxString command = wxString("\"")+wxStandardPaths::Get().GetExecutablePath()+"\"";
 +	for (unsigned int i=0;i<notebook->GetPageCount();i++) {
@@ -922,11 +953,15 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxMainWindow.cpp linux
 +		if (!source->sin_titulo) command << " \"" << source->filename << "\"";
 +	}
 +	config->ui_zoom = zoom;
++	if (theme) config->use_dark_theme = config->use_dark_psdraw = config->use_dark_psterm = !old_dark;
++	// GTK solo toma bien el tema si lo recibe antes de arrancar: lo hereda el programa reiniciado
++	wxSetEnv("GTK_THEME", config->use_dark_theme ? "Breeze-Dark" : "Adwaita:light");
 +	m_restart_command = command;
 +	Close();
 +	if (!m_restart_command.IsEmpty()) { // se cancelo el cierre
 +		m_restart_command.Clear();
 +		config->ui_zoom = old_zoom;
++		config->use_dark_theme = old_dark; config->use_dark_psdraw = old_draw; config->use_dark_psterm = old_term;
 +	}
 +}
 diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxMainWindow.h linux/src/wxPSeInt/mxMainWindow.h
@@ -1187,10 +1222,76 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/string_conversions.h l
  #define _C(wxchar) ((wxchar).GetValue())
  #define _wxEvtTimer_to_wxTimerPtr(evt) &(evt.GetTimer())
  
+diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/ui_art.h linux/src/wxPSeInt/ui_art.h
+--- build/src-original/wxPSeInt/ui_art.h	1969-12-31 21:00:00.000000000 -0300
++++ linux/src/wxPSeInt/ui_art.h	2026-12-02 23:55:29.789261700 -0300
+@@ -0,0 +1,62 @@
++// Cruces de cierre, titulos de panel y pestanas a la escala de la interfaz
++#ifndef UI_ART_H
++#define UI_ART_H
++#include <wx/aui/aui.h>
++#include <wx/dcmemory.h>
++#include "ui_scale.h"
++
++inline wxBitmap UiCloseBitmap(const wxColour &colour) {
++	int s = UiPx(16), m = s/5;
++	wxColour mask(255,0,255);
++	wxBitmap bmp(s,s,24);
++	{
++		wxMemoryDC dc(bmp);
++		dc.SetBackground(wxBrush(mask)); dc.Clear();
++		dc.SetPen(wxPen(colour,std::max(2,s/9)));
++		dc.DrawLine(m,m,s-m,s-m);
++		dc.DrawLine(s-m,m,m,s-m);
++	}
++	bmp.SetMask(new wxMask(bmp,mask));
++	return bmp;
++}
++
++// Se impone en cada dibujo: al cambiar el tema, wx restaura sus cruces y fuentes chicas
++class UiDockArt : public wxAuiDefaultDockArt {
++	void Apply() {
++		m_activeCloseBitmap = m_inactiveCloseBitmap = UiCloseBitmap(wxSystemSettings::GetColour(wxSYS_COLOUR_BTNTEXT));
++		m_captionFont = UiSideFont();
++	}
++public:
++	UiDockArt() {
++		Apply();
++		SetMetric(wxAUI_DOCKART_CAPTION_SIZE, UiPx(26));
++		SetMetric(wxAUI_DOCKART_PANE_BUTTON_SIZE, UiPx(20));
++	}
++	void DrawCaption(wxDC &dc, wxWindow *w, const wxString &text, const wxRect &rect, wxAuiPaneInfo &pane) override {
++		Apply();
++		wxAuiDefaultDockArt::DrawCaption(dc,w,text,rect,pane);
++	}
++	void DrawPaneButton(wxDC &dc, wxWindow *w, int button, int state, const wxRect &rect, wxAuiPaneInfo &pane) override {
++		if (button!=wxAUI_BUTTON_CLOSE) { wxAuiDefaultDockArt::DrawPaneButton(dc,w,button,state,rect,pane); return; }
++		wxBitmap x = UiCloseBitmap(wxSystemSettings::GetColour(wxSYS_COLOUR_BTNTEXT));
++		dc.DrawBitmap(x, rect.x+(rect.width-x.GetWidth())/2, rect.y+(rect.height-x.GetHeight())/2, true);
++	}
++};
++
++class UiTabArt : public wxAuiGenericTabArt {
++	void Apply() {
++		m_activeCloseBmp = UiCloseBitmap(wxSystemSettings::GetColour(wxSYS_COLOUR_BTNTEXT));
++		m_normalFont = m_selectedFont = m_measuringFont = UiSideFont();
++	}
++public:
++	wxAuiTabArt *Clone() override { return new UiTabArt(*this); }
++	void DrawTab(wxDC &dc, wxWindow *w, const wxAuiNotebookPage &page, const wxRect &in, int close_state, wxRect *out_tab, wxRect *out_button, int *extent) override {
++		Apply();
++		wxAuiGenericTabArt::DrawTab(dc,w,page,in,close_state,out_tab,out_button,extent);
++	}
++	wxSize GetTabSize(wxDC &dc, wxWindow *w, const wxString &caption, const wxBitmapBundle &bmp, bool active, int close_state, int *extent) override {
++		Apply();
++		return wxAuiGenericTabArt::GetTabSize(dc,w,caption,bmp,active,close_state,extent);
++	}
++};
++#endif
 diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/ui_scale.h linux/src/wxPSeInt/ui_scale.h
 --- build/src-original/wxPSeInt/ui_scale.h	1969-12-31 21:00:00.000000000 -0300
-+++ linux/src/wxPSeInt/ui_scale.h	2026-12-02 23:43:29.153616700 -0300
-@@ -0,0 +1,74 @@
++++ linux/src/wxPSeInt/ui_scale.h	2026-12-02 23:56:14.420091700 -0300
+@@ -0,0 +1,104 @@
 +// Escalado de la interfaz (DPI de la pantalla x zoom elegido por el usuario).
 +#ifndef UI_SCALE_H
 +#define UI_SCALE_H
@@ -1229,6 +1330,35 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/ui_scale.h linux/src/w
 +
 +inline int UiPx(int logical) { return int(logical * UiFactor() + 0.5); }
 +
++// En tema oscuro la tinta azul-negra de los dibujos no se ve: se aclara al cargar
++inline void UiDarken(wxImage &img, const wxString &path) {
++	bool func = path.EndsWith("/funcion.png") && path.Contains("/inst/");
++	bool para = path.EndsWith("/para.png") && path.Contains("/inst/");
++	bool inst = path.Contains("/inst/"); // adentro de las figuras blancas el azul no se toca
++	int w = img.GetWidth(), h = img.GetHeight();
++	unsigned char *d = img.GetData();
++	for (int y=0;y<h;y++) for (int x=0;x<w;x++) {
++		unsigned char *c = d+3*(y*w+x);
++		if (c[0]<70 && c[1]<85 && c[2]<110) { c[0]=203; c[1]=213; c[2]=225; }
++		else if (c[0]>90 && c[0]<180 && c[1]<70 && c[2]<70) { c[0]=252; c[1]=129; c[2]=129; } // rojo oscuro
++		else if (!inst && c[2]>150 && c[0]<90 && c[1]<140) { c[0]=96; c[1]=175; c[2]=255; } // azul
++		else if (!inst && c[1]>110 && c[1]<190 && c[0]<60 && c[2]<110) { c[0]=74; c[1]=222; c[2]=128; } // verde
++		// texto azul dibujado sobre el fondo (no dentro de una figura blanca)
++		else if ((func || (para && x<w*42/100)) && c[2]>150 && c[0]<90 && c[1]<130) { c[0]=125; c[1]=180; c[2]=255; }
++	}
++}
++
++#ifdef __WXGTK__
++extern "C" { struct _GtkSettings; _GtkSettings *gtk_settings_get_default(void); void g_object_set(void*, const char*, ...); }
++// menus, dialogos y paneles los dibuja GTK: se le pide la variante del tema para este programa
++inline void UiApplyTheme(bool dark) {
++	if (_GtkSettings *s = gtk_settings_get_default())
++		g_object_set(s, "gtk-theme-name", dark?"Breeze-Dark":"Adwaita", "gtk-application-prefer-dark-theme", dark?1:0, (const char*)nullptr);
++}
++#else
++inline void UiApplyTheme(bool) {}
++#endif
++
 +// Las imagenes de imgs-hd estan guardadas a 4 veces su tamano logico
 +inline wxBitmap UiBitmap(const wxString &path) {
 +	wxImage img;
@@ -1239,9 +1369,10 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/ui_scale.h linux/src/w
 +		f = UiDpiFactor() * 0.8 / 4.0; // la barra de menus la dibuja Windows y no tiene zoom
 +	} else if (p.Contains("/inst/")) {
 +		// los 9 botones de comandos tienen que entrar en el alto de la pantalla
-+		double max_h = wxDisplay(0u).GetClientArea().GetHeight() * 0.075;
++		double max_h = wxDisplay(0u).GetClientArea().GetHeight() * 0.088;
 +		if (img.GetHeight() * f > max_h) f = max_h / img.GetHeight();
 +	}
++	if (config->use_dark_theme) UiDarken(img, p);
 +	img.Rescale(std::max(1, int(img.GetWidth() * f + 0.5)), std::max(1, int(img.GetHeight() * f + 0.5)), wxIMAGE_QUALITY_HIGH);
 +	return wxBitmap(img);
 +}

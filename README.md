@@ -18,4 +18,8 @@ make -C wxPSeInt -f Makefile ARCH=lnx CXXFLAGS="-O3 -DNDEBUG -std=c++17 -DwxDEBU
 
 App armada en `surface/linux/app` (copia del PSeInt instalado + binario + `imgs-hd` + perfil UTN); se abre con `./pseint`. Config: `~/.pseint/config-nitido`.
 
-Estado: compila y abre; escala corregida con el DPI real (`Xft.dpi`) y barra de estado legible en oscuro. Sin probar: zoom Ctrl +/-/0, ejecución, diálogos. Chicos todavía: pestaña del editor y título del panel Comandos. Barras laterales con texto 1,5x (`UI_SIDE` en `ui_scale.h`).
+Estado: compila y abre en Linux. Cruces y fuentes mayores, tema claro/oscuro (menú Configurar), iconos con contraste en oscuro, icono propio (`icono.py`).
+
+Abrir con `surface/linux/app/pseint-nitido` (menú: "PSeInt Nítido"). Zoom actual: `ui_zoom=150`.
+Además del parche, en `configs/config.lnx` agregar `-lgtk-3 -lgobject-2.0` a `WX_LDFLAGS`.
+Sin probar: clic en el menú de tema, atajos de zoom, ejecución de algoritmos y diálogos.
