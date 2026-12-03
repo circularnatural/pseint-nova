@@ -2,7 +2,7 @@
 
 Mejoras de interfaz para PSeInt 20250314 (GPL), recuperadas de Surface (`C:\Dev\pseint-nitido`) el 02/12/2026.
 
-- `zoom-hd.patch`: cambios sobre `wxPSeInt` (zoom con Ctrl +/-/0, imágenes en alta resolución, configuración propia `config-nova`).
+- `zoom-hd.patch`: cambios sobre `wxPSeInt` y `psterm` (zoom con Ctrl +/-/0, imágenes en alta resolución, configuración propia `config-nova`).
 - `surface/`: copia de origen, sin versionar (fuentes, scripts, imágenes, perfil UTN, iconos).
 
 
@@ -14,7 +14,7 @@ Requiere `libwxgtk3.2-dev`. Sobre una copia de `surface/build/src` en `surface/l
 ./build.sh
 ```
 
-`build.sh` sella la versión (`VERSION`, SemVer), el commit y la fecha/hora en `nova_version.h` (se ven en el splash y en "Acerca de") y agrega `-lgtk-3 -lgobject-2.0` a `configs/config.lnx`. Para publicar: subir `VERSION`, commitear, compilar e instalar (`bin/bin/wxPSeInt` a `app/bin/`). Los iconos se regeneran con `python3 icono.py surface/linux/app`.
+`build.sh` sella la versión (`VERSION`, SemVer), el commit y la fecha/hora en `nova_version.h` (se ven en el splash y en "Acerca de") y agrega `-lgtk-3 -lgobject-2.0` a `configs/config.lnx`. Para publicar: subir `VERSION`, commitear, compilar e instalar (`bin/bin/wxPSeInt` y `bin/bin/psterm` a `app/bin/`). Los iconos se regeneran con `python3 icono.py surface/linux/app`.
 
 `-DwxDEBUG_LEVEL=0` es necesario: sin él falla con las wx incluidas en PSeInt (`wxTheAssertHandler`).
 

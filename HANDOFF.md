@@ -8,11 +8,11 @@ Ejecución probada, iconos de variables, config `config-nova`, versionado (`buil
 
 ## Cómo trabajar
 - Fuentes vivas: `surface/linux/src/wxPSeInt` (sin versionar). `zoom-hd.patch` se regenera con
-  `cd surface && diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt linux/src/wxPSeInt > ../zoom-hd.patch`.
+  `cd surface && for m in wxPSeInt psterm; do diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/$m linux/src/$m; done > ../zoom-hd.patch`.
 - Varios .cpp son Latin-1 con CRLF posible: editar por bytes.
 - Compilar con `./build.sh` (hace clean).
-- Instalar: cerrar el programa (`pgrep -x wxPSeInt`; capturar antes para no perder trabajo) y copiar `bin/bin/wxPSeInt` a `app/bin/`.
-- Capturas: `xwininfo -root -tree | grep -F '"PSeInt"'` y `import -window <id>`. No hay xdotool.
+- Instalar: cerrar el programa (`pgrep -x wxPSeInt`; capturar antes para no perder trabajo) y copiar `bin/bin/wxPSeInt` y `bin/bin/psterm` a `app/bin/`.
+- Capturas: `xwininfo -root -tree | grep -F '"PSeInt Nova"'` y `import -window <id>`. No hay xdotool.
 
 ## Otros pendientes
 Versionar bien `surface/`; probar paso a paso, diálogos, diagrama de flujo, Ctrl +/-/0;

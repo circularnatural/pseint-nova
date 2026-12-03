@@ -13,7 +13,10 @@ cat > "$SRC/wxPSeInt/nova_version.h" <<EOF
 EOF
 grep -q lgtk-3 "$SRC/configs/config.lnx" || sed -i 's/ -lX11/ -lX11 -lgtk-3 -lgobject-2.0/' "$SRC/configs/config.lnx"
 cd "$SRC"
-make -C wxPSeInt -f Makefile ARCH=lnx clean >/dev/null 2>&1 || true
+for m in wxPSeInt psterm; do make -C $m -f Makefile ARCH=lnx clean >/dev/null 2>&1 || true; done
 rm -rf temp
-make -C wxPSeInt -f Makefile ARCH=lnx -j8 CXXFLAGS="-O3 -DNDEBUG -std=c++17 -DwxDEBUG_LEVEL=0 -DFOR_WXPSEINT \`wx-config --cppflags --unicode=yes --version=3.2\` -DWX3" > ../build.log 2>&1 || { grep -m10 'error' ../build.log; exit 1; }
+: > ../build.log
+for m in wxPSeInt psterm; do
+	make -C $m -f Makefile ARCH=lnx -j8 CXXFLAGS="-O3 -DNDEBUG -std=c++17 -DwxDEBUG_LEVEL=0 -DFOR_WXPSEINT \`wx-config --cppflags --unicode=yes --version=3.2\` -DWX3" >> ../build.log 2>&1 || { grep -m10 'error' ../build.log; exit 1; }
+done
 echo "compilado: v$V $H $D"
