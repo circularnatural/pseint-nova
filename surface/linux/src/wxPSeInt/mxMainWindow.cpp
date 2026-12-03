@@ -981,6 +981,8 @@ void mxMainWindow::OnClose(wxCloseEvent &evt) {
 		// y el actualizador renombra el programa en uso a *.nova-old
 		for (const std::wstring gone : { std::wstring(L" (deleted)"), std::wstring(L".nova-old") })
 			if (exe.size()>gone.size() && exe.compare(exe.size()-gone.size(),gone.size(),gone)==0) exe.erase(exe.size()-gone.size());
+		wxString appimage; // el binario montado desaparece al salir: se reabre el AppImage
+		if (wxGetEnv("APPIMAGE",&appimage) && !appimage.empty()) exe = appimage.ToStdWstring();
 		std::vector<const wchar_t*> argv(1,exe.c_str());
 		for (const std::wstring &f : reopen) argv.push_back(f.c_str());
 		argv.push_back(nullptr);

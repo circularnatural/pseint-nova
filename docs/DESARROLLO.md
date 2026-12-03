@@ -21,7 +21,9 @@ Requiere `g++`, `make` y `libwxgtk3.2-dev`. Desde la raíz del repo:
 
 Paquete portable: `sh surface/build/paquete-linux.sh` compila y deja el `.tar.gz` y su SHA-256 en `dist/`. El que se publica se compila en Debian 12 (como el CI) y se verifica en un contenedor limpio con `surface/build/probar-paquete-linux.sh`.
 
-Tests del intérprete (después de compilar): `sh surface/linux/src/test/interp/runall.sh`.
+AppImage: `APPIMAGETOOL=... RUNTIME=... sh surface/build/appimage.sh dist/<paquete>.tar.gz` (parte del paquete portable; `appimagetool` y `runtime-x86_64` se bajan de github.com/AppImage y no se versionan). No se actualiza solo desde la app.
+
+Tests del intérprete (después de compilar): `sh surface/linux/src/test/interp/runall.sh`; los de las funciones Nova: `sh surface/linux/src/test/nova/run.sh`.
 
 Iconos: se regeneran solo si cambian los generadores (`tema.png` no lo genera ningún script: no borrarlo). Requieren Python 3 con Pillow y la fuente DejaVu (`python3-pil`, `fonts-dejavu`):
 
