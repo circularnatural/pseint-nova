@@ -1,4 +1,4 @@
 #!/bin/sh
 # Abre la version mejorada con el tema (claro u oscuro) guardado en su configuracion
-if grep -q '^use_dark_theme=0' "$HOME/.pseint/config-nitido" 2>/dev/null; then T=Adwaita:light; else T=Breeze-Dark; fi
+if grep -q '^use_dark_theme=0' "$HOME/.pseint/config-nova" 2>/dev/null; then T=Adwaita:light; else T=Breeze-Dark; fi
 cd "$(dirname "$(readlink -f "$0")")" && GTK_THEME=$T exec ./pseint "$@"
