@@ -33,11 +33,11 @@ END_EVENT_TABLE()
 mxDebugWindow::mxDebugWindow(wxWindow *parent):wxPanel(parent,wxID_ANY) {
 	
 	wxString ipath = DIR_PLUS_FILE_2(config->images_path,"paso",config->big_icons?"30":"20");
-	wxBitmap bmp_pausar  (UiBitmap(DIR_PLUS_FILE(ipath,"pausar.png"))), 
-		     bmp_comenzar(UiBitmap(DIR_PLUS_FILE(ipath,"iniciar.png"))), 
-		     bmp_un_paso (UiBitmap(DIR_PLUS_FILE(ipath,"un_paso.png"))), 
-		     bmp_detener (UiBitmap(DIR_PLUS_FILE(ipath,"detener.png"))),
-		     bmp_cerrar  (UiBitmap(DIR_PLUS_FILE(ipath,"cerrar.png")));
+	wxBitmap bmp_pausar  (UiBitmap(DIR_PLUS_FILE(ipath,"pausar.png"), 1.0, GetContentScaleFactor())), 
+		     bmp_comenzar(UiBitmap(DIR_PLUS_FILE(ipath,"iniciar.png"), 1.0, GetContentScaleFactor())), 
+		     bmp_un_paso (UiBitmap(DIR_PLUS_FILE(ipath,"un_paso.png"), 1.0, GetContentScaleFactor())), 
+		     bmp_detener (UiBitmap(DIR_PLUS_FILE(ipath,"detener.png"), 1.0, GetContentScaleFactor())),
+		     bmp_cerrar  (UiBitmap(DIR_PLUS_FILE(ipath,"cerrar.png"), 1.0, GetContentScaleFactor()));
 	
 	dp_bmps[BMP_COMENZAR]    = mxBitmapButton::GenerateButtonImage("Comenzar",&bmp_comenzar);
 	dp_bmps[BMP_PAUSAR]      = mxBitmapButton::GenerateButtonImage("Pausar",&bmp_pausar);

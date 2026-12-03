@@ -21,13 +21,13 @@ mxPanelHelper::mxPanelHelper(wxWindow *parent, wxWindowID id, wxString bitmap, w
 	this->label=label;
 	mid=id; selected=false;
 	
-	bmp = UiBitmap(bitmap, UI_SIDE);
+	bmp = UiBitmap(bitmap, UI_SIDE, parent->GetContentScaleFactor());
 	
 	wxClientDC dc(this);
 	dc.SetFont(font);
 	wxSize text_size = dc.GetTextExtent(label);
 	
-	wxSize size ( bmp.GetWidth()+6, bmp.GetHeight()+8+text_size.GetWidth()+10 );
+	wxSize size ( int(bmp.GetScaledWidth())+6, int(bmp.GetScaledHeight())+8+text_size.GetWidth()+10 );
 	text_x = (size.GetWidth()+text_size.GetHeight())/2;
 #ifdef __WIN32__
 	text_x+=2;
@@ -58,5 +58,5 @@ void mxPanelHelper::OnPaint(wxPaintEvent &evt) {
 	dc.DrawBitmap(bmp,3,4,true);
 	dc.SetFont(font);
 	dc.SetTextForeground(wxSystemSettings::GetColour(wxSYS_COLOUR_BTNTEXT));
-	dc.DrawRotatedText(label,text_x,bmp.GetHeight()+10,270);
+	dc.DrawRotatedText(label,text_x,int(bmp.GetScaledHeight())+10,270);
 }

@@ -15,7 +15,7 @@ CXXFLAGS=-O3 -DNDEBUG -std=c++17
 LDFLAGS=-s 
 
 WX_CXXFLAGS=`wx-config --cppflags --unicode=yes --version=3.2` -DWX3
-WX_LDFLAGS=`wx-config --unicode=yes --version=3.2 --libs std,stc,aui` -lX11 -lgtk-3 -lgobject-2.0
+WX_LDFLAGS=`wx-config --unicode=yes --version=3.2 --libs std,stc,aui` -lX11 -lgtk-3 -lgdk-3 -lgobject-2.0
 
 GL_CXXFLAGS=`wx-config --gl_libs --cppflags --unicode=yes --version=3.2`
 GL_LDFLAGS=-lGL -lGLU -ldl `wx-config --unicode=yes --version=3.2 --libs gl`

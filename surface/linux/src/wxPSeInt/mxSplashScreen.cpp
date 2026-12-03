@@ -15,7 +15,19 @@ mxSplashScreen *splash_screen = nullptr;
 static const int SPLASH_MS = 6000;
 
 #ifdef __WXGTK__
-extern "C" { struct _GtkWindow; void gtk_window_set_transient_for(_GtkWindow*, _GtkWindow*); }
+extern "C" {
+	struct _GtkWindow; struct _GtkWidget; struct _GdkScreen; struct _GdkVisual;
+	void gtk_window_set_transient_for(_GtkWindow*, _GtkWindow*);
+	void gtk_window_set_titlebar(_GtkWindow*, _GtkWidget*);
+	_GtkWidget *gtk_fixed_new(void);
+	void gtk_window_set_decorated(_GtkWindow*, int);
+	void gtk_widget_set_app_paintable(_GtkWidget*, int);
+	int gtk_widget_get_realized(_GtkWidget*);
+	void gtk_widget_unrealize(_GtkWidget*);
+	void gtk_widget_set_visual(_GtkWidget*, _GdkVisual*);
+	_GdkScreen *gdk_screen_get_default(void);
+	_GdkVisual *gdk_screen_get_rgba_visual(_GdkScreen*);
+}
 #endif
 
 BEGIN_EVENT_TABLE(mxSplashScreen, wxFrame)
@@ -41,6 +53,20 @@ mxSplashScreen::mxSplashScreen() : m_timer(this,wxID_ANY) {
 	SetExtraStyle(GetExtraStyle() | wxWS_EX_TRANSIENT);
 
 	splash_screen = this;
+#ifdef __WXGTK__
+	// en Wayland wxNO_BORDER no alcanza: se pide sin barra de titulo y con canal alfa
+	_GtkWidget *win = (_GtkWidget*)GetHandle();
+
+	gtk_widget_set_app_paintable(win, 1);
+	if (_GdkVisual *rgba = gdk_screen_get_rgba_visual(gdk_screen_get_default())) {
+		if (gtk_widget_get_realized(win)) gtk_widget_unrealize(win);
+		gtk_widget_set_visual(win, rgba);
+	}
+	// una barra de titulo vacia hace que KWin no agregue la suya
+	if (gtk_widget_get_realized(win)) gtk_widget_unrealize(win);
+	gtk_window_set_titlebar((_GtkWindow*)GetHandle(), gtk_fixed_new());
+	gtk_window_set_decorated((_GtkWindow*)GetHandle(), 0);
+#endif
 	wxImage icon;
 	if (wxFileName::FileExists("icono.png") && icon.LoadFile("icono.png",wxBITMAP_TYPE_PNG))
 		m_icon = wxBitmap(icon);
@@ -118,7 +144,7 @@ void mxSplashScreen::OnPaint(wxPaintEvent& WXUNUSED(evt)) {
 	double tw = text("PSeInt ", 62, ink, px(204), px(70), true);
 	text("Nova", 62, dark?cyan:wxColour(37,99,235), px(204)+tw, px(70), true);
 	text(wxString::FromUTF8("Int\xc3\xa9rprete de pseudoc\xc3\xb3""digo en espa\xc3\xb1ol"), 20, soft, px(208), px(150), false);
-	text(wxString::FromUTF8("La misma esencia, con una mirada renovada."), 21, ink, px(44), px(232), false);
+	text(wxString::FromUTF8("La misma esencia, con una interfaz renovada."), 21, ink, px(44), px(232), false);
 
 	text("v" NOVA_VERSION, 16, ink, px(44), px(280), true);
 	text("commit " NOVA_COMMIT "  |  " NOVA_DATE, 13, soft, px(44), px(304), false);

@@ -188,7 +188,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/ids.
  
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxAboutWindow.cpp linux/src/wxPSeInt/mxAboutWindow.cpp
 --- build/src-original/wxPSeInt/mxAboutWindow.cpp	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/mxAboutWindow.cpp	2026-12-03 00:40:43.114116600 -0300
++++ linux/src/wxPSeInt/mxAboutWindow.cpp	2026-12-03 00:47:21.027156400 -0300
 @@ -6,9 +6,12 @@
  #include <wx/stattext.h>
  
@@ -233,7 +233,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxAb
 +	if (wxFileName::FileExists("imgs-hd/icon128.png"))
 +		text<<"<IMG src=\"imgs-hd/icon128.png\"><BR>"; // tamano nativo: wxHtml pixela al escalar
 +	text<<"<FONT SIZE=\"+2\"><B>PSeInt Nova " NOVA_VERSION "</B></FONT><BR>";
-+	text<<_Z("La misma esencia, con una mirada renovada.<BR><BR>");
++	text<<_Z("La misma esencia, con una interfaz renovada.<BR><BR>");
 +	text<<_Z("Versión modificada de PSeInt, con interfaz propia.<BR>");
 +	text<<_Z("PSeInt es obra de Pablo Novara, copyright 2003-2025.<BR>");
 +	text<<_Z("Software libre bajo <A href=\"gpl\">licencia GPL</A>.<BR>");
@@ -331,7 +331,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxAr
 +}
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxBitmapButton.cpp linux/src/wxPSeInt/mxBitmapButton.cpp
 --- build/src-original/wxPSeInt/mxBitmapButton.cpp	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/mxBitmapButton.cpp	2026-12-02 23:43:29.154172600 -0300
++++ linux/src/wxPSeInt/mxBitmapButton.cpp	2026-12-03 00:46:18.163491300 -0300
 @@ -3,6 +3,7 @@
  #include "mxBitmapButton.h"
  #include "mxUtils.h"
@@ -340,7 +340,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxBi
  
  #if defined(__APPLE__) || defined(__WIN32__)
  wxColour *mxBitmapButton::background_colour = NULL;
-@@ -14,39 +15,26 @@
+@@ -14,39 +15,28 @@
  }
  
  wxBitmap mxBitmapButton::GenerateButtonImage(wxString text, wxBitmap *bmp) {
@@ -381,16 +381,18 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxBi
 +		wxBitmap probe(1,1); wxMemoryDC mdc(probe); mdc.SetFont(font);
 +		mdc.GetTextExtent(text,&tw,&th);
 +	}
-+	int gap = UiPx(6), bw = bmp->IsOk() ? bmp->GetWidth() : 0, bh = bmp->IsOk() ? bmp->GetHeight() : 0;
-+	wxBitmap full(bw+tw+3*gap, (bh>th?bh:th)+2, 24);
++	int gap = UiPx(6), bw = bmp->IsOk() ? int(bmp->GetScaledWidth()) : 0, bh = bmp->IsOk() ? int(bmp->GetScaledHeight()) : 0;
++	double scale = bmp->IsOk() ? bmp->GetScaleFactor() : 1.0;
++	wxBitmap full;
++	full.CreateScaled(bw+tw+3*gap, (bh>th?bh:th)+2, 24, scale);
 +	{
 +		wxMemoryDC dc(full);
 +		dc.SetBackground(wxBrush(back_color));
 +		dc.Clear();
-+		if (bmp->IsOk()) dc.DrawBitmap(*bmp, gap, (full.GetHeight()-bh)/2, true);
++		if (bmp->IsOk()) dc.DrawBitmap(*bmp, gap, (int(full.GetScaledHeight())-bh)/2, true);
 +		dc.SetFont(font);
 +		dc.SetTextForeground(wxSystemSettings::GetColour(wxSYS_COLOUR_BTNTEXT));
-+		dc.DrawText(text, bw+2*gap, (full.GetHeight()-th)/2);
++		dc.DrawText(text, bw+2*gap, (int(full.GetScaledHeight())-th)/2);
 +	}
 +	full.SetMask(new wxMask(full,back_color));
  	return full;
@@ -401,7 +403,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxBi
  
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxDebugWindow.cpp linux/src/wxPSeInt/mxDebugWindow.cpp
 --- build/src-original/wxPSeInt/mxDebugWindow.cpp	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/mxDebugWindow.cpp	2026-11-29 23:01:34.000000000 -0300
++++ linux/src/wxPSeInt/mxDebugWindow.cpp	2026-12-03 00:46:18.160638200 -0300
 @@ -8,6 +8,7 @@
  #include "DebugManager.h"
  #include "mxMainWindow.h"
@@ -419,11 +421,11 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxDe
 -		     bmp_un_paso (DIR_PLUS_FILE(ipath,"un_paso.png"),wxBITMAP_TYPE_PNG), 
 -		     bmp_detener (DIR_PLUS_FILE(ipath,"detener.png"),wxBITMAP_TYPE_PNG),
 -		     bmp_cerrar  (DIR_PLUS_FILE(ipath,"cerrar.png"), wxBITMAP_TYPE_PNG);
-+	wxBitmap bmp_pausar  (UiBitmap(DIR_PLUS_FILE(ipath,"pausar.png"))), 
-+		     bmp_comenzar(UiBitmap(DIR_PLUS_FILE(ipath,"iniciar.png"))), 
-+		     bmp_un_paso (UiBitmap(DIR_PLUS_FILE(ipath,"un_paso.png"))), 
-+		     bmp_detener (UiBitmap(DIR_PLUS_FILE(ipath,"detener.png"))),
-+		     bmp_cerrar  (UiBitmap(DIR_PLUS_FILE(ipath,"cerrar.png")));
++	wxBitmap bmp_pausar  (UiBitmap(DIR_PLUS_FILE(ipath,"pausar.png"), 1.0, GetContentScaleFactor())), 
++		     bmp_comenzar(UiBitmap(DIR_PLUS_FILE(ipath,"iniciar.png"), 1.0, GetContentScaleFactor())), 
++		     bmp_un_paso (UiBitmap(DIR_PLUS_FILE(ipath,"un_paso.png"), 1.0, GetContentScaleFactor())), 
++		     bmp_detener (UiBitmap(DIR_PLUS_FILE(ipath,"detener.png"), 1.0, GetContentScaleFactor())),
++		     bmp_cerrar  (UiBitmap(DIR_PLUS_FILE(ipath,"cerrar.png"), 1.0, GetContentScaleFactor()));
  	
  	dp_bmps[BMP_COMENZAR]    = mxBitmapButton::GenerateButtonImage("Comenzar",&bmp_comenzar);
  	dp_bmps[BMP_PAUSAR]      = mxBitmapButton::GenerateButtonImage("Pausar",&bmp_pausar);
@@ -1276,7 +1278,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxMa
  	void OnConfigUseDarkPSTerm(wxCommandEvent &evt);
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxPanelHelper.cpp linux/src/wxPSeInt/mxPanelHelper.cpp
 --- build/src-original/wxPSeInt/mxPanelHelper.cpp	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/mxPanelHelper.cpp	2026-12-03 00:33:55.675410500 -0300
++++ linux/src/wxPSeInt/mxPanelHelper.cpp	2026-12-03 00:46:18.161157900 -0300
 @@ -3,6 +3,7 @@
  #include <wx/settings.h>
  #include <wx/dcclient.h>
@@ -1285,7 +1287,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxPa
  
  BEGIN_EVENT_TABLE(mxPanelHelper,wxPanel)
  	EVT_ENTER_WINDOW(mxPanelHelper::OnEnter)
-@@ -13,14 +14,14 @@
+@@ -13,20 +14,20 @@
  	
  mxPanelHelper::mxPanelHelper(wxWindow *parent, wxWindowID id, wxString bitmap, wxString label)
  	: wxPanel(parent,wxID_ANY,wxDefaultPosition,wxDefaultSize),
@@ -1298,10 +1300,24 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxPa
  	mid=id; selected=false;
  	
 -	bmp.LoadFile(bitmap,wxBITMAP_TYPE_PNG);
-+	bmp = UiBitmap(bitmap, UI_SIDE);
++	bmp = UiBitmap(bitmap, UI_SIDE, parent->GetContentScaleFactor());
  	
  	wxClientDC dc(this);
  	dc.SetFont(font);
+ 	wxSize text_size = dc.GetTextExtent(label);
+ 	
+-	wxSize size ( bmp.GetWidth()+6, bmp.GetHeight()+8+text_size.GetWidth()+10 );
++	wxSize size ( int(bmp.GetScaledWidth())+6, int(bmp.GetScaledHeight())+8+text_size.GetWidth()+10 );
+ 	text_x = (size.GetWidth()+text_size.GetHeight())/2;
+ #ifdef __WIN32__
+ 	text_x+=2;
+@@ -57,5 +58,5 @@
+ 	dc.DrawBitmap(bmp,3,4,true);
+ 	dc.SetFont(font);
+ 	dc.SetTextForeground(wxSystemSettings::GetColour(wxSYS_COLOUR_BTNTEXT));
+-	dc.DrawRotatedText(label,text_x,bmp.GetHeight()+10,270);
++	dc.DrawRotatedText(label,text_x,int(bmp.GetScaledHeight())+10,270);
+ }
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxSource.cpp linux/src/wxPSeInt/mxSource.cpp
 --- build/src-original/wxPSeInt/mxSource.cpp	2026-11-29 22:53:07.000000000 -0300
 +++ linux/src/wxPSeInt/mxSource.cpp	2026-11-29 23:01:35.000000000 -0300
@@ -1387,8 +1403,8 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxSo
  	SetFirstVisibleLine(sl0);
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxSplashScreen.cpp linux/src/wxPSeInt/mxSplashScreen.cpp
 --- build/src-original/wxPSeInt/mxSplashScreen.cpp	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/mxSplashScreen.cpp	2026-12-03 00:41:29.729019200 -0300
-@@ -1,14 +1,23 @@
++++ linux/src/wxPSeInt/mxSplashScreen.cpp	2026-12-03 00:47:21.027436800 -0300
+@@ -1,14 +1,35 @@
  #include <wx/dcclient.h>
 -#include <wx/clrpicker.h>
 -#include <wx/timer.h>
@@ -1409,13 +1425,25 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxSp
 +static const int SPLASH_MS = 6000;
 +
 +#ifdef __WXGTK__
-+extern "C" { struct _GtkWindow; void gtk_window_set_transient_for(_GtkWindow*, _GtkWindow*); }
++extern "C" {
++	struct _GtkWindow; struct _GtkWidget; struct _GdkScreen; struct _GdkVisual;
++	void gtk_window_set_transient_for(_GtkWindow*, _GtkWindow*);
++	void gtk_window_set_titlebar(_GtkWindow*, _GtkWidget*);
++	_GtkWidget *gtk_fixed_new(void);
++	void gtk_window_set_decorated(_GtkWindow*, int);
++	void gtk_widget_set_app_paintable(_GtkWidget*, int);
++	int gtk_widget_get_realized(_GtkWidget*);
++	void gtk_widget_unrealize(_GtkWidget*);
++	void gtk_widget_set_visual(_GtkWidget*, _GdkVisual*);
++	_GdkScreen *gdk_screen_get_default(void);
++	_GdkVisual *gdk_screen_get_rgba_visual(_GdkScreen*);
++}
 +#endif
 +
  BEGIN_EVENT_TABLE(mxSplashScreen, wxFrame)
  	EVT_PAINT(mxSplashScreen::OnPaint)
  	EVT_TIMER(wxID_ANY,mxSplashScreen::OnTimer)
-@@ -16,10 +25,12 @@
+@@ -16,10 +37,12 @@
  	EVT_CLOSE(mxSplashScreen::OnClose)
  END_EVENT_TABLE()
  
@@ -1432,7 +1460,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxSp
  	// sin este estilo extra, los dialogos que crea mxMainWindow en su constructor
  	// (como el de buscar, o evaluar expresiones) no se van a ver en Windows (tampoco 
  	// genera un error, solo no se muestran)... aunque no deberían tener nada que ver 
-@@ -30,31 +41,110 @@
+@@ -30,31 +53,124 @@
  	SetExtraStyle(GetExtraStyle() | wxWS_EX_TRANSIENT);
  
  	splash_screen = this;
@@ -1441,6 +1469,20 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxSp
 -														 ? "splash_dark.png" 
 -														 : "splash_light.png") ),wxBITMAP_TYPE_PNG);
 -	SetSize(m_bmp.GetWidth(),m_bmp.GetHeight());
++#ifdef __WXGTK__
++	// en Wayland wxNO_BORDER no alcanza: se pide sin barra de titulo y con canal alfa
++	_GtkWidget *win = (_GtkWidget*)GetHandle();
++
++	gtk_widget_set_app_paintable(win, 1);
++	if (_GdkVisual *rgba = gdk_screen_get_rgba_visual(gdk_screen_get_default())) {
++		if (gtk_widget_get_realized(win)) gtk_widget_unrealize(win);
++		gtk_widget_set_visual(win, rgba);
++	}
++	// una barra de titulo vacia hace que KWin no agregue la suya
++	if (gtk_widget_get_realized(win)) gtk_widget_unrealize(win);
++	gtk_window_set_titlebar((_GtkWindow*)GetHandle(), gtk_fixed_new());
++	gtk_window_set_decorated((_GtkWindow*)GetHandle(), 0);
++#endif
 +	wxImage icon;
 +	if (wxFileName::FileExists("icono.png") && icon.LoadFile("icono.png",wxBITMAP_TYPE_PNG))
 +		m_icon = wxBitmap(icon);
@@ -1526,7 +1568,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxSp
 +	double tw = text("PSeInt ", 62, ink, px(204), px(70), true);
 +	text("Nova", 62, dark?cyan:wxColour(37,99,235), px(204)+tw, px(70), true);
 +	text(wxString::FromUTF8("Int\xc3\xa9rprete de pseudoc\xc3\xb3""digo en espa\xc3\xb1ol"), 20, soft, px(208), px(150), false);
-+	text(wxString::FromUTF8("La misma esencia, con una mirada renovada."), 21, ink, px(44), px(232), false);
++	text(wxString::FromUTF8("La misma esencia, con una interfaz renovada."), 21, ink, px(44), px(232), false);
 +
 +	text("v" NOVA_VERSION, 16, ink, px(44), px(280), true);
 +	text("commit " NOVA_COMMIT "  |  " NOVA_DATE, 13, soft, px(44), px(304), false);
@@ -1625,7 +1667,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxSt
  //	wxString text;
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxUtils.cpp linux/src/wxPSeInt/mxUtils.cpp
 --- build/src-original/wxPSeInt/mxUtils.cpp	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/mxUtils.cpp	2026-12-03 00:40:43.098026300 -0300
++++ linux/src/wxPSeInt/mxUtils.cpp	2026-12-03 00:46:18.160152000 -0300
 @@ -8,6 +8,7 @@
  #include <wx/button.h>
  #include "mxUtils.h"
@@ -1665,7 +1707,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxUt
  	wxButton *btn;
  	if (wxFileName::FileExists(cfile))
 -		sizer->Add(btn=new mxBitmapButton(parent,id,new wxBitmap(cfile,wxBITMAP_TYPE_PNG),text,wxDefaultSize),wxSizerFlags().Proportion(1).Expand());
-+		sizer->Add(btn=new mxBitmapButton(parent,id,new wxBitmap(UiBitmap(cfile)),text,wxDefaultSize),wxSizerFlags().Proportion(1).Expand());
++		sizer->Add(btn=new mxBitmapButton(parent,id,new wxBitmap(UiBitmap(cfile, 1.0, parent->GetContentScaleFactor())),text,wxDefaultSize),wxSizerFlags().Proportion(1).Expand());
  	else	
  		sizer->Add(btn=new wxButton(parent,id,text),wxSizerFlags().Proportion(1).Expand());
  //	sizer->Add(btn=new wxButton(parent,id,text),wxSizerFlags().Proportion(1).Expand());
@@ -1834,8 +1876,8 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/ui_a
 +#endif
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/ui_scale.h linux/src/wxPSeInt/ui_scale.h
 --- build/src-original/wxPSeInt/ui_scale.h	1969-12-31 21:00:00.000000000 -0300
-+++ linux/src/wxPSeInt/ui_scale.h	2026-12-03 00:41:29.728814400 -0300
-@@ -0,0 +1,135 @@
++++ linux/src/wxPSeInt/ui_scale.h	2026-12-03 00:46:18.159701500 -0300
+@@ -0,0 +1,138 @@
 +// Escalado de la interfaz (DPI de la pantalla x zoom elegido por el usuario).
 +#ifndef UI_SCALE_H
 +#define UI_SCALE_H
@@ -1919,9 +1961,11 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/ui_s
 +inline wxBitmap UiBitmap(const wxString &path, double extra = 1.0, double device = 1.0) {
 +	wxImage img;
 +	if (!wxFileName::FileExists(path) || !img.LoadFile(path, wxBITMAP_TYPE_PNG)) return wxNullBitmap;
-+	double f = std::min(1.0, UiFactor() * extra * device / 4.0); // nunca ampliar: pixela
++	double f = std::min(1.0, UiFactor() * extra / 4.0); // nunca ampliar: pixela
 +	wxString p = path; p.Replace("\\", "/");
-+	if (p.Contains("/tools/")) f = std::min(1.0, UiFactor() * extra * device / 8.0);
++	// estas carpetas estan a 8x: alcanzan para pantallas con escala 2
++	bool hd8 = p.Contains("/tools/") || p.Contains("/inst/") || p.Contains("/panels/") || p.Contains("/paso/");
++	if (hd8) f = UiFactor() * extra / 8.0;
 +	if (p.Contains("/menu/")) {
 +		f = UiDpiFactor() * 0.8 / 4.0; // la barra de menus la dibuja Windows y no tiene zoom
 +	} else if (p.Contains("/inst/")) {
@@ -1930,6 +1974,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/ui_s
 +		if (img.GetHeight() * f > max_h) f = max_h / img.GetHeight();
 +	}
 +	if (config->use_dark_theme && !p.Contains("/vars/")) UiDarken(img, p); // las etiquetas de variables ya traen su fondo
++	f = std::min(1.0, f * device);
 +	img.Rescale(std::max(1, int(img.GetWidth() * f + 0.5)), std::max(1, int(img.GetHeight() * f + 0.5)), wxIMAGE_QUALITY_HIGH);
 +	// device>1: mas pixeles para el mismo tamano logico (pantallas escaladas en Wayland)
 +	return wxBitmap(img, -1, device);

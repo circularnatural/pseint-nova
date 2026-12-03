@@ -81,9 +81,11 @@ inline void UiApplyTheme(bool) {}
 inline wxBitmap UiBitmap(const wxString &path, double extra = 1.0, double device = 1.0) {
 	wxImage img;
 	if (!wxFileName::FileExists(path) || !img.LoadFile(path, wxBITMAP_TYPE_PNG)) return wxNullBitmap;
-	double f = std::min(1.0, UiFactor() * extra * device / 4.0); // nunca ampliar: pixela
+	double f = std::min(1.0, UiFactor() * extra / 4.0); // nunca ampliar: pixela
 	wxString p = path; p.Replace("\\", "/");
-	if (p.Contains("/tools/")) f = std::min(1.0, UiFactor() * extra * device / 8.0);
+	// estas carpetas estan a 8x: alcanzan para pantallas con escala 2
+	bool hd8 = p.Contains("/tools/") || p.Contains("/inst/") || p.Contains("/panels/") || p.Contains("/paso/");
+	if (hd8) f = UiFactor() * extra / 8.0;
 	if (p.Contains("/menu/")) {
 		f = UiDpiFactor() * 0.8 / 4.0; // la barra de menus la dibuja Windows y no tiene zoom
 	} else if (p.Contains("/inst/")) {
@@ -92,6 +94,7 @@ inline wxBitmap UiBitmap(const wxString &path, double extra = 1.0, double device
 		if (img.GetHeight() * f > max_h) f = max_h / img.GetHeight();
 	}
 	if (config->use_dark_theme && !p.Contains("/vars/")) UiDarken(img, p); // las etiquetas de variables ya traen su fondo
+	f = std::min(1.0, f * device);
 	img.Rescale(std::max(1, int(img.GetWidth() * f + 0.5)), std::max(1, int(img.GetHeight() * f + 0.5)), wxIMAGE_QUALITY_HIGH);
 	// device>1: mas pixeles para el mismo tamano logico (pantallas escaladas en Wayland)
 	return wxBitmap(img, -1, device);

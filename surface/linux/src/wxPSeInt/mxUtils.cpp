@@ -53,7 +53,7 @@ wxButton *mxUtils::AddImgButton(wxSizer *sizer, wxWindow *parent, wxWindowID id,
 	wxString cfile = DIR_PLUS_FILE(config->images_path,file);
 	wxButton *btn;
 	if (wxFileName::FileExists(cfile))
-		sizer->Add(btn=new mxBitmapButton(parent,id,new wxBitmap(UiBitmap(cfile)),text,wxDefaultSize),wxSizerFlags().Proportion(1).Expand());
+		sizer->Add(btn=new mxBitmapButton(parent,id,new wxBitmap(UiBitmap(cfile, 1.0, parent->GetContentScaleFactor())),text,wxDefaultSize),wxSizerFlags().Proportion(1).Expand());
 	else	
 		sizer->Add(btn=new wxButton(parent,id,text),wxSizerFlags().Proportion(1).Expand());
 //	sizer->Add(btn=new wxButton(parent,id,text),wxSizerFlags().Proportion(1).Expand());
