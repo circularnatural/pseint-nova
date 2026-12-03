@@ -993,7 +993,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxHt
  #endif
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxMainWindow.cpp linux/src/wxPSeInt/mxMainWindow.cpp
 --- build/src-original/wxPSeInt/mxMainWindow.cpp	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/mxMainWindow.cpp	2026-12-03 00:17:09.181913100 -0300
++++ linux/src/wxPSeInt/mxMainWindow.cpp	2026-12-03 00:31:56.776577200 -0300
 @@ -11,6 +11,9 @@
  #include "mxMainWindow.h"
  #include "ids.h"
@@ -1066,8 +1066,8 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxMa
 +	text->AppendRadioItem(mxID_NOVA_TEXT_100, "Normal");
 +	text->AppendRadioItem(mxID_NOVA_TEXT_115, "Grande");
 +	text->AppendRadioItem(mxID_NOVA_TEXT_130, "Muy grande");
-+	text->Check(config->ui_text<93?mxID_NOVA_TEXT_85:config->ui_text<108?mxID_NOVA_TEXT_100:config->ui_text<123?mxID_NOVA_TEXT_115:mxID_NOVA_TEXT_130, true);
-+	nova->AppendSubMenu(text, "Texto de menus y paneles");
++	text->Check(config->ui_zoom<113?mxID_NOVA_TEXT_85:config->ui_zoom<138?mxID_NOVA_TEXT_100:config->ui_zoom<160?mxID_NOVA_TEXT_115:mxID_NOVA_TEXT_130, true);
++	nova->AppendSubMenu(text, _Z("Tamaño de la interfaz"));
 +	nova->Append(mxID_CONFIG_SELECT_FONTS, "Fuentes del editor y la terminal...");
 +	menu->Append(nova, "&Nova");
 +	
@@ -1203,10 +1203,10 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxMa
 +	bool theme = evt.GetId()==mxID_CONFIG_THEME || evt.GetId()==(old_dark?mxID_NOVA_THEME_LIGHT:mxID_NOVA_THEME_DARK);
 +	bool old_draw = config->use_dark_psdraw, old_term = config->use_dark_psterm;
 +	long old_text = config->ui_text, text = old_text;
-+	if (evt.GetId()==mxID_NOVA_TEXT_85) text = 85;
-+	else if (evt.GetId()==mxID_NOVA_TEXT_100) text = 100;
-+	else if (evt.GetId()==mxID_NOVA_TEXT_115) text = 115;
-+	else if (evt.GetId()==mxID_NOVA_TEXT_130) text = 130;
++	// los tamanos del menu Nova escalan todo: barra, iconos, paneles, menus y editor
++	long preset = evt.GetId()==mxID_NOVA_TEXT_85 ? 100 : evt.GetId()==mxID_NOVA_TEXT_100 ? 125 :
++	              evt.GetId()==mxID_NOVA_TEXT_115 ? 150 : evt.GetId()==mxID_NOVA_TEXT_130 ? 170 : 0;
++	if (preset) { zoom = preset; text = 100; }
 +	if (!theme && zoom==old_zoom && text==old_text) return;
 +	// los paneles se arman al iniciar, asi que se reinicia reabriendo los archivos guardados
 +	wxString command = wxString("\"")+wxStandardPaths::Get().GetExecutablePath()+"\"";
@@ -1823,7 +1823,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/ui_s
 +inline double UiPoints(long points) { return points * config->ui_zoom / 100.0; }
 +
 +#endif
-diff -ruN -x '*.o' -x '*.res' build/src-original/psterm/mxConsole.cpp linux/src/psterm/mxConsole.cpp
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/psterm/mxConsole.cpp linux/src/psterm/mxConsole.cpp
 --- build/src-original/psterm/mxConsole.cpp	2026-11-29 22:53:05.000000000 -0300
 +++ linux/src/psterm/mxConsole.cpp	2026-12-03 00:10:52.057735000 -0300
 @@ -349,7 +349,7 @@
@@ -1835,7 +1835,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/psterm/mxConsole.cpp linux/src/
  				i=j;
  			} else if (input[i+2]=='z' && input[i+3]=='k') { // getKey
  				if (input_history_position>=int(input_history.size())) { 
-diff -ruN -x '*.o' -x '*.res' build/src-original/psterm/mxFrame.cpp linux/src/psterm/mxFrame.cpp
+diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/psterm/mxFrame.cpp linux/src/psterm/mxFrame.cpp
 --- build/src-original/psterm/mxFrame.cpp	2026-11-29 22:53:05.000000000 -0300
 +++ linux/src/psterm/mxFrame.cpp	2026-12-03 00:10:52.057350800 -0300
 @@ -25,7 +25,7 @@

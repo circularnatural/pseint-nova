@@ -389,8 +389,8 @@ void mxMainWindow::CreateMenus() {
 	text->AppendRadioItem(mxID_NOVA_TEXT_100, "Normal");
 	text->AppendRadioItem(mxID_NOVA_TEXT_115, "Grande");
 	text->AppendRadioItem(mxID_NOVA_TEXT_130, "Muy grande");
-	text->Check(config->ui_text<93?mxID_NOVA_TEXT_85:config->ui_text<108?mxID_NOVA_TEXT_100:config->ui_text<123?mxID_NOVA_TEXT_115:mxID_NOVA_TEXT_130, true);
-	nova->AppendSubMenu(text, "Texto de menus y paneles");
+	text->Check(config->ui_zoom<113?mxID_NOVA_TEXT_85:config->ui_zoom<138?mxID_NOVA_TEXT_100:config->ui_zoom<160?mxID_NOVA_TEXT_115:mxID_NOVA_TEXT_130, true);
+	nova->AppendSubMenu(text, _Z("Tamaño de la interfaz"));
 	nova->Append(mxID_CONFIG_SELECT_FONTS, "Fuentes del editor y la terminal...");
 	menu->Append(nova, "&Nova");
 	
@@ -2447,10 +2447,10 @@ void mxMainWindow::OnConfigZoom(wxCommandEvent &evt) {
 	bool theme = evt.GetId()==mxID_CONFIG_THEME || evt.GetId()==(old_dark?mxID_NOVA_THEME_LIGHT:mxID_NOVA_THEME_DARK);
 	bool old_draw = config->use_dark_psdraw, old_term = config->use_dark_psterm;
 	long old_text = config->ui_text, text = old_text;
-	if (evt.GetId()==mxID_NOVA_TEXT_85) text = 85;
-	else if (evt.GetId()==mxID_NOVA_TEXT_100) text = 100;
-	else if (evt.GetId()==mxID_NOVA_TEXT_115) text = 115;
-	else if (evt.GetId()==mxID_NOVA_TEXT_130) text = 130;
+	// los tamanos del menu Nova escalan todo: barra, iconos, paneles, menus y editor
+	long preset = evt.GetId()==mxID_NOVA_TEXT_85 ? 100 : evt.GetId()==mxID_NOVA_TEXT_100 ? 125 :
+	              evt.GetId()==mxID_NOVA_TEXT_115 ? 150 : evt.GetId()==mxID_NOVA_TEXT_130 ? 170 : 0;
+	if (preset) { zoom = preset; text = 100; }
 	if (!theme && zoom==old_zoom && text==old_text) return;
 	// los paneles se arman al iniciar, asi que se reinicia reabriendo los archivos guardados
 	wxString command = wxString("\"")+wxStandardPaths::Get().GetExecutablePath()+"\"";

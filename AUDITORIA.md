@@ -6,7 +6,7 @@ Alcance: `zoom-hd.patch`, `build.sh`, `icono.py`, lanzador, docs y capturas de l
 
 | Zona | Quién fija el tamaño | Configurable desde |
 |---|---|---|
-| Menús, desplegables, diálogos | `gtk-font-name` (9 pt x `ui_zoom` x `ui_text`) | Nova > Texto de menus y paneles |
+| Menús, desplegables, diálogos | `gtk-font-name` (9 pt x `ui_zoom` x `ui_text`) | Nova > Tamaño de la interfaz |
 | Pestañas, cabeceras, barras laterales, comandos | `UiSideFont` (1,5x) | Nova (texto) y zoom de interfaz |
 | Ayuda rápida, ayuda, Acerca de | `mxHtmlWindow` | Nova; − + o Ctrl+rueda (un solo valor compartido) |
 | Resultados, prueba de escritorio, variables, operadores, paso a paso | fuente del panel x `pane_zoom` | − + de la cabecera |
@@ -24,7 +24,7 @@ Título principal y de ejecución, ayuda rápida oscura con botones − +, zoom 
 
 ## Sin probar
 
-Clic real en − +, Ctrl+rueda, submenú "Texto de menus y paneles" y su reinicio, zoom en resultados / variables / operadores / paso a paso / prueba de escritorio, tema claro, diálogos, diagrama de flujo, tecla F9.
+Clic real en − +, Ctrl+rueda, submenú "Tamaño de la interfaz" y su reinicio, zoom en resultados / variables / operadores / paso a paso / prueba de escritorio, tema claro, diálogos, diagrama de flujo, tecla F9.
 
 ## Hallazgos
 
