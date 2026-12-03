@@ -1,32 +1,39 @@
-# Handoff (03/12/2026, v0.7.0) — PSeInt Nova
+# Handoff (03/12/2026, v0.8.1 sin publicar) — PSeInt Nova
 
-## Relevo 03/12/2026: v0.8.1 en preparación
-Fuentes del trabajo: `PLAN-v0.9.md` y `AUDITORIA-v0.8.0.md` (sin commitear, repo público). `main` local sin push; `VERSION` sigue en 0.8.0. Push y release solo con autorización.
+## Estado al 03/12/2026: v0.8.1 lista en local, falta publicar
+`main` local sin push. `PLAN-v0.9.md` y `AUDITORIA-v0.8.0.md` siguen sin commitear (repo público). Push y release solo con autorización.
 
-### Hecho y commiteado
-- Auditoría 4, 5, 6, 15: `build.sh` compila los 7 módulos; los paquetes salen de `surface/linux/src/bin` (ahí están ahora `imgs-hd` e `icono.png`).
-- 7: `.github/workflows/linux.yml` (Debian 12 + `test/interp/runall.sh`, 195/195). El workflow nunca corrió en GitHub.
-- 10 y 11. Además: iconos de Paso a paso alineados; botones A- / A+ para la letra del código (`code_zoom`, compartido con Ctrl+ruedita); primer arranque maximizado.
+### Hecho (un commit por ítem)
+- Paquete Linux: `wxlib` trae lo que faltaba; compilado en Debian 12 pasa `probar-paquete-linux.sh` en `ubuntu:24.04`, `debian:13` y `debian:12` (job `probar` en `linux.yml`). `dist/PSeInt-Nova-0.8.1-linux-x86_64.tar.gz` es ese build (commit `0d402e6`).
+- Barra entera a 800 px (CSS de GTK en `ui_scale.h`).
+- Windows ARM64 en la matriz de `windows.yml`.
+- README para principiantes, `docs/PRIMER-ALGORITMO.md` (ejemplos corridos con el intérprete), formularios de issues, `docs/NOTAS-RELEASE.md`.
+- Actualizador desde la app (`docs/ACTUALIZADOR.md`).
+- `VERSION` 0.8.1. Limpieza: arreglos 8, 12, 13, 14, 16. Pulido 17-20. Función 20 (reportar un problema) y 19 (actualizador).
+- Auditoría: 20 de 20 arreglos aplicados.
 
-### Probado (KWin virtual, paquete portable, escala 1)
-Abrir, ejecutar, diagrama (F7), reinicio por tema que reabre un archivo recién guardado con espacios, A+, persistencia de la letra, alineación.
-**Sin probar:** botón A-, "Buscar actualizaciones" (clic), comillas en el nombre, primer arranque maximizado, Wayland real, Windows.
+### Probado
+- Intérprete 195/195 y `test/nova` en Debian 12.
+- KWin virtual: barra a 800 px (claro y oscuro); actualizador con releases falsos en disco (aviso, instalar, reiniciar, borrado de `.nova-old`, omitir, descarga corrupta, sin red en silencio, archivo propio conservado); ventana de ejecución escalada y tamaño recordado.
+- El JSON real de `releases/latest` se lee bien.
 
-### Pendiente, en este orden
-1. **Paquete Linux:** compilado en Debian 12 no resuelve en Ubuntu 24.04 `libjpeg.so.62`, `libpcre2-32`, `libSM`, `libnotify` (en Debian 13, las tres sin libjpeg; en imágenes mínimas, parte puede venir con un escritorio). Incluir en `wxlib` las dependencias necesarias y probar en contenedores `ubuntu:24.04` y `debian:13`.
-2. En tema claro con ventana de 800 px la barra se desborda (queda bajo una flecha).
-3. **Windows ARM64** (pedido: probar en una Surface): MSYS2 `CLANGARM64` tiene `wxwidgets3.2-msw` (visto en packages.msys2.org). Matriz en `windows.yml` (`windows-11-arm`), nombre `-windows-arm64.zip`. Compilar requiere push de la rama `windows-build`: pedir autorización. La x64 también corre emulada en Windows 11 ARM. Smart App Control bloqueó antes un exe sin firma en la Surface.
-   **32 bits:** no recomendado (la búsqueda de `mingw-w64-i686-wxwidgets` en MSYS2 no devuelve paquetes; Windows 11 no tiene 32 bits). Falta comunicárselo al usuario como cierre.
-4. **Web de GitHub para principiantes** (pedido): README que invite a aprender, guía de primer algoritmo (verificarlo con el intérprete), plantillas de issues, y texto de la página de descargas que explique cada archivo (incluidos `.sha256` y "Source code"). A prueba de distraídos: "PC con Windows 11" separado de "ARM (tablets y otros equipos Windows ARM)"; aclarar que no es Android ni iPad. Preparar local; publicar requiere OK.
-5. **Actualizador** (pedido): el menú y un chequeo al iniciar consultan los releases de nuestro repo; diálogo con changelog visible y opciones actualizar, omitir esa versión y no avisar más. Que actualice directamente desde la app, de forma canónica y estable entre versiones. Diseñarlo antes (`brainstorming`): API de GitHub `releases/latest`, comparación SemVer con `NOVA_VERSION`, nombres de asset fijos por plataforma, verificación SHA-256, reemplazo que no rompa si falla (en Windows no se puede pisar el exe en ejecución), sin perder trabajo, sin red = silencio. Cubre la función 19.
-6. Subir a 0.8.1 y proponer el release.
-7. Limpieza: 8, 12, 13, 14 (queda borrar `surface/build/imgs-hd`), 16 (documentado; falta verificar los generadores). Pulido 17-20.
-8. Funciones de la auditoría (plan, puntos 4-6).
+### Sin probar
+- **Windows entero**: no se compiló nada desde estos cambios (x64 ni ARM64). El actualizador en Windows (`curl`, `certutil`, `tar`, renombrar el exe) nunca corrió.
+- Los workflows `linux.yml` (incluido `probar`) y la matriz de `windows.yml` nunca corrieron en GitHub.
+- Actualizador contra una descarga real por HTTPS, rama `wget`, "No avisar más", "Buscar actualizaciones" desde el menú, reinicio con cambios sin guardar.
+- Clic en "Reportar un problema", el texto del error fatal, dos monitores, botón A-, comillas en el nombre, primer arranque maximizado, Wayland real.
 
-### Cuidado
-- `app/bin` NO tiene estos cambios (sigue en `b4b9f28`) y el lanzador instalado usa `app/`. Puede haber un `wxPSeInt` del usuario abierto: no cerrarlo.
-- `dist/PSeInt-Nova-0.8.0-linux-x86_64.tar.gz` local fue sobrescrito por builds de hoy; el publicado en GitHub no cambió. Subir `VERSION` antes de volver a empaquetar.
+### Publicar (en este orden, con OK del usuario)
+1. Push de `windows-build` (= `main`) y esperar los dos `.zip`. Si ARM64 falla, quitar su fila de `README.md` y `docs/NOTAS-RELEASE.md`.
+2. Release `v0.8.1` con los 6 archivos (tres paquetes y sus `.sha256`) y las notas de `docs/NOTAS-RELEASE.md` (sin el comentario inicial).
+3. Push de `main` junto con el release: el README ya habla de 0.8.1.
+4. Pedir que alguien pruebe en Windows (x64 y la Surface). El actualizador recién se puede validar de punta a punta con la versión siguiente.
+- 32 bits: no se hace (MSYS2 no mostró paquete de wxWidgets i686; Windows 11 no tiene 32 bits).
 
+### Pendiente
+- Funciones de la auditoría, en el orden de `PLAN-v0.9.md`: B 3, 4, 8, 9, 12, 14; M 1, 2, 6, 7, 13, 15, 16, 17, 18; A 5, 10, 11 (diseñar y confirmar alcance). Antes de cada una, mirar si PSeInt ya la tiene.
+- `app/bin` sigue en `b4b9f28` (hay un `wxPSeInt` del usuario abierto desde `app/`).
+- `surface/build/src` y `src-original` (no versionados) quedaron como estaban.
 
 ## Auditoría v0.8.0 y arreglos 1, 2, 3, 9 (03/12/2026, D-005)
 - Informe con 20 arreglos y 20 funciones: `AUDITORIA-v0.8.0.md` (sin commitear a propósito: el repo es **público** y describe fallos abiertos; decide el usuario).
@@ -92,8 +99,7 @@ Reproducir sin capturar el escritorio: `GDK_BACKEND=x11 GDK_SCALE=2 ./bin/wxPSeI
 Pendiente: confirmar en Wayland la altura del splash; los demás bitmaps (barras laterales, comandos, menús, paneles) siguen a 1x.
 
 ## Cómo trabajar
-- Fuentes vivas: `surface/linux/src` (versionadas). `zoom-hd.patch` se regenera con
-  `cd surface && for m in wxPSeInt psterm psdraw3; do diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/$m linux/src/$m; done > ../zoom-hd.patch`.
+- Fuentes vivas: `surface/linux/src` (versionadas). Cambios de Nova: `git diff 4827192 -- surface/linux/src`.
 - Varios .cpp son Latin-1 con CRLF posible: editar por bytes.
 - Compilar con `./build.sh` (hace clean).
 - Instalar: cerrar el programa (`pgrep -x wxPSeInt`; capturar antes para no perder trabajo) y copiar `bin/bin/wxPSeInt`, `bin/bin/psterm` y `bin/bin/psdraw3` a `app/bin/`.
