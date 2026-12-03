@@ -3,7 +3,6 @@
 nova_version.h
 /surface/*
 !/surface/linux
-!/surface/extras
 !/surface/build
 /surface/build/*
 !/surface/build/*.sh

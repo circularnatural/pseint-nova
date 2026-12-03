@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Genera los iconos planos de menus y del editor de diagramas en imgs-hd.
 
-Uso: python3 iconos_nova.py surface/linux/app
+Uso: python3 iconos_nova.py surface/linux/src/bin
 Grilla de 24x24, mismos colores que la barra principal (UiDarken los aclara en oscuro).
 Tambien arma la barra de figuras (shapes.png) con los dibujos de imgs-hd/inst.
 """

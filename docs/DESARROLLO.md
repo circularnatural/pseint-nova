@@ -23,7 +23,7 @@ Paquete portable: `sh surface/build/paquete-linux.sh` compila y deja el `.tar.gz
 
 Tests del intérprete (después de compilar): `sh surface/linux/src/test/interp/runall.sh`.
 
-Iconos: se regeneran solo si cambian los generadores. Requieren Python 3 con Pillow y la fuente DejaVu (`python3-pil`, `fonts-dejavu`):
+Iconos: se regeneran solo si cambian los generadores (`tema.png` no lo genera ningún script: no borrarlo). Requieren Python 3 con Pillow y la fuente DejaVu (`python3-pil`, `fonts-dejavu`):
 
 ```bash
 python3 icono.py surface/linux/src/bin
@@ -43,6 +43,6 @@ Config: `~/.pseint/config-nova`.
 - Ayuda Rápida, Resultados, Prueba de Escritorio, Variables, Operadores y Paso a Paso: botones − + en la cabecera (`pane_zoom`); la Ayuda también con Ctrl + rueda. Sin probar con clic real.
 - Búsqueda automática de actualizaciones desactivada por defecto.
 
-Auditoría y mejoras propuestas: [`AUDITORIA.md`](../AUDITORIA.md).
+Auditoría de la v0.5.0 (histórica): [`AUDITORIA-v0.5.0.md`](historico/AUDITORIA-v0.5.0.md).
 
 Paquetes portables Windows x64 y ARM64: los arma GitHub Actions (`.github/workflows/windows.yml`, se dispara a mano o con push a `windows-build`) con `surface/build/paquete-windows.sh`.

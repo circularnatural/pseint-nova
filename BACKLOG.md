@@ -1,6 +1,6 @@
 # Backlog
 
-Ideas anotadas el 03/12/2026, sin priorizar ni empezar. Auditoría y mejoras previas: `AUDITORIA.md`.
+Ideas anotadas el 03/12/2026, sin priorizar ni empezar. Auditoría histórica: `docs/historico/AUDITORIA-v0.5.0.md`.
 
 ## Contenido (desde PSeInt Academy, licencia MIT: mantener atribución)
 
@@ -16,7 +16,7 @@ Ideas anotadas el 03/12/2026, sin priorizar ni empezar. Auditoría y mejoras pre
 
 ## Windows (nice to have: recién con Nova más pulida, D-001)
 
-- [ ] Versión de Nova para Windows. Base previa: `surface/build/*.sh` (MSYS2, ARM64) y `configs/common.w64`.
+- [ ] Versión de Nova para Windows. Hoy lo compila `.github/workflows/windows.yml` (x64 y ARM64).
   En Surface, Smart App Control bloqueó el ejecutable por no estar firmado; hace falta resolver firma o política antes de distribuir.
   Sin verificar: que los cambios actuales compilen en Windows y que el tema oscuro funcione (usa ajustes de GTK).
 

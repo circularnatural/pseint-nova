@@ -21,3 +21,5 @@ Elegida A: commit, push, release con el paquete portable de Linux y build portab
 ## D-005 — Primeros arreglos de la auditoría v0.8.0 (03/12/2026)
 
 Elegida A: arreglos 1 (accesos directos), 2 (temporales propios en `~/.pseint/nova`), 3 (tema oscuro sin Breeze) y 9 (Ctrl+0) de `AUDITORIA-v0.8.0.md`. Se descartaron hacer 1 a 8 de una vez y empezar por funciones nuevas.
+
+Nota (03/12/2026, v0.8.1): D-002 ejecutada, el repo ya es público.
