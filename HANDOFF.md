@@ -1,5 +1,11 @@
 # Handoff (03/12/2026, funciones medianas en `main`) — PSeInt Nova
 
+## Estado tras publicar v0.9.0 (03/12/2026)
+- Release `v0.9.0` publicado desde `8522126` (CI Linux y Windows x64/ARM64 en verde). Los commits posteriores (idioma, barra, pestañas) están **sin push**.
+- `surface/linux/app` actualizado a `832a400`; respaldo en `dist/app-antes-de-0.9.0.tar.gz` y `app/bin/*.prev`.
+- Actualizador probado: 0.8.9 armada a mano bajó, verificó e instaló la 0.9.0 real (el JSON del release se leyó de un archivo local porque la API estaba en el límite). No probado: reinicio posterior, Windows.
+- Pendiente: la API de GitHub sin clave permite 60 consultas por hora por IP y el aviso automático falla en silencio (aula con una sola IP); las notas salen con `**` crudos; la pregunta de reinicio del actualizador sigue en orden No / Sí.
+
 ## Idioma, barra y pestañas (03/12/2026, D-007, sin push)
 `nova_lang.h` (`NovaT`), `NOVA_LANG` heredado por los otros programas. Auditoría de menús contra `surface/build/src-original`: lo nuevo está solo en Nova; en la barra quedó al final. Única diferencia en menús viejos: falta Configurar > "Actualizar accesos directos..." (quitado en D-005 porque pisaba los del PSeInt original).
 **No probado:** cambiar el idioma desde el menú (reinicio), cajas de texto y selectores en inglés, diálogo de actualización en inglés, diagrama y ejercicios, Windows. Los selectores de GTK necesitan el paquete de idioma del sistema (acá no está el español: salen en inglés).
