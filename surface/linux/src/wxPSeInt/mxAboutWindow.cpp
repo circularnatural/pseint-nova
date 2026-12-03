@@ -83,7 +83,7 @@ mxAboutWindow::mxAboutWindow(wxWindow *parent)
 wxString mxAboutWindow::MakePageText(bool full) {
 	wxString text("<HTML><BODY>");
 	text<<_Z("<B>PSeInt Nova</B> es una versión modificada de PSeInt, con interfaz propia.<BR>");
-	text<<"Modificaciones de Nova: Circular Natural, 2026.<BR>";
+	text<<"<B>Autor de PSeInt Nova: Circular Natural</B>, 2026.<BR>";
 	text<<_Z("PSeInt es obra de Pablo Novara, copyright 2003-2025. Software libre bajo licencia GPL.<BR><BR>");
 	
 	wxString base = "Base: PSeInt ";
