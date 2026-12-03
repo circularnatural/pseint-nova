@@ -3,13 +3,16 @@
 Estado, compilación y arranque: `README.md`. Lanzador: `surface/linux/app/pseint-nova`
 (`~/.local/share/applications/pseint-nova.desktop`, fijado en el panel KDE junto al original).
 
+## Ayuda (03/12/2026)
+- Ventana de ayuda con el rediseño Nova: iconos planos (`iconos_nova.py`, `imgs-hd/ayuda`), botones sin marco, índice y ventana escalados, una sola regla arriba y abajo de cada página. Probada en display virtual (tema oscuro, página índice). **Sin probar:** tema claro, Wayland real, clic en los botones.
+
 ## v0.8.0 (03/12/2026)
 - **Diagrama de flujo (botón y F7):** causa raíz: el lanzador usaba `./pseint`, que antepone `app/lib` (wx viejas del PSeInt oficial) y `psdraw3` (compilado contra las del sistema) moría con `symbol lookup error`. `pseint-nova` ahora ejecuta `bin/wxPSeInt`; copiarlo a `app/` si se rearma la app. `app/lib` quedó sin uso (todos los binarios resuelven con las del sistema; exportar imagen con `psdrawE` sin probar).
 - PSDraw recibe `--uizoom`/`--uitext`: barra, ventana, panel de figuras, pestaña lateral nueva (`iconos_nova.py`), papelera, texto de estado, líneas, tema GTK y título.
 - "Acerca de" rediseñado (cabecera compacta, enlaces, crédito discreto). Splash sin el margen que lo corría hacia arriba.
 - Reinicio por tema/tamaño: reabre aunque se haya reinstalado el binario.
 - Probado en KWin virtual + Xwayland propio con XTEST, escala 1 y PSDraw a escala 2. **Sin probar:** Wayland real (centrado del splash incluido), arrastrar figuras y papelera, Nassi-Shneiderman, enlaces y "Copiar detalles".
-- Pendiente menor: figuras `shapes_ns`/`shapes_alt` con dibujo viejo; la ventana de ayuda conserva iconos viejos en su barra.
+- Pendiente menor: figuras `shapes_ns`/`shapes_alt` con dibujo viejo.
 - Push solo con autorización (5+ commits locales; repo privado).
 
 ## v0.7.1 (03/12/2026)
