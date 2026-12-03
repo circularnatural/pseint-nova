@@ -47,6 +47,7 @@ inline int NovaSystemDark() {
 	return gtk.empty() ? -1 : (gtk.find("dark")!=std::string::npos || gtk.find("Dark")!=std::string::npos);
 }
 #else
+#include <wx/wx.h> // registry.h no compila si no va antes
 #include <wx/msw/registry.h>
 inline int NovaSystemDark() {
 	wxRegKey key(wxRegKey::HKCU, "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize");
