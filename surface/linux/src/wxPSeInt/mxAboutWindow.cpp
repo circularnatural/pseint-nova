@@ -67,23 +67,17 @@ void mxAboutWindow::OnClose(wxCloseEvent &event){
 }
 
 wxString mxAboutWindow::MakePageText(bool full) {
-	wxString text("<HTML><HEAD><TITLE>PSeInt Nova</TITLE></HEAD><BODY>");
-	text<<_Z("<CENTER><TABLE><TR><TD>");
-	text<<_Z("<A href=\"lala\"><IMG src=\"")<<DIR_PLUS_FILE(config->images_path,"logo.png")<<_Z("\"/></A>");
-	text<<_Z("</TD><TD>");
-	text<<"<CENTER><B><FONT SIZE=\"+2\">PSeInt Nova " NOVA_VERSION "</FONT></B><BR>Interfaz derivada de PSeInt<BR><BR></CENTER>";
-	text<<_Z("<CENTER><B>PSeInt: Copyleft 2003-2025<BR>por Pablo Novara<BR>");
-	text<<_Z("zaskar_84@yahoo.com.ar<BR>");
-	text<<_Z("<A href=\"about\">(ver más...)</A><BR><BR>");
-	text<<_Z("Este software es Libre y gratuito.<BR>Se distribuye bajo licencia GPL</B><BR>(<A href=\"gpl\">General Public License</A>)");
-	text<<_Z("<BR><BR><B><A href=\"pseint\">https://pseint.sourceforge.net</A></B><BR></CENTER>");
-	text<<_Z("</TD></TR></TABLE></CENTER><HR><BR>");
+	wxString text("<HTML><HEAD><TITLE>PSeInt Nova</TITLE></HEAD><BODY><CENTER>");
+	if (wxFileName::FileExists("imgs-hd/icon128.png"))
+		text<<"<IMG src=\"imgs-hd/icon128.png\"><BR>"; // tamano nativo: wxHtml pixela al escalar
+	text<<"<FONT SIZE=\"+2\"><B>PSeInt Nova " NOVA_VERSION "</B></FONT><BR>";
+	text<<_Z("Pseudocó""digo claro y legible<BR><BR>");
+	text<<_Z("Versión modificada de PSeInt, con interfaz propia.<BR>");
+	text<<_Z("PSeInt es obra de Pablo Novara, copyright 2003-2025.<BR>");
+	text<<_Z("Software libre bajo <A href=\"gpl\">licencia GPL</A>.<BR>");
+	text<<_Z("<A href=\"pseint\">Proyecto original</A></CENTER><HR><BR>");
 	
-//	text<<_Z("<A href=\"about\">Click aqui</A> para ver información más detallada sobre la ");
-//	text<<_Z("licencia de PSeInt y de las bibliotecas y otros componentes de terceros que utiliza.");
-//	text<<_Z("<BR><HR>");
-	
-	version_info=_Z("Versión general de la instalación: ");
+	version_info=_Z("Base: PSeInt ");
 	wxTextFile fil("version"); 
 	if (fil.Exists()) {
 		fil.Open();
@@ -99,7 +93,7 @@ wxString mxAboutWindow::MakePageText(bool full) {
 	
 	if (!full) return text;
 	
-	text<<_Z("<BR><BR> Versiones individuales:<BR>");
+	text<<_Z("<BR><BR> Componentes (base PSeInt):<BR>");
 	
 	text<<_Z("&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wxPSeInt ")<<VERSION<<"-" ARCHITECTURE ARCH_EXTRA"<BR>";
 	

@@ -180,7 +180,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/ids.
  
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxAboutWindow.cpp linux/src/wxPSeInt/mxAboutWindow.cpp
 --- build/src-original/wxPSeInt/mxAboutWindow.cpp	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/mxAboutWindow.cpp	2026-12-03 00:19:37.946349600 -0300
++++ linux/src/wxPSeInt/mxAboutWindow.cpp	2026-12-03 00:34:47.288060100 -0300
 @@ -6,9 +6,12 @@
  #include <wx/stattext.h>
  
@@ -203,22 +203,40 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxAb
  		,wxSizerFlags().Proportion(1).Expand());
  	mySizer->Add(ok_button,wxSizerFlags().Expand());
  	SetSizerAndFit(mySizer);
-@@ -64,11 +67,12 @@
+@@ -64,22 +67,17 @@
  }
  
  wxString mxAboutWindow::MakePageText(bool full) {
 -	wxString text("<HTML><HEAD><TITLE>PSeInt</TITLE></HEAD><BODY>");
-+	wxString text("<HTML><HEAD><TITLE>PSeInt Nova</TITLE></HEAD><BODY>");
- 	text<<_Z("<CENTER><TABLE><TR><TD>");
- 	text<<_Z("<A href=\"lala\"><IMG src=\"")<<DIR_PLUS_FILE(config->images_path,"logo.png")<<_Z("\"/></A>");
- 	text<<_Z("</TD><TD>");
+-	text<<_Z("<CENTER><TABLE><TR><TD>");
+-	text<<_Z("<A href=\"lala\"><IMG src=\"")<<DIR_PLUS_FILE(config->images_path,"logo.png")<<_Z("\"/></A>");
+-	text<<_Z("</TD><TD>");
 -	text<<_Z("<CENTER><B>Copyleft 2003-2025<BR>por Pablo Novara<BR>");
-+	text<<"<CENTER><B><FONT SIZE=\"+2\">PSeInt Nova " NOVA_VERSION "</FONT></B><BR>Interfaz derivada de PSeInt<BR><BR></CENTER>";
-+	text<<_Z("<CENTER><B>PSeInt: Copyleft 2003-2025<BR>por Pablo Novara<BR>");
- 	text<<_Z("zaskar_84@yahoo.com.ar<BR>");
- 	text<<_Z("<A href=\"about\">(ver más...)</A><BR><BR>");
- 	text<<_Z("Este software es Libre y gratuito.<BR>Se distribuye bajo licencia GPL</B><BR>(<A href=\"gpl\">General Public License</A>)");
-@@ -90,6 +94,8 @@
+-	text<<_Z("zaskar_84@yahoo.com.ar<BR>");
+-	text<<_Z("<A href=\"about\">(ver más...)</A><BR><BR>");
+-	text<<_Z("Este software es Libre y gratuito.<BR>Se distribuye bajo licencia GPL</B><BR>(<A href=\"gpl\">General Public License</A>)");
+-	text<<_Z("<BR><BR><B><A href=\"pseint\">https://pseint.sourceforge.net</A></B><BR></CENTER>");
+-	text<<_Z("</TD></TR></TABLE></CENTER><HR><BR>");
+-	
+-//	text<<_Z("<A href=\"about\">Click aqui</A> para ver información más detallada sobre la ");
+-//	text<<_Z("licencia de PSeInt y de las bibliotecas y otros componentes de terceros que utiliza.");
+-//	text<<_Z("<BR><HR>");
++	wxString text("<HTML><HEAD><TITLE>PSeInt Nova</TITLE></HEAD><BODY><CENTER>");
++	if (wxFileName::FileExists("imgs-hd/icon128.png"))
++		text<<"<IMG src=\"imgs-hd/icon128.png\"><BR>"; // tamano nativo: wxHtml pixela al escalar
++	text<<"<FONT SIZE=\"+2\"><B>PSeInt Nova " NOVA_VERSION "</B></FONT><BR>";
++	text<<_Z("Pseudocó""digo claro y legible<BR><BR>");
++	text<<_Z("Versión modificada de PSeInt, con interfaz propia.<BR>");
++	text<<_Z("PSeInt es obra de Pablo Novara, copyright 2003-2025.<BR>");
++	text<<_Z("Software libre bajo <A href=\"gpl\">licencia GPL</A>.<BR>");
++	text<<_Z("<A href=\"pseint\">Proyecto original</A></CENTER><HR><BR>");
+ 	
+-	version_info=_Z("Versión general de la instalación: ");
++	version_info=_Z("Base: PSeInt ");
+ 	wxTextFile fil("version"); 
+ 	if (fil.Exists()) {
+ 		fil.Open();
+@@ -90,10 +88,12 @@
  	}
  	text<<version_info;
  	version_info<<_Z("\n");
@@ -226,6 +244,11 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxAb
 +	version_info<<NOVA_LABEL "\n";
  	
  	if (!full) return text;
+ 	
+-	text<<_Z("<BR><BR> Versiones individuales:<BR>");
++	text<<_Z("<BR><BR> Componentes (base PSeInt):<BR>");
+ 	
+ 	text<<_Z("&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wxPSeInt ")<<VERSION<<"-" ARCHITECTURE ARCH_EXTRA"<BR>";
  	
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxArt.cpp linux/src/wxPSeInt/mxArt.cpp
 --- build/src-original/wxPSeInt/mxArt.cpp	2026-11-29 22:53:07.000000000 -0300
@@ -1245,7 +1268,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxMa
  	void OnConfigUseDarkPSTerm(wxCommandEvent &evt);
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxPanelHelper.cpp linux/src/wxPSeInt/mxPanelHelper.cpp
 --- build/src-original/wxPSeInt/mxPanelHelper.cpp	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/mxPanelHelper.cpp	2026-12-02 23:43:29.153998600 -0300
++++ linux/src/wxPSeInt/mxPanelHelper.cpp	2026-12-03 00:33:55.675410500 -0300
 @@ -3,6 +3,7 @@
  #include <wx/settings.h>
  #include <wx/dcclient.h>
@@ -1254,7 +1277,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxPa
  
  BEGIN_EVENT_TABLE(mxPanelHelper,wxPanel)
  	EVT_ENTER_WINDOW(mxPanelHelper::OnEnter)
-@@ -13,14 +14,19 @@
+@@ -13,14 +14,14 @@
  	
  mxPanelHelper::mxPanelHelper(wxWindow *parent, wxWindowID id, wxString bitmap, wxString label)
  	: wxPanel(parent,wxID_ANY,wxDefaultPosition,wxDefaultSize),
@@ -1267,12 +1290,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/mxPa
  	mid=id; selected=false;
  	
 -	bmp.LoadFile(bitmap,wxBITMAP_TYPE_PNG);
-+	bmp = UiBitmap(bitmap);
-+	if (bmp.IsOk()) {
-+		wxImage img = bmp.ConvertToImage();
-+		img.Rescale(int(img.GetWidth()*UI_SIDE), int(img.GetHeight()*UI_SIDE), wxIMAGE_QUALITY_HIGH);
-+		bmp = wxBitmap(img);
-+	}
++	bmp = UiBitmap(bitmap, UI_SIDE);
  	
  	wxClientDC dc(this);
  	dc.SetFont(font);
@@ -1690,7 +1708,7 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/ui_a
 +#endif
 diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/ui_scale.h linux/src/wxPSeInt/ui_scale.h
 --- build/src-original/wxPSeInt/ui_scale.h	1969-12-31 21:00:00.000000000 -0300
-+++ linux/src/wxPSeInt/ui_scale.h	2026-12-03 00:16:08.290959600 -0300
++++ linux/src/wxPSeInt/ui_scale.h	2026-12-03 00:33:55.673629800 -0300
 @@ -0,0 +1,131 @@
 +// Escalado de la interfaz (DPI de la pantalla x zoom elegido por el usuario).
 +#ifndef UI_SCALE_H
@@ -1770,10 +1788,10 @@ diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/wxPSeInt/ui_s
 +#endif
 +
 +// Las imagenes de imgs-hd estan guardadas a 4 veces su tamano logico
-+inline wxBitmap UiBitmap(const wxString &path) {
++inline wxBitmap UiBitmap(const wxString &path, double extra = 1.0) {
 +	wxImage img;
 +	if (!wxFileName::FileExists(path) || !img.LoadFile(path, wxBITMAP_TYPE_PNG)) return wxNullBitmap;
-+	double f = UiFactor() / 4.0;
++	double f = std::min(1.0, UiFactor() * extra / 4.0); // nunca ampliar: pixela
 +	wxString p = path; p.Replace("\\", "/");
 +	if (p.Contains("/menu/")) {
 +		f = UiDpiFactor() * 0.8 / 4.0; // la barra de menus la dibuja Windows y no tiene zoom

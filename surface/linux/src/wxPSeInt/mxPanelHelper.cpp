@@ -21,12 +21,7 @@ mxPanelHelper::mxPanelHelper(wxWindow *parent, wxWindowID id, wxString bitmap, w
 	this->label=label;
 	mid=id; selected=false;
 	
-	bmp = UiBitmap(bitmap);
-	if (bmp.IsOk()) {
-		wxImage img = bmp.ConvertToImage();
-		img.Rescale(int(img.GetWidth()*UI_SIDE), int(img.GetHeight()*UI_SIDE), wxIMAGE_QUALITY_HIGH);
-		bmp = wxBitmap(img);
-	}
+	bmp = UiBitmap(bitmap, UI_SIDE);
 	
 	wxClientDC dc(this);
 	dc.SetFont(font);

@@ -76,10 +76,10 @@ inline void UiApplyTheme(bool) {}
 #endif
 
 // Las imagenes de imgs-hd estan guardadas a 4 veces su tamano logico
-inline wxBitmap UiBitmap(const wxString &path) {
+inline wxBitmap UiBitmap(const wxString &path, double extra = 1.0) {
 	wxImage img;
 	if (!wxFileName::FileExists(path) || !img.LoadFile(path, wxBITMAP_TYPE_PNG)) return wxNullBitmap;
-	double f = UiFactor() / 4.0;
+	double f = std::min(1.0, UiFactor() * extra / 4.0); // nunca ampliar: pixela
 	wxString p = path; p.Replace("\\", "/");
 	if (p.Contains("/menu/")) {
 		f = UiDpiFactor() * 0.8 / 4.0; // la barra de menus la dibuja Windows y no tiene zoom
