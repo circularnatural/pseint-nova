@@ -1,0 +1,25 @@
+# Windows x64 con MSYS2 UCRT64 (lo usa surface/build/paquete-windows.sh)
+ARCH=winci
+WINDOWS=1
+TEMP=temp/winci_release
+BIN=bin
+EXT=.exe
+RM=rm -f
+MKDIR=mkdir -p
+
+GCC=gcc
+GPP=g++
+AR=ar
+WINDRES=windres $(filter -I% -D%,$(shell $(WXCFG) --cppflags)) -DwxUSE_DPI_AWARE_MANIFEST=2
+WXCFG?=wx-config
+
+CFLAGS=-O2 -DNDEBUG
+CXXFLAGS=-O2 -DNDEBUG -std=c++17 -DWIN32 -DwxDEBUG_LEVEL=0
+LDFLAGS=-s
+
+WX_DIR=$(MSYSTEM_PREFIX)/include/wx-3.2
+WX_CXXFLAGS=$(shell $(WXCFG) --cppflags) -DWX3 -DUNICODE -D_UNICODE
+WX_LDFLAGS=$(shell $(WXCFG) --libs std,stc,aui) -mwindows -lwininet -lshlwapi -lwsock32
+
+GL_CXXFLAGS=
+GL_LDFLAGS=$(shell $(WXCFG) --libs gl) -lopengl32 -lglu32
