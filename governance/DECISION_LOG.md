@@ -27,3 +27,7 @@ Nota (03/12/2026, v0.8.1): D-002 ejecutada, el repo ya es público.
 ## D-006 — Descargar appimagetool para el AppImage (03/12/2026)
 
 Aprobado: bajar `appimagetool-x86_64.AppImage` y `runtime-x86_64` de github.com/AppImage a una carpeta temporal fuera del repo y ejecutar appimagetool (`surface/build/appimage.sh`). Se descartó dejar la función 17 sin hacer.
+
+## D-007 — Publicar como v0.9.0 y alcance del idioma (03/12/2026)
+
+Pedido del usuario: sanear, commit, push y release con GitHub Actions antes de seguir. Supuesto: la versión es 0.9.0 (main ya tiene las funciones nuevas; 0.8.1 nunca se publicó). Idioma, elegida A: selector Español / English en Nova para diálogos y menú Nova, con español por defecto; se descartaron traducir toda la interfaz y solo los botones del sistema.

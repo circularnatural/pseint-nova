@@ -8,7 +8,7 @@
 [![Tu primer algoritmo](https://img.shields.io/badge/Aprender-tu%20primer%20algoritmo-2563EB?style=for-the-badge)](docs/PRIMER-ALGORITMO.md)
 [![Dejar tu opinión](https://img.shields.io/badge/Dejar-tu%20opini%C3%B3n-0891B2?style=for-the-badge)](https://github.com/circularnatural/pseint-nova/issues/new/choose)
 
-![Versión](https://img.shields.io/badge/versi%C3%B3n-0.8.1-6C7BFF)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-0.9.0-6C7BFF)
 ![Base](https://img.shields.io/badge/base-PSeInt%2020250314-3FBF7F)
 ![Licencia](https://img.shields.io/badge/licencia-GPL%20v2-555)
 
@@ -51,6 +51,8 @@ Además, Nova guarda su configuración aparte (`~/.pseint/config-nova`): no pisa
 <div align="center">
 <img src="docs/img/claro.png" width="880" alt="PSeInt Nova en tema claro">
 </div>
+
+El menú **Nova** suma plantillas, formateo, ayuda con los errores, autoguardado y modo presentación: ver los [cambios de cada versión](CHANGELOG.md).
 
 ## 📦 Descargar
 

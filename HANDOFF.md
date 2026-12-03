@@ -1,5 +1,8 @@
 # Handoff (03/12/2026, funciones medianas en `main`) — PSeInt Nova
 
+## Publicación v0.9.0 (03/12/2026, D-007)
+Push y release pedidos por el usuario. Notas en `docs/NOTAS-RELEASE.md`, historial en `CHANGELOG.md`. Reemplaza lo de abajo sobre publicar 0.8.1.
+
 ## Preguntas en español y splash (03/12/2026, sin push)
 `NovaAsk` (`wxPSeInt/nova_ask.h`): Sí / No / Cancelar, en ese orden (`4eca0fd`). Splash de 3 s (`1f4a7e8`). Visto en pantalla virtual: la pregunta al cerrar un archivo y Escape. **No probado**: las demás preguntas, botones Sí y No, diagrama y editor de ejercicios, duración del splash, Windows. Siguen en inglés: diálogo de texto de preferencias (`mxConfig.cpp`), avisos de un solo botón y selectores de archivo.
 
