@@ -19,6 +19,7 @@ Splash sin barra de título en Wayland (titlebar GTK vacío + visual con alfa), 
 Verificado: capturas en X11 a escala 2 y protocolo Wayland (`request_mode(1)`, `WAYLAND_DEBUG=1`). **Sin ver en pantalla:** transparencia del margen y altura del splash.
 
 ## v0.7.0 (03/12/2026): los cinco pedidos pendientes
+- **Validado por el usuario (03/12/2026):** la escala y el splash "se ven bien" en su pantalla con v0.7.0. No confirmó uno por uno el resto de lo marcado "Sin probar". Falta autorización para el push.
 - "Acerca de" con la tarjeta del splash (`NovaDrawCard`), estrella fugaz y botones.
 - Soltar la cabecera de un panel lo dejaba flotante e inalcanzable y sin pestaña: se quitó `wxAUI_MGR_ALLOW_FLOATING`.
 - Nova > Barra lateral: Variables u Operadores primero (`opers_first`, sin reiniciar).
