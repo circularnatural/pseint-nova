@@ -95,6 +95,7 @@ void ConfigManager::LoadDefaults() {
 	use_dark_psdraw = use_dark_theme;
 	use_dark_psterm = use_dark_theme;
 	check_for_updates = false; // las actualizaciones de PSeInt pisarian este fork
+	nova_theme_system = false;
 	nova_update_check = true;
 	nova_update_skip = "";
 	last_update_check = 0;
@@ -200,6 +201,7 @@ void ConfigManager::Save() {
 	fil.AddLine(wxString("pane_zoom=")<<pane_zoom);
 	fil.AddLine(wxString("code_zoom=")<<code_zoom);
 	fil.AddLine(wxString("check_for_updates=")<<(check_for_updates?1:0));
+	fil.AddLine(wxString("nova_theme_system=")<<(nova_theme_system?1:0));
 	fil.AddLine(wxString("nova_update_check=")<<(nova_update_check?1:0));
 	fil.AddLine(wxString("nova_update_skip=")<<nova_update_skip);	
 	fil.AddLine(wxString("last_update_check=")<<last_update_check);	
@@ -255,6 +257,7 @@ void ConfigManager::Read() {
 			else if (key=="use_dark_psdraw") use_dark_psdraw=utils->IsTrue(value);
 			else if (key=="use_dark_psterm") use_dark_psterm=utils->IsTrue(value);
 			else if (key=="check_for_updates") check_for_updates=utils->IsTrue(value);
+			else if (key=="nova_theme_system") nova_theme_system=utils->IsTrue(value);
 			else if (key=="nova_update_check") nova_update_check=utils->IsTrue(value);
 			else if (key=="nova_update_skip") nova_update_skip=value;
 			else if (key=="last_update_check") value.ToLong(&last_update_check);

@@ -129,6 +129,7 @@ public:
 	void OnNovaUpdateNotify (wxCommandEvent &event);
 	void OnNovaReport (wxCommandEvent &event);
 	void OnNovaFormat (wxCommandEvent &event);
+	int NovaThemeItem() const; ///< radio de Apariencia que corresponde a la configuracion
 	void OnNovaImport (wxCommandEvent &event);
 	void OnNovaTemplate (wxCommandEvent &event);
 	void NovaRestart(); ///< cierra (preguntando por cambios) y vuelve a abrir

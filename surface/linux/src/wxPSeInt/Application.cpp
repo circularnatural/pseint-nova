@@ -8,6 +8,11 @@
 #include "Logger.h"
 #include "string_conversions.h"
 #include "Application.h"
+#include <vector>
+#ifndef _WIN32
+#include <unistd.h>
+#endif
+#include "nova_theme.h"
 #include "mxMainWindow.h"
 #include "version.h"
 #include "mxUtils.h"
@@ -27,6 +32,30 @@
 IMPLEMENT_APP(mxApplication)
 
 wxSplashScreen *splash;
+
+// "seguir al sistema": se decide antes de crear ninguna ventana
+void mxApplication::NovaFollowSystem(const wxString &cmd_path) {
+	const int dark = NovaSystemDark();
+	if (dark<0) return;
+	if (config->use_dark_theme!=(dark==1))
+		config->use_dark_theme = config->use_dark_psdraw = config->use_dark_psterm = dark==1;
+#ifdef __WXGTK__
+	// GTK solo toma bien el tema si lo recibe antes de arrancar: si no coincide, se vuelve a abrir
+	const wxString theme = !dark ? "Adwaita:light" : UiHasBreeze() ? "Breeze-Dark" : "Adwaita:dark";
+	wxString current;
+	if (wxGetEnv("GTK_THEME",&current) && current==theme) return;
+	wxSetEnv("GTK_THEME",theme);
+	std::vector<std::string> args;
+	for (int i=0;i<argc;i++) args.push_back(std::string(wxString(argv[i]).fn_str()));
+	std::vector<char*> cargs;
+	for (std::string &a : args) cargs.push_back(&a[0]);
+	cargs.push_back(nullptr);
+	const wxString here = wxGetCwd();
+	wxSetWorkingDirectory(cmd_path); // los archivos pasados como argumento pueden ser relativos
+	execv("/proc/self/exe", cargs.data());
+	wxSetWorkingDirectory(here); // no se pudo: se sigue con el tema que haya
+#endif
+}
 
 bool mxApplication::OnInit() {
 	
@@ -91,6 +120,7 @@ bool mxApplication::OnInit() {
 	// load config
 	config = new ConfigManager(zpath);
 	if (logger) config->Log();
+	if (config->nova_theme_system) NovaFollowSystem(cmd_path);
 	UiApplyTheme(config->use_dark_theme);
 
 	/*auto splash = */new mxSplashScreen();

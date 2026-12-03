@@ -7,6 +7,7 @@
 class mxApplication : public wxApp {
 public:
 	virtual bool OnInit();
+	void NovaFollowSystem(const wxString &cmd_path);
 	void RecoverFromError();
 };
 

@@ -1,5 +1,6 @@
 #include "nova_update.h"
 #include "nova_format.h"
+#include "nova_theme.h"
 #include "nova_templates.h"
 #include <wx/menu.h>
 #include <wx/aui/auibook.h>
@@ -149,6 +150,7 @@ BEGIN_EVENT_TABLE(mxMainWindow, wxFrame)
 	EVT_MENU_RANGE(mxID_NOVA_VARS_FIRST, mxID_NOVA_OPERS_FIRST, mxMainWindow::OnNovaSideOrder)
 	EVT_MENU(mxID_NOVA_THEME_LIGHT, mxMainWindow::OnConfigZoom)
 	EVT_MENU(mxID_NOVA_THEME_DARK, mxMainWindow::OnConfigZoom)
+	EVT_MENU(mxID_NOVA_THEME_SYSTEM, mxMainWindow::OnConfigZoom)
 	EVT_MENU_RANGE(mxID_NOVA_TEXT_85, mxID_NOVA_TEXT_130, mxMainWindow::OnConfigZoom)
 	EVT_MENU(mxID_CONFIG_USE_DARK_PSTERM, mxMainWindow::OnConfigUseDarkPSTerm)
 	EVT_MENU(mxID_CONFIG_USE_DARK_PSDRAW, mxMainWindow::OnConfigUseDarkPSDraw)
@@ -395,7 +397,8 @@ void mxMainWindow::CreateMenus() {
 	nova->AppendSeparator();
 	looks->AppendRadioItem(mxID_NOVA_THEME_LIGHT, "Tema Claro");
 	looks->AppendRadioItem(mxID_NOVA_THEME_DARK, "Tema Oscuro");
-	looks->Check(config->use_dark_theme?mxID_NOVA_THEME_DARK:mxID_NOVA_THEME_LIGHT, true);
+	looks->AppendRadioItem(mxID_NOVA_THEME_SYSTEM, "Seguir al sistema");
+	looks->Check(NovaThemeItem(), true);
 	looks->AppendSeparator();
 	looks->Append(mxID_CONFIG_ZOOM_IN, "Acercar interfaz\tCtrl++");
 	looks->Append(mxID_CONFIG_ZOOM_OUT, "Alejar interfaz\tCtrl+-");
@@ -1502,6 +1505,8 @@ void mxMainWindow::OnConfigBigIcons(wxCommandEvent &evt) {
 }
 
 void mxMainWindow::OnConfigUseDarkTheme(wxCommandEvent &evt) {
+	config->nova_theme_system = false;
+	GetMenuBar()->Check(mi_use_dark_theme->IsChecked()?mxID_NOVA_THEME_DARK:mxID_NOVA_THEME_LIGHT, true);
 	if (!mi_use_dark_theme->IsChecked()) {
 		mi_use_dark_theme->Check(false);
 		config->use_dark_theme=false;
@@ -2544,6 +2549,10 @@ void mxMainWindow::OnPaneZoom(wxMouseEvent &evt) {
 	evt.Skip();
 }
 
+int mxMainWindow::NovaThemeItem() const {
+	return config->nova_theme_system ? mxID_NOVA_THEME_SYSTEM : config->use_dark_theme ? mxID_NOVA_THEME_DARK : mxID_NOVA_THEME_LIGHT;
+}
+
 void mxMainWindow::OnConfigZoom(wxCommandEvent &evt) {
 	long old_zoom = config->ui_zoom, zoom = old_zoom;
 	if (evt.GetId()==mxID_CONFIG_ZOOM_IN) zoom += 15;
@@ -2554,6 +2563,18 @@ void mxMainWindow::OnConfigZoom(wxCommandEvent &evt) {
 	bool old_dark = config->use_dark_theme;
 	bool theme = evt.GetId()==mxID_CONFIG_THEME || evt.GetId()==(old_dark?mxID_NOVA_THEME_LIGHT:mxID_NOVA_THEME_DARK);
 	bool old_draw = config->use_dark_psdraw, old_term = config->use_dark_psterm;
+	const bool old_system = config->nova_theme_system;
+	bool system = old_system;
+	if (theme || evt.GetId()==mxID_NOVA_THEME_LIGHT || evt.GetId()==mxID_NOVA_THEME_DARK) system = false;
+	if (evt.GetId()==mxID_NOVA_THEME_SYSTEM) {
+		const int dark = NovaSystemDark();
+		if (dark<0) {
+			wxMessageBox("No se pudo saber si el sistema usa un tema claro u oscuro.", "PSeInt Nova", wxOK|wxICON_INFORMATION, this);
+			GetMenuBar()->Check(NovaThemeItem(), true);
+			return;
+		}
+		system = true; theme = old_dark!=(dark==1);
+	}
 	long old_code = config->code_zoom;
 	long old_text = config->ui_text, text = old_text;
 	// los tamanos del menu Nova escalan todo: barra, iconos, paneles, menus y editor
@@ -2567,8 +2588,9 @@ void mxMainWindow::OnConfigZoom(wxCommandEvent &evt) {
 	bool old_big = config->big_icons;
 	if (reset) {
 		zoom = UiAutoZoom(); text = 100; theme = !old_dark; // vuelve al tema oscuro
-		config->opers_first = false; config->code_zoom = 0; config->pane_zoom.Clear(); config->images_path = "imgs-hd"; config->big_icons = true;
+		system = false; config->opers_first = false; config->code_zoom = 0; config->pane_zoom.Clear(); config->images_path = "imgs-hd"; config->big_icons = true;
 	}
+	config->nova_theme_system = system;
 	if (!reset && !theme && zoom==old_zoom && text==old_text) return;
 	// los paneles se arman al iniciar, asi que se reinicia reabriendo los archivos guardados (ver OnClose)
 	config->ui_zoom = zoom;
@@ -2585,7 +2607,8 @@ void mxMainWindow::OnConfigZoom(wxCommandEvent &evt) {
 		config->ui_text = old_text;
 		config->opers_first = old_order; config->code_zoom = old_code; config->pane_zoom = old_panes; config->images_path = old_images; config->big_icons = old_big;
 		config->use_dark_theme = old_dark; config->use_dark_psdraw = old_draw; config->use_dark_psterm = old_term;
-		if (theme) GetMenuBar()->Check(old_dark?mxID_NOVA_THEME_DARK:mxID_NOVA_THEME_LIGHT, true);
+		config->nova_theme_system = old_system;
+		GetMenuBar()->Check(NovaThemeItem(), true);
 	}
 }
 
