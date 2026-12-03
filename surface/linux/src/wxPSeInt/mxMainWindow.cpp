@@ -184,6 +184,7 @@ BEGIN_EVENT_TABLE(mxMainWindow, wxFrame)
 	EVT_MENU(mxID_NOVA_UPDATE_NOTIFY, mxMainWindow::OnNovaUpdateNotify)
 	EVT_MENU(mxID_NOVA_REPORT, mxMainWindow::OnNovaReport)
 	EVT_MENU(mxID_NOVA_FORMAT, mxMainWindow::OnNovaFormat)
+	EVT_MENU(mxID_NOVA_PRESENTATION, mxMainWindow::OnNovaPresentation)
 	EVT_MENU(mxID_NOVA_IMPORT, mxMainWindow::OnNovaImport)
 	EVT_MENU_RANGE(mxID_NOVA_TEMPLATE_FIRST, mxID_NOVA_TEMPLATE_LAST, mxMainWindow::OnNovaTemplate)
 //	EVT_MENU(mxID_HELP_LOGGER, mxMainWindow::OnHelpLogger)
@@ -408,6 +409,7 @@ void mxMainWindow::CreateMenus() {
 	looks->Append(mxID_NOVA_CODE_SMALLER, "Achicar la letra del codigo");
 	looks->Append(mxID_NOVA_RESET, "Restablecer apariencia");
 	nova->AppendSubMenu(looks, "Apariencia");
+	nova->AppendCheckItem(mxID_NOVA_PRESENTATION, _Z("Modo presentaci\363n\tShift+F11"), "Pantalla completa, letra grande y sin paneles, para proyectar en clase");
 	wxMenu *side = new wxMenu;
 	side->AppendRadioItem(mxID_NOVA_VARS_FIRST, "Variables primero");
 	side->AppendRadioItem(mxID_NOVA_OPERS_FIRST, "Operadores primero");
@@ -888,6 +890,7 @@ void mxMainWindow::OnRunSaveFlow(wxCommandEvent &evt) {
 void mxMainWindow::OnClose(wxCloseEvent &evt) {
 	
 	if (helpw && helpw->IsShown()) helpw->Close();
+	SetPresentation(false); // que no quede guardada la letra grande
 	
 	std::vector<std::wstring> reopen; // archivos a reabrir si es un reinicio
 	IF_THERE_IS_SOURCE {
@@ -1721,6 +1724,40 @@ void mxMainWindow::OnNovaImport(wxCommandEvent &evt) {
 	wxMessageBox(_Z("Listo.\n\nEditor: ")+config->wx_font_name+" "<<config->wx_font_size
 				 <<"\nTerminal: "<<config->term_font_name+" "<<config->term_font_size
 				 <<"\nPerfil: "<<_S2W(cfg_lang.name), title, wxOK|wxICON_INFORMATION, this);
+}
+
+void mxMainWindow::OnNovaPresentation(wxCommandEvent &evt) {
+	SetPresentation(evt.IsChecked());
+}
+
+void mxMainWindow::SetPresentation(bool on) {
+	if (on==m_presentation) return;
+	m_presentation = on;
+	GetMenuBar()->Check(mxID_NOVA_PRESENTATION, on);
+	if (on) {
+		m_presentation_code_zoom = config->code_zoom;
+		m_presentation_was_fullscreen = m_fullscreen;
+		SetFullScreen(true);
+		// se esconden los paneles laterales; resultados y paso a paso reaparecen si se ejecuta algo
+		wxAuiPaneInfoArray &panes = aui_manager.GetAllPanes();
+		for (size_t i=0;i<panes.GetCount();i++) {
+			wxAuiPaneInfo &pane = panes.Item(i);
+			if (pane.dock_direction==wxAUI_DOCK_CENTER || !pane.IsShown() || pane.name=="status_bar") continue;
+			m_presentation_hidden.push_back(pane.window);
+			pane.Hide();
+		}
+		aui_manager.Update();
+		StepCodeZoom(8);
+	} else {
+		for (wxWindow *window : m_presentation_hidden) {
+			wxAuiPaneInfo &pane = aui_manager.GetPane(window); // puede haber desaparecido (ejercicio cerrado)
+			if (pane.IsOk()) pane.Show();
+		}
+		m_presentation_hidden.clear();
+		SetFullScreen(m_presentation_was_fullscreen);
+		mi_fullscreen->Check(m_fullscreen);
+		StepCodeZoom(m_presentation_code_zoom-config->code_zoom);
+	}
 }
 
 void mxMainWindow::OnNovaReport(wxCommandEvent &evt) {

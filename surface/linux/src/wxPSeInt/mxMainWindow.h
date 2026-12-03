@@ -1,5 +1,6 @@
 #ifndef MXMAINWINDOW_H
 #define MXMAINWINDOW_H
+#include <vector>
 #include <wx/frame.h>
 #include <wx/aui/aui.h>
 #include "mxSource.h"
@@ -129,6 +130,11 @@ public:
 	void OnNovaUpdateNotify (wxCommandEvent &event);
 	void OnNovaReport (wxCommandEvent &event);
 	void OnNovaFormat (wxCommandEvent &event);
+	void OnNovaPresentation (wxCommandEvent &event);
+	void SetPresentation(bool on); ///< modo presentacion para proyectar en clase
+	bool m_presentation = false, m_presentation_was_fullscreen = false;
+	long m_presentation_code_zoom = 0;
+	std::vector<wxWindow*> m_presentation_hidden;
 	int NovaThemeItem() const; ///< radio de Apariencia que corresponde a la configuracion
 	void OnNovaImport (wxCommandEvent &event);
 	void OnNovaTemplate (wxCommandEvent &event);
