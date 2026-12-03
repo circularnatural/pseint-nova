@@ -14,7 +14,7 @@ mxBitmapButton::mxBitmapButton(wxWindow *parent, wxWindowID id, wxBitmap *abmp, 
 	text = atext;
 }
 
-wxBitmap mxBitmapButton::GenerateButtonImage(wxString text, wxBitmap *bmp) {
+wxBitmap mxBitmapButton::GenerateButtonImage(wxString text, wxBitmap *bmp, wxString widest) {
 	wxColour back_color = wxSystemSettings::GetColour( wxSYS_COLOUR_BTNFACE );
 	text.Replace("&","");
 	wxFont font = UiSideFont();
@@ -22,6 +22,9 @@ wxBitmap mxBitmapButton::GenerateButtonImage(wxString text, wxBitmap *bmp) {
 	{
 		wxBitmap probe(1,1); wxMemoryDC mdc(probe); mdc.SetFont(font);
 		mdc.GetTextExtent(text,&tw,&th);
+		int ww = 0, wh = 0;
+		if (!widest.IsEmpty()) mdc.GetTextExtent(widest,&ww,&wh);
+		if (ww>tw) tw = ww;
 	}
 	int gap = UiPx(6), bw = bmp->IsOk() ? int(bmp->GetScaledWidth()) : 0, bh = bmp->IsOk() ? int(bmp->GetScaledHeight()) : 0;
 	double scale = bmp->IsOk() ? bmp->GetScaleFactor() : 1.0;

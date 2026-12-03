@@ -39,13 +39,13 @@ mxDebugWindow::mxDebugWindow(wxWindow *parent):wxPanel(parent,wxID_ANY) {
 		     bmp_detener (UiBitmap(DIR_PLUS_FILE(ipath,"detener.png"), 1.0, GetContentScaleFactor())),
 		     bmp_cerrar  (UiBitmap(DIR_PLUS_FILE(ipath,"cerrar.png"), 1.0, GetContentScaleFactor()));
 	
-	dp_bmps[BMP_COMENZAR]    = mxBitmapButton::GenerateButtonImage("Comenzar",&bmp_comenzar);
-	dp_bmps[BMP_PAUSAR]      = mxBitmapButton::GenerateButtonImage("Pausar",&bmp_pausar);
-	dp_bmps[BMP_PRIMER_PASO] = mxBitmapButton::GenerateButtonImage("Primer Paso",&bmp_un_paso);
-	dp_bmps[BMP_FINALIZAR]   = mxBitmapButton::GenerateButtonImage("Detener",&bmp_detener);
-	dp_bmps[BMP_CONTINUAR]   = mxBitmapButton::GenerateButtonImage("Continuar",&bmp_comenzar);
-	dp_bmps[BMP_UN_PASO]     = mxBitmapButton::GenerateButtonImage("Avanzar un Paso",&bmp_un_paso);
-	dp_bmps[BMP_CERRAR]      = mxBitmapButton::GenerateButtonImage("Cerrar",&bmp_cerrar);
+	dp_bmps[BMP_COMENZAR]    = mxBitmapButton::GenerateButtonImage("Comenzar",&bmp_comenzar,"Avanzar un Paso");
+	dp_bmps[BMP_PAUSAR]      = mxBitmapButton::GenerateButtonImage("Pausar",&bmp_pausar,"Avanzar un Paso");
+	dp_bmps[BMP_PRIMER_PASO] = mxBitmapButton::GenerateButtonImage("Primer Paso",&bmp_un_paso,"Avanzar un Paso");
+	dp_bmps[BMP_FINALIZAR]   = mxBitmapButton::GenerateButtonImage("Detener",&bmp_detener,"Avanzar un Paso");
+	dp_bmps[BMP_CONTINUAR]   = mxBitmapButton::GenerateButtonImage("Continuar",&bmp_comenzar,"Avanzar un Paso");
+	dp_bmps[BMP_UN_PASO]     = mxBitmapButton::GenerateButtonImage("Avanzar un Paso",&bmp_un_paso,"Avanzar un Paso");
+	dp_bmps[BMP_CERRAR]      = mxBitmapButton::GenerateButtonImage("Cerrar",&bmp_cerrar,"Avanzar un Paso");
 	
 	evaluate_window = NULL;
 	wxBoxSizer *sizer = new wxBoxSizer(wxVERTICAL);

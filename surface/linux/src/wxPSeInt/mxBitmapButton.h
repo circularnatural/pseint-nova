@@ -13,7 +13,7 @@ private:
 	wxString text;
 public:
 	mxBitmapButton(wxWindow *parent, wxWindowID id, wxBitmap *abmp, wxString atext, wxSize size = wxDefaultSize);
-	static wxBitmap GenerateButtonImage(wxString text, wxBitmap *bmp);
+	static wxBitmap GenerateButtonImage(wxString text, wxBitmap *bmp, wxString widest = "");
 };
 
 #endif
