@@ -45,7 +45,7 @@ static void NovaApplyTheme() {
 #ifdef __WXGTK__
 	if (_GtkSettings *s = gtk_settings_get_default()) {
 		bool dark = g_config.dark_theme;
-		g_object_set(s, "gtk-theme-name", dark?"Breeze-Dark":"Adwaita", "gtk-application-prefer-dark-theme", dark?1:0, (const char*)nullptr);
+		g_object_set(s, "gtk-theme-name", dark && wxFileName::DirExists("/usr/share/themes/Breeze-Dark") ? "Breeze-Dark" : "Adwaita", "gtk-application-prefer-dark-theme", dark?1:0, (const char*)nullptr);
 		wxString font = wxSystemSettings::GetFont(wxSYS_DEFAULT_GUI_FONT).GetFaceName();
 		font << " " << int(9*g_config.ui*g_config.ui_text+0.5);
 		g_object_set(s, "gtk-font-name", (const char*)font.utf8_str(), (const char*)nullptr);

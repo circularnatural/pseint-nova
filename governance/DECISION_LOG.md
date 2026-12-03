@@ -17,3 +17,7 @@ Pedido del usuario: la página de GitHub debe ofrecer ejecutables para Linux y W
 ## D-004 — Publicación y build de Windows (03/12/2026)
 
 Elegida A: commit, push, release con el paquete portable de Linux y build portable de Windows x64 en GitHub Actions. Se descartaron publicar solo Linux y compilar en la Surface (ARM64).
+
+## D-005 — Primeros arreglos de la auditoría v0.8.0 (03/12/2026)
+
+Elegida A: arreglos 1 (accesos directos), 2 (temporales propios en `~/.pseint/nova`), 3 (tema oscuro sin Breeze) y 9 (Ctrl+0) de `AUDITORIA-v0.8.0.md`. Se descartaron hacer 1 a 8 de una vez y empezar por funciones nuevas.

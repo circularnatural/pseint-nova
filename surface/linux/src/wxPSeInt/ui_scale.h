@@ -73,12 +73,19 @@ inline void UiDarken(wxImage &img, const wxString &path) {
 	}
 }
 
+// Breeze-Dark solo si esta instalado; si no, la variante oscura de Adwaita
+inline bool UiHasBreeze() {
+	return wxFileName::DirExists("/usr/share/themes/Breeze-Dark")
+		|| wxFileName::DirExists(wxFileName::GetHomeDir()+"/.themes/Breeze-Dark")
+		|| wxFileName::DirExists(wxFileName::GetHomeDir()+"/.local/share/themes/Breeze-Dark");
+}
+
 #ifdef __WXGTK__
 extern "C" { struct _GtkSettings; _GtkSettings *gtk_settings_get_default(void); void g_object_set(void*, const char*, ...); }
 // menus, dialogos y paneles los dibuja GTK: se le pide la variante del tema para este programa
 inline void UiApplyTheme(bool dark) {
 	if (_GtkSettings *s = gtk_settings_get_default()) {
-		g_object_set(s, "gtk-theme-name", dark?"Breeze-Dark":"Adwaita", "gtk-application-prefer-dark-theme", dark?1:0, (const char*)nullptr);
+		g_object_set(s, "gtk-theme-name", dark && UiHasBreeze() ? "Breeze-Dark" : "Adwaita", "gtk-application-prefer-dark-theme", dark?1:0, (const char*)nullptr);
 		// menus, desplegables y dialogos usan la misma medida que los paneles
 		wxString font = wxSystemSettings::GetFont(wxSYS_DEFAULT_GUI_FONT).GetFaceName();
 		font << " " << UiTextPoints();

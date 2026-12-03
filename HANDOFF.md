@@ -1,5 +1,13 @@
 # Handoff (03/12/2026, v0.7.0) — PSeInt Nova
 
+## Auditoría v0.8.0 y arreglos 1, 2, 3, 9 (03/12/2026, D-005)
+- Informe con 20 arreglos y 20 funciones: `AUDITORIA-v0.8.0.md` (sin commitear a propósito: el repo es **público** y describe fallos abiertos; decide el usuario).
+- Hechos: sin instalador de accesos (primer arranque ni menú); temporales en `~/.pseint/nova`; tema oscuro cae a Adwaita si no hay Breeze-Dark; "Zoom normal" usa `UiAutoZoom()`.
+- Ctrl+0 es el "zoom a la selección" original: se quitó ese atajo del texto del menú Nova.
+- Verificado en KWin virtual + Xwayland propio: sin diálogo de accesos, carpeta creada, "Zoom normal" 150 -> 100 con reinicio.
+- **Sin probar:** sistema sin Breeze-Dark, psdraw3, Ctrl++ y Ctrl+- con foco en el editor, Windows.
+- **Sin hacer:** instalar en `app/bin`, push, release v0.8.1, arreglos 4-8 y 10-20. El repo ya es público (D-002 ejecutada), aunque abajo diga lo contrario.
+
 Estado, compilación y arranque: `docs/DESARROLLO.md`. Lanzador: `surface/linux/app/pseint-nova`
 (`~/.local/share/applications/pseint-nova.desktop`, fijado en el panel KDE junto al original).
 

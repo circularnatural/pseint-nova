@@ -34,6 +34,7 @@ ConfigManager::ConfigManager(wxString apath) : lang(LS_INIT) {
 		filename = DIR_PLUS_FILE(home_dir,"config-nova");
 	LoadDefaults();
 	Read();
+	if (!wxFileName::DirExists(temp_dir)) wxFileName::Mkdir(temp_dir); // aca: en el primer arranque Read() sale antes
 	if (!ui_zoom) ui_zoom = UiAutoZoom();
 	
 #ifdef __APPLE__
@@ -132,7 +133,7 @@ void ConfigManager::LoadDefaults() {
 	proxy = "";
 	profiles_dir = "perfiles";
 	examples_dir = "ejemplos";
-	temp_dir = home_dir;
+	temp_dir = DIR_PLUS_FILE(home_dir,"nova");
 }
 
 void ConfigManager::Save() {
@@ -146,7 +147,7 @@ void ConfigManager::Save() {
 	fil.AddLine(wxString("# generado por PSeInt ")<<VERSION<<"-" ARCHITECTURE ARCH_EXTRA);
 	fil.AddLine(wxString("version=")<<VERSION);
 	fil.AddLine(wxString("images_path=")<<images_path);
-	if (temp_dir!=home_dir) fil.AddLine(wxString("temp_dir=")<<temp_dir); // evitar rutas absolutas al home, parece que puede cambiar si se renombra el usuario o se migran configuraciones de uno a otro
+	if (temp_dir!=DIR_PLUS_FILE(home_dir,"nova")) fil.AddLine(wxString("temp_dir=")<<temp_dir); // evitar rutas absolutas al home, parece que puede cambiar si se renombra el usuario o se migran configuraciones de uno a otro
 	fil.AddLine(wxString("last_dir=")<<last_dir);
 	fil.AddLine(wxString("help_dir=")<<help_dir);
 	fil.AddLine(wxString("proxy=")<<proxy);
@@ -293,7 +294,7 @@ void ConfigManager::Read() {
 		// puede haber cambiado... o la interpretación del mismo
 		if (!LoadListedProfile(_S2W(lang.name))) lang.Fix();
 	}
-	if (version!=0 && version<20160321) temp_dir = home_dir;
+	if (version!=0 && version<20160321) temp_dir = DIR_PLUS_FILE(home_dir,"nova");
 	if (version<20150627) shape_colors = true;
 	// asegurarse de que tamaños y posiciones de la ventana estén en el rango de 
 	// la pantalla actual (por si se guardaron cuando había un segundo monitor que
@@ -307,7 +308,6 @@ void ConfigManager::Read() {
 		if (pos_x+size_x>screen_w) pos_x = screen_w-size_x;
 		if (pos_y+size_y>screen_h) pos_y = screen_h-size_y;
 	}
-	if (!wxFileName::DirExists(temp_dir)) wxFileName::Mkdir(temp_dir);
 }
 
 ConfigManager::~ConfigManager() {

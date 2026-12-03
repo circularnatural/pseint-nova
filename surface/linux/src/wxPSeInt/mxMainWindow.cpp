@@ -50,7 +50,6 @@
 #include <wx/settings.h>
 #include "string_conversions.h"
 #include "mxExportPreview.h"
-#include "mxIconInstaller.h"
 #include "mxTestPanel.h"
 #include "mxHtmlWindow.h"
 #include "nova_version.h"
@@ -159,7 +158,6 @@ BEGIN_EVENT_TABLE(mxMainWindow, wxFrame)
 	EVT_MENU(mxID_CONFIG_RT_ANNOTATE, mxMainWindow::OnConfigRealTimeAnnotate)
 	EVT_MENU(mxID_CONFIG_NASSI_SHNEIDERMAN, mxMainWindow::OnConfigNassiScheiderman)
 	EVT_MENU(mxID_CONFIG_SMART_INDENT, mxMainWindow::OnConfigSmartIndent)
-	EVT_MENU(mxID_CONFIG_ICON_INSTALLER, mxMainWindow::OnInconInstaller)
 
 	EVT_BUTTON(mxID_CMD_SUBPROCESO, mxMainWindow::OnCmdSubProceso)
 	EVT_BUTTON(mxID_CMD_ASIGNAR, mxMainWindow::OnCmdAsignar)
@@ -355,7 +353,6 @@ void mxMainWindow::CreateMenus() {
 	mi_nassi_shne = utils->AddCheckToMenu(cfg,mxID_CONFIG_NASSI_SHNEIDERMAN, _Z("Utilizar diagramas Nassi-Shneiderman"),"",cfg_lang[LS_USE_NASSI_SHNEIDERMAN]);
 #if !defined(__WIN32__) && !defined(__APPLE__)
 	cfg->AppendSeparator();
-	utils->AddItemToMenu(cfg,mxID_CONFIG_ICON_INSTALLER, _Z("Actualizar accesos directos..."),"","");
 #endif	
 	menu->Append(cfg, _Z("&Configurar"));
 	
@@ -386,7 +383,7 @@ void mxMainWindow::CreateMenus() {
 	looks->AppendSeparator();
 	looks->Append(mxID_CONFIG_ZOOM_IN, "Acercar interfaz\tCtrl++");
 	looks->Append(mxID_CONFIG_ZOOM_OUT, "Alejar interfaz\tCtrl+-");
-	looks->Append(mxID_CONFIG_ZOOM_RESET, "Zoom normal\tCtrl+0");
+	looks->Append(mxID_CONFIG_ZOOM_RESET, "Zoom normal");
 	looks->AppendSeparator();
 	looks->Append(mxID_NOVA_RESET, "Restablecer apariencia");
 	nova->AppendSubMenu(looks, "Apariencia");
@@ -2307,11 +2304,6 @@ void mxMainWindow::OnFileExportPreview (wxCommandEvent & evt) {
 	}
 }
 
-void mxMainWindow::OnInconInstaller (wxCommandEvent & evt) {
-#if !defined(__WIN32__) && !defined(__APPLE__)
-	new mxIconInstaller(false);
-#endif
-}
 
 void mxMainWindow::OnSourceClose (mxSource * src) {
 	if (last_source==src) src=NULL;
@@ -2472,7 +2464,7 @@ void mxMainWindow::OnConfigZoom(wxCommandEvent &evt) {
 	long old_zoom = config->ui_zoom, zoom = old_zoom;
 	if (evt.GetId()==mxID_CONFIG_ZOOM_IN) zoom += 15;
 	else if (evt.GetId()==mxID_CONFIG_ZOOM_OUT) zoom -= 15;
-	else if (evt.GetId()==mxID_CONFIG_ZOOM_RESET) zoom = 125;
+	else if (evt.GetId()==mxID_CONFIG_ZOOM_RESET) zoom = UiAutoZoom();
 	if (zoom<70) zoom = 70;
 	if (zoom>170) zoom = 170;
 	bool old_dark = config->use_dark_theme;
@@ -2507,7 +2499,7 @@ void mxMainWindow::OnConfigZoom(wxCommandEvent &evt) {
 	if (theme) config->use_dark_theme = config->use_dark_psdraw = config->use_dark_psterm = !old_dark;
 	if (reset) config->use_dark_theme = config->use_dark_psdraw = config->use_dark_psterm = true;
 	// GTK solo toma bien el tema si lo recibe antes de arrancar: lo hereda el programa reiniciado
-	wxSetEnv("GTK_THEME", config->use_dark_theme ? "Breeze-Dark" : "Adwaita:light");
+	wxSetEnv("GTK_THEME", !config->use_dark_theme ? "Adwaita:light" : UiHasBreeze() ? "Breeze-Dark" : "Adwaita:dark");
 	m_restart_command = command;
 	Close();
 	if (!m_restart_command.IsEmpty()) { // se cancelo el cierre

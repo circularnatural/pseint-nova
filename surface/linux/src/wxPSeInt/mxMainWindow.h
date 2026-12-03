@@ -157,7 +157,6 @@ public:
 	void OnConfigRealTimeSyntax(wxCommandEvent &evt);
 	void OnConfigRealTimeAnnotate(wxCommandEvent &evt);
 	void OnConfigSmartIndent(wxCommandEvent &evt);
-	void OnInconInstaller(wxCommandEvent &evt);
 	
 	void OnDoThat(wxCommandEvent &evt);
 	void OnDebugShortcut(wxCommandEvent &evt);

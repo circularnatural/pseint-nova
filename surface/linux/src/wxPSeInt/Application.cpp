@@ -16,7 +16,6 @@
 #include "mxProfile.h"
 #include "mxArt.h"
 #include "mxUpdatesChecker.h"
-#include "mxIconInstaller.h"
 #include "CommunicationsManager.h"
 #include "error_recovery.h"
 #include "mxWelcome.h"
@@ -120,10 +119,6 @@ bool mxApplication::OnInit() {
 	wxYield();	
 	main_window->Refresh();
 
-#if !defined(__WIN32__) && !defined(__APPLE__)	
-	if (config->version<20120626) 
-		new mxIconInstaller(true);
-#endif
 	
 #if defined(__APPLE__) && defined(__STC_ZASKAR)
 	wxSTC_SetZaskarsFlags(ZF_FIXDEADKEYS_ESISO);
