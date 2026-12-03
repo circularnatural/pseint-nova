@@ -15,6 +15,8 @@
 #include "ui_scale.h"
 #include "ui_art.h"
 #include <wx/stdpaths.h>
+#include <vector>
+#include <string>
 #include "mxProcess.h"
 #include "version.h"
 #include "HelpManager.h"
@@ -25,7 +27,6 @@
 #include "DebugManager.h"
 #include "mxDesktopTestPanel.h"
 #include "mxEvaluateDialog.h"
-#include "mxUpdatesChecker.h"
 #include "mxConfig.h"
 #include "mxProfile.h"
 #include "mxPrintOut.h"
@@ -373,7 +374,7 @@ void mxMainWindow::CreateMenus() {
 //	help->AppendSeparator();
 //	utils->AddItemToMenu(help,mxID_HELP_LOGGER, _Z("Reiniciar en modo \"Logging\"...\t"),_Z("Reinicia PSeInt de un modo especial que recaba información para depuración en un archivo de texto"),"");
 	help->AppendSeparator();
-	utils->AddItemToMenu(help,mxID_HELP_UPDATES, _Z("&Buscar actualizaciones...\t"),_Z("Comprueba a traves de Internet si hay versiones mas recientes de PSeInt disponibles..."),"updates.png");
+	utils->AddItemToMenu(help,mxID_HELP_UPDATES, _Z("&Buscar actualizaciones...\t"),_Z("Abre la pagina de descargas de PSeInt Nova"),"updates.png");
 	utils->AddItemToMenu(help,mxID_HELP_ABOUT, _Z("Acerca de..."),"","acerca_de.png");
 	// Menu propio: aca van las funciones que el PSeInt original no tiene
 	wxMenu *nova = new wxMenu, *looks = new wxMenu;
@@ -861,6 +862,7 @@ void mxMainWindow::OnClose(wxCloseEvent &evt) {
 	
 	if (helpw && helpw->IsShown()) helpw->Close();
 	
+	std::vector<std::wstring> reopen; // archivos a reabrir si es un reinicio
 	IF_THERE_IS_SOURCE {
 		for (int i=notebook->GetPageCount()-1;i>=0;i--) {
 			mxSource *source = (mxSource*)(notebook->GetPage(i));
@@ -880,7 +882,9 @@ void mxMainWindow::OnClose(wxCloseEvent &evt) {
 				if (res&wxCANCEL) {
 					return;
 				}
+				if ((res&wxYES) && source->GetModify()) return; // no se pudo guardar
 			}
+			if (!source->sin_titulo) reopen.insert(reopen.begin(),source->filename.ToStdWstring());
 			notebook->DeletePage(i);
 		}
 	}
@@ -913,7 +917,17 @@ void mxMainWindow::OnClose(wxCloseEvent &evt) {
 		config->maximized=false;
 	}	
 	config->Save();
-	if (!m_restart_command.IsEmpty()) { wxExecute(m_restart_command, wxEXEC_ASYNC); m_restart_command.Clear(); }
+	if (m_restart) { // argumentos como lista: las comillas en nombres de archivo no la rompen
+		m_restart = false;
+		std::wstring exe = wxStandardPaths::Get().GetExecutablePath().ToStdWstring();
+		// si se instalo una version nueva con el programa abierto, Linux agrega " (deleted)" a la ruta
+		const std::wstring gone = L" (deleted)";
+		if (exe.size()>gone.size() && exe.compare(exe.size()-gone.size(),gone.size(),gone)==0) exe.erase(exe.size()-gone.size());
+		std::vector<const wchar_t*> argv(1,exe.c_str());
+		for (const std::wstring &f : reopen) argv.push_back(f.c_str());
+		argv.push_back(nullptr);
+		wxExecute(argv.data(), wxEXEC_ASYNC);
+	}
 	er_uninit();
 	delete find_replace_dialog; find_replace_dialog=NULL;
 	delete help; help=NULL;
@@ -1623,31 +1637,8 @@ void mxMainWindow::ResetInLogMode() {
 }
 	
 void mxMainWindow::OnHelpUpdates(wxCommandEvent &evt) {
-	if (mxUpdatesChecker::IsAvailable()) {
-		new mxUpdatesChecker(true);
-	} else {
-		wxString msg = 
-			_Z("Esta funcionalidad no se está disponible en esta instalación.\n"
-			   "\n"
-			   "Puede visitar https://pseint.sourceforge.net para verificar si\n"
-			   "existen nuevas versiones (su versión actual es VERSION)."
-#if defined(__WIN32__) || defined(__WIN64__)
-			   "\n\n"
-			   "En sistemas Windows, muchos antivirus confunden el módulo\n"
-			   "encargado de realizar esta consulta con un virus e impiden el\n"
-			   "funcionamiento de PSeInt, o hasta su descarga; dañando además\n"
-			   "la reputación del proyecto.\n"
-			   "\n"
-			   "Dado que no tengo el tiempo necesario para continuar lidiando\n"
-			   "con esta estupidez (ya he perdido demasiados días intentandolo),\n"
-			   "y que el volúmen de mensaje de usuarios que me escriben (con\n"
-			   "motivos más que razonables) preocupados por las alertas sigue\n"
-			   "creciendo, lamentablemente no me ha quedado otra opción."
-#endif
-			   );
-		msg.Replace("VERSION",wxString()<<VERSION);
-		wxMessageBox(msg,_Z("Búsqueda de Actualizaciones Deshabilitada"),wxOK|wxICON_EXCLAMATION,this);
-	}
+	// el buscador original compara contra PSeInt: Nova publica sus versiones en GitHub
+	wxLaunchDefaultBrowser("https://github.com/circularnatural/pseint-nova/releases/latest");
 }
 
 void mxMainWindow::OnConfigLanguage(wxCommandEvent &evt) {
@@ -2485,25 +2476,17 @@ void mxMainWindow::OnConfigZoom(wxCommandEvent &evt) {
 		config->opers_first = false; config->pane_zoom.Clear(); config->images_path = "imgs-hd"; config->big_icons = true;
 	}
 	if (!reset && !theme && zoom==old_zoom && text==old_text) return;
-	// los paneles se arman al iniciar, asi que se reinicia reabriendo los archivos guardados
-	wxString exe = wxStandardPaths::Get().GetExecutablePath();
-	// si se instalo una version nueva con el programa abierto, Linux agrega " (deleted)" a la ruta
-	if (exe.EndsWith(" (deleted)")) exe.RemoveLast(10);
-	wxString command = wxString("\"")+exe+"\"";
-	for (unsigned int i=0;i<notebook->GetPageCount();i++) {
-		mxSource *source = (mxSource*)(notebook->GetPage(i));
-		if (!source->sin_titulo) command << " \"" << source->filename << "\"";
-	}
+	// los paneles se arman al iniciar, asi que se reinicia reabriendo los archivos guardados (ver OnClose)
 	config->ui_zoom = zoom;
 	config->ui_text = text;
 	if (theme) config->use_dark_theme = config->use_dark_psdraw = config->use_dark_psterm = !old_dark;
 	if (reset) config->use_dark_theme = config->use_dark_psdraw = config->use_dark_psterm = true;
 	// GTK solo toma bien el tema si lo recibe antes de arrancar: lo hereda el programa reiniciado
 	wxSetEnv("GTK_THEME", !config->use_dark_theme ? "Adwaita:light" : UiHasBreeze() ? "Breeze-Dark" : "Adwaita:dark");
-	m_restart_command = command;
+	m_restart = true;
 	Close();
-	if (!m_restart_command.IsEmpty()) { // se cancelo el cierre
-		m_restart_command.Clear();
+	if (m_restart) { // se cancelo el cierre
+		m_restart = false;
 		config->ui_zoom = old_zoom;
 		config->ui_text = old_text;
 		config->opers_first = old_order; config->pane_zoom = old_panes; config->images_path = old_images; config->big_icons = old_big;

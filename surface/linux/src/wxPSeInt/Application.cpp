@@ -15,7 +15,6 @@
 #include "DebugManager.h"
 #include "mxProfile.h"
 #include "mxArt.h"
-#include "mxUpdatesChecker.h"
 #include "CommunicationsManager.h"
 #include "error_recovery.h"
 #include "mxWelcome.h"
@@ -139,7 +138,6 @@ bool mxApplication::OnInit() {
 		main_window->ProfileChanged();
 	} else {
 //#ifndef DISABLE_UPDATES_CHECKER
-		mxUpdatesChecker::BackgroundCheck();
 //#else
 //		if (config->version && config->version<20190311) {
 //			wxMessageBox("A partir de esta versión la búsqueda\n"

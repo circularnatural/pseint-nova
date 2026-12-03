@@ -145,7 +145,7 @@ public:
 	void AddZoomButtons();
 		void OnPaneZoom(wxMouseEvent &evt);
 		void OnConfigZoom(wxCommandEvent &evt);
-	wxString m_restart_command; ///< si no esta vacio, se ejecuta al cerrar (cambio de zoom)
+	bool m_restart = false; ///< al cerrar, reabrir el programa (cambio de tema o tamano)
 	void OnConfigUseDarkTheme(wxCommandEvent &evt);
 	void OnConfigFullScreen(wxCommandEvent &evt);
 	void OnConfigUseDarkPSTerm(wxCommandEvent &evt);
