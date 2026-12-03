@@ -1,4 +1,5 @@
 #include "nova_update.h"
+#include "nova_format.h"
 #include <wx/menu.h>
 #include <wx/aui/auibook.h>
 #include <wx/toolbar.h>
@@ -179,6 +180,7 @@ BEGIN_EVENT_TABLE(mxMainWindow, wxFrame)
 	EVT_MENU(mxID_HELP_UPDATES, mxMainWindow::OnHelpUpdates)
 	EVT_MENU(mxID_NOVA_UPDATE_NOTIFY, mxMainWindow::OnNovaUpdateNotify)
 	EVT_MENU(mxID_NOVA_REPORT, mxMainWindow::OnNovaReport)
+	EVT_MENU(mxID_NOVA_FORMAT, mxMainWindow::OnNovaFormat)
 //	EVT_MENU(mxID_HELP_LOGGER, mxMainWindow::OnHelpLogger)
 	
 	EVT_MENU(mxID_VIEW_NOTEBOOK_PREV, mxMainWindow::OnViewNotebookPrev)
@@ -382,6 +384,8 @@ void mxMainWindow::CreateMenus() {
 	utils->AddItemToMenu(help,mxID_HELP_ABOUT, _Z("Acerca de..."),"","acerca_de.png");
 	// Menu propio: aca van las funciones que el PSeInt original no tiene
 	wxMenu *nova = new wxMenu, *looks = new wxMenu;
+	nova->Append(mxID_NOVA_FORMAT, "Formatear algoritmo\tCtrl+Shift+I", "Corrige el sangrado y las mayusculas de las palabras clave");
+	nova->AppendSeparator();
 	looks->AppendRadioItem(mxID_NOVA_THEME_LIGHT, "Tema Claro");
 	looks->AppendRadioItem(mxID_NOVA_THEME_DARK, "Tema Oscuro");
 	looks->Check(config->use_dark_theme?mxID_NOVA_THEME_DARK:mxID_NOVA_THEME_LIGHT, true);
@@ -1652,6 +1656,28 @@ void mxMainWindow::ResetInLogMode() {
 void mxMainWindow::OnNovaUpdateNotify(wxCommandEvent &evt) {
 	config->nova_update_check = evt.IsChecked();
 	if (evt.IsChecked()) config->nova_update_skip = "";
+}
+
+void mxMainWindow::OnNovaFormat(wxCommandEvent &evt) {
+	IF_THERE_IS_SOURCE {
+		mxSource *source = CURRENT_SOURCE;
+		if (source->GetReadOnly()) return source->MessageReadOnly();
+		const int line = source->GetCurrentLine(), last = source->GetLineCount()-1;
+		source->BeginUndoAction();
+		for (int i=0;i<=last;i++) {
+			const int from = source->PositionFromLine(i), to = source->GetLineEndPosition(i);
+			const wxString old = source->GetTextRange(from,to);
+			const wxString formatted(NovaFormatLine(old.ToStdWstring()));
+			if (formatted==old) continue;
+			source->SetTargetStart(from);
+			source->SetTargetEnd(to);
+			source->ReplaceTarget(formatted);
+		}
+		source->Indent(0,last);
+		source->EndUndoAction();
+		source->GotoPos(source->GetLineEndPosition(line));
+		source->SetFocus();
+	}
 }
 
 void mxMainWindow::OnNovaReport(wxCommandEvent &evt) {
