@@ -69,6 +69,7 @@ public:
 	bool big_icons;
 	long ui_zoom;
 	wxString pane_zoom; // zoom propio de cada panel: "nombre:porcentaje;"
+	bool opers_first; // barra lateral: Operadores antes que Variables
 	long ui_text; // tamano del texto de menus y paneles, en % (sobre ui_zoom)
 	long wx_font_size, print_font_size, term_font_size;
 	wxString wx_font_name, term_font_name;

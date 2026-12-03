@@ -192,6 +192,7 @@ public:
 	void InsertCode(wxArrayString &toins);
 
 	void OnPaneClose(wxAuiManagerEvent& event);
+	void OnNovaSideOrder(wxCommandEvent &evt);
 	void OnNotebookPageChange(wxAuiNotebookEvent& event);
 	void OnNotebookPageClose(wxAuiNotebookEvent& event);
 	

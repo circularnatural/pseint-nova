@@ -87,58 +87,50 @@ mxSplashScreen::mxSplashScreen() : m_timer(this,wxID_ANY) {
 	m_timer.Start(30);
 }
 
-// se dibuja en vectores sobre la ventana: queda nitido con cualquier escala
-void mxSplashScreen::OnPaint(wxPaintEvent& WXUNUSED(evt)) {
-	wxPaintDC dc(this);
-	std::unique_ptr<wxGraphicsContext> gc(wxGraphicsContext::Create(dc));
-	if (!gc) return;
-	gc->SetCompositionMode(wxCOMPOSITION_SOURCE);
-	gc->SetBrush(wxBrush(wxColour(0,0,0,0)));
-	gc->DrawRectangle(0,0,GetClientSize().x,GetClientSize().y);
-	gc->SetCompositionMode(wxCOMPOSITION_OVER);
-
+// se dibuja en vectores: queda nitido con cualquier escala. Lo comparten el splash y "Acerca de"
+void NovaDrawCard(wxGraphicsContext &gc, const wxBitmap &icon, double radius) {
 	bool dark = config->use_dark_theme;
 	auto px = [](double v) { return v*UiDpiFactor(); };
-	const double w = px(640), h = px(360), r = px(22);
+	const double w = px(640), h = px(360), r = px(radius);
 	wxColour top  = dark ? wxColour(17,24,39)    : wxColour(255,255,255);
 	wxColour bot  = dark ? wxColour(30,27,75)    : wxColour(238,242,255);
 	wxColour ink  = dark ? wxColour(248,250,252) : wxColour(15,23,42);
 	wxColour soft = dark ? wxColour(165,180,210) : wxColour(71,85,105);
 	wxColour cyan(34,211,238), violet(139,92,246);
 
-	wxGraphicsPath card = gc->CreatePath();
+	wxGraphicsPath card = gc.CreatePath();
 	card.AddRoundedRectangle(0,0,w,h,r);
-	gc->SetBrush(gc->CreateLinearGradientBrush(0,0,w,h,top,bot));
-	gc->FillPath(card);
-	gc->PushState();
-	gc->Clip(0,0,w,h);
+	gc.SetBrush(gc.CreateLinearGradientBrush(0,0,w,h,top,bot));
+	gc.FillPath(card);
+	gc.PushState();
+	gc.Clip(0,0,w,h);
 
 	// resplandor y motivo de diagrama de flujo
-	gc->SetBrush(gc->CreateRadialGradientBrush(w-px(90),px(60),w-px(90),px(60),px(250),
+	gc.SetBrush(gc.CreateRadialGradientBrush(w-px(90),px(60),w-px(90),px(60),px(250),
 	             wxColour(139,92,246,dark?95:55), wxColour(139,92,246,0)));
-	gc->FillPath(card);
-	gc->SetPen(wxPen(wxColour(125,160,255,dark?55:70), int(px(2)+0.5)));
-	gc->SetBrush(*wxTRANSPARENT_BRUSH);
+	gc.FillPath(card);
+	gc.SetPen(wxPen(wxColour(125,160,255,dark?55:70), int(px(2)+0.5)));
+	gc.SetBrush(*wxTRANSPARENT_BRUSH);
 	const double cx = px(556);
-	gc->DrawRoundedRectangle(cx-px(44),px(34),px(88),px(32),px(16));
-	gc->StrokeLine(cx,px(66),cx,px(92));
-	wxGraphicsPath rombo = gc->CreatePath();
+	gc.DrawRoundedRectangle(cx-px(44),px(34),px(88),px(32),px(16));
+	gc.StrokeLine(cx,px(66),cx,px(92));
+	wxGraphicsPath rombo = gc.CreatePath();
 	rombo.MoveToPoint(cx,px(92));
 	rombo.AddLineToPoint(cx+px(48),px(122));
 	rombo.AddLineToPoint(cx,px(152));
 	rombo.AddLineToPoint(cx-px(48),px(122));
 	rombo.CloseSubpath();
-	gc->StrokePath(rombo);
-	gc->StrokeLine(cx,px(152),cx,px(180));
-	gc->DrawRoundedRectangle(cx-px(46),px(180),px(92),px(36),px(4));
+	gc.StrokePath(rombo);
+	gc.StrokeLine(cx,px(152),cx,px(180));
+	gc.DrawRoundedRectangle(cx-px(46),px(180),px(92),px(36),px(4));
 
-	if (m_icon.IsOk()) gc->DrawBitmap(m_icon, px(44), px(62), px(132), px(132));
+	if (icon.IsOk()) gc.DrawBitmap(icon, px(44), px(62), px(132), px(132));
 
 	auto text = [&](const wxString &t, double pixels, const wxColour &c, double x, double y, bool bold) {
 		wxFont f(wxFontInfo(wxSize(0,int(px(pixels)+0.5))).Family(wxFONTFAMILY_SWISS));
 		if (bold) f.MakeBold();
-		gc->SetFont(f,c); gc->DrawText(t,x,y);
-		double tw = 0, th = 0; gc->GetTextExtent(t,&tw,&th);
+		gc.SetFont(f,c); gc.DrawText(t,x,y);
+		double tw = 0, th = 0; gc.GetTextExtent(t,&tw,&th);
 		return tw;
 	};
 	double tw = text("PSeInt ", 62, ink, px(204), px(70), true);
@@ -150,6 +142,41 @@ void mxSplashScreen::OnPaint(wxPaintEvent& WXUNUSED(evt)) {
 	text("commit " NOVA_COMMIT "  |  " NOVA_DATE, 13, soft, px(44), px(304), false);
 	text("Basado en PSeInt, de Pablo Novara (GPL)", 13, soft, px(356), px(304), false);
 
+	// estrella fugaz: Nova
+	const double sx = px(452), sy = px(42);
+	gc.SetPen(*wxTRANSPARENT_PEN);
+	for (int i=0;i<3;i++) { // estela
+		const double off = px((i-1)*7), len = px(i==1?104:70);
+		wxGraphicsPath tail = gc.CreatePath();
+		tail.MoveToPoint(sx+off*0.4, sy+off-px(2.5)); tail.AddLineToPoint(sx-len, sy+len*0.30+off);
+		tail.AddLineToPoint(sx+off*0.4, sy+off+px(2.5)); tail.CloseSubpath();
+		gc.SetBrush(gc.CreateLinearGradientBrush(sx,sy,sx-len,sy+len*0.30,wxColour(34,211,238,i==1?230:150),wxColour(139,92,246,0)));
+		gc.FillPath(tail);
+	}
+	wxGraphicsPath estrella = gc.CreatePath();
+	const double R = px(14), m = px(3.4);
+	estrella.MoveToPoint(sx,sy-R); estrella.AddLineToPoint(sx+m,sy-m); estrella.AddLineToPoint(sx+R,sy);
+	estrella.AddLineToPoint(sx+m,sy+m); estrella.AddLineToPoint(sx,sy+R); estrella.AddLineToPoint(sx-m,sy+m);
+	estrella.AddLineToPoint(sx-R,sy); estrella.AddLineToPoint(sx-m,sy-m); estrella.CloseSubpath();
+	gc.SetBrush(wxBrush(dark?wxColour(253,224,71):wxColour(245,158,11)));
+	gc.FillPath(estrella);
+
+	gc.PopState();
+}
+
+void mxSplashScreen::OnPaint(wxPaintEvent& WXUNUSED(evt)) {
+	wxPaintDC dc(this);
+	std::unique_ptr<wxGraphicsContext> gc(wxGraphicsContext::Create(dc));
+	if (!gc) return;
+	gc->SetCompositionMode(wxCOMPOSITION_SOURCE);
+	gc->SetBrush(wxBrush(wxColour(0,0,0,0)));
+	gc->DrawRectangle(0,0,GetClientSize().x,GetClientSize().y);
+	gc->SetCompositionMode(wxCOMPOSITION_OVER);
+	NovaDrawCard(*gc, m_icon, 22);
+
+	auto px = [](double v) { return v*UiDpiFactor(); };
+	const double w = px(640), h = px(360);
+	wxColour cyan(34,211,238), violet(139,92,246);
 	// progreso
 	double p = std::min(1.0, (wxGetLocalTimeMillis()-m_start).ToDouble()/SPLASH_MS);
 	gc->SetPen(*wxTRANSPARENT_PEN);
@@ -158,7 +185,6 @@ void mxSplashScreen::OnPaint(wxPaintEvent& WXUNUSED(evt)) {
 	gc->DrawRoundedRectangle(bx,by,bw,bh,bh/2);
 	gc->SetBrush(gc->CreateLinearGradientBrush(bx,0,bx+bw,0,cyan,violet));
 	gc->DrawRoundedRectangle(bx,by,std::max(bh,bw*p),bh,bh/2);
-	gc->PopState();
 }
 
 void mxSplashScreen::OnTimer(wxTimerEvent &evt) {

@@ -68,6 +68,7 @@ mxMainWindow *main_window = NULL;
 // organizacion de los elementos de la ventana (layer,row,position para el wxAuiPaneInfo, p es el panel, h es el helper(boton para hacerlo visible))
 static const int hvar[]={3,0,0};
 static const int hopr[]={3,0,1};
+// (hvar/hopr y pvar/popr se intercambian con config->opers_first)
 static const int hcmd[]={3,0,0};
 static const int hdbg[]={3,0,1};
 static const int pvar[]={1,1,0}; // LEFT	vars_window
@@ -141,6 +142,7 @@ BEGIN_EVENT_TABLE(mxMainWindow, wxFrame)
 	EVT_MENU(mxID_CONFIG_ZOOM_RESET, mxMainWindow::OnConfigZoom)
 	EVT_MENU(mxID_CONFIG_THEME, mxMainWindow::OnConfigZoom)
 	EVT_MENU(mxID_NOVA_RESET, mxMainWindow::OnConfigZoom)
+	EVT_MENU_RANGE(mxID_NOVA_VARS_FIRST, mxID_NOVA_OPERS_FIRST, mxMainWindow::OnNovaSideOrder)
 	EVT_MENU(mxID_NOVA_THEME_LIGHT, mxMainWindow::OnConfigZoom)
 	EVT_MENU(mxID_NOVA_THEME_DARK, mxMainWindow::OnConfigZoom)
 	EVT_MENU_RANGE(mxID_NOVA_TEXT_85, mxID_NOVA_TEXT_130, mxMainWindow::OnConfigZoom)
@@ -243,7 +245,7 @@ mxMainWindow::mxMainWindow(wxPoint pos, wxSize size)
 	CreateQuickHelp();
 	CreateStatusBar();
 	
-	aui_manager.SetFlags(aui_manager.GetFlags() | wxAUI_MGR_TRANSPARENT_DRAG|wxAUI_MGR_LIVE_RESIZE);
+	aui_manager.SetFlags((aui_manager.GetFlags() & ~wxAUI_MGR_ALLOW_FLOATING) | wxAUI_MGR_TRANSPARENT_DRAG|wxAUI_MGR_LIVE_RESIZE);
 	aui_manager.GetArtProvider()->SetMetric(wxAUI_DOCKART_GRADIENT_TYPE,wxAUI_GRADIENT_NONE);
 	aui_manager.Update();
 
@@ -388,6 +390,11 @@ void mxMainWindow::CreateMenus() {
 	looks->AppendSeparator();
 	looks->Append(mxID_NOVA_RESET, "Restablecer apariencia");
 	nova->AppendSubMenu(looks, "Apariencia");
+	wxMenu *side = new wxMenu;
+	side->AppendRadioItem(mxID_NOVA_VARS_FIRST, "Variables primero");
+	side->AppendRadioItem(mxID_NOVA_OPERS_FIRST, "Operadores primero");
+	side->Check(config->opers_first?mxID_NOVA_OPERS_FIRST:mxID_NOVA_VARS_FIRST, true);
+	nova->AppendSubMenu(side, "Barra lateral");
 	wxMenu *text = new wxMenu;
 	text->AppendRadioItem(mxID_NOVA_TEXT_85, "Chico");
 	text->AppendRadioItem(mxID_NOVA_TEXT_100, "Normal");
@@ -484,9 +491,9 @@ void mxMainWindow::CreateCommandsPanel() {
 void mxMainWindow::CreateVarsPanel() {
 	vars_window=new mxVarWindow(this);
 	wxAuiPaneInfo info_helper,info_win;
-	info_win.Name("vars_panel").Caption(_Z("Variables")).Left().Layer(pvar[0]).Row(pvar[1]).Position(pvar[2]);
+	info_win.Name("vars_panel").Caption(_Z("Variables")).Left().Layer(pvar[0]).Row((config->opers_first?popr:pvar)[1]).Position(pvar[2]);
 	info_win.BestSize(UiPx(130),-1).MinSize(UiPx(130),-1); // que entren los nombres de las variables
-	info_helper.Name("helper_vars").CaptionVisible(false).PaneBorder(false).Resizable(false).Left().Layer(hvar[0]).Row(hvar[1]).Position(hvar[2]);
+	info_helper.Name("helper_vars").CaptionVisible(false).PaneBorder(false).Resizable(false).Left().Layer(hvar[0]).Row(hvar[1]).Position((config->opers_first?hopr:hvar)[2]);
 	if (config->show_vars) {
 		info_win.Show(); info_helper.Hide();
 	} else {
@@ -505,10 +512,10 @@ void mxMainWindow::CreateOpersPanel() {
 	}
 	opers_window = new mxOpersWindow(this);
 	wxAuiPaneInfo info_win;
-	info_win.Name("opers_panel").Caption(_Z("Operadores y Funciones")).Left().Layer(popr[0]).Row(popr[1]).Position(popr[2]);
+	info_win.Name("opers_panel").Caption(_Z("Operadores y Funciones")).Left().Layer(popr[0]).Row((config->opers_first?pvar:popr)[1]).Position(popr[2]);
 	if (!built) {
 		wxAuiPaneInfo info_helper;
-		info_helper.Name("helper_opers").CaptionVisible(false).PaneBorder(false).Resizable(false).Left().Layer(hopr[0]).Row(hopr[1]).Position(hopr[2]);
+		info_helper.Name("helper_opers").CaptionVisible(false).PaneBorder(false).Resizable(false).Left().Layer(hopr[0]).Row(hopr[1]).Position((config->opers_first?hvar:hopr)[2]);
 		if (config->show_opers) info_helper.Hide(); else info_helper.Show();
 		aui_manager.AddPane(new mxPanelHelper(this,mxID_HELPER_OPERS,DIR_PLUS_FILE_3(config->images_path,"panels",config->big_icons?"24":"16","opers.png"),"Operadores y Funciones"), info_helper);
 	}
@@ -2437,6 +2444,17 @@ void mxMainWindow::AddZoomButtons() {
 	aui_manager.Bind(wxEVT_LEFT_DOWN, &mxMainWindow::OnPaneZoom, this);
 }
 
+// se aplica en el momento: se intercambian la fila de los paneles y el lugar de sus pestanias
+void mxMainWindow::OnNovaSideOrder(wxCommandEvent &evt) {
+	config->opers_first = evt.GetId()==mxID_NOVA_OPERS_FIRST;
+	bool o = config->opers_first;
+	aui_manager.GetPane(vars_window).Row((o?popr:pvar)[1]);
+	aui_manager.GetPane(opers_window).Row((o?pvar:popr)[1]);
+	aui_manager.GetPane("helper_vars").Position((o?hopr:hvar)[2]);
+	aui_manager.GetPane("helper_opers").Position((o?hvar:hopr)[2]);
+	aui_manager.Update();
+}
+
 void mxMainWindow::OnPaneZoom(wxMouseEvent &evt) {
 	UiDockArt *art = static_cast<UiDockArt*>(aui_manager.GetArtProvider());
 	for (auto &it : art->zoom) {
@@ -2467,11 +2485,12 @@ void mxMainWindow::OnConfigZoom(wxCommandEvent &evt) {
 	if (preset) { zoom = preset; text = 100; }
 	// restablecer: tamanos, tema, iconos y zoom de cada panel; los paneles vuelven a su lugar al reiniciar
 	bool reset = evt.GetId()==mxID_NOVA_RESET;
+	bool old_order = config->opers_first;
 	wxString old_panes = config->pane_zoom, old_images = config->images_path;
 	bool old_big = config->big_icons;
 	if (reset) {
 		zoom = UiAutoZoom(); text = 100; theme = !old_dark; // vuelve al tema oscuro
-		config->pane_zoom.Clear(); config->images_path = "imgs-hd"; config->big_icons = true;
+		config->opers_first = false; config->pane_zoom.Clear(); config->images_path = "imgs-hd"; config->big_icons = true;
 	}
 	if (!reset && !theme && zoom==old_zoom && text==old_text) return;
 	// los paneles se arman al iniciar, asi que se reinicia reabriendo los archivos guardados
@@ -2492,7 +2511,7 @@ void mxMainWindow::OnConfigZoom(wxCommandEvent &evt) {
 		m_restart_command.Clear();
 		config->ui_zoom = old_zoom;
 		config->ui_text = old_text;
-		config->pane_zoom = old_panes; config->images_path = old_images; config->big_icons = old_big;
+		config->opers_first = old_order; config->pane_zoom = old_panes; config->images_path = old_images; config->big_icons = old_big;
 		config->use_dark_theme = old_dark; config->use_dark_psdraw = old_draw; config->use_dark_psterm = old_term;
 		if (theme) GetMenuBar()->Check(old_dark?mxID_NOVA_THEME_DARK:mxID_NOVA_THEME_LIGHT, true);
 	}

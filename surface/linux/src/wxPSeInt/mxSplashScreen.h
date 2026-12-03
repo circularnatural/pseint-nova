@@ -25,5 +25,9 @@ public:
 
 extern mxSplashScreen *splash_screen;
 
+class wxGraphicsContext;
+// tarjeta de 640x360 (por el factor de DPI) que usan el splash y "Acerca de"
+void NovaDrawCard(wxGraphicsContext &gc, const wxBitmap &icon, double radius);
+
 #endif
 
