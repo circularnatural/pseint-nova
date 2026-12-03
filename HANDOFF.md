@@ -21,3 +21,7 @@ flechas azules de Escribir/Leer con poco contraste en oscuro. Sin remoto ni push
 Pendiente nuevo: ventana de ejecución (psterm) abre chica (550x350) para su letra.
 
 Convención: toda función que PSeInt original no tenía va en el menú **Nova** (v0.2.0).
+
+## v0.5.0 (03/12/2026)
+Título "PSeInt Nova", texto homogéneo (Nova > Texto de menus y paneles), botones − + por panel, ayuda oscura, "Acerca de" nuevo, actualizaciones automáticas apagadas.
+Instalado en `surface/linux/app`. Pendientes, lo no probado y 10 mejoras: `AUDITORIA.md`.
