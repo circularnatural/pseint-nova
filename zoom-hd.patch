@@ -1,0 +1,1218 @@
+diff -ruN -x '*.o' -x '*.res' src-original/wxPSeInt/Application.cpp src/wxPSeInt/Application.cpp
+--- src-original/wxPSeInt/Application.cpp	2026-11-29 22:53:07.000000000 -0300
++++ src/wxPSeInt/Application.cpp	2026-11-29 23:01:31.000000000 -0300
+@@ -42,7 +42,7 @@
+ //		wxMessageBox("foo fm");	
+ 	
+ 	utils = new mxUtils;
+-	if (argc==3 && wxString(argv[1])=="--logger") new Logger(argv[2]);
++	if (argc==3 && wxString(argv[1])=="--logger") new Logger(wxString(argv[2]).mb_str());
+ #ifdef FORCE_LOG
+ 	new Logger(DIR_PLUS_FILE(wxFileName::GetHomeDir(),"pseint-log.txt"));
+ #endif
+@@ -69,7 +69,7 @@
+ 			zpath = DIR_PLUS_FILE(zpath,_T("../Resources"));
+ 			wxSetWorkingDirectory(zpath);
+ 		}
+-#elif !defined(__WIN32__)
++#else // tambien en Windows: el ejecutable puede estar en la subcarpeta gui
+ 		else if ( (flag=(wxFileName::FileExists(DIR_PLUS_FILE(zpath,_T("../pseint.dir"))) ||wxFileName::FileExists(DIR_PLUS_FILE(zpath,_T("../PSeInt.dir")))) ) ) {
+ 			zpath = DIR_PLUS_FILE(zpath,_T(".."));
+ 			wxSetWorkingDirectory(zpath);
+diff -ruN -x '*.o' -x '*.res' src-original/wxPSeInt/ConfigManager.cpp src/wxPSeInt/ConfigManager.cpp
+--- src-original/wxPSeInt/ConfigManager.cpp	2026-11-29 22:53:07.000000000 -0300
++++ src/wxPSeInt/ConfigManager.cpp	2026-11-29 23:01:34.000000000 -0300
+@@ -29,7 +29,7 @@
+ 	if (wxFileName::FileExists("config.here"))
+ 		filename="config.here";
+ 	else
+-		filename = DIR_PLUS_FILE(home_dir,"config");
++		filename = DIR_PLUS_FILE(home_dir,"config-nitido");
+ 	LoadDefaults();
+ 	Read();
+ 	
+@@ -54,7 +54,7 @@
+ 		
+ 	lang.Log();
+ 	
+-	er_init(temp_dir);
++	er_init(temp_dir.mb_str());
+ }
+ 
+ void ConfigManager::LoadDefaults() {
+@@ -82,6 +82,7 @@
+ 	debug_port  =55374;
+ 	comm_port=55375;
+ 	big_icons = OSDep::GetDPI()>=120;
++	ui_zoom = 125;
+ 	wxColour ref_color = wxSystemSettings::GetColour(wxSYS_COLOUR_BTNFACE);
+ 	use_dark_theme = (ref_color.Red()/255.f+ref_color.Green()/255.f+ref_color.Blue()/255.f)/3.f < 0.5f;
+ 	use_dark_psdraw = use_dark_theme;
+@@ -122,7 +123,7 @@
+ 		term_font_name = wx_font_name  = "Monaco";
+ #endif
+ 	
+-	help_dir = "help";
++	help_dir = "help";
+ 	proxy = "";
+ 	profiles_dir = "perfiles";
+ 	examples_dir = "ejemplos";
+@@ -142,7 +143,7 @@
+ 	fil.AddLine(wxString("images_path=")<<images_path);
+ 	if (temp_dir!=home_dir) fil.AddLine(wxString("temp_dir=")<<temp_dir); // evitar rutas absolutas al home, parece que puede cambiar si se renombra el usuario o se migran configuraciones de uno a otro
+ 	fil.AddLine(wxString("last_dir=")<<last_dir);
+-	fil.AddLine(wxString("help_dir=")<<help_dir);
++	fil.AddLine(wxString("help_dir=")<<help_dir);
+ 	fil.AddLine(wxString("proxy=")<<proxy);
+ 	fil.AddLine(wxString("profiles_dir=")<<profiles_dir);
+ 	fil.AddLine(wxString("examples_dir=")<<examples_dir);
+@@ -184,6 +185,7 @@
+ 	fil.AddLine(wxString("use_dark_psdraw=")<<(use_dark_psdraw?1:0));	
+ 	fil.AddLine(wxString("use_dark_psterm=")<<(use_dark_psterm?1:0));	
+ 	fil.AddLine(wxString("big_icons=")<<big_icons);
++	fil.AddLine(wxString("ui_zoom=")<<ui_zoom);
+ 	fil.AddLine(wxString("check_for_updates=")<<(check_for_updates?1:0));	
+ 	fil.AddLine(wxString("last_update_check=")<<last_update_check);	
+ 	fil.AddLine(wxString("fixed_port=")<<(fixed_port?1:0));	
+@@ -229,6 +231,7 @@
+ 			else if (key=="debug_port") { value.ToLong(&l); debug_port=l; }
+ 			else if (key=="comm_port") { value.ToLong(&l); comm_port=l; }
+ 			else if (key=="big_icons") big_icons=utils->IsTrue(value);
++			else if (key=="ui_zoom") { value.ToLong(&ui_zoom); if (ui_zoom<70) ui_zoom=70; if (ui_zoom>170) ui_zoom=170; }
+ 			else if (key=="use_dark_theme") use_dark_theme=utils->IsTrue(value);
+ 			else if (key=="use_dark_psdraw") use_dark_psdraw=utils->IsTrue(value);
+ 			else if (key=="use_dark_psterm") use_dark_psterm=utils->IsTrue(value);
+@@ -255,7 +258,7 @@
+ 			else if (key=="animate_gui") animate_gui=utils->IsTrue(value);
+ 			else if (key=="reorganize_for_debug") reorganize_for_debug=utils->IsTrue(value);
+ 			else if (key=="images_path") images_path=value;
+-			else if (key=="help_dir") help_dir=value;
++			else if (key=="help_dir") help_dir=value;
+ 			else if (key=="proxy") proxy=value;
+ 			else if (key=="profiles_dir") profiles_dir=value;
+ 			else if (key=="profile") lang.name=value;
+diff -ruN -x '*.o' -x '*.res' src-original/wxPSeInt/ConfigManager.h src/wxPSeInt/ConfigManager.h
+--- src-original/wxPSeInt/ConfigManager.h	2026-11-29 22:53:07.000000000 -0300
++++ src/wxPSeInt/ConfigManager.h	2026-11-29 23:01:33.000000000 -0300
+@@ -34,7 +34,7 @@
+ 	wxString updatem_command;
+ 	wxString last_dir;
+ 	wxString temp_dir;
+-	wxString help_dir;
++	wxString help_dir;
+ 	wxString examples_dir;
+ 	wxString profiles_dir;
+ 	wxString proxy;
+@@ -67,6 +67,7 @@
+ 	bool rt_annotate;
+ 	bool smart_indent;
+ 	bool big_icons;
++	long ui_zoom;
+ 	long wx_font_size, print_font_size, term_font_size;
+ 	wxString wx_font_name, term_font_name;
+ 	int tabw;
+diff -ruN -x '*.o' -x '*.res' src-original/wxPSeInt/ids.h src/wxPSeInt/ids.h
+--- src-original/wxPSeInt/ids.h	2026-11-29 22:53:07.000000000 -0300
++++ src/wxPSeInt/ids.h	2026-11-29 23:01:36.000000000 -0300
+@@ -154,6 +154,9 @@
+ 		mxID_WELCOME_NONE,
+ 		mxID_WELCOME_NEW,
+ 		mxID_PROF_LIST,
++		mxID_CONFIG_ZOOM_IN,
++		mxID_CONFIG_ZOOM_OUT,
++		mxID_CONFIG_ZOOM_RESET,
+ 		mxID_LAST,
+ };
+ 
+diff -ruN -x '*.o' -x '*.res' src-original/wxPSeInt/mxArt.cpp src/wxPSeInt/mxArt.cpp
+--- src-original/wxPSeInt/mxArt.cpp	2026-11-29 22:53:07.000000000 -0300
++++ src/wxPSeInt/mxArt.cpp	2026-11-29 23:01:34.000000000 -0300
+@@ -1,43 +1,44 @@
+-#include "mxArt.h"
++#include "mxArt.h"
+ #include "mxUtils.h"
+ 
+-#include <wx/dcmemory.h>
++#include <wx/dcmemory.h>
+ #include <wx/settings.h>
+ #include <wx/button.h>
+ #include <wx/msgdlg.h>
+ #include "ConfigManager.h"
++#include "ui_scale.h"
+ #include <wx/textctrl.h>
+ #include <wx/sizer.h>
+ #include <iostream>
+-	
+-mxArt *bitmaps = NULL;
+-
++	
++mxArt *bitmaps = NULL;
++
+ mxArt::mxArt(wxString img_dir) {
+ 	
+-	wxString bpath  = DIR_PLUS_FILE_2(config->images_path,"bot",config->big_icons?"24":"16");
+-	buttons.ok      = new wxBitmap(DIR_PLUS_FILE(bpath,_T("aceptar.png")),  wxBITMAP_TYPE_PNG);
+-	buttons.cancel  = new wxBitmap(DIR_PLUS_FILE(bpath,_T("cancelar.png")), wxBITMAP_TYPE_PNG);
+-	buttons.help    = new wxBitmap(DIR_PLUS_FILE(bpath,_T("ayuda.png")),    wxBITMAP_TYPE_PNG);
+-	buttons.find    = new wxBitmap(DIR_PLUS_FILE(bpath,_T("buscar.png")),   wxBITMAP_TYPE_PNG);
+-	buttons.replace = new wxBitmap(DIR_PLUS_FILE(bpath,_T("remplazar.png")),wxBITMAP_TYPE_PNG);
+-	buttons.options = new wxBitmap(DIR_PLUS_FILE(bpath,_T("opciones.png")), wxBITMAP_TYPE_PNG);
+-	buttons.load    = new wxBitmap(DIR_PLUS_FILE(bpath,_T("abrir.png")),    wxBITMAP_TYPE_PNG);
+-	buttons.save    = new wxBitmap(DIR_PLUS_FILE(bpath,_T("guardar.png")),  wxBITMAP_TYPE_PNG);
+-	buttons.eval    = new wxBitmap(DIR_PLUS_FILE(bpath,_T("eval.png")),     wxBITMAP_TYPE_PNG);
++	wxString bpath  = DIR_PLUS_FILE_2(config->images_path,"bot",config->big_icons?"24":"16");
++	buttons.ok      = new wxBitmap(UiBitmap(DIR_PLUS_FILE(bpath,_T("aceptar.png"))));
++	buttons.cancel  = new wxBitmap(UiBitmap(DIR_PLUS_FILE(bpath,_T("cancelar.png"))));
++	buttons.help    = new wxBitmap(UiBitmap(DIR_PLUS_FILE(bpath,_T("ayuda.png"))));
++	buttons.find    = new wxBitmap(UiBitmap(DIR_PLUS_FILE(bpath,_T("buscar.png"))));
++	buttons.replace = new wxBitmap(UiBitmap(DIR_PLUS_FILE(bpath,_T("remplazar.png"))));
++	buttons.options = new wxBitmap(UiBitmap(DIR_PLUS_FILE(bpath,_T("opciones.png"))));
++	buttons.load    = new wxBitmap(UiBitmap(DIR_PLUS_FILE(bpath,_T("abrir.png"))));
++	buttons.save    = new wxBitmap(UiBitmap(DIR_PLUS_FILE(bpath,_T("guardar.png"))));
++	buttons.eval    = new wxBitmap(UiBitmap(DIR_PLUS_FILE(bpath,_T("eval.png"))));
+ 	
+ }
+ 
+-
+-mxArt::~mxArt() {
+-	delete buttons.ok;
+-	delete buttons.cancel;
+-	delete buttons.help;
+-	delete buttons.replace;
+-	delete buttons.find;
++
++mxArt::~mxArt() {
++	delete buttons.ok;
++	delete buttons.cancel;
++	delete buttons.help;
++	delete buttons.replace;
++	delete buttons.find;
+ 	delete buttons.options;
+ 	
+ //	delete icons.info;
+ //	delete icons.error;
+ //	delete icons.warning;
+ //	delete icons.question;
+-}
++}
+diff -ruN -x '*.o' -x '*.res' src-original/wxPSeInt/mxBitmapButton.cpp src/wxPSeInt/mxBitmapButton.cpp
+--- src-original/wxPSeInt/mxBitmapButton.cpp	2026-11-29 22:53:07.000000000 -0300
++++ src/wxPSeInt/mxBitmapButton.cpp	2026-11-29 23:01:36.000000000 -0300
+@@ -3,6 +3,7 @@
+ #include "mxBitmapButton.h"
+ #include "mxUtils.h"
+ #include "ConfigManager.h"
++#include "ui_scale.h"
+ 
+ #if defined(__APPLE__) || defined(__WIN32__)
+ wxColour *mxBitmapButton::background_colour = NULL;
+@@ -14,39 +15,26 @@
+ }
+ 
+ wxBitmap mxBitmapButton::GenerateButtonImage(wxString text, wxBitmap *bmp) {
+-#if defined(__APPLE__) || defined(__WIN32__)
+-	if (!background_colour)
+-		background_colour = new wxColour(wxButton(NULL,wxID_ANY,_T("lala")).GetBackgroundColour());
+-#endif
+ 	wxColour back_color = wxSystemSettings::GetColour( wxSYS_COLOUR_BTNFACE );
+-	wxBitmap full(200,100,32);
+-	wxMemoryDC *dc=new wxMemoryDC(full);
+-	wxRect r;
+-	dc->SetBackground(wxBrush(back_color));
+-	dc->Clear();
+-	int p = text.Find('&');
+-	if (p==wxNOT_FOUND) p=-1;
+-	else text.Remove(p++,1);
+-	wxFont font = wxSystemSettings::GetFont(wxSYS_DEFAULT_GUI_FONT);
+-//	if (config->big_icons) font.SetPointSize(font.GetPointSize()*1.3);
+-	dc->SetFont(font);
+-	dc->SetTextForeground(wxSystemSettings::GetColour(wxSYS_COLOUR_BTNTEXT));
+-	dc->DrawLabel(wxString(_T(" "))<<text,*bmp,wxRect(wxPoint(0,0),wxPoint(200,100)), wxALIGN_LEFT | wxALIGN_TOP,p,&r);
+-	r.height = r.height>bmp->GetHeight()?r.height:bmp->GetHeight()+1;
+-	r.height += r.y+1;
+-	r.y = 0;
+-	r.width += /*bmp->GetWidth()+*/r.x+1;	
+-	r.x = 0;
+-	delete dc;
+-	wxMask *m=new wxMask();
+-	m->Create(full,back_color);
+-	full.SetMask(m);
+-#ifdef __WIN32__
+-	full.SetWidth(r.width);
+-	full.SetHeight(r.height<bmp->GetHeight()?bmp->GetHeight():r.height);
++	text.Replace("&","");
++	wxFont font = UiFont();
++	int tw = 0, th = 0;
++	{
++		wxBitmap probe(1,1); wxMemoryDC mdc(probe); mdc.SetFont(font);
++		mdc.GetTextExtent(text,&tw,&th);
++	}
++	int gap = UiPx(6), bw = bmp->IsOk() ? bmp->GetWidth() : 0, bh = bmp->IsOk() ? bmp->GetHeight() : 0;
++	wxBitmap full(bw+tw+3*gap, (bh>th?bh:th)+2, 24);
++	{
++		wxMemoryDC dc(full);
++		dc.SetBackground(wxBrush(back_color));
++		dc.Clear();
++		if (bmp->IsOk()) dc.DrawBitmap(*bmp, gap, (full.GetHeight()-bh)/2, true);
++		dc.SetFont(font);
++		dc.SetTextForeground(wxSystemSettings::GetColour(wxSYS_COLOUR_BTNTEXT));
++		dc.DrawText(text, bw+2*gap, (full.GetHeight()-th)/2);
++	}
++	full.SetMask(new wxMask(full,back_color));
+ 	return full;
+-#else
+-	return wxBitmap(full.GetSubBitmap(r));
+-#endif
+ }
+ 
+diff -ruN -x '*.o' -x '*.res' src-original/wxPSeInt/mxDebugWindow.cpp src/wxPSeInt/mxDebugWindow.cpp
+--- src-original/wxPSeInt/mxDebugWindow.cpp	2026-11-29 22:53:07.000000000 -0300
++++ src/wxPSeInt/mxDebugWindow.cpp	2026-11-29 23:01:34.000000000 -0300
+@@ -8,6 +8,7 @@
+ #include "DebugManager.h"
+ #include "mxMainWindow.h"
+ #include "ConfigManager.h"
++#include "ui_scale.h"
+ #include "mxProcess.h"
+ #include "mxHelpWindow.h"
+ #include "mxDesktopTestPanel.h"
+@@ -32,11 +33,11 @@
+ mxDebugWindow::mxDebugWindow(wxWindow *parent):wxPanel(parent,wxID_ANY) {
+ 	
+ 	wxString ipath = DIR_PLUS_FILE_2(config->images_path,"paso",config->big_icons?"30":"20");
+-	wxBitmap bmp_pausar  (DIR_PLUS_FILE(ipath,"pausar.png"), wxBITMAP_TYPE_PNG), 
+-		     bmp_comenzar(DIR_PLUS_FILE(ipath,"iniciar.png"),wxBITMAP_TYPE_PNG), 
+-		     bmp_un_paso (DIR_PLUS_FILE(ipath,"un_paso.png"),wxBITMAP_TYPE_PNG), 
+-		     bmp_detener (DIR_PLUS_FILE(ipath,"detener.png"),wxBITMAP_TYPE_PNG),
+-		     bmp_cerrar  (DIR_PLUS_FILE(ipath,"cerrar.png"), wxBITMAP_TYPE_PNG);
++	wxBitmap bmp_pausar  (UiBitmap(DIR_PLUS_FILE(ipath,"pausar.png"))), 
++		     bmp_comenzar(UiBitmap(DIR_PLUS_FILE(ipath,"iniciar.png"))), 
++		     bmp_un_paso (UiBitmap(DIR_PLUS_FILE(ipath,"un_paso.png"))), 
++		     bmp_detener (UiBitmap(DIR_PLUS_FILE(ipath,"detener.png"))),
++		     bmp_cerrar  (UiBitmap(DIR_PLUS_FILE(ipath,"cerrar.png")));
+ 	
+ 	dp_bmps[BMP_COMENZAR]    = mxBitmapButton::GenerateButtonImage("Comenzar",&bmp_comenzar);
+ 	dp_bmps[BMP_PAUSAR]      = mxBitmapButton::GenerateButtonImage("Pausar",&bmp_pausar);
+diff -ruN -x '*.o' -x '*.res' src-original/wxPSeInt/mxExportPreview.cpp src/wxPSeInt/mxExportPreview.cpp
+--- src-original/wxPSeInt/mxExportPreview.cpp	2026-11-29 22:53:07.000000000 -0300
++++ src/wxPSeInt/mxExportPreview.cpp	2026-11-29 23:01:34.000000000 -0300
+@@ -7,6 +7,7 @@
+ #include "mxMainWindow.h"
+ #include "string_conversions.h"
+ #include "ConfigManager.h"
++#include "ui_scale.h"
+ #include "mxProcess.h"
+ #include "Logger.h"
+ #include <wx/bmpbuttn.h>
+@@ -48,8 +49,8 @@
+ 	top_sizer->Add(combo_lang,sz);
+ 	top_sizer->Add(new wxButton(this,mxID_EXPPREV_UPDATE,_Z("Actualizar")),sz);
+ 	top_sizer->AddStretchSpacer();
+-	top_sizer->Add(	new wxBitmapButton(this,mxID_EXPPREV_COPY,wxBitmap(DIR_PLUS_FILE(img_path,"copiar.png"),wxBITMAP_TYPE_PNG)), sz);
+-	top_sizer->Add(	new wxBitmapButton(this,mxID_EXPPREV_SAVE,wxBitmap(DIR_PLUS_FILE(img_path,"guardar.png"),wxBITMAP_TYPE_PNG)), sz);
++	top_sizer->Add(	new wxBitmapButton(this,mxID_EXPPREV_COPY,UiBitmap(DIR_PLUS_FILE(img_path,"copiar.png"))), sz);
++	top_sizer->Add(	new wxBitmapButton(this,mxID_EXPPREV_SAVE,UiBitmap(DIR_PLUS_FILE(img_path,"guardar.png"))), sz);
+ 	main_sizer->Add(top_sizer,wxSizerFlags().Proportion(0).Expand());
+ 	
+ 	code_ctrl = new wxStyledTextCtrl(this,wxID_ANY);
+diff -ruN -x '*.o' -x '*.res' src-original/wxPSeInt/mxHelpWindow.cpp src/wxPSeInt/mxHelpWindow.cpp
+--- src-original/wxPSeInt/mxHelpWindow.cpp	2026-11-29 22:53:07.000000000 -0300
++++ src/wxPSeInt/mxHelpWindow.cpp	2026-11-29 23:01:34.000000000 -0300
+@@ -1,203 +1,204 @@
+-#include <wx/bmpbuttn.h>
+-#include <wx/clipbrd.h>
+-#include <wx/sashwin.h>
+-#include <wx/laywin.h>
+-#include <wx/textfile.h>
++#include <wx/bmpbuttn.h>
++#include <wx/clipbrd.h>
++#include <wx/sashwin.h>
++#include <wx/laywin.h>
++#include <wx/textfile.h>
+ #include <wx/msgdlg.h>
+-#include "mxHelpWindow.h"
+-#include "ids.h"
+-#include "mxMainWindow.h"
+-#include "mxUtils.h"
++#include "mxHelpWindow.h"
++#include "ids.h"
++#include "mxMainWindow.h"
++#include "mxUtils.h"
+ #include "ConfigManager.h"
++#include "ui_scale.h"
+ #include "string_conversions.h"
+-
+-#define ERROR_PAGE(page) wxString("<I>ERROR</I>: La pagina \"")<<page<<"\" no se encuentra. <br><br> La ayuda de <I>PSeInt</I> aun esta en contruccion."
++
++#define ERROR_PAGE(page) wxString("<I>ERROR</I>: La pagina \"")<<page<<"\" no se encuentra. <br><br> La ayuda de <I>PSeInt</I> aun esta en contruccion."
+ #include <wx/settings.h>
+-
+-mxHelpWindow *helpw = NULL;
+-
+-BEGIN_EVENT_TABLE(mxHelpWindow,wxFrame)
+-	EVT_CLOSE(mxHelpWindow::OnClose)
++
++mxHelpWindow *helpw = NULL;
++
++BEGIN_EVENT_TABLE(mxHelpWindow,wxFrame)
++	EVT_CLOSE(mxHelpWindow::OnClose)
+ 	EVT_BUTTON(mxID_HELPW_SHOWTREE, mxHelpWindow::OnShowTree)
+-	EVT_BUTTON(mxID_HELPW_ALWAYSONTOP, mxHelpWindow::OnAlwaysOnTop)
+-	EVT_BUTTON(mxID_HELPW_HOME, mxHelpWindow::OnHome)
+-	EVT_BUTTON(mxID_HELPW_PREV, mxHelpWindow::OnPrev)
+-	EVT_BUTTON(mxID_HELPW_NEXT, mxHelpWindow::OnNext)
++	EVT_BUTTON(mxID_HELPW_ALWAYSONTOP, mxHelpWindow::OnAlwaysOnTop)
++	EVT_BUTTON(mxID_HELPW_HOME, mxHelpWindow::OnHome)
++	EVT_BUTTON(mxID_HELPW_PREV, mxHelpWindow::OnPrev)
++	EVT_BUTTON(mxID_HELPW_NEXT, mxHelpWindow::OnNext)
+ 	EVT_BUTTON(mxID_HELPW_COPY, mxHelpWindow::OnCopy)
+ 	EVT_BUTTON(mxID_HELPW_SEARCH, mxHelpWindow::OnSearch)
+ 	EVT_SASH_DRAGGED(wxID_ANY, mxHelpWindow::OnSashDrag)
+-	EVT_TREE_SEL_CHANGED(wxID_ANY, mxHelpWindow::OnTree)
+-	EVT_TREE_ITEM_ACTIVATED(wxID_ANY, mxHelpWindow::OnTree)
+-	EVT_HTML_LINK_CLICKED(wxID_ANY, mxHelpWindow::OnLink)
++	EVT_TREE_SEL_CHANGED(wxID_ANY, mxHelpWindow::OnTree)
++	EVT_TREE_ITEM_ACTIVATED(wxID_ANY, mxHelpWindow::OnTree)
++	EVT_HTML_LINK_CLICKED(wxID_ANY, mxHelpWindow::OnLink)
+ 	EVT_CHAR_HOOK(mxHelpWindow::OnCharHook)
+ 	EVT_TEXT(wxID_ANY,mxHelpWindow::OnText)
+-	EVT_SIZE(mxHelpWindow::OnMaximize)
+-END_EVENT_TABLE();
+-
+-bool checkEgg(wxString keyword);
+-
++	EVT_SIZE(mxHelpWindow::OnMaximize)
++END_EVENT_TABLE();
++
++bool checkEgg(wxString keyword);
++
+ mxHelpWindow::mxHelpWindow(wxString file)
+ 	: wxFrame (main_window,mxID_HELPW, "Ayuda de PSeInt", 
+ 			   wxDefaultPosition, wxSize(750,500),wxDEFAULT_FRAME_STYLE) 
+-{
+-
+-	wxPanel *panel= new wxPanel(this);
+-	wxBoxSizer *sizer = new wxBoxSizer(wxVERTICAL);
+-	wxBoxSizer *topSizer = new wxBoxSizer(wxHORIZONTAL);
+-	bottomSizer = new wxBoxSizer(wxHORIZONTAL);
+-
+-	index_sash = new wxSashLayoutWindow(this, wxID_ANY,
+-		wxDefaultPosition, wxSize(200, 30),
+-		wxNO_BORDER | wxSW_3D | wxCLIP_CHILDREN);
+-	index_sash->SetDefaultSize(wxSize(120, 1000));
+-	index_sash->SetOrientation(wxLAYOUT_VERTICAL);
+-	index_sash->SetAlignment(wxLAYOUT_LEFT);
++{
++
++	wxPanel *panel= new wxPanel(this);
++	wxBoxSizer *sizer = new wxBoxSizer(wxVERTICAL);
++	wxBoxSizer *topSizer = new wxBoxSizer(wxHORIZONTAL);
++	bottomSizer = new wxBoxSizer(wxHORIZONTAL);
++
++	index_sash = new wxSashLayoutWindow(this, wxID_ANY,
++		wxDefaultPosition, wxSize(200, 30),
++		wxNO_BORDER | wxSW_3D | wxCLIP_CHILDREN);
++	index_sash->SetDefaultSize(wxSize(120, 1000));
++	index_sash->SetOrientation(wxLAYOUT_VERTICAL);
++	index_sash->SetAlignment(wxLAYOUT_LEFT);
+ 	index_sash->SetSashVisible(wxSASH_RIGHT, true);
+-	
+-	// create and fill index tree
+-	tree = new wxTreeCtrl(index_sash, wxID_ANY, wxPoint(0,0), wxSize(10,250), wxTR_DEFAULT_STYLE | wxTR_HIDE_ROOT);
+-	
+-	wxTextFile fil(DIR_PLUS_FILE(config->help_dir,"index"));
+-	if (fil.Exists()) {
+-		fil.Open();
+-		wxTreeItemId root = tree->AddRoot("Temas de Ayuda",0);
+-		wxTreeItemId node = root;
+-		unsigned int tabs=0;
++	
++	// create and fill index tree
++	tree = new wxTreeCtrl(index_sash, wxID_ANY, wxPoint(0,0), wxSize(10,250), wxTR_DEFAULT_STYLE | wxTR_HIDE_ROOT);
++	
++	wxTextFile fil(DIR_PLUS_FILE(config->help_dir,"index"));
++	if (fil.Exists()) {
++		fil.Open();
++		wxTreeItemId root = tree->AddRoot("Temas de Ayuda",0);
++		wxTreeItemId node = root;
++		unsigned int tabs=0;
+ 		for ( wxString str = fil.GetFirstLine(); !fil.Eof(); str = fil.GetNextLine() ) {
+-			unsigned int i=0;
+-			while (i<str.Len() && str[i]=='\t') 
+-				i++;
+-			if (i!=0 && str.Len()>i+3) {
++			unsigned int i=0;
++			while (i<str.Len() && str[i]=='\t') 
++				i++;
++			if (i!=0 && str.Len()>i+3) {
+ 				wxString name = _FixW( str.Mid(i+2).AfterFirst(' ') );
+-				int icon = str[i]-'0';
++				int icon = str[i]-'0';
+ 				if (i==tabs) {
+-					node=tree->AppendItem(tree->GetItemParent(node),name,icon);
+-				} else if (i>tabs) {
+-					node=tree->AppendItem(node,name,icon);
+-				} else {
+-					for (unsigned int j=0;j<tabs-i;j++)
++					node=tree->AppendItem(tree->GetItemParent(node),name,icon);
++				} else if (i>tabs) {
++					node=tree->AppendItem(node,name,icon);
++				} else {
++					for (unsigned int j=0;j<tabs-i;j++)
+ 						node=tree->GetItemParent(node);
+-					node=tree->AppendItem(tree->GetItemParent(node),name,icon);
+-				}
++					node=tree->AppendItem(tree->GetItemParent(node),name,icon);
++				}
+ 				items[str.Mid(i+2).BeforeFirst(' ')]=node;
+ 				tabs=i;
+-			}
+-		}
+-		fil.Close();
+-//		tree->Expand(root);
+-		wxTreeItemIdValue cokkie;
+-		node = tree->GetFirstChild(root,cokkie);
+-		while (node.IsOk()) {
+-			tree->Expand(node);
+-			node = tree->GetNextSibling(node);
+-		}
+-	}
+-	
+-	bottomSizer->Add(index_sash,wxSizerFlags().Proportion(0).Expand());
++			}
++		}
++		fil.Close();
++//		tree->Expand(root);
++		wxTreeItemIdValue cokkie;
++		node = tree->GetFirstChild(root,cokkie);
++		while (node.IsOk()) {
++			tree->Expand(node);
++			node = tree->GetNextSibling(node);
++		}
++	}
++	
++	bottomSizer->Add(index_sash,wxSizerFlags().Proportion(0).Expand());
+ 	
+-	wxString ipath = DIR_PLUS_FILE_2(config->images_path,"ayuda",config->big_icons?"30":"20");
+-	m_button_tree = new wxBitmapButton(panel, mxID_HELPW_SHOWTREE, wxBitmap(DIR_PLUS_FILE(ipath,"tree.png"),wxBITMAP_TYPE_PNG));
+-	m_button_index = new wxBitmapButton(panel, mxID_HELPW_HOME, wxBitmap(DIR_PLUS_FILE(ipath,"indice.png"),wxBITMAP_TYPE_PNG));
+-	m_button_tree->SetToolTip("Mostrar/Ocultar Indice");
+-	m_button_index->SetToolTip("Ir al indice");
+-	m_button_prev = new wxBitmapButton(panel, mxID_HELPW_PREV, wxBitmap(DIR_PLUS_FILE(ipath,"anterior.png"),wxBITMAP_TYPE_PNG));
+-	m_button_prev->SetToolTip("Ir a la pagina anterior");
+-	m_button_next = new wxBitmapButton(panel, mxID_HELPW_NEXT, wxBitmap(DIR_PLUS_FILE(ipath,"siguiente.png"),wxBITMAP_TYPE_PNG));
+-	m_button_next->SetToolTip("Ir a la pagina siguiente");
+-	m_button_atop = new wxBitmapButton(panel, mxID_HELPW_ALWAYSONTOP, wxBitmap(DIR_PLUS_FILE(ipath,"atop.png"),wxBITMAP_TYPE_PNG));
+-	m_button_atop->SetToolTip("Hacer que la ventana de ayuda permanezca siempre visible (siempre sobre las demás ventanas)");
+-	wxBitmapButton *button_copy = new wxBitmapButton(panel, mxID_HELPW_COPY, wxBitmap(DIR_PLUS_FILE(ipath,"copiar.png"),wxBITMAP_TYPE_PNG));
+-	button_copy->SetToolTip("Copiar seleccion");
+-	topSizer->Add(m_button_tree,wxSizerFlags().Border(wxALL,2));
+-	topSizer->Add(m_button_index,wxSizerFlags().Border(wxALL,2));
+-	topSizer->Add(m_button_prev,wxSizerFlags().Border(wxALL,2));
+-	topSizer->Add(m_button_next,wxSizerFlags().Border(wxALL,2));
++	wxString ipath = DIR_PLUS_FILE_2(config->images_path,"ayuda",config->big_icons?"30":"20");
++	m_button_tree = new wxBitmapButton(panel, mxID_HELPW_SHOWTREE, UiBitmap(DIR_PLUS_FILE(ipath,"tree.png")));
++	m_button_index = new wxBitmapButton(panel, mxID_HELPW_HOME, UiBitmap(DIR_PLUS_FILE(ipath,"indice.png")));
++	m_button_tree->SetToolTip("Mostrar/Ocultar Indice");
++	m_button_index->SetToolTip("Ir al indice");
++	m_button_prev = new wxBitmapButton(panel, mxID_HELPW_PREV, UiBitmap(DIR_PLUS_FILE(ipath,"anterior.png")));
++	m_button_prev->SetToolTip("Ir a la pagina anterior");
++	m_button_next = new wxBitmapButton(panel, mxID_HELPW_NEXT, UiBitmap(DIR_PLUS_FILE(ipath,"siguiente.png")));
++	m_button_next->SetToolTip("Ir a la pagina siguiente");
++	m_button_atop = new wxBitmapButton(panel, mxID_HELPW_ALWAYSONTOP, UiBitmap(DIR_PLUS_FILE(ipath,"atop.png")));
++	m_button_atop->SetToolTip("Hacer que la ventana de ayuda permanezca siempre visible (siempre sobre las demás ventanas)");
++	wxBitmapButton *button_copy = new wxBitmapButton(panel, mxID_HELPW_COPY, UiBitmap(DIR_PLUS_FILE(ipath,"copiar.png")));
++	button_copy->SetToolTip("Copiar seleccion");
++	topSizer->Add(m_button_tree,wxSizerFlags().Border(wxALL,2));
++	topSizer->Add(m_button_index,wxSizerFlags().Border(wxALL,2));
++	topSizer->Add(m_button_prev,wxSizerFlags().Border(wxALL,2));
++	topSizer->Add(m_button_next,wxSizerFlags().Border(wxALL,2));
+ 	topSizer->Add(m_button_atop,wxSizerFlags().Border(wxALL,2));
+-	topSizer->Add(button_copy,wxSizerFlags().Border(wxALL,2));
+-	search_text = new wxTextCtrl(panel,wxID_ANY);
+-	topSizer->Add(search_text,wxSizerFlags().Border(wxALL,2).Proportion(1).Expand());
++	topSizer->Add(button_copy,wxSizerFlags().Border(wxALL,2));
++	search_text = new wxTextCtrl(panel,wxID_ANY);
++	topSizer->Add(search_text,wxSizerFlags().Border(wxALL,2).Proportion(1).Expand());
+ 
+-	m_button_search = new wxBitmapButton(panel, mxID_HELPW_SEARCH, wxBitmap(DIR_PLUS_FILE(ipath,"buscar.png"),wxBITMAP_TYPE_PNG));
+-	m_button_search->SetToolTip("Buscar...");
++	m_button_search = new wxBitmapButton(panel, mxID_HELPW_SEARCH, UiBitmap(DIR_PLUS_FILE(ipath,"buscar.png")));
++	m_button_search->SetToolTip("Buscar...");
+ 	topSizer->Add(m_button_search,wxSizerFlags().Border(wxALL,2));
+-	panel->SetSizer(topSizer);
+-	html = new wxHtmlWindow(this, wxID_ANY, wxDefaultPosition, wxSize(400,300));
+-	bottomSizer->Add(html,wxSizerFlags().Proportion(1).Expand());
+-	sizer->Add(panel,wxSizerFlags().Proportion(0).Expand());
+-	sizer->Add(bottomSizer,wxSizerFlags().Proportion(1).Expand());
+-	SetSizer(sizer);
++	panel->SetSizer(topSizer);
++	html = new wxHtmlWindow(this, wxID_ANY, wxDefaultPosition, wxSize(400,300));
++	bottomSizer->Add(html,wxSizerFlags().Proportion(1).Expand());
++	sizer->Add(panel,wxSizerFlags().Proportion(0).Expand());
++	sizer->Add(bottomSizer,wxSizerFlags().Proportion(1).Expand());
++	SetSizer(sizer);
+ 	bottomSizer->SetItemMinSize(index_sash,200, 10);
+-	bottomSizer->Layout();
+-	m_button_search->SetDefault();
+-	ShowHelp(file);
+-	if (file=="index.html") search_text->SetFocus();
+-}
+-
+-void mxHelpWindow::ShowIndex() {
+-	ShowHelp("index.html");
+-	tree->UnselectAll();
+-}
+-
+-void mxHelpWindow::ShowHelp(wxString file) {
+-	html->LoadPage(DIR_PLUS_FILE(config->help_dir,file));
+-	HashStringTreeItem::iterator it = items.find(file);
++	bottomSizer->Layout();
++	m_button_search->SetDefault();
++	ShowHelp(file);
++	if (file=="index.html") search_text->SetFocus();
++}
++
++void mxHelpWindow::ShowIndex() {
++	ShowHelp("index.html");
++	tree->UnselectAll();
++}
++
++void mxHelpWindow::ShowHelp(wxString file) {
++	html->LoadPage(DIR_PLUS_FILE(config->help_dir,file));
++	HashStringTreeItem::iterator it = items.find(file);
+ 	if (it!=items.end()) tree->SelectItem(it->second);
+-	RepaintButtons();
+-	Show();
+-	Raise();
+-}
+-
+-void mxHelpWindow::OnClose(wxCloseEvent &evt) {
+-	Hide();
+-}
+-
++	RepaintButtons();
++	Show();
++	Raise();
++}
++
++void mxHelpWindow::OnClose(wxCloseEvent &evt) {
++	Hide();
++}
++
+ void mxHelpWindow::OnShowTree(wxCommandEvent &event) {
+ 	if (bottomSizer->GetItem(index_sash)->GetMinSize().GetWidth()<10) {
+ 		bottomSizer->SetItemMinSize(index_sash,200, 10);	
+-	} else {
++	} else {
+ 		bottomSizer->SetItemMinSize(index_sash,0, 10);
+-	}
++	}
+ 	bottomSizer->Layout(); 
+-	RepaintButtons();
++	RepaintButtons();
+ }
+-
++
+ void mxHelpWindow::OnAlwaysOnTop(wxCommandEvent &event) {
+ 	if (GetWindowStyleFlag()&wxSTAY_ON_TOP)
+-		SetWindowStyleFlag(GetWindowStyleFlag()&(~wxSTAY_ON_TOP));
++		SetWindowStyleFlag(GetWindowStyleFlag()&(~wxSTAY_ON_TOP));
+ 	else
+ 		SetWindowStyleFlag(GetWindowStyleFlag()|wxSTAY_ON_TOP);
+ 	RepaintButtons();
+-}
+-
+-void mxHelpWindow::OnHome(wxCommandEvent &event) {
+-	ShowIndex();
+-	RepaintButtons();
+-}
+-
+-void mxHelpWindow::OnPrev(wxCommandEvent &event) {
++}
++
++void mxHelpWindow::OnHome(wxCommandEvent &event) {
++	ShowIndex();
++	RepaintButtons();
++}
++
++void mxHelpWindow::OnPrev(wxCommandEvent &event) {
+ 	html->HistoryBack();
+-	RepaintButtons();
+-}
+-
+-void mxHelpWindow::OnNext(wxCommandEvent &event) {
++	RepaintButtons();
++}
++
++void mxHelpWindow::OnNext(wxCommandEvent &event) {
+ 	html->HistoryForward();
+-	RepaintButtons();
+-}
+-
++	RepaintButtons();
++}
++
+ void mxHelpWindow::OnCopy(wxCommandEvent &event) {
+-	wxString text = html->SelectionToText()=="" ? html->ToText() : html->SelectionToText() ;
+-	if (wxTheClipboard->Open()) {
+-		wxTheClipboard->SetData(new wxTextDataObject(text));
++	wxString text = html->SelectionToText()=="" ? html->ToText() : html->SelectionToText() ;
++	if (wxTheClipboard->Open()) {
++		wxTheClipboard->SetData(new wxTextDataObject(text));
+ 		wxTheClipboard->Close();
+-	}
+-}
+-
++	}
++}
++
+ void mxHelpWindow::OnSearch(wxCommandEvent &event) {
+ 	wxString keyword = search_text->GetValue().MakeUpper();
+ 	if (keyword=="") {
+ 		wxMessageBox("Debe introducir al menos una palabra clave para buscar","Error");
+ 		return;
+-	}
++	}
+ 	if (checkEgg(keyword)) Close();
+ 	html->SetPage("<HTML><HEAD></HEAD><BODY><I><B>Buscando...</B></I></BODY></HTML>");
+ 	HashStringTreeItem::iterator it = items.begin(), ed = items.end();
+@@ -236,52 +237,52 @@
+ 	else
+ 		html->SetPage(wxString("<HTML><HEAD></HEAD><BODY><B>No se encontraron coincidencias para \"")<<search_text->GetValue()<<"\".</B></BODY></HTML>");
+ 	RepaintButtons();
+-}
+-
+-void mxHelpWindow::OnSearchAll(wxCommandEvent &event) {
+-}
+-
+-void mxHelpWindow::OnSashDrag(wxSashEvent& event) {
+-    //index_sash->SetDefaultSize(wxSize(event.GetDragRect().width, 1000));
++}
++
++void mxHelpWindow::OnSearchAll(wxCommandEvent &event) {
++}
++
++void mxHelpWindow::OnSashDrag(wxSashEvent& event) {
++    //index_sash->SetDefaultSize(wxSize(event.GetDragRect().width, 1000));
+ 	bottomSizer->SetItemMinSize(index_sash,event.GetDragRect().width<150?150:event.GetDragRect().width, 10);
+ 	//GetClientWindow()->Refresh();
+ 	bottomSizer->Layout();
+-}
+-
+-void mxHelpWindow::OnTree(wxTreeEvent &event) {
+-	HashStringTreeItem::iterator it = items.begin();
+-	while (it->second != event.GetItem())
+-		++it;
++}
++
++void mxHelpWindow::OnTree(wxTreeEvent &event) {
++	HashStringTreeItem::iterator it = items.begin();
++	while (it->second != event.GetItem())
++		++it;
+ 	if (it->first.Find('#')!=wxNOT_FOUND) {
+-		if (wxFileName::FileExists(DIR_PLUS_FILE(config->help_dir,it->first.BeforeFirst('#'))))
+-			html->LoadPage(it->first);
+-		else
+-			html->SetPage(ERROR_PAGE(it->first));
+-	} else {
+-		if (wxFileName::FileExists(DIR_PLUS_FILE(config->help_dir,it->first)))
+-			html->LoadPage(it->first);
+-		else
+-			html->SetPage(ERROR_PAGE(it->first));
++		if (wxFileName::FileExists(DIR_PLUS_FILE(config->help_dir,it->first.BeforeFirst('#'))))
++			html->LoadPage(it->first);
++		else
++			html->SetPage(ERROR_PAGE(it->first));
++	} else {
++		if (wxFileName::FileExists(DIR_PLUS_FILE(config->help_dir,it->first)))
++			html->LoadPage(it->first);
++		else
++			html->SetPage(ERROR_PAGE(it->first));
+ 	}
+-	RepaintButtons();
+-}
+-
++	RepaintButtons();
++}
++
+ void mxHelpWindow::OnLink (wxHtmlLinkEvent &event) {
+ 	if (event.GetLinkInfo().GetHref().StartsWith("example:")) {
+ 		main_window->OpenProgram(DIR_PLUS_FILE(config->examples_dir,event.GetLinkInfo().GetHref().Mid(8)),true);
+ 		if (IsMaximized()) Maximize(false);
+ 		main_window->Raise();
+-	} else if (event.GetLinkInfo().GetHref().StartsWith("open:")) {
++	} else if (event.GetLinkInfo().GetHref().StartsWith("open:")) {
+ 		main_window->OpenProgram(DIR_PLUS_FILE(config->pseint_dir,event.GetLinkInfo().GetHref().Mid(5)),false);
+ 		if (IsMaximized()) Maximize(false);
+ 		main_window->Raise();
+-	} else if (event.GetLinkInfo().GetHref().StartsWith("explore:")) {
+-		wxString command = 
+-#ifdef __WIN32__
+-			"explorer ";
+-#else
+-			"xdg-open ";
+-#endif
++	} else if (event.GetLinkInfo().GetHref().StartsWith("explore:")) {
++		wxString command = 
++#ifdef __WIN32__
++			"explorer ";
++#else
++			"xdg-open ";
++#endif
+ 		wxExecute(command+"\""+DIR_PLUS_FILE(config->pseint_dir,event.GetLinkInfo().GetHref().Mid(8)),wxEXEC_ASYNC);
+ 	} else if (event.GetLinkInfo().GetHref().StartsWith("cmd:")){
+ 		wxString cmd = event.GetLinkInfo().GetHref().AfterFirst(':');
+@@ -289,28 +290,28 @@
+ 		else if (cmd=="log") { main_window->ResetInLogMode(); return; }
+ 	} else if (event.GetLinkInfo().GetHref().StartsWith("http://")||event.GetLinkInfo().GetHref().StartsWith("https://")) {
+ 		wxLaunchDefaultBrowser(event.GetLinkInfo().GetHref());
+-	} else {
+-		wxString fname = event.GetLinkInfo().GetHref().BeforeFirst('#');
+-		if (fname.Len()) {
+-			HashStringTreeItem::iterator it = items.find(fname);
+-			if (it!=items.end())
+-				tree->SelectItem(it->second);
+-			if (!wxFileName::FileExists(DIR_PLUS_FILE(config->help_dir,fname)))
+-				html->SetPage(ERROR_PAGE(fname));
+-			else
+-				event.Skip();
+-		} else
++	} else {
++		wxString fname = event.GetLinkInfo().GetHref().BeforeFirst('#');
++		if (fname.Len()) {
++			HashStringTreeItem::iterator it = items.find(fname);
++			if (it!=items.end())
++				tree->SelectItem(it->second);
++			if (!wxFileName::FileExists(DIR_PLUS_FILE(config->help_dir,fname)))
++				html->SetPage(ERROR_PAGE(fname));
++			else
++				event.Skip();
++		} else
+ 			event.Skip();
+ 		html->Scroll(0,0);
+ 	}
+-	RepaintButtons();
+-}
+-
+-void mxHelpWindow::OnCharHook(wxKeyEvent &evt) {
+-	if (evt.GetKeyCode()==WXK_ESCAPE)
+-		Close();
+-	else
+-		evt.Skip();
++	RepaintButtons();
++}
++
++void mxHelpWindow::OnCharHook(wxKeyEvent &evt) {
++	if (evt.GetKeyCode()==WXK_ESCAPE)
++		Close();
++	else
++		evt.Skip();
+ }
+ 
+ static void ButtonSetToggled(wxButton *button, bool value) {
+@@ -345,7 +346,7 @@
+ 	T s2 = s;
+ 	if (enc) {
+ 		for(size_t i=0;i<s.size();++i) 
+-			s2[i] = s[s.size()-1-( (s.size()/2)*(1-i%2)+i/2 )];
++			s2[i] = s[s.size()-1-( (s.size()/2)*(1-i%2)+i/2 )];
+ 	} else {
+ 		for(size_t i=0;i<s.size();++i) 
+ 			s2[s.size()-1-( (s.size()/2)*(1-i%2)+i/2 )] = s[i];
+diff -ruN -x '*.o' -x '*.res' src-original/wxPSeInt/mxMainWindow.cpp src/wxPSeInt/mxMainWindow.cpp
+--- src-original/wxPSeInt/mxMainWindow.cpp	2026-11-29 22:53:07.000000000 -0300
++++ src/wxPSeInt/mxMainWindow.cpp	2026-11-29 23:01:37.000000000 -0300
+@@ -11,6 +11,8 @@
+ #include "mxMainWindow.h"
+ #include "ids.h"
+ #include "ConfigManager.h"
++#include "ui_scale.h"
++#include <wx/stdpaths.h>
+ #include "mxProcess.h"
+ #include "version.h"
+ #include "HelpManager.h"
+@@ -131,6 +133,9 @@
+ 	EVT_MENU(mxID_CONFIG_USE_DARK_THEME, mxMainWindow::OnConfigUseDarkTheme)
+ 	EVT_MENU(mxID_CONFIG_FULLSCREEN, mxMainWindow::OnConfigFullScreen)
+ 	EVT_MENU(mxID_CONFIG_BIG_ICONS, mxMainWindow::OnConfigBigIcons)
++	EVT_MENU(mxID_CONFIG_ZOOM_IN, mxMainWindow::OnConfigZoom)
++	EVT_MENU(mxID_CONFIG_ZOOM_OUT, mxMainWindow::OnConfigZoom)
++	EVT_MENU(mxID_CONFIG_ZOOM_RESET, mxMainWindow::OnConfigZoom)
+ 	EVT_MENU(mxID_CONFIG_USE_DARK_PSTERM, mxMainWindow::OnConfigUseDarkPSTerm)
+ 	EVT_MENU(mxID_CONFIG_USE_DARK_PSDRAW, mxMainWindow::OnConfigUseDarkPSDraw)
+ 	EVT_MENU(mxID_CONFIG_SELECT_FONTS, mxMainWindow::OnConfigSelectFonts)
+@@ -332,6 +337,10 @@
+ 	mi_big_icons = utils->AddCheckToMenu(cfg_pres,mxID_CONFIG_BIG_ICONS, _Z("Íconos más grandes (p/pantallas HiDPI)"),"",config->big_icons);
+ 	utils->AddItemToMenu(cfg_pres,mxID_CONFIG_SELECT_FONTS, _Z("Seleccionar fuentes..."),"","fuentes.png");
+ 	cfg->AppendSubMenu(cfg_pres,_Z("Presentación"));
++	utils->AddItemToMenu(cfg,mxID_CONFIG_ZOOM_IN, "Acercar interfaz\tCtrl++","","");
++	utils->AddItemToMenu(cfg,mxID_CONFIG_ZOOM_OUT, "Alejar interfaz\tCtrl+-","","");
++	utils->AddItemToMenu(cfg,mxID_CONFIG_ZOOM_RESET, "Zoom normal\tCtrl+0","","");
++	cfg->AppendSeparator();
+ 	
+ 	utils->AddItemToMenu(cfg,mxID_CONFIG_LANGUAGE, _Z("Opciones del Lenguaje (perfiles)..."),"","lenguaje.png");
+ 	mi_nassi_shne = utils->AddCheckToMenu(cfg,mxID_CONFIG_NASSI_SHNEIDERMAN, _Z("Utilizar diagramas Nassi-Shneiderman"),"",cfg_lang[LS_USE_NASSI_SHNEIDERMAN]);
+@@ -370,7 +379,7 @@
+ 	
+ 	toolbar = CreateToolBar(wxTB_FLAT | wxTB_NODIVIDER, wxID_ANY);
+ 	int isize = config->big_icons ? 32 : 24;
+-	toolbar->SetToolBitmapSize(wxSize(isize,isize));
++	toolbar->SetToolBitmapSize(wxSize(UiPx(isize),UiPx(isize)));
+ 	utils->AddTool(toolbar,mxID_FILE_NEW,_Z("Nuevo"),"nuevo.png","");
+ 	utils->AddTool(toolbar,mxID_FILE_OPEN,_Z("Abrir..."),"abrir.png","");
+ 	utils->AddTool(toolbar,mxID_FILE_SAVE,_Z("Guardar"),"guardar.png","");
+@@ -498,6 +507,7 @@
+ void mxMainWindow::CreateNotebook() {
+ //	wxSize client_size = GetClientSize();
+ 	notebook = new wxAuiNotebook(this, wxID_ANY, wxDefaultPosition,wxDefaultSize, wxAUI_NB_DEFAULT_STYLE | wxAUI_NB_TAB_EXTERNAL_MOVE | wxNO_BORDER | wxAUI_NB_WINDOWLIST_BUTTON);
++	notebook->SetFont(UiFont());
+ //	wxBitmap page_bmp = wxArtProvider::GetBitmap(wxART_NORMAL_FILE, wxART_OTHER, wxSize(16,16));
+ 	aui_manager.AddPane(notebook, wxAuiPaneInfo().Name("notebook_sources").CenterPane().PaneBorder(false));
+ }
+@@ -866,6 +876,7 @@
+ 		config->maximized=false;
+ 	}	
+ 	config->Save();
++	if (!m_restart_command.IsEmpty()) { wxExecute(m_restart_command, wxEXEC_ASYNC); m_restart_command.Clear(); }
+ 	er_uninit();
+ 	delete find_replace_dialog; find_replace_dialog=NULL;
+ 	delete help; help=NULL;
+@@ -877,11 +888,12 @@
+ void mxMainWindow::CreateResultsTree() {
+ 	results_tree_ctrl = new wxTreeCtrl(this, wxID_ANY, wxPoint(0,0), wxSize(160,250), wxTR_DEFAULT_STYLE | wxNO_BORDER );
+ 	int isize = config->big_icons?24:16;
+-	wxImageList* imglist = new wxImageList(isize,isize, true, 2);
++	wxImageList* imglist = new wxImageList(UiPx(isize),UiPx(isize), true, 2);
+ 	wxString ipath = DIR_PLUS_FILE_2(config->images_path,"res",config->big_icons?"24":"16");
+-	imglist->Add(wxBitmap(DIR_PLUS_FILE(ipath,"info.png"), wxBITMAP_TYPE_PNG));
+-	imglist->Add(wxBitmap(DIR_PLUS_FILE(ipath,"error.png"),wxBITMAP_TYPE_PNG));
++	imglist->Add(UiBitmap(DIR_PLUS_FILE(ipath,"info.png")));
++	imglist->Add(UiBitmap(DIR_PLUS_FILE(ipath,"error.png")));
+ 	results_tree_ctrl->AssignImageList(imglist);
++	results_tree_ctrl->SetFont(UiFont());
+ 	results_root = results_tree_ctrl->AddRoot(wxString(_Z("PSeInt "))<<VERSION, 0);
+ 	aui_manager.AddPane(results_tree_ctrl, wxAuiPaneInfo().Name("results_tree").Caption(_Z("Resultados")).Bottom().CloseButton(true).MaximizeButton(true).Hide().Layer(prtr[0]).Row(prtr[1]).Position(prtr[2]));	
+ 	
+@@ -2367,3 +2379,26 @@
+ 	aui_manager.Update();
+ 	ShowFullScreen(on,wxFULLSCREEN_ALL&(~wxFULLSCREEN_NOMENUBAR));
+ }
++
++void mxMainWindow::OnConfigZoom(wxCommandEvent &evt) {
++	long old_zoom = config->ui_zoom, zoom = old_zoom;
++	if (evt.GetId()==mxID_CONFIG_ZOOM_IN) zoom += 15;
++	else if (evt.GetId()==mxID_CONFIG_ZOOM_OUT) zoom -= 15;
++	else zoom = 125;
++	if (zoom<70) zoom = 70;
++	if (zoom>170) zoom = 170;
++	if (zoom==old_zoom) return;
++	// los paneles se arman al iniciar, asi que se reinicia reabriendo los archivos guardados
++	wxString command = wxString("\"")+wxStandardPaths::Get().GetExecutablePath()+"\"";
++	for (unsigned int i=0;i<notebook->GetPageCount();i++) {
++		mxSource *source = (mxSource*)(notebook->GetPage(i));
++		if (!source->sin_titulo) command << " \"" << source->filename << "\"";
++	}
++	config->ui_zoom = zoom;
++	m_restart_command = command;
++	Close();
++	if (!m_restart_command.IsEmpty()) { // se cancelo el cierre
++		m_restart_command.Clear();
++		config->ui_zoom = old_zoom;
++	}
++}
+diff -ruN -x '*.o' -x '*.res' src-original/wxPSeInt/mxMainWindow.h src/wxPSeInt/mxMainWindow.h
+--- src-original/wxPSeInt/mxMainWindow.h	2026-11-29 22:53:07.000000000 -0300
++++ src/wxPSeInt/mxMainWindow.h	2026-11-29 23:01:36.000000000 -0300
+@@ -142,6 +142,8 @@
+ 	void OnConfigUnicodeOpers(wxCommandEvent &evt);
+ 	void OnConfigSelectFonts(wxCommandEvent &evt);
+ 	void OnConfigBigIcons(wxCommandEvent &evt);
++	void OnConfigZoom(wxCommandEvent &evt);
++	wxString m_restart_command; ///< si no esta vacio, se ejecuta al cerrar (cambio de zoom)
+ 	void OnConfigUseDarkTheme(wxCommandEvent &evt);
+ 	void OnConfigFullScreen(wxCommandEvent &evt);
+ 	void OnConfigUseDarkPSTerm(wxCommandEvent &evt);
+diff -ruN -x '*.o' -x '*.res' src-original/wxPSeInt/mxPanelHelper.cpp src/wxPSeInt/mxPanelHelper.cpp
+--- src-original/wxPSeInt/mxPanelHelper.cpp	2026-11-29 22:53:07.000000000 -0300
++++ src/wxPSeInt/mxPanelHelper.cpp	2026-11-29 23:01:34.000000000 -0300
+@@ -3,6 +3,7 @@
+ #include <wx/settings.h>
+ #include <wx/dcclient.h>
+ #include "ConfigManager.h"
++#include "ui_scale.h"
+ 
+ BEGIN_EVENT_TABLE(mxPanelHelper,wxPanel)
+ 	EVT_ENTER_WINDOW(mxPanelHelper::OnEnter)
+@@ -13,14 +14,14 @@
+ 	
+ mxPanelHelper::mxPanelHelper(wxWindow *parent, wxWindowID id, wxString bitmap, wxString label)
+ 	: wxPanel(parent,wxID_ANY,wxDefaultPosition,wxDefaultSize),
+-	  font(wxSystemSettings::GetFont(wxSYS_DEFAULT_GUI_FONT))
++	  font(UiFont())
+ {
+ 	
+ //	if (config->big_icons) font.SetPointSize(font.GetPointSize()*1.4);
+ 	this->label=label;
+ 	mid=id; selected=false;
+ 	
+-	bmp.LoadFile(bitmap,wxBITMAP_TYPE_PNG);
++	bmp = UiBitmap(bitmap);
+ 	
+ 	wxClientDC dc(this);
+ 	dc.SetFont(font);
+diff -ruN -x '*.o' -x '*.res' src-original/wxPSeInt/mxSource.cpp src/wxPSeInt/mxSource.cpp
+--- src-original/wxPSeInt/mxSource.cpp	2026-11-29 22:53:07.000000000 -0300
++++ src/wxPSeInt/mxSource.cpp	2026-11-29 23:01:35.000000000 -0300
+@@ -19,6 +19,7 @@
+ #include "mxSource.h"
+ #include "mxStatusBar.h"
+ #include "ConfigManager.h"
++#include "ui_scale.h"
+ #include "ids.h"
+ #include "mxProcess.h"
+ #include "mxDropTarget.h"
+@@ -175,7 +176,7 @@
+ 	SetUseTabs (true);
+ 	SetEOLMode(mxSTC_MY_EOL_MODE);
+ 	
+-	wxFont font (wxFontInfo(config->wx_font_size).Family(wxFONTFAMILY_MODERN));
++	wxFont font (wxFontInfo(UiPoints(config->wx_font_size)).Family(wxFONTFAMILY_MODERN));
+ 	
+ 	SetMarginType (0, wxSTC_MARGIN_NUMBER);
+ 	SetMarginSensitive (1, true);
+@@ -252,7 +253,7 @@
+ 
+ void mxSource::SetStyle(int idx, const char *foreground, const char *background, int fontStyle){
+ 
+-	wxFont font (wxFontInfo(1+config->wx_font_size-((fontStyle&mxSOURCE_SMALLER)?1:0))
++	wxFont font (wxFontInfo(UiPoints(1+config->wx_font_size-((fontStyle&mxSOURCE_SMALLER)?1:0)))
+ 				 .Family(wxFONTFAMILY_MODERN).FaceName(config->wx_font_name));
+ 	// el 1+ es porque la fuente por defecto, inconsolata, tiene caracteres relativamente
+ 	// pequeños, y al dibujar el resto con fuente "normal", cosas como el autocompletado
+@@ -2359,7 +2360,7 @@
+ 
+ static void FixExtraUnicode_impl(wxString &s, int i0, int iN) {
+ 	static wxCSConv cs("ISO-8859-1");
+-	const auto data = cs.cWX2MB(s.Mid(i0,iN-i0));
++	const auto data = cs.cWX2MB(s.Mid(i0,iN-i0).wc_str());
+ 	if (data) return; // al chars ok
+ 	if (iN-i0==1) { // found the wrong character
+ 		s = s.Mid(0,i0) + "?" + s.Mid(iN);
+@@ -2377,7 +2378,7 @@
+ 	ConvertEOLs(mxSTC_MY_EOL_MODE); // por alguna razon el copy-paste en mac solo pone CR pero no LF?
+ 	auto s = GetText(); ToRegularOpers(s); FixExtraUnicode(s);
+ 	static wxCSConv cs("ISO-8859-1");
+-	const auto data = cs.cWX2MB(s);
++	const auto data = cs.cWX2MB(s.wc_str());
+ 	bool write_ok = data;
+ 	if (data) {
+ 		wxFFile file(fname,_T("w"));
+@@ -2551,7 +2552,7 @@
+ 	size_t line_end = LineFromPosition(GetCurrentPos());
+ 	size_t line_start = LineFromPosition(GetEndStyled());
+ 	if (line_end<line_start) std::swap(line_end,line_start);
+-	for(size_t line = line_start; line<=line_end; ++line)
++	for(size_t line = line_start; line<=line_end; ++line)
+ 		StyleLine(line);
+ //	/*fold level: May need to include the two lines in front because of the fold level these lines have- the line above
+ //	may be affected*/
+@@ -2599,7 +2600,7 @@
+ 			if (p==pN) return;
+ 		}
+ 		++p;
+-	}
++	}
+ }
+ 
+ void mxSource::ToUnicodeOpers (int line) {
+@@ -2639,7 +2640,7 @@
+ 		p = c;
+ 	}
+ 	if (torep.empty()) return;
+-	while (not torep.empty()) {
++	while (not torep.empty()) {
+ 		auto t = torep.top(); torep.pop();
+ 		wxStyledTextCtrl::SetTargetStart(std::get<0>(t));
+ 		wxStyledTextCtrl::SetTargetEnd(std::get<1>(t));
+@@ -2707,7 +2708,7 @@
+ 	if (sl1-sl0<5) ch = (ch * 5.f)/(sl1-sl0); // no menos de 5 lineas
+ 	int sh = GetClientSize().GetHeight();
+ 	float czm = GetZoom();
+-	float fs = config->wx_font_size;
++	float fs = UiPoints(config->wx_font_size);
+ 	float nzm = sh*(fs+czm)/ch-fs;
+ 	SetZoom(std::max(-fs+1,nzm));
+ 	SetFirstVisibleLine(sl0);
+diff -ruN -x '*.o' -x '*.res' src-original/wxPSeInt/mxStatusBar.cpp src/wxPSeInt/mxStatusBar.cpp
+--- src-original/wxPSeInt/mxStatusBar.cpp	2026-11-29 22:53:07.000000000 -0300
++++ src/wxPSeInt/mxStatusBar.cpp	2026-11-29 23:01:35.000000000 -0300
+@@ -6,6 +6,7 @@
+ #include <wx/utils.h>
+ #include <wx/settings.h>
+ #include "ConfigManager.h"
++#include "ui_scale.h"
+ #include "string_conversions.h"
+ #include <wx/dcmemory.h>
+ 
+@@ -29,7 +30,7 @@
+ 	
+ mxStatusBar::mxStatusBar(wxWindow *parent):wxPanel(parent,wxID_ANY,wxDefaultPosition,wxDefaultSize) {
+ 	wxColour negro(0,0,0),rojo(128,0,0),verde(0,75,0),azul(0,0,128);
+-	font = wxFont(config->wx_font_size,wxFONTFAMILY_DEFAULT,wxFONTSTYLE_NORMAL,wxFONTWEIGHT_NORMAL);
++	font = wxFont(int(UiPoints(config->wx_font_size)),wxFONTFAMILY_DEFAULT,wxFONTSTYLE_NORMAL,wxFONTWEIGHT_NORMAL);
+ 	bg_color=wxSystemSettings::GetColour(wxSYS_COLOUR_BTNFACE);
+ 	wxTextFile fil("version"); 
+ 	if (fil.Exists()) {
+diff -ruN -x '*.o' -x '*.res' src-original/wxPSeInt/mxUtils.cpp src/wxPSeInt/mxUtils.cpp
+--- src-original/wxPSeInt/mxUtils.cpp	2026-11-29 22:53:07.000000000 -0300
++++ src/wxPSeInt/mxUtils.cpp	2026-11-29 23:01:34.000000000 -0300
+@@ -8,6 +8,7 @@
+ #include <wx/button.h>
+ #include "mxUtils.h"
+ #include "ConfigManager.h"
++#include "ui_scale.h"
+ #include "string_conversions.h"
+ #include "ids.h"
+ #include "mxBitmapButton.h"
+@@ -18,7 +19,7 @@
+ 	wxMenuItem *item = new wxMenuItem(menu,id,caption,help);
+ 	filename = JoinDirAndFile(DIR_PLUS_FILE_2(config->images_path,"menu",config->big_icons?"24":"16"),filename);
+ 	if (wxFileName::FileExists(filename))
+-		item->SetBitmap(wxBitmap(filename,wxBITMAP_TYPE_PNG));
++		item->SetBitmap(UiBitmap(filename));
+ 	menu->Append (item);
+ 	return item;
+ }
+@@ -35,14 +36,14 @@
+ void mxUtils::AddTool(wxToolBar *toolbar, wxWindowID id, wxString caption, wxString filename, wxString status_text) {
+ 	filename = DIR_PLUS_FILE_3(config->images_path,"tools",config->big_icons?"32":"24",filename);
+ 	if (wxFileName::FileExists(filename)) {
+-		toolbar->AddTool(id, caption, wxBitmap(filename,wxBITMAP_TYPE_PNG),caption);
++		toolbar->AddTool(id, caption, UiBitmap(filename),caption);
+ 		toolbar->SetToolLongHelp(id,status_text);
+ 	}
+ }
+ void mxUtils::AddCheckTool(wxToolBar *toolbar, wxWindowID id, wxString caption, wxString filename, wxString status_text, bool checked) {
+ 	filename = DIR_PLUS_FILE_3(config->images_path,"tools",config->big_icons?"32":"24",filename);
+ 	if (wxFileName::FileExists(filename)) {
+-		toolbar->AddCheckTool(id, caption, wxBitmap(filename,wxBITMAP_TYPE_PNG), wxBitmap(),caption);
++		toolbar->AddCheckTool(id, caption, UiBitmap(filename), wxBitmap(),caption);
+ 		toolbar->SetToolLongHelp(id,status_text);
+ 		toolbar->ToggleTool(id,checked);
+ 	}
+@@ -52,12 +53,12 @@
+ 	wxString cfile = DIR_PLUS_FILE(config->images_path,file);
+ 	wxButton *btn;
+ 	if (wxFileName::FileExists(cfile))
+-		sizer->Add(btn=new mxBitmapButton(parent,id,new wxBitmap(cfile,wxBITMAP_TYPE_PNG),text,wxDefaultSize),wxSizerFlags().Proportion(1).Expand());
++		sizer->Add(btn=new mxBitmapButton(parent,id,new wxBitmap(UiBitmap(cfile)),text,wxDefaultSize),wxSizerFlags().Proportion(1).Expand());
+ 	else	
+ 		sizer->Add(btn=new wxButton(parent,id,text),wxSizerFlags().Proportion(1).Expand());
+ //	sizer->Add(btn=new wxButton(parent,id,text),wxSizerFlags().Proportion(1).Expand());
+ //	if (wxFileName::FileExists(cfile))
+-//		btn->SetBitmap(wxBitmap(cfile,wxBITMAP_TYPE_PNG));
++//		btn->SetBitmap(UiBitmap(cfile));
+ 	return btn;
+ }
+ 
+diff -ruN -x '*.o' -x '*.res' src-original/wxPSeInt/mxVarWindow.cpp src/wxPSeInt/mxVarWindow.cpp
+--- src-original/wxPSeInt/mxVarWindow.cpp	2026-11-29 22:53:07.000000000 -0300
++++ src/wxPSeInt/mxVarWindow.cpp	2026-11-29 23:01:34.000000000 -0300
+@@ -3,6 +3,7 @@
+ #include "mxMainWindow.h"
+ #include <wx/imaglist.h>
+ #include "ConfigManager.h"
++#include "ui_scale.h"
+ #include "ids.h"
+ #include "mxUtils.h"
+ #include "DebugManager.h"
+@@ -32,7 +33,7 @@
+ 	wxSizer *sizer=new wxBoxSizer(wxVERTICAL);
+ 	tree = new wxTreeCtrl(this,wxID_ANY,wxDefaultPosition,wxSize(150,50),wxTR_FULL_ROW_HIGHLIGHT|wxTR_NO_LINES|wxTR_HIDE_ROOT|wxTR_SINGLE|wxTR_NO_BUTTONS/*|wxTR_ROW_LINES*/);
+ 	
+-	wxArrayString img_files(LV_MAX+2,""); // +2 por proc y sub
++	wxArrayString img_files; img_files.Add("",LV_MAX+2); // +2 por proc y sub
+ 	// tipos conocidos
+ 	img_files[             LV_LOGICA                        ] = "log.png";
+ 	img_files[LV_DEFINIDA| LV_LOGICA                        ] = "log_def.png";
+@@ -60,10 +61,11 @@
+ 	img_files[LV_MAX+1] = "sub.png";
+ 	
+ 	int isize = config->big_icons ? 24 : 16;
+-	wxImageList* imglist = new wxImageList(isize,isize,true,img_files.GetCount());
++	wxImageList* imglist = new wxImageList(UiPx(isize),UiPx(isize),true,img_files.GetCount());
+ 	for(unsigned int i=0;i<img_files.GetCount();i++)
+-		imglist->Add(wxBitmap(DIR_PLUS_FILE_3(config->images_path,"vars",config->big_icons?"24":"16",img_files[i]),wxBITMAP_TYPE_PNG));
++		imglist->Add(UiBitmap(DIR_PLUS_FILE_3(config->images_path,"vars",config->big_icons?"24":"16",img_files[i])));
+ 	tree->AssignImageList(imglist);
++	tree->SetFont(UiFont());
+ 	tree_root=tree_current=tree->AddRoot("");
+ 	tree->SetToolTip(tooltip=utils->FixTooltip(_Z("En esta sección se listan las variables que utiliza un algoritmo. El ícono a la izquierda del nombre indica los potenciales tipos de datos que determina el intérprete en caso de que el tipo de variable pueda deducirse antes de ejecutar el algoritmo. Puede seleccionar una para resaltarla en el pseudocódigo.")));
+ 	sizer->Add(tree,wxSizerFlags().Proportion(1).Expand());
+diff -ruN -x '*.o' -x '*.res' src-original/wxPSeInt/string_conversions.h src/wxPSeInt/string_conversions.h
+--- src-original/wxPSeInt/string_conversions.h	2026-11-29 22:53:07.000000000 -0300
++++ src/wxPSeInt/string_conversions.h	2026-11-29 23:01:31.000000000 -0300
+@@ -12,7 +12,7 @@
+ #define _Z(x) wxString::From8BitData(x)
+ #define _ZZ(x) wxString::From8BitData(x)
+ //#define _W2S(wxstring) ((const char*)(wxstring.mb_str()))
+-#define _W2S(wxstring) ((const char*)w2s_cs.cWX2MB(wxstring))
++#define _W2S(wxstring) ((const char*)wxString(wxstring).mb_str(w2s_cs))
+ #define _C(wxchar) ((wxchar).GetValue())
+ #define _wxEvtTimer_to_wxTimerPtr(evt) &(evt.GetTimer())
+ 
+diff -ruN -x '*.o' -x '*.res' src-original/wxPSeInt/ui_scale.h src/wxPSeInt/ui_scale.h
+--- src-original/wxPSeInt/ui_scale.h	1969-12-31 21:00:00.000000000 -0300
++++ src/wxPSeInt/ui_scale.h	2026-11-29 23:00:31.000000000 -0300
+@@ -0,0 +1,50 @@
++// Escalado de la interfaz (DPI de la pantalla x zoom elegido por el usuario).
++#ifndef UI_SCALE_H
++#define UI_SCALE_H
++#include <algorithm>
++#include <wx/bitmap.h>
++#include <wx/image.h>
++#include <wx/font.h>
++#include <wx/dcscreen.h>
++#include <wx/display.h>
++#include <wx/filename.h>
++#include <wx/settings.h>
++#include "ConfigManager.h"
++
++inline double UiDpiFactor() {
++	static const double f = wxScreenDC().GetPPI().y / 96.0;
++	return f > 0 ? f : 1.0;
++}
++
++inline double UiFactor() { return UiDpiFactor() * config->ui_zoom / 100.0; }
++
++inline int UiPx(int logical) { return int(logical * UiFactor() + 0.5); }
++
++// Las imagenes de imgs-hd estan guardadas a 4 veces su tamano logico
++inline wxBitmap UiBitmap(const wxString &path) {
++	wxImage img;
++	if (!wxFileName::FileExists(path) || !img.LoadFile(path, wxBITMAP_TYPE_PNG)) return wxNullBitmap;
++	double f = UiFactor() / 4.0;
++	wxString p = path; p.Replace("\\", "/");
++	if (p.Contains("/menu/")) {
++		f = UiDpiFactor() * 0.8 / 4.0; // la barra de menus la dibuja Windows y no tiene zoom
++	} else if (p.Contains("/inst/")) {
++		// los 9 botones de comandos tienen que entrar en el alto de la pantalla
++		double max_h = wxDisplay(0u).GetClientArea().GetHeight() * 0.075;
++		if (img.GetHeight() * f > max_h) f = max_h / img.GetHeight();
++	}
++	img.Rescale(std::max(1, int(img.GetWidth() * f + 0.5)), std::max(1, int(img.GetHeight() * f + 0.5)), wxIMAGE_QUALITY_HIGH);
++	return wxBitmap(img);
++}
++
++// Fuente de la interfaz (9 pt) escalada
++inline wxFont UiFont() {
++	wxFont font = wxSystemSettings::GetFont(wxSYS_DEFAULT_GUI_FONT);
++	font.SetPixelSize(wxSize(0, UiPx(12)));
++	return font;
++}
++
++// Tamano en puntos de las fuentes del editor (Windows ya aplica el DPI)
++inline double UiPoints(long points) { return points * config->ui_zoom / 100.0; }
++
++#endif
