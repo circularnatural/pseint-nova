@@ -137,6 +137,7 @@ public:
 	std::vector<wxWindow*> m_presentation_hidden;
 	int NovaThemeItem() const; ///< radio de Apariencia que corresponde a la configuracion
 	void OnNovaImport (wxCommandEvent &event);
+	void StartAutosave(); ///< (re)arranca el autoguardado segun la configuracion
 	void OnNovaTemplate (wxCommandEvent &event);
 	void NovaRestart(); ///< cierra (preguntando por cambios) y vuelve a abrir
 
@@ -161,6 +162,8 @@ public:
 		void OnNovaCodeZoom(wxCommandEvent &evt);
 		void StepCodeZoom(int step);
 	bool m_restart = false; ///< al cerrar, reabrir el programa (cambio de tema o tamano)
+	wxTimer *m_autosave_timer = nullptr;
+	void OnNovaAutosave(wxCommandEvent &evt);
 	void OnConfigUseDarkTheme(wxCommandEvent &evt);
 	void OnConfigFullScreen(wxCommandEvent &evt);
 	void OnConfigUseDarkPSTerm(wxCommandEvent &evt);

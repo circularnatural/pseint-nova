@@ -21,6 +21,7 @@ public:
 	bool check_for_updates;
 	bool nova_theme_system; ///< el tema claro u oscuro sigue al del sistema
 	bool nova_update_check; ///< avisar al iniciar si hay una version nueva de Nova
+	long nova_autosave_secs; ///< cada cuanto copiar los algoritmos sin guardar, 0 nunca
 	wxString nova_update_skip; ///< version que se pidio no volver a avisar
 	long last_update_check;
 	wxString pseint_dir;

@@ -62,6 +62,7 @@
 #include "mxFontsConfig.h"
 #include <wx/button.h>
 #include "mxBacktrace.h"
+#include "nova_autosave.h"
 
 mxMainWindow *main_window = NULL;
 
@@ -186,6 +187,7 @@ BEGIN_EVENT_TABLE(mxMainWindow, wxFrame)
 	EVT_MENU(mxID_NOVA_FORMAT, mxMainWindow::OnNovaFormat)
 	EVT_MENU(mxID_NOVA_PRESENTATION, mxMainWindow::OnNovaPresentation)
 	EVT_MENU(mxID_NOVA_IMPORT, mxMainWindow::OnNovaImport)
+	EVT_MENU(mxID_NOVA_AUTOSAVE, mxMainWindow::OnNovaAutosave)
 	EVT_MENU_RANGE(mxID_NOVA_TEMPLATE_FIRST, mxID_NOVA_TEMPLATE_LAST, mxMainWindow::OnNovaTemplate)
 //	EVT_MENU(mxID_HELP_LOGGER, mxMainWindow::OnHelpLogger)
 	
@@ -426,6 +428,8 @@ void mxMainWindow::CreateMenus() {
 	nova->Append(mxID_NOVA_IMPORT, "Importar fuentes y perfil de PSeInt...");
 	nova->AppendCheckItem(mxID_NOVA_UPDATE_NOTIFY, "Avisar versiones nuevas al iniciar");
 	nova->Check(mxID_NOVA_UPDATE_NOTIFY, config->nova_update_check);
+	nova->AppendCheckItem(mxID_NOVA_AUTOSAVE, "Autoguardado cada minuto", "Copia los algoritmos sin guardar por si el programa se cierra mal");
+	nova->Check(mxID_NOVA_AUTOSAVE, config->nova_autosave_secs>0);
 	nova->Append(mxID_NOVA_REPORT, "Reportar un problema...");
 	menu->Append(nova, "&Nova");
 	
@@ -931,6 +935,9 @@ void mxMainWindow::OnClose(wxCloseEvent &evt) {
 		proc=nproc;
 	}
 	if (proc_for_killing) delete proc_for_killing;
+	
+	if (m_autosave_timer) m_autosave_timer->Stop();
+	NovaAutosaveClear(); // salida normal: lo que no se guardo fue porque se eligio no guardarlo
 	
 	config->show_debug_panel = aui_manager.GetPane(debug_panel).IsShown();
 	config->show_vars = aui_manager.GetPane(vars_window).IsShown();
@@ -1672,6 +1679,21 @@ void mxMainWindow::ResetInLogMode() {
 void mxMainWindow::OnNovaUpdateNotify(wxCommandEvent &evt) {
 	config->nova_update_check = evt.IsChecked();
 	if (evt.IsChecked()) config->nova_update_skip = "";
+}
+
+void mxMainWindow::StartAutosave() {
+	if (!m_autosave_timer) {
+		m_autosave_timer = new wxTimer(this);
+		Bind(wxEVT_TIMER, [this](wxTimerEvent &) { NovaAutosave(notebook); }, m_autosave_timer->GetId());
+	}
+	m_autosave_timer->Stop();
+	if (config->nova_autosave_secs>0) m_autosave_timer->Start(config->nova_autosave_secs*1000);
+}
+
+void mxMainWindow::OnNovaAutosave(wxCommandEvent &evt) {
+	config->nova_autosave_secs = evt.IsChecked() ? 60 : 0;
+	StartAutosave();
+	if (!evt.IsChecked()) NovaAutosaveClear();
 }
 
 void mxMainWindow::OnNovaFormat(wxCommandEvent &evt) {

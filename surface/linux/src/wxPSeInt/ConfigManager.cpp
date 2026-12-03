@@ -97,6 +97,7 @@ void ConfigManager::LoadDefaults() {
 	check_for_updates = false; // las actualizaciones de PSeInt pisarian este fork
 	nova_theme_system = false;
 	nova_update_check = true;
+	nova_autosave_secs = 60;
 	nova_update_skip = "";
 	last_update_check = 0;
 	fixed_port = false;
@@ -203,6 +204,7 @@ void ConfigManager::Save() {
 	fil.AddLine(wxString("check_for_updates=")<<(check_for_updates?1:0));
 	fil.AddLine(wxString("nova_theme_system=")<<(nova_theme_system?1:0));
 	fil.AddLine(wxString("nova_update_check=")<<(nova_update_check?1:0));
+	fil.AddLine(wxString("nova_autosave_secs=")<<nova_autosave_secs);
 	fil.AddLine(wxString("nova_update_skip=")<<nova_update_skip);	
 	fil.AddLine(wxString("last_update_check=")<<last_update_check);	
 	fil.AddLine(wxString("fixed_port=")<<(fixed_port?1:0));	
@@ -259,6 +261,7 @@ void ConfigManager::Read() {
 			else if (key=="check_for_updates") check_for_updates=utils->IsTrue(value);
 			else if (key=="nova_theme_system") nova_theme_system=utils->IsTrue(value);
 			else if (key=="nova_update_check") nova_update_check=utils->IsTrue(value);
+			else if (key=="nova_autosave_secs") value.ToLong(&nova_autosave_secs);
 			else if (key=="nova_update_skip") nova_update_skip=value;
 			else if (key=="last_update_check") value.ToLong(&last_update_check);
 			else if (key=="fixed_port") fixed_port=utils->IsTrue(value);

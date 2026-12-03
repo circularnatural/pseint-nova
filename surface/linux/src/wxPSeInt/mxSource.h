@@ -261,6 +261,7 @@ public:
 	
 	bool LoadFile(const wxString &fname);
 	bool SaveFile(const wxString &fname);
+	bool WriteCopy(const wxString &fname); ///< escribe en disco sin tocar el estado de modificado
 	
 	void ToUnicodeOpers(int line);
 	void ToRegularOpers(wxString &s);

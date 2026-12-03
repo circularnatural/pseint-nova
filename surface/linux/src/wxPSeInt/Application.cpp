@@ -28,6 +28,7 @@
 #include "osdep.h"
 #include "mxSplashScreen.h"
 #include "ui_scale.h"
+#include "nova_autosave.h"
 
 IMPLEMENT_APP(mxApplication)
 
@@ -189,7 +190,10 @@ bool mxApplication::OnInit() {
 	
 	comm_manager=new CommunicationsManager();
 	
+	const bool crashed = wxFileName::FileExists(er_get_recovery_fname());
 	RecoverFromError();
+	NovaAutosaveRecover(main_window, crashed);
+	main_window->StartAutosave();
 	
 	NovaCleanUpdate();
 	if (config->nova_update_check) NovaCheckUpdates(false);

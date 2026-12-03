@@ -2373,6 +2373,13 @@ void mxSource::FixExtraUnicode(wxString &s) {
 
 bool mxSource::SaveFile (const wxString & fname) {
 	ConvertEOLs(mxSTC_MY_EOL_MODE); // por alguna razon el copy-paste en mac solo pone CR pero no LF?
+	const bool write_ok = WriteCopy(fname);
+	if (write_ok) SetModified(false);
+	else wxStyledTextCtrl::SaveFile(fname); // last resourse fallback
+	return write_ok;
+}
+
+bool mxSource::WriteCopy (const wxString & fname) {
 	auto s = GetText(); ToRegularOpers(s); FixExtraUnicode(s);
 	static wxCSConv cs("ISO-8859-1");
 	const auto data = cs.cWX2MB(s.wc_str());
@@ -2382,8 +2389,6 @@ bool mxSource::SaveFile (const wxString & fname) {
 		write_ok = file.Write(data,data.length());
 		file.Flush(); file.Close();
 	}
-	if (write_ok) SetModified(false);
-	else wxStyledTextCtrl::SaveFile(fname); // last resourse fallback
 	return write_ok;
 }
 
