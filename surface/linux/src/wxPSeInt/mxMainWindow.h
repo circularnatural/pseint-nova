@@ -165,6 +165,8 @@ public:
 	wxTimer *m_autosave_timer = nullptr;
 	void OnNovaAutosave(wxCommandEvent &evt);
 	void OnNovaTypos(wxCommandEvent &evt);
+	void OnNovaHints(wxCommandEvent &evt);
+	wxString NovaAddHint(wxString html, int num, int line); ///< sugerencia concreta sobre la ayuda del error
 	void OnConfigUseDarkTheme(wxCommandEvent &evt);
 	void OnConfigFullScreen(wxCommandEvent &evt);
 	void OnConfigUseDarkPSTerm(wxCommandEvent &evt);

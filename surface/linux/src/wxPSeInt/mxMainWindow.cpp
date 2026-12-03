@@ -190,6 +190,7 @@ BEGIN_EVENT_TABLE(mxMainWindow, wxFrame)
 	EVT_MENU(mxID_NOVA_IMPORT, mxMainWindow::OnNovaImport)
 	EVT_MENU(mxID_NOVA_AUTOSAVE, mxMainWindow::OnNovaAutosave)
 	EVT_MENU(mxID_NOVA_TYPOS, mxMainWindow::OnNovaTypos)
+	EVT_MENU(mxID_NOVA_HINTS, mxMainWindow::OnNovaHints)
 	EVT_MENU_RANGE(mxID_NOVA_TEMPLATE_FIRST, mxID_NOVA_TEMPLATE_LAST, mxMainWindow::OnNovaTemplate)
 //	EVT_MENU(mxID_HELP_LOGGER, mxMainWindow::OnHelpLogger)
 	
@@ -400,6 +401,8 @@ void mxMainWindow::CreateMenus() {
 	nova->AppendSubMenu(templates, "Nuevo con plantilla");
 	nova->Append(mxID_NOVA_FORMAT, "Formatear algoritmo\tCtrl+Shift+I", "Corrige el sangrado y las mayusculas de las palabras clave");
 	nova->Append(mxID_NOVA_TYPOS, "Corregir palabras clave mal escritas...", "Busca errores de tipeo como Entonse y pregunta antes de cambiarlos");
+	nova->AppendCheckItem(mxID_NOVA_HINTS, "Sugerencias en los errores", "Agrega que hacer a la explicacion de cada error");
+	nova->Check(mxID_NOVA_HINTS, config->nova_hints);
 	nova->AppendSeparator();
 	looks->AppendRadioItem(mxID_NOVA_THEME_LIGHT, "Tema Claro");
 	looks->AppendRadioItem(mxID_NOVA_THEME_DARK, "Tema Oscuro");
@@ -1052,7 +1055,7 @@ void mxMainWindow::SelectError(wxString text) {
 		long e=0;
 		text.Mid(7).ToLong(&e);
 		if (config->auto_quickhelp) 
-			QuickHelp().ShowOutput(help->GetErrorText(text,e));
+			QuickHelp().ShowOutput(NovaAddHint(help->GetErrorText(text,e),e,l));
 	}
 }
 
@@ -1697,6 +1700,34 @@ void mxMainWindow::OnNovaAutosave(wxCommandEvent &evt) {
 	config->nova_autosave_secs = evt.IsChecked() ? 60 : 0;
 	StartAutosave();
 	if (!evt.IsChecked()) NovaAutosaveClear();
+}
+
+wxString mxMainWindow::NovaAddHint(wxString html, int num, int line) {
+	if (!config->nova_hints || !last_source) return html;
+	wxString hint;
+	bool typo_here = false;
+	const std::vector<NovaTypo> typos = NovaFindTypos(last_source->GetText().ToStdWstring());
+	for (size_t i=0;i<typos.size() && i<3;i++) {
+		typo_here = typo_here || typos[i].line==line;
+		hint << wxString::Format(wxString::FromUTF8("En la l\xc3\xadnea %d: \xc2\xbfquisiste escribir %s en vez de %s?"),
+		                         typos[i].line+1, wxString(typos[i].right), wxString(typos[i].wrong)) << "\n";
+	}
+	if (!typos.empty()) hint << "(Nova > Corregir palabras clave mal escritas)\n";
+	if (!typo_here && line>=0 && line<last_source->GetLineCount())
+		hint << wxString(NovaHint(num, last_source->GetLine(line).ToStdWstring()));
+	hint.Trim();
+	if (hint.empty()) return html;
+	// no se usa ToHtml: convierte los espacios en duros y el panel no podria cortar renglones
+	hint.Replace("&","&amp;"); hint.Replace("<","&lt;"); hint.Replace(">","&gt;");
+	hint.Replace("\n","<BR>");
+	const wxString after_title = "</B><BR><BR>";
+	const int at = html.Find(after_title);
+	if (at!=wxNOT_FOUND) html.insert(at+after_title.length(), "<B>Sugerencia</B><BR>" + hint + "<BR><BR>");
+	return html;
+}
+
+void mxMainWindow::OnNovaHints(wxCommandEvent &evt) {
+	config->nova_hints = evt.IsChecked();
 }
 
 void mxMainWindow::OnNovaTypos(wxCommandEvent &evt) {

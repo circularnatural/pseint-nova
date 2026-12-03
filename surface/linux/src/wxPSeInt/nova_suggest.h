@@ -115,4 +115,35 @@ inline std::vector<NovaTypo> NovaFindTypos(const std::wstring &code) {
 	return typos;
 }
 
+// que hacer ante los errores mas comunes; line es la linea marcada. Vacio si no hay nada util que agregar
+inline std::wstring NovaHint(int num, const std::wstring &line) {
+	std::wstring code = line.substr(0, line.find(L"//"));
+	const size_t a = code.find_first_not_of(L" \t"), b = code.find_last_not_of(L" \t\r\n");
+	code = a==std::wstring::npos ? L"" : code.substr(a, b-a+1);
+	auto add = [&code](const wchar_t *end) { return code.empty() ? std::wstring() : L"\nPruebá: " + code + end; };
+	switch (num) {
+	case 2: return L"Ese SiNo no tiene un Si abierto. Revisá que arriba haya Si ... Entonces y que no lo hayas cerrado antes.";
+	case 32: return L"Falta Entonces después de la condición." + add(L" Entonces");
+	case 35: return L"Sobra un paréntesis o corchete de cierre: contalos de a pares.";
+	case 36: return L"Falta cerrar un paréntesis o corchete: contalos de a pares.";
+	case 37: return L"Falta la comilla que cierra el texto.";
+	case 38: case 45: return L"Falta el punto y coma al final de la instrucción." + add(L";");
+	case 71: case 97: case 102: return L"Falta Hacer al final de la línea." + add(L" Hacer");
+	case 72: case 85: return L"Para guardar un valor en una variable se usa <-, por ejemplo: total <- 0";
+	case 99: case 106: return L"Esa línea no se reconoce. Revisá que la primera palabra esté bien escrita.";
+	case 107: return L"Hay un FinSegun sin un Segun abierto.";
+	case 108: return L"Hay un FinPara sin un Para abierto.";
+	case 109: return L"Hay un FinMientras sin un Mientras abierto.";
+	case 110: return L"Hay un FinSi sin un Si abierto.";
+	case 113: return L"Entre Entonces y SiNo (o FinSi) tiene que haber al menos una instrucción.";
+	case 114: return L"Agregá FinPara donde termina lo que se repite.";
+	case 115: return L"Agregá Hasta Que <condición> al final de lo que se repite.";
+	case 116: return L"Agregá FinMientras donde termina lo que se repite.";
+	case 117: return L"Agregá FinSi donde termina el Si.";
+	case 118: return L"Agregá FinSegun después de la última opción.";
+	case 119: return L"Falta cerrar el algoritmo: agregá FinAlgoritmo (o FinFuncion) al final.";
+	case 324: return L"Falta Es o Como antes del tipo, por ejemplo: Definir edad Como Entero";
+	}
+	return L"";
+}
 #endif

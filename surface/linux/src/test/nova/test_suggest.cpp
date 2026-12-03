@@ -23,6 +23,8 @@ int main() {
 	typo(L"Funcion r <- Pares(n)\nFinFuncion\nPares(3)", L"");
 	typo(L"Escribir Entonse", L"");
 	typo(L"si A Entonces\nsino\nfinsi\nfin si\nde otro modo:", L"");
+	if (NovaHint(117, L"").empty() || NovaHint(9999, L"").size()) { fails++; puts("FALLA: sugerencias por numero"); }
+	if (NovaHint(32, L"\tSi a>1  ").find(L"Si a>1 Entonces")==std::wstring::npos) { fails++; puts("FALLA: linea corregida"); }
 	if (fails) return 1;
 	puts("sugerencias: ok");
 }
