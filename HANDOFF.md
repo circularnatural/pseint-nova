@@ -6,7 +6,8 @@
 - Ctrl+0 es el "zoom a la selección" original: se quitó ese atajo del texto del menú Nova.
 - Verificado en KWin virtual + Xwayland propio: sin diálogo de accesos, carpeta creada, "Zoom normal" 150 -> 100 con reinicio.
 - **Sin probar:** sistema sin Breeze-Dark, psdraw3, Ctrl++ y Ctrl+- con foco en el editor, Windows.
-- **Sin hacer:** instalar en `app/bin`, push, release v0.8.1, arreglos 4-8 y 10-20. El repo ya es público (D-002 ejecutada), aunque abajo diga lo contrario.
+- Instalado en `app/bin` (commit `b4b9f28`); binarios anteriores en `app/bin/*.prev`. Falta ver en la app real: ejecutar un algoritmo y abrir el diagrama.
+- **Sin hacer:** push, release v0.8.1, arreglos 4-8 y 10-20. El repo ya es público (D-002 ejecutada), aunque abajo diga lo contrario.
 
 Estado, compilación y arranque: `docs/DESARROLLO.md`. Lanzador: `surface/linux/app/pseint-nova`
 (`~/.local/share/applications/pseint-nova.desktop`, fijado en el panel KDE junto al original).
