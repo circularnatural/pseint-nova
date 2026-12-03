@@ -40,6 +40,26 @@ inline wxBitmap UiCloseBitmap(const wxColour &colour) {
 	return cache = wxBitmap(img);
 }
 
+// Flecha de la lista de pestanas: mismo trazo suave que la cruz de cierre
+inline wxBitmap UiChevronBitmap(const wxColour &colour) {
+	static wxBitmap cache;
+	static unsigned long cached = 0;
+	if (cache.IsOk() && cached==colour.GetRGB()) return cache;
+	const int s = UiPx(16);
+	const double half = std::max(2.0, s/9.0)/2, ax = s*0.22, ay = s*0.38, bx = s*0.5, by = s*0.66;
+	wxImage img(s,s);
+	img.SetRGB(wxRect(0,0,s,s), colour.Red(), colour.Green(), colour.Blue());
+	img.InitAlpha();
+	for (int y=0;y<s;y++) for (int x=0;x<s;x++) {
+		const double px = std::min(x+0.5, s-x-0.5), py = y+0.5; // espejada en el eje vertical
+		const double u = std::max(0.0, std::min(1.0, ((px-ax)*(bx-ax)+(py-ay)*(by-ay)) / ((bx-ax)*(bx-ax)+(by-ay)*(by-ay))));
+		const double d = std::hypot(px-ax-u*(bx-ax), py-ay-u*(by-ay));
+		img.SetAlpha(x,y,(unsigned char)(std::max(0.0, std::min(1.0, half+0.5-d))*255));
+	}
+	cached = colour.GetRGB();
+	return cache = wxBitmap(img);
+}
+
 // Se impone en cada dibujo: al cambiar el tema, wx restaura sus cruces y fuentes chicas
 #include <wx/control.h>
 
@@ -97,9 +117,14 @@ class UiTabArt : public wxAuiGenericTabArt {
 	void Apply() {
 		m_activeCloseBmp = m_disabledCloseBmp = UiCloseBitmap(wxSystemSettings::GetColour(wxSYS_COLOUR_BTNTEXT)); // "disabled" es la que se ve en reposo
 		m_normalFont = m_selectedFont = m_measuringFont = UiSideFont();
+		m_activeWindowListBmp = m_disabledWindowListBmp = UiChevronBitmap(wxSystemSettings::GetColour(wxSYS_COLOUR_BTNTEXT));
 	}
 public:
 	wxAuiTabArt *Clone() override { return new UiTabArt(*this); }
+	void DrawButton(wxDC &dc, wxWindow *w, const wxRect &in, int id, int state, int orientation, wxRect *out) override {
+		Apply();
+		wxAuiGenericTabArt::DrawButton(dc,w,in,id,state,orientation,out);
+	}
 	void DrawTab(wxDC &dc, wxWindow *w, const wxAuiNotebookPage &page, const wxRect &in, int close_state, wxRect *out_tab, wxRect *out_button, int *extent) override {
 		Apply();
 		wxAuiGenericTabArt::DrawTab(dc,w,page,in,close_state,out_tab,out_button,extent);

@@ -1,3 +1,4 @@
+#include "nova_lang.h"
 #include "nova_ask.h"
 #include "nova_update.h"
 #include "nova_format.h"
@@ -193,6 +194,8 @@ BEGIN_EVENT_TABLE(mxMainWindow, wxFrame)
 	EVT_MENU(mxID_NOVA_AUTOSAVE, mxMainWindow::OnNovaAutosave)
 	EVT_MENU(mxID_NOVA_TYPOS, mxMainWindow::OnNovaTypos)
 	EVT_MENU(mxID_NOVA_HINTS, mxMainWindow::OnNovaHints)
+	EVT_MENU_RANGE(mxID_NOVA_LANG_ES, mxID_NOVA_LANG_EN, mxMainWindow::OnNovaLanguage)
+	EVT_MENU(mxID_NOVA_NEWS, mxMainWindow::OnNovaNews)
 	EVT_MENU(mxID_NOVA_KEEP_INPUTS, mxMainWindow::OnNovaKeepInputs)
 	EVT_MENU_RANGE(mxID_NOVA_TEMPLATE_FIRST, mxID_NOVA_TEMPLATE_LAST, mxMainWindow::OnNovaTemplate)
 //	EVT_MENU(mxID_HELP_LOGGER, mxMainWindow::OnHelpLogger)
@@ -399,54 +402,61 @@ void mxMainWindow::CreateMenus() {
 	// Menu propio: aca van las funciones que el PSeInt original no tiene
 	wxMenu *nova = new wxMenu, *looks = new wxMenu;
 	wxMenu *templates = new wxMenu;
+	static const char *const en_templates[7] = {"Input, process and output", "Decision (Si)", "Options menu (Repetir and Segun)", "Validate a value (Mientras)", "Counter and accumulator (Para)", "Array (load and traverse)", "Own function"};
 	for (int i=0;i<NOVA_TEMPLATES_COUNT;i++)
-		templates->Append(mxID_NOVA_TEMPLATE_FIRST+i, wxString::FromUTF8(NOVA_TEMPLATES[i].menu));
-	nova->AppendSubMenu(templates, "Nuevo con plantilla");
-	nova->Append(mxID_NOVA_FORMAT, "Formatear algoritmo\tCtrl+Shift+I", "Corrige el sangrado y las mayusculas de las palabras clave");
-	nova->Append(mxID_FILE_EXPORT_PNG, "Exportar diagrama como imagen...", "Guarda el diagrama de flujo como imagen (svg, png, bmp o jpg)");
-	nova->Append(mxID_NOVA_TYPOS, "Corregir palabras clave mal escritas...", "Busca errores de tipeo como Entonse y pregunta antes de cambiarlos");
-	nova->AppendCheckItem(mxID_NOVA_HINTS, "Sugerencias en los errores", "Agrega que hacer a la explicacion de cada error");
+		templates->Append(mxID_NOVA_TEMPLATE_FIRST+i, NovaT(wxString::FromUTF8(NOVA_TEMPLATES[i].menu), i<7 ? en_templates[i] : NOVA_TEMPLATES[i].menu));
+	nova->AppendSubMenu(templates, NovaT("Nuevo con plantilla","New from template"));
+	nova->Append(mxID_NOVA_FORMAT, NovaT("Formatear algoritmo\tCtrl+Shift+I","Format algorithm\tCtrl+Shift+I"), NovaT("Corrige el sangrado y las mayusculas de las palabras clave","Fixes indentation and keyword capitalization"));
+	nova->Append(mxID_FILE_EXPORT_PNG, NovaT("Exportar diagrama como imagen...","Export flowchart as image..."), NovaT("Guarda el diagrama de flujo como imagen (svg, png, bmp o jpg)","Saves the flowchart as an image (svg, png, bmp or jpg)"));
+	nova->Append(mxID_NOVA_TYPOS, NovaT("Corregir palabras clave mal escritas...","Fix misspelled keywords..."), NovaT("Busca errores de tipeo como Entonse y pregunta antes de cambiarlos","Finds typos in keywords and asks before changing them"));
+	nova->AppendCheckItem(mxID_NOVA_HINTS, NovaT("Sugerencias en los errores","Hints on errors"), NovaT("Agrega que hacer a la explicacion de cada error","Adds what to do to each error explanation"));
 	nova->Check(mxID_NOVA_HINTS, config->nova_hints);
-	nova->Append(mxID_RUN_SET_INPUT, "Entradas de prueba...", "Los datos que va a leer el algoritmo, para no tipearlos cada vez");
-	nova->AppendCheckItem(mxID_NOVA_KEEP_INPUTS, "Recordar las entradas de prueba", "Guarda las entradas de cada algoritmo y las repone al abrirlo");
+	nova->Append(mxID_RUN_SET_INPUT, NovaT("Entradas de prueba...","Test inputs..."), NovaT("Los datos que va a leer el algoritmo, para no tipearlos cada vez","The data the algorithm will read, so you don't retype it"));
+	nova->AppendCheckItem(mxID_NOVA_KEEP_INPUTS, NovaT("Recordar las entradas de prueba","Remember test inputs"), NovaT("Guarda las entradas de cada algoritmo y las repone al abrirlo","Saves each algorithm's inputs and restores them on open"));
 	nova->Check(mxID_NOVA_KEEP_INPUTS, config->nova_keep_inputs);
 	nova->AppendSeparator();
-	looks->AppendRadioItem(mxID_NOVA_THEME_LIGHT, "Tema Claro");
-	looks->AppendRadioItem(mxID_NOVA_THEME_DARK, "Tema Oscuro");
-	looks->AppendRadioItem(mxID_NOVA_THEME_SYSTEM, "Seguir al sistema");
+	looks->AppendRadioItem(mxID_NOVA_THEME_LIGHT, NovaT("Tema Claro","Light theme"));
+	looks->AppendRadioItem(mxID_NOVA_THEME_DARK, NovaT("Tema Oscuro","Dark theme"));
+	looks->AppendRadioItem(mxID_NOVA_THEME_SYSTEM, NovaT("Seguir al sistema","Follow the system"));
 	looks->Check(NovaThemeItem(), true);
 	looks->AppendSeparator(); // corta el grupo de los tres temas
-	looks->AppendCheckItem(mxID_NOVA_CONTRAST, "Alto contraste", "Colores fuertes para proyector; reinicia el programa");
+	looks->AppendCheckItem(mxID_NOVA_CONTRAST, NovaT("Alto contraste","High contrast"), NovaT("Colores fuertes para proyector; reinicia el programa","Strong colours for projectors; restarts the program"));
 	looks->Check(mxID_NOVA_CONTRAST, config->nova_contrast);
 	looks->AppendSeparator();
-	looks->Append(mxID_CONFIG_ZOOM_IN, "Acercar interfaz\tCtrl++");
-	looks->Append(mxID_CONFIG_ZOOM_OUT, "Alejar interfaz\tCtrl+-");
-	looks->Append(mxID_CONFIG_ZOOM_RESET, "Zoom normal");
+	looks->Append(mxID_CONFIG_ZOOM_IN, NovaT("Acercar interfaz\tCtrl++","Zoom interface in\tCtrl++"));
+	looks->Append(mxID_CONFIG_ZOOM_OUT, NovaT("Alejar interfaz\tCtrl+-","Zoom interface out\tCtrl+-"));
+	looks->Append(mxID_CONFIG_ZOOM_RESET, NovaT("Zoom normal","Normal zoom"));
 	looks->AppendSeparator();
-	looks->Append(mxID_NOVA_CODE_BIGGER, "Agrandar la letra del codigo");
-	looks->Append(mxID_NOVA_CODE_SMALLER, "Achicar la letra del codigo");
-	looks->Append(mxID_NOVA_RESET, "Restablecer apariencia");
-	nova->AppendSubMenu(looks, "Apariencia");
-	nova->AppendCheckItem(mxID_NOVA_PRESENTATION, _Z("Modo presentaci\363n\tShift+F11"), "Pantalla completa, letra grande y sin paneles, para proyectar en clase");
+	looks->Append(mxID_NOVA_CODE_BIGGER, NovaT("Agrandar la letra del codigo","Bigger code font"));
+	looks->Append(mxID_NOVA_CODE_SMALLER, NovaT("Achicar la letra del codigo","Smaller code font"));
+	looks->Append(mxID_NOVA_RESET, NovaT("Restablecer apariencia","Reset appearance"));
+	nova->AppendSubMenu(looks, NovaT("Apariencia","Appearance"));
+	nova->AppendCheckItem(mxID_NOVA_PRESENTATION, NovaT(_Z("Modo presentaci\363n\tShift+F11"),"Presentation mode\tShift+F11"), NovaT("Pantalla completa, letra grande y sin paneles, para proyectar en clase","Full screen, big font and no panels, for projecting in class"));
 	wxMenu *side = new wxMenu;
-	side->AppendRadioItem(mxID_NOVA_VARS_FIRST, "Variables primero");
-	side->AppendRadioItem(mxID_NOVA_OPERS_FIRST, "Operadores primero");
+	side->AppendRadioItem(mxID_NOVA_VARS_FIRST, NovaT("Variables primero","Variables first"));
+	side->AppendRadioItem(mxID_NOVA_OPERS_FIRST, NovaT("Operadores primero","Operators first"));
 	side->Check(config->opers_first?mxID_NOVA_OPERS_FIRST:mxID_NOVA_VARS_FIRST, true);
-	nova->AppendSubMenu(side, "Barra lateral");
+	nova->AppendSubMenu(side, NovaT("Barra lateral","Side bar"));
 	wxMenu *text = new wxMenu;
-	text->AppendRadioItem(mxID_NOVA_TEXT_85, "Chico");
-	text->AppendRadioItem(mxID_NOVA_TEXT_100, "Normal");
-	text->AppendRadioItem(mxID_NOVA_TEXT_115, "Grande");
-	text->AppendRadioItem(mxID_NOVA_TEXT_130, "Muy grande");
+	text->AppendRadioItem(mxID_NOVA_TEXT_85, NovaT("Chico","Small"));
+	text->AppendRadioItem(mxID_NOVA_TEXT_100, NovaT("Normal","Normal"));
+	text->AppendRadioItem(mxID_NOVA_TEXT_115, NovaT("Grande","Large"));
+	text->AppendRadioItem(mxID_NOVA_TEXT_130, NovaT("Muy grande","Very large"));
 	text->Check(config->ui_zoom<113?mxID_NOVA_TEXT_85:config->ui_zoom<138?mxID_NOVA_TEXT_100:config->ui_zoom<160?mxID_NOVA_TEXT_115:mxID_NOVA_TEXT_130, true);
-	nova->AppendSubMenu(text, _Z("Tamaño de la interfaz"));
-	nova->Append(mxID_CONFIG_SELECT_FONTS, "Fuentes del editor y la terminal...");
-	nova->Append(mxID_NOVA_IMPORT, "Importar fuentes y perfil de PSeInt...");
-	nova->AppendCheckItem(mxID_NOVA_UPDATE_NOTIFY, "Avisar versiones nuevas al iniciar");
+	nova->AppendSubMenu(text, NovaT(_Z("Tamaño de la interfaz"),"Interface size"));
+	nova->Append(mxID_CONFIG_SELECT_FONTS, NovaT("Fuentes del editor y la terminal...","Editor and terminal fonts..."));
+	nova->Append(mxID_NOVA_IMPORT, NovaT("Importar fuentes y perfil de PSeInt...","Import fonts and profile from PSeInt..."));
+	nova->AppendCheckItem(mxID_NOVA_UPDATE_NOTIFY, NovaT("Avisar versiones nuevas al iniciar","Notify new versions at startup"));
 	nova->Check(mxID_NOVA_UPDATE_NOTIFY, config->nova_update_check);
-	nova->AppendCheckItem(mxID_NOVA_AUTOSAVE, "Autoguardado cada minuto", "Copia los algoritmos sin guardar por si el programa se cierra mal");
+	nova->AppendCheckItem(mxID_NOVA_AUTOSAVE, NovaT("Autoguardado cada minuto","Autosave every minute"), NovaT("Copia los algoritmos sin guardar por si el programa se cierra mal","Copies unsaved algorithms in case the program crashes"));
 	nova->Check(mxID_NOVA_AUTOSAVE, config->nova_autosave_secs>0);
-	nova->Append(mxID_NOVA_REPORT, "Reportar un problema...");
+	wxMenu *lang = new wxMenu;
+	lang->AppendRadioItem(mxID_NOVA_LANG_ES, wxString::FromUTF8("Espa\303\261ol"));
+	lang->AppendRadioItem(mxID_NOVA_LANG_EN, "English");
+	lang->Check(NovaEnglish()?mxID_NOVA_LANG_EN:mxID_NOVA_LANG_ES, true);
+	nova->AppendSubMenu(lang, "Idioma / Language");
+	nova->Append(mxID_NOVA_NEWS, NovaT("Novedades de cada version...","What's new..."));
+	nova->Append(mxID_NOVA_REPORT, NovaT("Reportar un problema...","Report a problem..."));
 	menu->Append(nova, "&Nova");
 	
 	menu->Append(help, _Z("A&yuda"));
@@ -482,13 +492,14 @@ void mxMainWindow::CreateToolbars() {
 	utils->AddTool(toolbar,mxID_RUN_RUN,_Z("Ejecutar..."),"ejecutar.png","");
 	utils->AddTool(toolbar,mxID_RUN_STEP_STEP,_Z("Ejecutar paso a paso..."),"paso.png","");
 	utils->AddTool(toolbar,mxID_FILE_EDIT_FLOW,_Z("Dibujar Diagrama de Flujo..."),"flujo.png","");
-	utils->AddTool(toolbar,mxID_FILE_EXPORT_PNG,"Exportar el diagrama de flujo como imagen...","exportar_flujo.png","");
-	toolbar->AddSeparator();
-	utils->AddTool(toolbar,mxID_NOVA_CODE_SMALLER,"Achicar la letra del codigo (Ctrl+ruedita)","letra_menos.png","");
-	utils->AddTool(toolbar,mxID_NOVA_CODE_BIGGER,"Agrandar la letra del codigo (Ctrl+ruedita)","letra_mas.png","");
 	toolbar->AddSeparator();
 	utils->AddTool(toolbar,mxID_HELP_INDEX,_Z("Ayuda..."),"ayuda.png","");
-utils->AddTool(toolbar,mxID_CONFIG_THEME, config->use_dark_theme?"Cambiar a tema claro":"Cambiar a tema oscuro", "tema.png","");
+	// lo de Nova va al final: lo original queda en su lugar
+	toolbar->AddSeparator();
+	utils->AddTool(toolbar,mxID_FILE_EXPORT_PNG,NovaT("Exportar el diagrama de flujo como imagen...","Export the flowchart as an image..."),"exportar_flujo.png","");
+	utils->AddTool(toolbar,mxID_NOVA_CODE_SMALLER,NovaT("Achicar la letra del codigo (Ctrl+ruedita)","Smaller code font (Ctrl+wheel)"),"letra_menos.png","");
+	utils->AddTool(toolbar,mxID_NOVA_CODE_BIGGER,NovaT("Agrandar la letra del codigo (Ctrl+ruedita)","Bigger code font (Ctrl+wheel)"),"letra_mas.png","");
+	utils->AddTool(toolbar,mxID_CONFIG_THEME, config->use_dark_theme?NovaT("Cambiar a tema claro","Switch to light theme"):NovaT("Cambiar a tema oscuro","Switch to dark theme"), "tema.png","");
 //	utils->AddTool(toolbar,mxID_FILE_EXIT,"Salir","salir.png","");
 	toolbar->Realize();
 	wxAuiPaneInfo info; info.Name("toolbar").Caption("Toolbar").ToolbarPane().Top().Layer(ptlb[0]).Row(ptlb[1]).Position(ptlb[2]).LeftDockable(false).RightDockable(false).Layer(ptlb[0]).Row(ptlb[1]).Position(ptlb[2]);
@@ -630,7 +641,7 @@ mxSource *mxMainWindow::OpenTestPackage(const wxString &path) {
 	wxString key = "";
 	if (path.Lower().EndsWith(".psx")) {
 		aui_manager.Update(); wxYield();
-		key = wxGetTextFromUser(_Z("Ingrese la clave:"),_Z("PSeInt Nova"),"",this);
+		key = NovaAskText(NovaT(_Z("Ingrese la clave:"),"Enter the key:"),_Z("PSeInt Nova"),"",this);
 	}
 	if (!test_panel->Load(path,key)) {
 		CloseTestPackage();
@@ -672,7 +683,7 @@ void mxMainWindow::OnFileExportLang(wxCommandEvent &evt) {
 void mxMainWindow::OnFileExportHtml(wxCommandEvent &evt) {
 	IF_THERE_IS_SOURCE {
 		mxSource *source = CURRENT_SOURCE;
-		wxFileDialog dlg (this, _Z("Exportar"),source->GetPathForExport(),source->GetNameForExport()+_Z(".html"), _Z("Documentos HTML|*.html;*.htm;*.HTML;*.HTM"), wxFD_SAVE | wxFD_OVERWRITE_PROMPT);
+		wxFileDialog dlg (this, NovaT(_Z("Exportar"),"Export"),source->GetPathForExport(),source->GetNameForExport()+_Z(".html"), NovaT(_Z("Documentos HTML|*.html;*.htm;*.HTML;*.HTM"),"HTML documents|*.html;*.htm;*.HTML;*.HTM"), wxFD_SAVE | wxFD_OVERWRITE_PROMPT);
 		if (dlg.ShowModal() == wxID_OK) {
 			config->last_dir=config->last_dir=wxFileName(dlg.GetPath()).GetPath();
 			HtmlExporter ce;
@@ -690,7 +701,7 @@ void mxMainWindow::OnFileClose(wxCommandEvent &evt) {
 	IF_THERE_IS_SOURCE {
 		mxSource *source=CURRENT_SOURCE;
 		if (source->GetModify()) {
-			int res=NovaAsk(_Z("Hay cambios sin guardar. ¿Desea guardarlos antes de cerrar?"), source->filename, wxYES_NO|wxCANCEL|wxICON_QUESTION,this);
+			int res=NovaAsk(NovaT(_Z("Hay cambios sin guardar. ¿Desea guardarlos antes de cerrar?"),"There are unsaved changes. Save them before closing?"), source->filename, wxYES_NO|wxCANCEL|wxICON_QUESTION,this);
 			if (res==wxCANCEL)
 				return;
 			else if (res==wxYES) {
@@ -708,8 +719,8 @@ void mxMainWindow::OnFileClose(wxCommandEvent &evt) {
 
 
 void mxMainWindow::OnFileOpen(wxCommandEvent &evt) {
-	wxFileDialog dlg (this, _Z("Abrir Archivo"), config->last_dir, _Z(" "), "Any file (*)|*", wxFD_OPEN | wxFD_FILE_MUST_EXIST | wxFD_MULTIPLE);
-	dlg.SetWildcard(_Z("Todos los archivos|*|Algoritmos en pseudocódigo|*.psc;*.PSC|Ejercicios empaquetados|*.psz;*.PSZ;*.psx;*.PSX|Archivos de texto|*.txt;*.TXT"));
+	wxFileDialog dlg (this, NovaT(_Z("Abrir Archivo"),"Open file"), config->last_dir, _Z(" "), "Any file (*)|*", wxFD_OPEN | wxFD_FILE_MUST_EXIST | wxFD_MULTIPLE);
+	dlg.SetWildcard(NovaT(_Z("Todos los archivos|*|Algoritmos en pseudocódigo|*.psc;*.PSC|Ejercicios empaquetados|*.psz;*.PSZ;*.psx;*.PSX|Archivos de texto|*.txt;*.TXT"),"All files|*|Pseudocode algorithms|*.psc;*.PSC|Packaged exercises|*.psz;*.PSZ;*.psx;*.PSX|Text files|*.txt;*.TXT"));
 	if (dlg.ShowModal() == wxID_OK) {
 		wxArrayString paths;
 		dlg.GetPaths(paths);
@@ -810,10 +821,10 @@ void mxMainWindow::OnFileSaveAs(wxCommandEvent &evt) {
 	
 	IF_THERE_IS_SOURCE {
 		mxSource *source=CURRENT_SOURCE;
-		wxFileDialog dlg (this, _Z("Guardar"),
+		wxFileDialog dlg (this, NovaT(_Z("Guardar"),"Save"),
 						  source->sin_titulo?config->last_dir:wxFileName(source->filename).GetPath(),
 						  source->GetFileName(), "Any file (*)|*", wxFD_SAVE | wxFD_OVERWRITE_PROMPT);
-		dlg.SetWildcard(_Z("Todos los archivos|*|Algoritmos en pseudocódigo|*.psc;*.PSC|Archivos de texto|*.txt;*.TXT"));
+		dlg.SetWildcard(NovaT(_Z("Todos los archivos|*|Algoritmos en pseudocódigo|*.psc;*.PSC|Archivos de texto|*.txt;*.TXT"),"All files|*|Pseudocode algorithms|*.psc;*.PSC|Packaged exercises|*.psz;*.PSZ;*.psx;*.PSX|Text files|*.txt;*.TXT"));
 		if (dlg.ShowModal() == wxID_OK) {
 			wxFileName file = dlg.GetPath();
 #ifndef __WIN32__
@@ -923,7 +934,7 @@ void mxMainWindow::OnClose(wxCloseEvent &evt) {
 			mxSource *source = (mxSource*)(notebook->GetPage(i));
 			if (source->GetModify()) {
 				notebook->SetSelection(i);
-				int res=NovaAsk(_Z("Hay cambios sin guardar. ¿Desea guardarlos antes de salir?"), source->filename, wxYES_NO|wxCANCEL|wxICON_QUESTION,this);
+				int res=NovaAsk(NovaT(_Z("Hay cambios sin guardar. ¿Desea guardarlos antes de salir?"),"There are unsaved changes. Save them before exiting?"), source->filename, wxYES_NO|wxCANCEL|wxICON_QUESTION,this);
 				if (res&wxYES) {
 					if (!source->sin_titulo)
 						source->SaveFile(source->filename);
@@ -1026,7 +1037,7 @@ void mxMainWindow::OnHelpQuickHelp(wxCommandEvent &evt) {
 		}
 	}
 	// si no hay clave, preguntar
-	if (ask) key = wxGetTextFromUser(_Z("Palabra a buscar:"), _Z("Ayuda Rápida"), _T(""), this);
+	if (ask) key = NovaAskText(NovaT(_Z("Palabra a buscar:"),"Word to search:"), NovaT(_Z("Ayuda Rápida"),"Quick help"), "", this);
 	if (key=="K-BOOM!!!") { // para probar el error-recovery
 		int *p = NULL;
 		std::cout << *p;
@@ -1597,7 +1608,7 @@ void mxMainWindow::OnPaneClose(wxAuiManagerEvent& event) {
 void mxMainWindow::OnNotebookPageClose(wxAuiNotebookEvent& event)  {
 	mxSource *source = (mxSource*)notebook->GetPage(event.GetSelection());
 	if (source->GetModify()) {
-		int res=NovaAsk(_Z("Hay cambios sin guardar. ¿Desea guardarlos antes de cerrar el archivo?"), source->filename, wxYES_NO|wxCANCEL|wxICON_QUESTION,this);
+		int res=NovaAsk(NovaT(_Z("Hay cambios sin guardar. ¿Desea guardarlos antes de cerrar el archivo?"),"There are unsaved changes. Save them before closing the file?"), source->filename, wxYES_NO|wxCANCEL|wxICON_QUESTION,this);
 		if (res==wxCANCEL) {
 			event.Veto();
 			return;
@@ -1677,7 +1688,7 @@ bool mxMainWindow::SelectFirstError() {
 //	ResetInLogMode();
 //}
 void mxMainWindow::ResetInLogMode() {
-	wxFileDialog dlg (this, _Z("Generar Log"),"","pseint-log.txt","*", wxFD_SAVE);
+	wxFileDialog dlg (this, NovaT(_Z("Generar Log"),"Generate log"),"","pseint-log.txt","*", wxFD_SAVE);
 	if (dlg.ShowModal() != wxID_OK) return;
 	wxString dir = config->pseint_dir;
 #if defined(__WIN32__)
@@ -1757,7 +1768,7 @@ void mxMainWindow::OnNovaTypos(wxCommandEvent &evt) {
 		if (source->GetReadOnly()) return source->MessageReadOnly();
 		const std::vector<NovaTypo> typos = NovaFindTypos(source->GetText().ToStdWstring());
 		if (typos.empty()) {
-			wxMessageBox("No se encontraron palabras clave mal escritas.", "PSeInt Nova", wxOK|wxICON_INFORMATION, this);
+			wxMessageBox(NovaT("No se encontraron palabras clave mal escritas.","No misspelled keywords found."), "PSeInt Nova", wxOK|wxICON_INFORMATION, this);
 			return;
 		}
 		wxString list;
@@ -1765,7 +1776,7 @@ void mxMainWindow::OnNovaTypos(wxCommandEvent &evt) {
 			list << wxString::Format(wxString::FromUTF8("L\xc3\xadnea %d: %s \xe2\x86\x92 %s\n"),
 			                         typos[i].line+1, wxString(typos[i].wrong), wxString(typos[i].right));
 		if (typos.size()>15) list << wxString::Format(wxString::FromUTF8("... y %d m\xc3\xa1s\n"), int(typos.size()-15));
-		if (NovaAsk(list + wxString::FromUTF8("\n\xc2\xbf" "Corregir?"), "Palabras clave mal escritas", wxYES_NO|wxICON_QUESTION, this)!=wxYES) return;
+		if (NovaAsk(list + NovaT(wxString::FromUTF8("\n\xc2\xbf" "Corregir?"),"\nFix them?"), NovaT("Palabras clave mal escritas","Misspelled keywords"), wxYES_NO|wxICON_QUESTION, this)!=wxYES) return;
 		source->BeginUndoAction();
 		for (size_t i=typos.size();i-->0;) { // de atras para adelante: las posiciones siguen valiendo
 			const NovaTypo &t = typos[i];
@@ -1816,22 +1827,22 @@ void mxMainWindow::OnNovaTemplate(wxCommandEvent &evt) {
 void mxMainWindow::OnNovaImport(wxCommandEvent &evt) {
 	const wxString title = "PSeInt Nova", file = config->OriginalConfigFile();
 	if (!wxFileName::FileExists(file)) {
-		wxMessageBox(_Z("No hay una configuraci\363n del PSeInt original en este equipo:\n")+file, title, wxOK|wxICON_INFORMATION, this);
+		wxMessageBox(NovaT(_Z("No hay una configuraci\363n del PSeInt original en este equipo:\n"),"There is no original PSeInt configuration on this computer:\n")+file, title, wxOK|wxICON_INFORMATION, this);
 		return;
 	}
-	if (NovaAsk(_Z("Se copian las fuentes del editor y la terminal y el perfil del lenguaje\n"
+	if (NovaAsk(NovaT(_Z("Se copian las fuentes del editor y la terminal y el perfil del lenguaje\n"
 						"del PSeInt original. Reemplazan a los actuales de Nova.\n\n"
-						"El PSeInt original no se modifica. \277Continuar?"), title, wxYES_NO|wxICON_QUESTION, this)!=wxYES) return;
+						"El PSeInt original no se modifica. \277Continuar?"),"The editor and terminal fonts and the language profile are copied from the original PSeInt. They replace the current ones in Nova.\n\nThe original PSeInt is not modified. Continue?"), title, wxYES_NO|wxICON_QUESTION, this)!=wxYES) return;
 	if (!config->ImportOriginal()) {
-		wxMessageBox("No se pudo leer "+file, title, wxOK|wxICON_ERROR, this);
+		wxMessageBox(NovaT("No se pudo leer ","Could not read ")+file, title, wxOK|wxICON_ERROR, this);
 		return;
 	}
 	for (unsigned int i=0;i<notebook->GetPageCount();i++)
 		((mxSource*)(notebook->GetPage(i)))->SetStyling(true);
 	ProfileChanged();
-	wxMessageBox(_Z("Listo.\n\nEditor: ")+config->wx_font_name+" "<<config->wx_font_size
+	wxMessageBox(NovaT(_Z("Listo.\n\nEditor: "),"Done.\n\nEditor: ")+config->wx_font_name+" "<<config->wx_font_size
 				 <<"\nTerminal: "<<config->term_font_name+" "<<config->term_font_size
-				 <<"\nPerfil: "<<_S2W(cfg_lang.name), title, wxOK|wxICON_INFORMATION, this);
+				 <<NovaT("\nPerfil: ","\nProfile: ")<<_S2W(cfg_lang.name), title, wxOK|wxICON_INFORMATION, this);
 }
 
 void mxMainWindow::OnNovaPresentation(wxCommandEvent &evt) {
@@ -1871,6 +1882,21 @@ void mxMainWindow::SetPresentation(bool on) {
 void mxMainWindow::OnNovaReport(wxCommandEvent &evt) {
 	// abre el formulario del repo con la version cargada; el usuario lo revisa antes de enviarlo
 	wxLaunchDefaultBrowser("https://github.com/circularnatural/pseint-nova/issues/new?template=problema.yml&version=" NOVA_VERSION);
+}
+
+void mxMainWindow::OnNovaLanguage(wxCommandEvent &evt) {
+	const wxString lang = evt.GetId()==mxID_NOVA_LANG_EN ? "en" : "es";
+	if (lang==config->nova_lang) return;
+	config->nova_lang = lang;
+	config->Save();
+	const bool en = lang=="en";
+	if (NovaAsk(en ? wxString("The language changes after a restart. Restart now?")
+	               : wxString::FromUTF8("El idioma cambia al reiniciar. \302\277Reiniciar ahora?"),
+	            "PSeInt Nova", wxYES_NO|wxICON_QUESTION, this)==wxYES) NovaRestart();
+}
+
+void mxMainWindow::OnNovaNews(wxCommandEvent &evt) {
+	wxLaunchDefaultBrowser("https://github.com/circularnatural/pseint-nova/blob/main/CHANGELOG.md");
 }
 
 void mxMainWindow::NovaRestart() {
@@ -2716,7 +2742,7 @@ void mxMainWindow::OnConfigZoom(wxCommandEvent &evt) {
 	if (evt.GetId()==mxID_NOVA_THEME_SYSTEM) {
 		const int dark = NovaSystemDark();
 		if (dark<0) {
-			wxMessageBox("No se pudo saber si el sistema usa un tema claro u oscuro.", "PSeInt Nova", wxOK|wxICON_INFORMATION, this);
+			wxMessageBox(NovaT("No se pudo saber si el sistema usa un tema claro u oscuro.","Could not tell whether the system uses a light or dark theme."), "PSeInt Nova", wxOK|wxICON_INFORMATION, this);
 			GetMenuBar()->Check(NovaThemeItem(), true);
 			return;
 		}

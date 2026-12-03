@@ -1,6 +1,7 @@
 // Actualizador de PSeInt Nova: consulta el ultimo release del repo, muestra los cambios, descarga el
 // paquete de esta plataforma, verifica su SHA-256 y reemplaza los archivos. Usa curl (o wget), tar y
 // sha256sum/certutil del sistema; los comandos corren dentro de una carpeta propia con nombres fijos.
+#include "nova_lang.h"
 #include <wx/wx.h>
 #include <wx/process.h>
 #include <wx/busyinfo.h>
@@ -99,40 +100,40 @@ wxString Install(const wxString &version) { // devuelve el error, o vacio si que
 	const wxString url = Setting("NOVA_UPDATE_DOWNLOAD", RELEASES+"/download") + "/v" + version + "/" + name + EXT;
 	std::error_code ec;
 	std::filesystem::remove_all(Path(stage),ec);
-	if (!std::filesystem::create_directory(Path(stage),ec)) return U8("No se puede escribir en la carpeta del programa.");
-	auto fail = [&](const char *why) { std::filesystem::remove_all(Path(stage),ec); return U8(why); };
-	wxBusyInfo info(U8("Descargando e instalando la versión nueva..."), main_window);
+	if (!std::filesystem::create_directory(Path(stage),ec)) return NovaT(U8("No se puede escribir en la carpeta del programa."),"The program folder is not writable.");
+	auto fail = [&](const char *why, const char *en) { std::filesystem::remove_all(Path(stage),ec); return NovaT(U8(why),en); };
+	wxBusyInfo info(NovaT(U8("Descargando e instalando la versión nueva..."),"Downloading and installing the new version..."), main_window);
 	const wxString pkg = wxString("paquete") + EXT;
 	if (!Download(stage,url,pkg) || !Download(stage,url+".sha256","paquete.sha256"))
-		return fail("No se pudo descargar. Revisá la conexión y probá de nuevo.");
+		return fail("No se pudo descargar. Revisá la conexión y probá de nuevo.", "Download failed. Check your connection and try again.");
 #ifdef __WXMSW__
 	const std::string real = nova::FindSha256(OutputIn(stage, SystemTool("certutil")+" -hashfile "+pkg+" SHA256"));
 #else
 	const std::string real = nova::FindSha256(OutputIn(stage, "sha256sum "+pkg));
 #endif
 	const std::string expected = nova::FindSha256(ReadAll(stage+wxFileName::GetPathSeparator()+"paquete.sha256"));
-	if (real.empty() || real!=expected) return fail("La descarga llegó dañada (no coincide la verificación SHA-256).");
-	if (RunIn(stage, SystemTool("tar")+" -xf "+pkg, wxEXEC_SYNC)!=0) return fail("No se pudo descomprimir la descarga.");
+	if (real.empty() || real!=expected) return fail("La descarga llegó dañada (no coincide la verificación SHA-256).", "The download is damaged (SHA-256 check failed).");
+	if (RunIn(stage, SystemTool("tar")+" -xf "+pkg, wxEXEC_SYNC)!=0) return fail("No se pudo descomprimir la descarga.", "Could not unpack the download.");
 	const std::filesystem::path fresh = Path(stage) / Path(name);
 	if (!std::filesystem::exists(fresh/"pseint.dir",ec) || !std::filesystem::exists(fresh/PROGRAM,ec))
-		return fail("El paquete descargado no tiene el programa.");
+		return fail("El paquete descargado no tiene el programa.", "The downloaded package does not contain the program.");
 	const std::string error = nova::SwapIn(fresh, Path(root));
-	if (!error.empty()) return fail("No se pudieron reemplazar los archivos; quedó la versión anterior. Cerrá las ventanas de ejecución y del diagrama y probá de nuevo.");
+	if (!error.empty()) return fail("No se pudieron reemplazar los archivos; quedó la versión anterior. Cerrá las ventanas de ejecución y del diagrama y probá de nuevo.", "Could not replace the files; the previous version remains. Close the run and flowchart windows and try again.");
 	std::filesystem::remove_all(Path(stage),ec);
 	return "";
 }
 
 bool Ask(const wxString &message, const wxString &title, long icon) {
 	wxMessageDialog dlg(main_window, message, title, wxYES_NO|icon);
-	dlg.SetYesNoLabels(U8("Sí"), "No");
+	dlg.SetYesNoLabels(NovaT(U8("Sí"),"Yes"), "No");
 	return dlg.ShowModal()==wxID_YES;
 }
 
 void Offer(const wxString &version, const wxString &notes) {
 	const bool self = CanSelfUpdate();
-	wxDialog dlg(main_window, wxID_ANY, U8("Actualización de PSeInt Nova"), wxDefaultPosition, wxDefaultSize, wxDEFAULT_DIALOG_STYLE|wxRESIZE_BORDER);
+	wxDialog dlg(main_window, wxID_ANY, NovaT(U8("Actualización de PSeInt Nova"),"PSeInt Nova update"), wxDefaultPosition, wxDefaultSize, wxDEFAULT_DIALOG_STYLE|wxRESIZE_BORDER);
 	wxBoxSizer *sizer = new wxBoxSizer(wxVERTICAL), *buttons = new wxBoxSizer(wxHORIZONTAL);
-	sizer->Add(new wxStaticText(&dlg, wxID_ANY, U8("Hay una versión nueva: ")+version+U8(" (tenés la ")+NOVA_VERSION+U8(").\nQué cambia:")), 0, wxALL, UiPx(10));
+	sizer->Add(new wxStaticText(&dlg, wxID_ANY, NovaT(U8("Hay una versión nueva: "),"A new version is available: ")+version+NovaT(U8(" (tenés la ")," (you have ")+NOVA_VERSION+NovaT(U8(").\nQué cambia:"),").\nWhat changes (in Spanish):")), 0, wxALL, UiPx(10));
 	sizer->Add(new wxTextCtrl(&dlg, wxID_ANY, notes, wxDefaultPosition, wxSize(UiPx(520),UiPx(240)), wxTE_MULTILINE|wxTE_READONLY|wxTE_BESTWRAP), 1, wxEXPAND|wxLEFT|wxRIGHT, UiPx(10));
 	auto button = [&](int id, const wxString &label) {
 		wxButton *b = new wxButton(&dlg, id, label);
@@ -140,11 +141,11 @@ void Offer(const wxString &version, const wxString &notes) {
 		b->Bind(wxEVT_BUTTON, [&dlg,id](wxCommandEvent&) { dlg.EndModal(id); });
 		return b;
 	};
-	button(wxID_NO, U8("No avisar más"));
-	button(wxID_IGNORE, U8("Omitir esta versión"));
+	button(wxID_NO, NovaT(U8("No avisar más"),"Don't notify again"));
+	button(wxID_IGNORE, NovaT(U8("Omitir esta versión"),"Skip this version"));
 	buttons->AddStretchSpacer();
-	button(wxID_CANCEL, U8("Más tarde"));
-	button(wxID_OK, U8(self?"Actualizar ahora":"Abrir la descarga"))->SetDefault();
+	button(wxID_CANCEL, NovaT(U8("Más tarde"),"Later"));
+	button(wxID_OK, self?NovaT("Actualizar ahora","Update now"):NovaT("Abrir la descarga","Open download page"))->SetDefault();
 	sizer->Add(buttons, 0, wxEXPAND|wxALL, UiPx(10));
 	dlg.SetSizerAndFit(sizer);
 	dlg.SetEscapeId(wxID_CANCEL);
@@ -152,16 +153,16 @@ void Offer(const wxString &version, const wxString &notes) {
 	const int choice = dlg.ShowModal();
 	if (choice==wxID_NO) {
 		config->nova_update_check = false; config->Save();
-		wxMessageBox(U8("No se va a avisar al iniciar. Podés reactivarlo en el menú Nova, o buscar a mano desde Ayuda."), U8("PSeInt Nova"), wxOK|wxICON_INFORMATION, main_window);
+		wxMessageBox(NovaT(U8("No se va a avisar al iniciar. Podés reactivarlo en el menú Nova, o buscar a mano desde Ayuda."),"You won't be notified at startup. You can turn it back on in the Nova menu, or check from Help."), U8("PSeInt Nova"), wxOK|wxICON_INFORMATION, main_window);
 	} else if (choice==wxID_IGNORE) {
 		config->nova_update_skip = version; config->Save();
 	} else if (choice==wxID_OK) {
 		if (!self) { wxLaunchDefaultBrowser(RELEASES+"/latest"); return; }
 		const wxString error = Install(version);
 		if (!error.IsEmpty()) {
-			if (Ask(error+U8("\n\n¿Abrir la página de descargas?"), U8("No se actualizó"), wxICON_WARNING))
+			if (Ask(error+NovaT(U8("\n\n¿Abrir la página de descargas?"),"\n\nOpen the downloads page?"), NovaT(U8("No se actualizó"),"Not updated"), wxICON_WARNING))
 				wxLaunchDefaultBrowser(RELEASES+"/latest");
-		} else if (Ask(U8("Listo: se instaló la versión ")+version+U8(".\n¿Reiniciar ahora? Si hay cambios sin guardar, se pregunta antes."), "PSeInt Nova", wxICON_QUESTION)) {
+		} else if (Ask(NovaT(U8("Listo: se instaló la versión "),"Done: installed version ")+version+NovaT(U8(".\n¿Reiniciar ahora? Si hay cambios sin guardar, se pregunta antes."),".\nRestart now? You will be asked about unsaved changes first."), "PSeInt Nova", wxICON_QUESTION)) {
 			main_window->NovaRestart();
 		}
 	}
@@ -189,7 +190,7 @@ public:
 #endif
 		if (version.empty()) { Failed(manual); return; }
 		if (!nova::IsNewer(version,NOVA_VERSION)) {
-			if (manual) wxMessageBox(U8("Ya tenés la última versión (")+NOVA_VERSION+U8(")."), U8("PSeInt Nova"), wxOK|wxICON_INFORMATION, main_window);
+			if (manual) wxMessageBox(NovaT(U8("Ya tenés la última versión ("),"You already have the latest version (")+NOVA_VERSION+U8(")."), U8("PSeInt Nova"), wxOK|wxICON_INFORMATION, main_window);
 			return;
 		}
 		if (!manual && (!config->nova_update_check || config->nova_update_skip==version)) return;
@@ -201,7 +202,7 @@ private:
 	static wxString File() { return config->temp_dir + wxFileName::GetPathSeparator() + "nova-latest.json"; }
 	static void Failed(bool manual) {
 		running = false;
-		if (manual) wxMessageBox(U8("No se pudo consultar si hay versiones nuevas. Revisá la conexión.\n")+RELEASES, U8("PSeInt Nova"), wxOK|wxICON_WARNING, main_window);
+		if (manual) wxMessageBox(NovaT(U8("No se pudo consultar si hay versiones nuevas. Revisá la conexión.\n"),"Could not check for new versions. Check your connection.\n")+RELEASES, U8("PSeInt Nova"), wxOK|wxICON_WARNING, main_window);
 	}
 	bool m_manual, m_wget;
 };

@@ -26,6 +26,7 @@ public:
 	bool nova_keep_inputs; ///< recordar por algoritmo las entradas predefinidas
 	bool nova_contrast; ///< tema de alto contraste, sobre claro u oscuro
 	wxString nova_update_skip; ///< version que se pidio no volver a avisar
+	wxString nova_lang; ///< idioma de dialogos y menu Nova: es o en
 	long last_update_check;
 	wxString pseint_dir;
 	wxString home_dir;

@@ -1,3 +1,4 @@
+#include "nova_ask.h"
 #include <iostream>
 #include <vector>
 #include <algorithm>
@@ -2288,7 +2289,7 @@ void mxSource::RenameVar(int where, wxString var_name, int line_from, int line_t
 		if (!vars_window->GetVarScope(where,var_name, line_from,line_to)) return;
 	}
 	
-	wxString new_name = wxGetTextFromUser(_Z("Nuevo identificador:"),var_name,var_name,this);
+	wxString new_name = NovaAskText(NovaT(_Z("Nuevo identificador:"),"New identifier:"),var_name,var_name,this);
 	if (new_name.IsEmpty()) return;
 	
 	int p0 = PositionFromLine(line_from);

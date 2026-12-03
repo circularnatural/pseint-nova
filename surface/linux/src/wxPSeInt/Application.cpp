@@ -121,6 +121,9 @@ bool mxApplication::OnInit() {
 	// load config
 	config = new ConfigManager(zpath);
 	if (logger) config->Log();
+	// lo heredan GTK (selectores de archivo), el editor de diagramas y el de ejercicios
+	wxSetEnv("NOVA_LANG", config->nova_lang);
+	wxSetEnv("LANGUAGE", config->nova_lang=="en" ? "en" : "es");
 	if (config->nova_theme_system || config->nova_contrast) NovaFollowSystem(cmd_path);
 	UiApplyTheme(config->use_dark_theme);
 

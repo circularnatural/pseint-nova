@@ -166,6 +166,8 @@ public:
 	void OnNovaAutosave(wxCommandEvent &evt);
 	void OnNovaTypos(wxCommandEvent &evt);
 	void OnNovaHints(wxCommandEvent &evt);
+	void OnNovaLanguage(wxCommandEvent &evt);
+	void OnNovaNews(wxCommandEvent &evt);
 	void OnNovaKeepInputs(wxCommandEvent &evt);
 	wxString NovaAddHint(wxString html, int num, int line); ///< sugerencia concreta sobre la ayuda del error
 	void OnConfigUseDarkTheme(wxCommandEvent &evt);

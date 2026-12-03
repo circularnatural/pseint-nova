@@ -182,6 +182,9 @@ enum {
 		mxID_NOVA_HINTS,
 		mxID_NOVA_KEEP_INPUTS,
 		mxID_NOVA_CONTRAST,
+		mxID_NOVA_LANG_ES,
+		mxID_NOVA_LANG_EN,
+		mxID_NOVA_NEWS,
 		mxID_LAST,
 };
 

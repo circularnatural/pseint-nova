@@ -1,5 +1,10 @@
 # Handoff (03/12/2026, funciones medianas en `main`) — PSeInt Nova
 
+## Idioma, barra y pestañas (03/12/2026, D-007, sin push)
+`nova_lang.h` (`NovaT`), `NOVA_LANG` heredado por los otros programas. Auditoría de menús contra `surface/build/src-original`: lo nuevo está solo en Nova; en la barra quedó al final. Única diferencia en menús viejos: falta Configurar > "Actualizar accesos directos..." (quitado en D-005 porque pisaba los del PSeInt original).
+**No probado:** cambiar el idioma desde el menú (reinicio), cajas de texto y selectores en inglés, diálogo de actualización en inglés, diagrama y ejercicios, Windows. Los selectores de GTK necesitan el paquete de idioma del sistema (acá no está el español: salen en inglés).
+**Ojo al compilar:** `./build.sh` falla si hay un `wxPSeInt` abierto desde `src/bin` (NTFS deja `.fuse_hidden`), y antes borra los demás binarios.
+
 ## Publicación v0.9.0 (03/12/2026, D-007)
 Push y release pedidos por el usuario. Notas en `docs/NOTAS-RELEASE.md`, historial en `CHANGELOG.md`. Reemplaza lo de abajo sobre publicar 0.8.1.
 

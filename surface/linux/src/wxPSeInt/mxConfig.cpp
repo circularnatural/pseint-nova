@@ -1,3 +1,4 @@
+#include "nova_ask.h"
 #include "mxConfig.h"
 #include <wx/sizer.h>
 #include "ConfigManager.h"
@@ -78,7 +79,7 @@ void mxConfig::OnCancelButton(wxCommandEvent &evt) {
 }
 
 wxString mxConfig::LoadFromFile (wxWindow *parent) {
-	wxFileDialog dlg (parent, "Cargar perfil desde archivo", config->last_dir, " ", "Cualquier Archivo (*)|*", wxFD_OPEN | wxFD_FILE_MUST_EXIST );
+	wxFileDialog dlg (parent, NovaT("Cargar perfil desde archivo","Load profile from file"), config->last_dir, " ", NovaT("Cualquier Archivo (*)|*","Any file (*)|*"), wxFD_OPEN | wxFD_FILE_MUST_EXIST );
 	if (dlg.ShowModal() != wxID_OK) return wxEmptyString;
 	config->last_dir = wxFileName(dlg.GetPath()).GetPath();
 	return dlg.GetPath();
@@ -103,7 +104,7 @@ bool TodoMayusculas(const std::string &desc) {
 }
 
 void mxConfig::OnSaveButton (wxCommandEvent & evt) {
-	wxFileDialog dlg (this, "Guardar perfil en archivo", config->last_dir, "", "Cualquier Archivo (*)|*", wxFD_SAVE | wxFD_OVERWRITE_PROMPT);
+	wxFileDialog dlg (this, NovaT("Guardar perfil en archivo","Save profile to file"), config->last_dir, "", NovaT("Cualquier Archivo (*)|*","Any file (*)|*"), wxFD_SAVE | wxFD_OVERWRITE_PROMPT);
 	if (dlg.ShowModal() == wxID_OK) {
 		config->last_dir=wxFileName(dlg.GetPath()).GetPath();
 		LangSettings l(LS_INIT);
@@ -113,9 +114,10 @@ void mxConfig::OnSaveButton (wxCommandEvent & evt) {
 //											           "y nombre del docente)."),_Z("Guardar Perfil"),"",this) );
 			
 			wxTextEntryDialog dialog(this, 
-									 _Z("Ingrese una descripción del perfil (incluya materia,\n"
-										"carrera, institución y nombre del docente)."),
-									 _Z("Guardar Perfil"),"", wxOK | wxCANCEL | wxTE_MULTILINE);
+									 NovaT(_Z("Ingrese una descripción del perfil (incluya materia,\n"
+										"carrera, institución y nombre del docente)."),"Enter a profile description (include course,\nprogram, institution and teacher name)."),
+									 NovaT(_Z("Guardar Perfil"),"Save profile"),"", wxOK | wxCANCEL | wxTE_MULTILINE);
+			NovaLabelButtons(dialog);
 			
 			if (dialog.ShowModal() != wxID_OK) return;
 			wxString desc  = dialog.GetValue();

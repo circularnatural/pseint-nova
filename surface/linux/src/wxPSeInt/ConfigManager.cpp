@@ -102,6 +102,7 @@ void ConfigManager::LoadDefaults() {
 	nova_keep_inputs = true;
 	nova_contrast = false;
 	nova_update_skip = "";
+	nova_lang = "es";
 	last_update_check = 0;
 	fixed_port = false;
 	rt_syntax = true;
@@ -211,7 +212,8 @@ void ConfigManager::Save() {
 	fil.AddLine(wxString("nova_hints=")<<(nova_hints?1:0));
 	fil.AddLine(wxString("nova_keep_inputs=")<<(nova_keep_inputs?1:0));
 	fil.AddLine(wxString("nova_contrast=")<<(nova_contrast?1:0));
-	fil.AddLine(wxString("nova_update_skip=")<<nova_update_skip);	
+	fil.AddLine(wxString("nova_update_skip=")<<nova_update_skip);
+	fil.AddLine(wxString("nova_lang=")<<nova_lang);	
 	fil.AddLine(wxString("last_update_check=")<<last_update_check);	
 	fil.AddLine(wxString("fixed_port=")<<(fixed_port?1:0));	
 	for (unsigned int i=0;i<last_files.GetCount();i++)
@@ -272,6 +274,7 @@ void ConfigManager::Read() {
 			else if (key=="nova_keep_inputs") nova_keep_inputs=utils->IsTrue(value);
 			else if (key=="nova_contrast") nova_contrast=utils->IsTrue(value);
 			else if (key=="nova_update_skip") nova_update_skip=value;
+			else if (key=="nova_lang") nova_lang=value;
 			else if (key=="last_update_check") value.ToLong(&last_update_check);
 			else if (key=="fixed_port") fixed_port=utils->IsTrue(value);
 			else if (key=="stepstep_tspeed") { value.ToLong(&l); stepstep_tspeed=l; }

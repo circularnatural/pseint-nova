@@ -1,3 +1,4 @@
+#include "nova_lang.h"
 #include <wx/textctrl.h>
 #include <wx/sizer.h>
 #include <wx/filedlg.h>
@@ -44,7 +45,7 @@ mxInputDialog::mxInputDialog(wxWindow *parent):wxDialog(parent,wxID_ANY,"Predefi
 	wxBoxSizer *button_sizer = new wxBoxSizer(wxHORIZONTAL);
 	
 	wxBitmapButton *load_button = new wxBitmapButton(this, wxID_OPEN, *bitmaps->buttons.load);
-	load_button->SetToolTip("Cargar entradas desde archivo de texto");
+	load_button->SetToolTip(NovaT("Cargar entradas desde archivo de texto","Load inputs from file"));
 	wxBitmapButton *save_button = new wxBitmapButton(this, wxID_SAVE, *bitmaps->buttons.save);
 	save_button->SetToolTip("Guardar entradas en un archivo de texto");
 	
@@ -103,14 +104,14 @@ wxString mxInputDialog::GetInput ( ) {
 }
 
 void mxInputDialog::OnButtonLoad (wxCommandEvent & evt) {
-	wxFileDialog dlg (this, _Z("Cargar entradas desde archivo"), config->last_dir, _Z(" "), _Z("Todos los archivos|*"), wxFD_OPEN | wxFD_FILE_MUST_EXIST);
+	wxFileDialog dlg (this, NovaT(_Z("Cargar entradas desde archivo"),"Load inputs from file"), config->last_dir, _Z(" "), NovaT(_Z("Todos los archivos|*"),"All files|*"), wxFD_OPEN | wxFD_FILE_MUST_EXIST);
 	if (dlg.ShowModal() == wxID_OK and m_values->LoadFile(dlg.GetPath())) {
 		m_check_use->SetValue(true); m_values->Enable(true);
 	}
 }
 
 void mxInputDialog::OnButtonSave (wxCommandEvent & evt) {
-	wxFileDialog dlg (this, _Z("Guardar entradas en archivo"), config->last_dir, _Z(" "), _Z("Todos los archivos|*"), wxFD_SAVE | wxFD_OVERWRITE_PROMPT);
+	wxFileDialog dlg (this, NovaT(_Z("Guardar entradas en archivo"),"Save inputs to file"), config->last_dir, _Z(" "), NovaT(_Z("Todos los archivos|*"),"All files|*"), wxFD_SAVE | wxFD_OVERWRITE_PROMPT);
 	if (dlg.ShowModal() == wxID_OK) m_values->SaveFile(dlg.GetPath());
 }
 

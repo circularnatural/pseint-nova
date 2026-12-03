@@ -151,9 +151,9 @@ void mxUpdatesChecker::OnCloseButton(wxCommandEvent &evt) {
 
 void mxUpdatesChecker::OnChangesButton(wxCommandEvent &evt) {
 #ifdef __WIN3__
-	bool do_exit = NovaAsk(_Z("Si decide actualizar PSeInt ahora, deberá cerrar \n"
+	bool do_exit = NovaAsk(NovaT(_Z("Si decide actualizar PSeInt ahora, deberá cerrar \n"
 								   "esta instancia antes de ejecutar el nuevo instalador.\n\n"
-								   "¿Desea cerrar PSeInt ahora?"),_Z("Actualización"),wxYES_NO|wxICON_QUESTION,this)==wxYES;
+								   "¿Desea cerrar PSeInt ahora?"),"If you update PSeInt now, you must close\nthis instance before running the new installer.\n\nClose PSeInt now?"),_Z("Actualización"),wxYES_NO|wxICON_QUESTION,this)==wxYES;
 #else
 	bool do_exit = false;
 #endif

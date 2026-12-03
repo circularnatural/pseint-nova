@@ -2,6 +2,8 @@
 // wxMessageBox los muestra en ingles (no hay locale de wx) y con Cancelar en el medio (orden de GTK).
 #ifndef NOVA_ASK_H
 #define NOVA_ASK_H
+#include <wx/textdlg.h>
+#include "nova_lang.h"
 #include <wx/artprov.h>
 #include <wx/button.h>
 #include <wx/dialog.h>
@@ -27,9 +29,9 @@ inline int NovaAsk(const wxString &message, const wxString &title, long style, w
 		buttons->Add(b, 0, wxLEFT, 8);
 		return b;
 	};
-	wxButton *first = add(wxID_YES, yes.empty() ? wxString::FromUTF8("S\xc3\xad") : yes, wxYES);
+	wxButton *first = add(wxID_YES, yes.empty() ? NovaT(wxString::FromUTF8("S\xc3\xad"),"Yes") : yes, wxYES);
 	add(wxID_NO, no.empty() ? wxString("No") : no, wxNO);
-	if (style&wxCANCEL) add(wxID_CANCEL, cancel.empty() ? wxString("Cancelar") : cancel, wxCANCEL);
+	if (style&wxCANCEL) add(wxID_CANCEL, cancel.empty() ? NovaT("Cancelar","Cancel") : cancel, wxCANCEL);
 	main->Add(buttons, 0, wxEXPAND|wxLEFT|wxRIGHT|wxBOTTOM, 16);
 	dialog.SetEscapeId((style&wxCANCEL) ? wxID_CANCEL : wxID_NO);
 	dialog.SetSizerAndFit(main);
@@ -39,5 +41,17 @@ inline int NovaAsk(const wxString &message, const wxString &title, long style, w
 	const int result = dialog.ShowModal();
 	if (result==wxYES || result==wxNO || result==wxCANCEL) return result;
 	return (style&wxCANCEL) ? wxCANCEL : wxNO; // cerrada desde el marco
+}
+
+// cajas de texto de wx: sus botones salen en ingles porque no hay catalogo cargado
+inline void NovaLabelButtons(wxDialog &dialog) {
+	if (wxWindow *b = dialog.FindWindow(wxID_OK)) b->SetLabel(NovaT("Aceptar","OK"));
+	if (wxWindow *b = dialog.FindWindow(wxID_CANCEL)) b->SetLabel(NovaT("Cancelar","Cancel"));
+}
+
+inline wxString NovaAskText(const wxString &message, const wxString &title, const wxString &value, wxWindow *parent) {
+	wxTextEntryDialog dialog(parent, message, title, value);
+	NovaLabelButtons(dialog);
+	return dialog.ShowModal()==wxID_OK ? dialog.GetValue() : wxString();
 }
 #endif

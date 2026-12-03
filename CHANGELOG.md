@@ -1,5 +1,12 @@
 # Cambios de PSeInt Nova
 
+## Sin publicar
+
+- **Idioma:** Nova > Idioma / Language (español por defecto, o inglés) cambia el menú Nova, las preguntas y los selectores de archivo. El resto de la app sigue en español.
+- Nova > Novedades de cada versión abre esta lista.
+- Los botones propios de Nova quedaron al final de la barra: los originales no se mueven.
+- Botón de la lista de pestañas redibujado.
+
 ## 0.9.0 (03/12/2026)
 
 - **Plantillas** para empezar un algoritmo y **Formatear algoritmo** (Ctrl+Shift+I).

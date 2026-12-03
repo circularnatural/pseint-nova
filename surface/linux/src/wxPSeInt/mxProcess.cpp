@@ -1,3 +1,4 @@
+#include "nova_lang.h"
 #include "mxProcess.h"
 #include "ConfigManager.h"
 #include "mxUtils.h"
@@ -294,7 +295,7 @@ bool mxProcess::ExportLang(wxString file, wxString lang, bool check_first) {
 	what = check_first?mxPW_CHECK_AND_EXPORT:mxPW_EXPORT; export_lang=lang;
 	if (check_first) return CheckSyntax(file,wxString("--export --preservecomments z\"")<<source->GetTempFilenamePSD()<<"\"");
 	wxString extension=export_lang; while(extension.Last()>='0'&&extension.Last()<='9') extension.RemoveLast();
-	wxFileDialog dlg (main_window, _T("Guardar Cpp"),source->GetPathForExport(),source->GetNameForExport()+"."+extension, wxString("Archivo ")+extension+"|*."+extension, wxFD_SAVE | wxFD_OVERWRITE_PROMPT);
+	wxFileDialog dlg (main_window, NovaT(_T("Guardar Cpp"),"Save Cpp"),source->GetPathForExport(),source->GetNameForExport()+"."+extension, NovaT("Archivo ","File ")+extension+"|*."+extension, wxFD_SAVE | wxFD_OVERWRITE_PROMPT);
 	if (dlg.ShowModal() != wxID_OK) return false;
 	config->last_dir=wxFileName(dlg.GetPath()).GetPath();
 	wxString command;

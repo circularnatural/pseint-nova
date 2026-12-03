@@ -138,7 +138,7 @@ void MainWindow::ToggleFullScreen ( ) {
 }
 
 void MainWindow::AskForExit ( ) {
-	int ans=NovaAsk(_Z("Hay cambios sin aplicar al pseudocódigo.\n¿Aplicar los cambios antes de cerrar el editor?"),g_main_window->GetTitle(),wxYES_NO|wxCANCEL|wxICON_QUESTION,this);
+	int ans=NovaAsk(NovaT(_Z("Hay cambios sin aplicar al pseudocódigo.\n¿Aplicar los cambios antes de cerrar el editor?"),"There are changes not applied to the pseudocode.\nApply them before closing the editor?"),g_main_window->GetTitle(),wxYES_NO|wxCANCEL|wxICON_QUESTION,this);
 	if (ans==wxYES) {
 		Save(); SendUpdate(MO_SAVE); Salir(true);
 	} else if (ans==wxNO) {
