@@ -1,4 +1,6 @@
-desc=UTN (Universidad Tecnológica Nacional, Argentina) - Tecnicatura Universitaria en Programación a Distancia (TUPAD) - Curso de ingreso / nivelatorio, cursada 2026.
+desc=Perfil para el curso de ingreso / nivelatorio (Diciembre 2026) de la
+desc=Tecnicatura Universitaria en Programación a Distancia (TUPAD).
+desc=Universidad Tecnológica Nacional (UTN), Argentina.
 version=20250314
 force_init_vars=1
 force_define_vars=1

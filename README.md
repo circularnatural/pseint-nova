@@ -6,7 +6,7 @@ Mejoras de interfaz para PSeInt 20250314 (GPL), recuperadas de Surface (`C:\Dev\
 
 - `zoom-hd.patch`: cambios sobre `wxPSeInt` y `psterm` (zoom con Ctrl +/-/0, imágenes en alta resolución, configuración propia `config-nova`).
 - `surface/linux/src`: fuentes vivas, versionadas. El commit `4827192` es el árbol original de PSeInt 20250314; `git diff 4827192 -- surface/linux/src` muestra los cambios de Nova.
-- También versionados: `surface/linux/app/imgs-hd`, `surface/extras` (perfil UTN) y `surface/build` (imágenes y scripts). Fuera de Git: la app armada, `build/src*` y la configuración personal.
+- También versionados: `surface/linux/app/imgs-hd`, `surface/extras` y `surface/build` (imágenes y scripts). Fuera de Git: la app armada, `build/src*` y la configuración personal.
 - Un clon compila con `sh build.sh`, pero no trae la app armada (`surface/linux/app`).
 
 
@@ -22,7 +22,7 @@ Requiere `libwxgtk3.2-dev`. Sobre una copia de `surface/build/src` en `surface/l
 
 `-DwxDEBUG_LEVEL=0` es necesario: sin él falla con las wx incluidas en PSeInt (`wxTheAssertHandler`).
 
-App armada en `surface/linux/app` (copia del PSeInt instalado + binario + `imgs-hd` + perfil UTN); se abre con `./pseint`. Config: `~/.pseint/config-nova`.
+App armada en `surface/linux/app` (copia del PSeInt instalado + binario + `imgs-hd` + perfiles de `src/bin/perfiles`); se abre con `./pseint`. Config: `~/.pseint/config-nova`.
 
 Estado: compila y abre en Linux. Cruces y fuentes mayores, tema claro/oscuro y zoom (menú Nova > Apariencia; las funciones propias van en ese menú), botón de tema en la barra, iconos con contraste en oscuro, icono propio (`icono.py`).
 
