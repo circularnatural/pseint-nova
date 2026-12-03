@@ -4,11 +4,11 @@
 
 <br>
 
-[![Descargar para Linux](https://img.shields.io/badge/Descargar-Linux-7C3AED?style=for-the-badge)](https://github.com/circularnatural/pseint-nova/releases/latest)
-[![Descargar para Windows](https://img.shields.io/badge/Descargar-Windows-2563EB?style=for-the-badge)](https://github.com/circularnatural/pseint-nova/releases/latest)
-[![Dejar tu opinión](https://img.shields.io/badge/Dejar-tu%20opini%C3%B3n-0891B2?style=for-the-badge)](https://github.com/circularnatural/pseint-nova/issues/new)
+[![Descargar](https://img.shields.io/badge/Descargar-PSeInt%20Nova-7C3AED?style=for-the-badge)](#-descargar)
+[![Tu primer algoritmo](https://img.shields.io/badge/Aprender-tu%20primer%20algoritmo-2563EB?style=for-the-badge)](docs/PRIMER-ALGORITMO.md)
+[![Dejar tu opinión](https://img.shields.io/badge/Dejar-tu%20opini%C3%B3n-0891B2?style=for-the-badge)](https://github.com/circularnatural/pseint-nova/issues/new/choose)
 
-![Versión](https://img.shields.io/badge/versi%C3%B3n-0.8.0-6C7BFF)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-0.8.1-6C7BFF)
 ![Base](https://img.shields.io/badge/base-PSeInt%2020250314-3FBF7F)
 ![Licencia](https://img.shields.io/badge/licencia-GPL%20v2-555)
 
@@ -54,34 +54,47 @@ Además, Nova guarda su configuración aparte (`~/.pseint/config-nova`): no pisa
 
 ## 📦 Descargar
 
-Los paquetes están en [**Releases**](https://github.com/circularnatural/pseint-nova/releases).
+Entrá a [**la última versión**](https://github.com/circularnatural/pseint-nova/releases/latest) y bajá **un solo archivo**: el de tu computadora.
 
-| Sistema | Paquete | Estado |
+| Tengo... | Bajá el archivo que termina en | Estado |
 |---|---|---|
-| Linux x86_64 | `.tar.gz` portable | Versión 0.8.0, probada solo en Ubuntu 26.04 |
-| Windows x64 | `.zip` portable | Versión 0.8.0, **experimental**: probada con Wine, todavía no en un Windows real |
+| 💻 **PC o notebook con Windows** (la más común) | `windows-x64.zip` | Experimental: probada con Wine, todavía no en un Windows real |
+| 📱 **Equipo Windows con procesador ARM** (Surface Pro / Laptop con Snapdragon y similares) | `windows-arm64.zip` | Experimental: todavía sin probar en un equipo |
+| 🐧 **Linux** de 64 bits | `linux-x86_64.tar.gz` | Probada en Ubuntu y Debian |
 
-Son portables: se descomprimen y se abren, sin instalar.
+> [!IMPORTANT]
+> **No es una app para celulares:** no funciona en Android, iPad ni iPhone. "ARM" acá significa computadoras y tablets **con Windows**.
+>
+> ¿No sabés qué tiene tu Windows? Abrí **Configuración → Sistema → Información** y mirá "Tipo de sistema": si dice **x64**, es la primera fila; si dice **ARM**, la segunda. No hay versión para Windows de 32 bits.
 
-### Windows
+**¿Y los otros archivos de la página?**
 
-1. Bajá `PSeInt-Nova-0.8.0-windows-x64.zip`.
-2. Extraé **toda** la carpeta (clic derecho, "Extraer todo").
-3. Abrí `wxPSeInt.exe`.
+- `.sha256`: sirve para comprobar que la descarga no se dañó. **No hace falta bajarlo.**
+- `Source code (zip)` y `Source code (tar.gz)`: son el código fuente, para programadores. **No traen el programa listo para usar.**
+
+### Abrirlo en Windows
+
+1. Clic derecho sobre el `.zip` → **Extraer todo**. (No lo abras desde adentro del zip.)
+2. Entrá a la carpeta que se creó.
+3. Doble clic en `wxPSeInt` (o `wxPSeInt.exe`).
 
 El programa no está firmado: Windows puede mostrar una advertencia o directamente bloquearlo (Smart App Control). Si te pasa, contalo en un issue.
 
-### Linux
+### Abrirlo en Linux
+
+Descomprimilo (clic derecho → Extraer) y, en una terminal, desde la carpeta donde quedó:
 
 ```bash
-tar -xzf PSeInt-Nova-0.8.0-linux-x86_64.tar.gz
+./PSeInt-Nova-*-linux-x86_64/pseint-nova
 ```
 
-```bash
-./PSeInt-Nova-0.8.0-linux-x86_64/pseint-nova
-```
+Incluye wxWidgets; necesita GTK 3 y glibc 2.36 o posterior (Debian 12, Ubuntu 24.04 o más nuevos).
 
-Incluye wxWidgets; necesita GTK 3 y glibc 2.38 o posterior. Para desinstalar, borrá la carpeta.
+Es portable: no se instala. Para quitarlo, borrá la carpeta.
+
+## 🎓 Empezá a programar
+
+¿Nunca escribiste un algoritmo? La guía [**Tu primer algoritmo**](docs/PRIMER-ALGORITMO.md) te lleva de cero a un programa que decide si aprobaste, en pocos minutos.
 
 ## 🚀 Hacia dónde va
 
@@ -97,7 +110,7 @@ Son ideas, todavía sin fecha:
 
 Nova busca ser algo nuevo que sume, y ojalá **inspire otra forma de mejorar** el software con el que aprendemos. Sirve para cualquiera que se beneficie de una interfaz modernizada, y crece con lo que cuenten quienes la usan.
 
-- **¿Algo se ve mal o falla?** [Abrí un issue](https://github.com/circularnatural/pseint-nova/issues/new), con tu sistema y una captura si podés.
+- **¿Algo se ve mal o falla?** [Abrí un issue](https://github.com/circularnatural/pseint-nova/issues/new/choose), con tu sistema y una captura si podés.
 - **¿Tenés una idea?** También va como issue.
 - **¿Querés meter mano?** Empezá por las [notas de desarrollo](docs/DESARROLLO.md). Se compila con `./build.sh` (requiere `libwxgtk3.2-dev`).
 

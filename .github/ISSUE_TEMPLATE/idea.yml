@@ -1,0 +1,12 @@
+name: Tengo una idea
+description: Algo que te gustaría que Nova haga o haga mejor
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: ¿Qué te gustaría?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: ¿Para qué te serviría?

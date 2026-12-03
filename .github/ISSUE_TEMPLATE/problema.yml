@@ -1,0 +1,24 @@
+name: Algo falla o se ve mal
+description: El programa no abre, da un error o algo se ve raro
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: ¿Qué pasó?
+      description: Contalo con tus palabras. Podés pegar o arrastrar una captura de pantalla acá.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: ¿Qué estabas haciendo?
+      placeholder: "1. Abrí un algoritmo  2. Apreté Ejecutar  3. ..."
+  - type: dropdown
+    attributes:
+      label: ¿Dónde lo usás?
+      options: [Windows 11, Windows 10, Windows en ARM, Linux, No sé]
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Versión de Nova
+      description: Está en Ayuda → Acerca de
