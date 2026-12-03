@@ -2494,7 +2494,10 @@ void mxMainWindow::OnConfigZoom(wxCommandEvent &evt) {
 	}
 	if (!reset && !theme && zoom==old_zoom && text==old_text) return;
 	// los paneles se arman al iniciar, asi que se reinicia reabriendo los archivos guardados
-	wxString command = wxString("\"")+wxStandardPaths::Get().GetExecutablePath()+"\"";
+	wxString exe = wxStandardPaths::Get().GetExecutablePath();
+	// si se instalo una version nueva con el programa abierto, Linux agrega " (deleted)" a la ruta
+	if (exe.EndsWith(" (deleted)")) exe.RemoveLast(10);
+	wxString command = wxString("\"")+exe+"\"";
 	for (unsigned int i=0;i<notebook->GetPageCount();i++) {
 		mxSource *source = (mxSource*)(notebook->GetPage(i));
 		if (!source->sin_titulo) command << " \"" << source->filename << "\"";
