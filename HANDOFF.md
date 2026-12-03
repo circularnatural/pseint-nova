@@ -3,7 +3,7 @@
 ## Panel Paso a paso (03/12/2026)
 - Abre en el ancho mínimo donde entran título y etiquetas, se recalcula al cambiar su letra y no se achica más (`NovaDebugWidth`). Plegar (×) deja el rótulo vertical, como antes.
 - Visto en pantalla virtual: apertura, letra agrandada, plegado y desplegado.
-- Push autorizado; sin release (`VERSION` 0.9.1). `app/bin` sigue en `36f7968`, sin este cambio.
+- Push autorizado; sin release (`VERSION` 0.9.1). `app/bin` actualizado a `bbed067` (respaldo `dist/app-antes-de-bbed067.tar.gz`); falta verlo en el equipo.
 - **No probado:** achicar la letra después de agrandarla, arrancar con la letra guardada agrandada, arrastrar el borde, zoom de interfaz 150/170, tema claro, Windows.
 
 # Handoff (03/12/2026, actualizador y barra, sin push) — PSeInt Nova
