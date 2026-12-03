@@ -1,4 +1,4 @@
-# Handoff (03/12/2026) — PSeInt Nova
+# Handoff (03/12/2026, v0.7.0) — PSeInt Nova
 
 Estado, compilación y arranque: `README.md`. Lanzador: `surface/linux/app/pseint-nova`
 (`~/.local/share/applications/pseint-nova.desktop`, fijado en el panel KDE junto al original).
@@ -18,12 +18,15 @@ Ejecución probada, iconos de variables, config `config-nova`, versionado (`buil
 Splash sin barra de título en Wayland (titlebar GTK vacío + visual con alfa), frase "La misma esencia, con una interfaz renovada." (también en "Acerca de"), comandos, paso a paso y pestañas laterales a resolución real (`imgs-hd` a 8x en tools, inst, panels, paso). `build.sh` enlaza `-lgdk-3`.
 Verificado: capturas en X11 a escala 2 y protocolo Wayland (`request_mode(1)`, `WAYLAND_DEBUG=1`). **Sin ver en pantalla:** transparencia del margen y altura del splash.
 
-## Pedidos del usuario sin empezar (03/12/2026, en este orden)
-1. Mejorar todo el diálogo "Acerca de" (`mxAboutWindow.cpp`) aprovechando el diseño del splash (`mxSplashScreen.cpp`, `OnPaint`).
-2. Bug: arrastrar y soltar la pestaña "Lista de Variables" hace que se pierda. Investigar la causa (`mxPanelHelper`, `aui_manager` en `mxMainWindow.cpp`) antes de tocar.
-3. Poder elegir el orden Variables / Operadores en la barra lateral al desplegarlos (menú Nova).
-4. Mejorar el dibujador de diagramas de flujo (PSDraw: barra de iconos diminutos y viejos, barra de figuras). Fuentes en `surface/linux/src/psdraw3`; `build.sh` hoy no lo compila y `app/bin/psdraw3` es el binario original. Primero verificar que compile.
-5. Modernizar los iconos de los menús (`imgs-hd/menu/16` y `24`): varios siguen siendo ampliaciones de los originales; además cargan a 1x (`mxUtils::AddItemToMenu`).
+## v0.7.0 (03/12/2026): los cinco pedidos pendientes
+- "Acerca de" con la tarjeta del splash (`NovaDrawCard`), estrella fugaz y botones.
+- Soltar la cabecera de un panel lo dejaba flotante e inalcanzable y sin pestaña: se quitó `wxAUI_MGR_ALLOW_FLOATING`.
+- Nova > Barra lateral: Variables u Operadores primero (`opers_first`, sin reiniciar).
+- PSDraw: se compila con `build.sh`; lienzo completo con escala 2 (glViewport); barra y figuras de `imgs-hd/flow`. Binario original en `app/bin/psdraw3.orig`.
+- Iconos de menús y de PSDraw: `python3 iconos_nova.py surface/linux/app`. Los menús GTK reciben 1x y 2x juntos.
+- Probado en KWin virtual + Xwayland propio (`-noreset`, `Xft.dpi: 96`) con clics XTEST. **Sin probar:** Wayland real, edición dentro de PSDraw (insertar o mover figuras), diagramas Nassi-Shneiderman, clic en "Restablecer apariencia" y botones de "Acerca de".
+- Pendiente menor: las líneas de PSDraw miden 1 px físico a escala 2; variantes `shapes_ns`/`shapes_alt` y pestaña retraída siguen con el dibujo viejo; los menús solo muestran iconos si GTK tiene `gtk-menu-images=true`.
+- Preferencia del usuario: 🌠 como símbolo de Nova (el icono de la app no se cambió).
 
 ## v0.6.0 (03/12/2026)
 Splash vectorial (6 s, tarjeta sobre el centro, frase nueva, también en "Acerca de") e iconos de la barra a resolución real: la app corre en Wayland nativo con escala 2 y los bitmaps 1x se estiraban. `imgs-hd/tools` quedó a 8x.
@@ -32,10 +35,10 @@ Pendiente: confirmar en Wayland la altura del splash; los demás bitmaps (barras
 
 ## Cómo trabajar
 - Fuentes vivas: `surface/linux/src` (versionadas). `zoom-hd.patch` se regenera con
-  `cd surface && for m in wxPSeInt psterm; do diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/$m linux/src/$m; done > ../zoom-hd.patch`.
+  `cd surface && for m in wxPSeInt psterm psdraw3; do diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/$m linux/src/$m; done > ../zoom-hd.patch`.
 - Varios .cpp son Latin-1 con CRLF posible: editar por bytes.
 - Compilar con `./build.sh` (hace clean).
-- Instalar: cerrar el programa (`pgrep -x wxPSeInt`; capturar antes para no perder trabajo) y copiar `bin/bin/wxPSeInt` y `bin/bin/psterm` a `app/bin/`.
+- Instalar: cerrar el programa (`pgrep -x wxPSeInt`; capturar antes para no perder trabajo) y copiar `bin/bin/wxPSeInt`, `bin/bin/psterm` y `bin/bin/psdraw3` a `app/bin/`.
 - Capturas: `xwininfo -root -tree | grep -F '"PSeInt Nova"'` y `import -window <id>`. No hay xdotool.
 
 ## Otros pendientes

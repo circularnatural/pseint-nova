@@ -16,7 +16,7 @@ Requiere `libwxgtk3.2-dev`. Sobre una copia de `surface/build/src` en `surface/l
 ./build.sh
 ```
 
-`build.sh` sella la versión (`VERSION`, SemVer), el commit y la fecha/hora en `nova_version.h` (se ven en el splash y en "Acerca de") y agrega `-lgtk-3 -lgobject-2.0` a `configs/config.lnx`. Para publicar: subir `VERSION`, commitear, compilar e instalar (`bin/bin/wxPSeInt` y `bin/bin/psterm` a `app/bin/`). Los iconos se regeneran con `python3 icono.py surface/linux/app`.
+`build.sh` sella la versión (`VERSION`, SemVer), el commit y la fecha/hora en `nova_version.h` (se ven en el splash y en "Acerca de") y agrega `-lgtk-3 -lgobject-2.0` a `configs/config.lnx`. Para publicar: subir `VERSION`, commitear, compilar e instalar (`bin/bin/wxPSeInt`, `bin/bin/psterm` y `bin/bin/psdraw3` a `app/bin/`). El icono de la app se regenera con `python3 icono.py surface/linux/app`; los de menús y del editor de diagramas, con `python3 iconos_nova.py surface/linux/app`.
 
 `-DwxDEBUG_LEVEL=0` es necesario: sin él falla con las wx incluidas en PSeInt (`wxTheAssertHandler`).
 

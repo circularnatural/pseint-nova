@@ -1,4 +1,6 @@
 #include <cstddef>
+#include <wx/filename.h>
+#include <wx/settings.h>
 #include "ShapesBar.h"
 #include "Canvas.h"
 #include "Entity.h"
@@ -10,13 +12,20 @@
 
 ShapesBar *g_shapes_bar = nullptr;
 
+// barra de figuras nitida de PSeInt Nova (la arma iconos_nova.py); si falta, la original
+static std::string NovaShapes() {
+	bool dark = wxSystemSettings::GetColour(wxSYS_COLOUR_BTNFACE).GetLuminance()<0.5;
+	std::string path = "imgs-hd/"+std::string(g_constants.imgs_path).substr(5)+(dark?"shapes_dark.png":"shapes.png");
+	return wxFileName::FileExists(path.c_str()) ? path : std::string(g_constants.imgs_path)+"shapes.png";
+}
+
 ShapesBar::ShapesBar() 
 	: m_texture_retracted(g_constants.imgs_path+"commands.png"),
 	  m_texture_extended( g_config.nassi_shneiderman 
 							? g_constants.imgs_path+"shapes_ns.png"
 							: ( g_config.alternative_io 
 								  ? g_constants.imgs_path+"shapes_alt.png"
-								  : g_constants.imgs_path+"shapes.png" ) ),
+								  : NovaShapes() ) ),
 	  m_visible(true), m_extended(false), m_fixed(false), m_width(0),
 	  m_has_mouse(false), m_current_selection(NO_SELECTION)
 {

@@ -36,7 +36,9 @@ void reshape_cb (int w, int h) {
 		g_view.zoom*=zh;
 	}	
 	g_view.win_h=h; g_view.win_w=w;
-	glViewport(0,0,w,h);
+	// con pantalla escalada el lienzo GL tiene mas pixeles que su tamanio logico
+	double sf = g_canvas ? g_canvas->GetContentScaleFactor() : 1.0;
+	glViewport(0,0,int(w*sf+0.5),int(h*sf+0.5));
 	glMatrixMode (GL_PROJECTION);
 	glLoadIdentity ();
 	gluOrtho2D(0,w,0,h);

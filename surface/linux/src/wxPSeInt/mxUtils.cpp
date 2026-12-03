@@ -19,7 +19,8 @@ wxMenuItem *mxUtils::AddItemToMenu(wxMenu *menu, wxWindowID id,wxString caption,
 	wxMenuItem *item = new wxMenuItem(menu,id,caption,help);
 	filename = JoinDirAndFile(DIR_PLUS_FILE_2(config->images_path,"menu",config->big_icons?"24":"16"),filename);
 	if (wxFileName::FileExists(filename))
-		item->SetBitmap(UiBitmap(filename));
+		// el menu GTK solo respeta la escala si recibe las dos medidas juntas
+		item->SetBitmap(wxBitmapBundle::FromBitmaps(UiBitmap(filename), UiBitmap(filename, 1.0, 2.0)));
 	menu->Append (item);
 	return item;
 }

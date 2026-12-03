@@ -12,6 +12,25 @@
 #include "Events.h"
 #include "Comm.h"
 #include <wx/icon.h>
+#include <wx/image.h>
+#include <wx/filename.h>
+
+// icono de la barra: dibujo grande de imgs-hd reducido a la escala real de la pantalla
+static wxBitmap NovaToolBitmap(const wxString &name, double scale) {
+	wxString dir = g_constants.imgs_path.c_str(), hd = "imgs-hd/"+dir.Mid(5)+name;
+	wxImage img;
+	if (!wxFileName::FileExists(hd) || !img.LoadFile(hd,wxBITMAP_TYPE_PNG))
+		return wxBitmap(dir+name,wxBITMAP_TYPE_PNG);
+	if (wxSystemSettings::GetColour(wxSYS_COLOUR_BTNFACE).GetLuminance()<0.5) { // tinta oscura: se aclara
+		unsigned char *d = img.GetData();
+		for (int i=0;i<img.GetWidth()*img.GetHeight();i++,d+=3)
+			if (d[0]<70 && d[1]<85 && d[2]<110) { d[0]=203; d[1]=213; d[2]=225; }
+			else if (d[2]>150 && d[0]<90 && d[1]<140) { d[0]=96; d[1]=175; d[2]=255; }
+	}
+	int side = int((g_config.big_icons?28:22)*scale+0.5);
+	img.Rescale(side,side,wxIMAGE_QUALITY_HIGH);
+	return wxBitmap(img,-1,scale);
+}
 
 MainWindow *g_main_window = nullptr;
 
@@ -41,28 +60,29 @@ MainWindow::MainWindow(wxString title):wxFrame(nullptr,wxID_ANY,title,wxDefaultP
 	wxToolBar *toolbar = CreateToolBar(wxTB_HORIZONTAL|wxNO_BORDER|wxTB_FLAT,wxID_ANY);
 	SetColors(toolbar->GetBackgroundColour(),
 			  wxSystemSettings::GetColour(wxSYS_COLOUR_HIGHLIGHT));
-	wxBitmap abmp(g_constants.imgs_path+"tb_sub.png",wxBITMAP_TYPE_PNG);
-	toolbar->SetToolBitmapSize(wxSize(abmp.GetWidth(),abmp.GetHeight()));
+	double sf = toolbar->GetContentScaleFactor();
+	int side = g_config.big_icons?28:22;
+	toolbar->SetToolBitmapSize(wxSize(side,side));
 //	toolbar->AddTool(MID_SETTINGS,"",g_constants.imgs_path+"tb_settings.png");
 	if (g_lang[LS_ENABLE_USER_FUNCTIONS]) {
-		toolbar->AddTool(MID_SUB  ,"",wxBitmap(g_constants.imgs_path+"tb_sub.png",wxBITMAP_TYPE_PNG));
+		toolbar->AddTool(MID_SUB  ,"",NovaToolBitmap("tb_sub.png",sf));
 		toolbar->AddSeparator();
 	}
-	toolbar->AddTool(MID_EXPORT ,"",wxBitmap(g_constants.imgs_path+"tb_save.png",wxBITMAP_TYPE_PNG));
+	toolbar->AddTool(MID_EXPORT ,"",NovaToolBitmap("tb_save.png",sf));
 	toolbar->AddSeparator();
-	toolbar->AddTool(MID_ZOOM ,"",wxBitmap(g_constants.imgs_path+"tb_zoom.png",wxBITMAP_TYPE_PNG));
-	toolbar->AddTool(MID_FULLSCREEN ,"",wxBitmap(g_constants.imgs_path+"tb_fullscreen.png",wxBITMAP_TYPE_PNG));
+	toolbar->AddTool(MID_ZOOM ,"",NovaToolBitmap("tb_zoom.png",sf));
+	toolbar->AddTool(MID_FULLSCREEN ,"",NovaToolBitmap("tb_fullscreen.png",sf));
 	toolbar->AddSeparator();
-	toolbar->AddTool(MID_STYLE ,"",wxBitmap(g_constants.imgs_path+"tb_style.png",wxBITMAP_TYPE_PNG));
-	toolbar->AddTool(MID_COMMENTS ,"",wxBitmap(g_constants.imgs_path+"tb_comments.png",wxBITMAP_TYPE_PNG));
-	toolbar->AddTool(MID_CROPLABEL ,"",wxBitmap(g_constants.imgs_path+"tb_crop.png",wxBITMAP_TYPE_PNG));
-	toolbar->AddTool(MID_COLORS,"",wxBitmap(g_constants.imgs_path+"tb_colors.png",wxBITMAP_TYPE_PNG));
+	toolbar->AddTool(MID_STYLE ,"",NovaToolBitmap("tb_style.png",sf));
+	toolbar->AddTool(MID_COMMENTS ,"",NovaToolBitmap("tb_comments.png",sf));
+	toolbar->AddTool(MID_CROPLABEL ,"",NovaToolBitmap("tb_crop.png",sf));
+	toolbar->AddTool(MID_COLORS,"",NovaToolBitmap("tb_colors.png",sf));
 	toolbar->AddSeparator();
-	toolbar->AddTool(MID_RUN  ,"",wxBitmap(g_constants.imgs_path+"tb_run.png",wxBITMAP_TYPE_PNG));
-	toolbar->AddTool(MID_DEBUG,"",wxBitmap(g_constants.imgs_path+"tb_debug.png",wxBITMAP_TYPE_PNG));
+	toolbar->AddTool(MID_RUN  ,"",NovaToolBitmap("tb_run.png",sf));
+	toolbar->AddTool(MID_DEBUG,"",NovaToolBitmap("tb_debug.png",sf));
 	toolbar->AddSeparator();
-	toolbar->AddTool(MID_HELP ,"",wxBitmap(g_constants.imgs_path+"tb_help.png",wxBITMAP_TYPE_PNG));
-	toolbar->AddTool(MID_CLOSE,"",wxBitmap(g_constants.imgs_path+"tb_close.png",wxBITMAP_TYPE_PNG));
+	toolbar->AddTool(MID_HELP ,"",NovaToolBitmap("tb_help.png",sf));
+	toolbar->AddTool(MID_CLOSE,"",NovaToolBitmap("tb_close.png",sf));
 	toolbar->Realize();
 	sizer->Add(new Canvas(this),wxSizerFlags().Expand().Proportion(1));
 	SetSizer(sizer);
