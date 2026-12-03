@@ -8,6 +8,7 @@
 #include <wx/button.h>
 #include "mxUtils.h"
 #include "ConfigManager.h"
+#include "ui_scale.h"
 #include "string_conversions.h"
 #include "ids.h"
 #include "mxBitmapButton.h"
@@ -18,7 +19,7 @@ wxMenuItem *mxUtils::AddItemToMenu(wxMenu *menu, wxWindowID id,wxString caption,
 	wxMenuItem *item = new wxMenuItem(menu,id,caption,help);
 	filename = JoinDirAndFile(DIR_PLUS_FILE_2(config->images_path,"menu",config->big_icons?"24":"16"),filename);
 	if (wxFileName::FileExists(filename))
-		item->SetBitmap(wxBitmap(filename,wxBITMAP_TYPE_PNG));
+		item->SetBitmap(UiBitmap(filename));
 	menu->Append (item);
 	return item;
 }
@@ -35,14 +36,14 @@ wxString mxUtils::JoinDirAndFile(wxString dir, wxString fil) {
 void mxUtils::AddTool(wxToolBar *toolbar, wxWindowID id, wxString caption, wxString filename, wxString status_text) {
 	filename = DIR_PLUS_FILE_3(config->images_path,"tools",config->big_icons?"32":"24",filename);
 	if (wxFileName::FileExists(filename)) {
-		toolbar->AddTool(id, caption, wxBitmap(filename,wxBITMAP_TYPE_PNG),caption);
+		toolbar->AddTool(id, caption, UiBitmap(filename),caption);
 		toolbar->SetToolLongHelp(id,status_text);
 	}
 }
 void mxUtils::AddCheckTool(wxToolBar *toolbar, wxWindowID id, wxString caption, wxString filename, wxString status_text, bool checked) {
 	filename = DIR_PLUS_FILE_3(config->images_path,"tools",config->big_icons?"32":"24",filename);
 	if (wxFileName::FileExists(filename)) {
-		toolbar->AddCheckTool(id, caption, wxBitmap(filename,wxBITMAP_TYPE_PNG), wxBitmap(),caption);
+		toolbar->AddCheckTool(id, caption, UiBitmap(filename), wxBitmap(),caption);
 		toolbar->SetToolLongHelp(id,status_text);
 		toolbar->ToggleTool(id,checked);
 	}
@@ -52,12 +53,12 @@ wxButton *mxUtils::AddImgButton(wxSizer *sizer, wxWindow *parent, wxWindowID id,
 	wxString cfile = DIR_PLUS_FILE(config->images_path,file);
 	wxButton *btn;
 	if (wxFileName::FileExists(cfile))
-		sizer->Add(btn=new mxBitmapButton(parent,id,new wxBitmap(cfile,wxBITMAP_TYPE_PNG),text,wxDefaultSize),wxSizerFlags().Proportion(1).Expand());
+		sizer->Add(btn=new mxBitmapButton(parent,id,new wxBitmap(UiBitmap(cfile)),text,wxDefaultSize),wxSizerFlags().Proportion(1).Expand());
 	else	
 		sizer->Add(btn=new wxButton(parent,id,text),wxSizerFlags().Proportion(1).Expand());
 //	sizer->Add(btn=new wxButton(parent,id,text),wxSizerFlags().Proportion(1).Expand());
 //	if (wxFileName::FileExists(cfile))
-//		btn->SetBitmap(wxBitmap(cfile,wxBITMAP_TYPE_PNG));
+//		btn->SetBitmap(UiBitmap(cfile));
 	return btn;
 }
 

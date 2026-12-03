@@ -7,6 +7,7 @@
 #include "mxMainWindow.h"
 #include "string_conversions.h"
 #include "ConfigManager.h"
+#include "ui_scale.h"
 #include "mxProcess.h"
 #include "Logger.h"
 #include <wx/bmpbuttn.h>
@@ -48,8 +49,8 @@ mxExportPreview::mxExportPreview():wxFrame(main_window,wxID_ANY,_Z("Exportar - V
 	top_sizer->Add(combo_lang,sz);
 	top_sizer->Add(new wxButton(this,mxID_EXPPREV_UPDATE,_Z("Actualizar")),sz);
 	top_sizer->AddStretchSpacer();
-	top_sizer->Add(	new wxBitmapButton(this,mxID_EXPPREV_COPY,wxBitmap(DIR_PLUS_FILE(img_path,"copiar.png"),wxBITMAP_TYPE_PNG)), sz);
-	top_sizer->Add(	new wxBitmapButton(this,mxID_EXPPREV_SAVE,wxBitmap(DIR_PLUS_FILE(img_path,"guardar.png"),wxBITMAP_TYPE_PNG)), sz);
+	top_sizer->Add(	new wxBitmapButton(this,mxID_EXPPREV_COPY,UiBitmap(DIR_PLUS_FILE(img_path,"copiar.png"))), sz);
+	top_sizer->Add(	new wxBitmapButton(this,mxID_EXPPREV_SAVE,UiBitmap(DIR_PLUS_FILE(img_path,"guardar.png"))), sz);
 	main_sizer->Add(top_sizer,wxSizerFlags().Proportion(0).Expand());
 	
 	code_ctrl = new wxStyledTextCtrl(this,wxID_ANY);

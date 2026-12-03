@@ -142,6 +142,10 @@ public:
 	void OnConfigUnicodeOpers(wxCommandEvent &evt);
 	void OnConfigSelectFonts(wxCommandEvent &evt);
 	void OnConfigBigIcons(wxCommandEvent &evt);
+	void AddZoomButtons();
+		void OnPaneZoom(wxMouseEvent &evt);
+		void OnConfigZoom(wxCommandEvent &evt);
+	wxString m_restart_command; ///< si no esta vacio, se ejecuta al cerrar (cambio de zoom)
 	void OnConfigUseDarkTheme(wxCommandEvent &evt);
 	void OnConfigFullScreen(wxCommandEvent &evt);
 	void OnConfigUseDarkPSTerm(wxCommandEvent &evt);

@@ -67,6 +67,9 @@ public:
 	bool rt_annotate;
 	bool smart_indent;
 	bool big_icons;
+	long ui_zoom;
+	wxString pane_zoom; // zoom propio de cada panel: "nombre:porcentaje;"
+	long ui_text; // tamano del texto de menus y paneles, en % (sobre ui_zoom)
 	long wx_font_size, print_font_size, term_font_size;
 	wxString wx_font_name, term_font_name;
 	int tabw;

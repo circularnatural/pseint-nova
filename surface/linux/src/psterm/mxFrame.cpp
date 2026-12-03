@@ -25,7 +25,7 @@ BEGIN_EVENT_TABLE(mxFrame,wxFrame)
 END_EVENT_TABLE()
 
 mxFrame::mxFrame(wxString command, int port, int id, bool debug, win_props props)
-	: wxFrame(NULL,wxID_ANY,_Z("PSeInt - Ejecutando..."),
+	: wxFrame(NULL,wxID_ANY,_Z("PSeInt Nova - Ejecutando..."),
 			  wxDefaultPosition, wxSize(props.width,props.height),
 			  wxDEFAULT_FRAME_STYLE|(props.always_on_top?wxSTAY_ON_TOP:0)) 
 {

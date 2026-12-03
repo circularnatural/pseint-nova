@@ -1,11 +1,14 @@
 #include <wx/dcclient.h>
-#include <wx/clrpicker.h>
-#include <wx/timer.h>
 #include <wx/dcmemory.h>
+#include <wx/dcgraph.h>
+#include <wx/image.h>
+#include <wx/filename.h>
 
 #include "mxSplashScreen.h"
 #include "ConfigManager.h"
 #include "mxUtils.h"
+#include "ui_scale.h"
+#include "nova_version.h"
 
 mxSplashScreen *splash_screen = nullptr;
 
@@ -16,8 +19,42 @@ BEGIN_EVENT_TABLE(mxSplashScreen, wxFrame)
 	EVT_CLOSE(mxSplashScreen::OnClose)
 END_EVENT_TABLE()
 
+// Se dibuja por codigo, a la escala de la pantalla (independiente del zoom)
+static wxBitmap DrawSplash(bool dark) {
+	auto px = [](int v) { return int(v*UiDpiFactor()+0.5); };
+	int w = px(640), h = px(360);
+	wxBitmap bmp(w,h,24);
+	{
+		wxMemoryDC mem(bmp);
+		wxGCDC dc(mem);
+		wxColour back = dark ? wxColour(24,32,44) : wxColour(248,250,252);
+		wxColour ink  = dark ? wxColour(248,250,252) : wxColour(15,23,42);
+		wxColour soft = dark ? wxColour(148,163,184) : wxColour(71,85,105);
+		wxColour blue(37,99,235);
+		dc.GradientFillLinear(wxRect(0,0,w,h), back, back.ChangeLightness(dark?108:96), wxSOUTH);
+		dc.SetPen(*wxTRANSPARENT_PEN);
+		dc.SetBrush(wxBrush(blue));
+		dc.DrawRectangle(0,h-px(8),w,px(8));
+		wxImage icon;
+		if (wxFileName::FileExists("icono.png") && icon.LoadFile("icono.png",wxBITMAP_TYPE_PNG))
+			dc.DrawBitmap(wxBitmap(icon.Rescale(px(160),px(160),wxIMAGE_QUALITY_HIGH)), px(48), px(72), true);
+		auto text = [&](const wxString &t, int pixels, const wxColour &c, int x, int y, bool bold) {
+			wxFont f(wxFontInfo(wxSize(0,px(pixels))).Family(wxFONTFAMILY_SWISS));
+			if (bold) f.MakeBold();
+			dc.SetFont(f); dc.SetTextForeground(c); dc.DrawText(t,x,y);
+		};
+		text("PSeInt", 66, ink, px(244), px(70), true);
+		text("Nova", 66, dark?wxColour(96,175,255):blue, px(244), px(144), true);
+		text(wxString::FromUTF8("Pseudoc\xc3\xb3" "digo claro y legible"), 20, soft, px(248), px(232), false);
+		text("v" NOVA_VERSION, 18, ink, px(48), px(286), true);
+		text("commit " NOVA_COMMIT "  |  " NOVA_DATE, 15, soft, px(48), px(314), false);
+		text("Basado en PSeInt (GPL)", 15, soft, px(448), px(314), false);
+	}
+	return bmp;
+}
+
 mxSplashScreen::mxSplashScreen() : 
-	wxFrame(nullptr,wxID_ANY,_T("Cargando PSeInt..."),wxDefaultPosition,wxDefaultSize, wxNO_BORDER | wxSTAY_ON_TOP | wxFRAME_NO_TASKBAR),
+	wxFrame(nullptr,wxID_ANY,_T("Cargando PSeInt Nova..."),wxDefaultPosition,wxDefaultSize, wxNO_BORDER | wxSTAY_ON_TOP | wxFRAME_NO_TASKBAR),
 	m_timer(this->GetEventHandler(),wxID_ANY)
 {
 	// sin este estilo extra, los dialogos que crea mxMainWindow en su constructor
@@ -31,9 +68,7 @@ mxSplashScreen::mxSplashScreen() :
 
 	splash_screen = this;
 	
-	m_bmp = wxBitmap(DIR_PLUS_FILE(config->images_path, (config->use_dark_theme 
-														 ? "splash_dark.png" 
-														 : "splash_light.png") ),wxBITMAP_TYPE_PNG);
+	m_bmp = DrawSplash(config->use_dark_theme);
 	SetSize(m_bmp.GetWidth(),m_bmp.GetHeight());
 	if (config->IsFirstRun() or config->maximized) CenterOnScreen(); 
 	else Move(config->pos_x+(config->size_x-m_bmp.GetWidth() )/2,

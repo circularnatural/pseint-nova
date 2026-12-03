@@ -3,6 +3,7 @@
 #include <wx/settings.h>
 #include <wx/dcclient.h>
 #include "ConfigManager.h"
+#include "ui_scale.h"
 
 BEGIN_EVENT_TABLE(mxPanelHelper,wxPanel)
 	EVT_ENTER_WINDOW(mxPanelHelper::OnEnter)
@@ -13,14 +14,19 @@ END_EVENT_TABLE()
 	
 mxPanelHelper::mxPanelHelper(wxWindow *parent, wxWindowID id, wxString bitmap, wxString label)
 	: wxPanel(parent,wxID_ANY,wxDefaultPosition,wxDefaultSize),
-	  font(wxSystemSettings::GetFont(wxSYS_DEFAULT_GUI_FONT))
+	  font(UiSideFont())
 {
 	
 //	if (config->big_icons) font.SetPointSize(font.GetPointSize()*1.4);
 	this->label=label;
 	mid=id; selected=false;
 	
-	bmp.LoadFile(bitmap,wxBITMAP_TYPE_PNG);
+	bmp = UiBitmap(bitmap);
+	if (bmp.IsOk()) {
+		wxImage img = bmp.ConvertToImage();
+		img.Rescale(int(img.GetWidth()*UI_SIDE), int(img.GetHeight()*UI_SIDE), wxIMAGE_QUALITY_HIGH);
+		bmp = wxBitmap(img);
+	}
 	
 	wxClientDC dc(this);
 	dc.SetFont(font);

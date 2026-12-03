@@ -19,6 +19,7 @@
 #include "mxSource.h"
 #include "mxStatusBar.h"
 #include "ConfigManager.h"
+#include "ui_scale.h"
 #include "ids.h"
 #include "mxProcess.h"
 #include "mxDropTarget.h"
@@ -175,7 +176,7 @@ mxSource::mxSource (wxWindow *parent, wxString ptext, wxString afilename)
 	SetUseTabs (true);
 	SetEOLMode(mxSTC_MY_EOL_MODE);
 	
-	wxFont font (wxFontInfo(config->wx_font_size).Family(wxFONTFAMILY_MODERN));
+	wxFont font (wxFontInfo(UiPoints(config->wx_font_size)).Family(wxFONTFAMILY_MODERN));
 	
 	SetMarginType (0, wxSTC_MARGIN_NUMBER);
 	SetMarginSensitive (1, true);
@@ -252,7 +253,7 @@ mxSource::~mxSource() {
 
 void mxSource::SetStyle(int idx, const char *foreground, const char *background, int fontStyle){
 
-	wxFont font (wxFontInfo(1+config->wx_font_size-((fontStyle&mxSOURCE_SMALLER)?1:0))
+	wxFont font (wxFontInfo(UiPoints(1+config->wx_font_size-((fontStyle&mxSOURCE_SMALLER)?1:0)))
 				 .Family(wxFONTFAMILY_MODERN).FaceName(config->wx_font_name));
 	// el 1+ es porque la fuente por defecto, inconsolata, tiene caracteres relativamente
 	// pequeños, y al dibujar el resto con fuente "normal", cosas como el autocompletado
@@ -2359,7 +2360,7 @@ bool mxSource::LoadFile (const wxString & fname) {
 
 static void FixExtraUnicode_impl(wxString &s, int i0, int iN) {
 	static wxCSConv cs("ISO-8859-1");
-	const auto data = cs.cWX2MB(s.Mid(i0,iN-i0));
+	const auto data = cs.cWX2MB(s.Mid(i0,iN-i0).wc_str());
 	if (data) return; // al chars ok
 	if (iN-i0==1) { // found the wrong character
 		s = s.Mid(0,i0) + "?" + s.Mid(iN);
@@ -2377,7 +2378,7 @@ bool mxSource::SaveFile (const wxString & fname) {
 	ConvertEOLs(mxSTC_MY_EOL_MODE); // por alguna razon el copy-paste en mac solo pone CR pero no LF?
 	auto s = GetText(); ToRegularOpers(s); FixExtraUnicode(s);
 	static wxCSConv cs("ISO-8859-1");
-	const auto data = cs.cWX2MB(s);
+	const auto data = cs.cWX2MB(s.wc_str());
 	bool write_ok = data;
 	if (data) {
 		wxFFile file(fname,_T("w"));
@@ -2707,7 +2708,7 @@ void mxSource::ZoomToSelection ( ) {
 	if (sl1-sl0<5) ch = (ch * 5.f)/(sl1-sl0); // no menos de 5 lineas
 	int sh = GetClientSize().GetHeight();
 	float czm = GetZoom();
-	float fs = config->wx_font_size;
+	float fs = UiPoints(config->wx_font_size);
 	float nzm = sh*(fs+czm)/ch-fs;
 	SetZoom(std::max(-fs+1,nzm));
 	SetFirstVisibleLine(sl0);

@@ -29,7 +29,7 @@ ConfigManager::ConfigManager(wxString apath) : lang(LS_INIT) {
 	if (wxFileName::FileExists("config.here"))
 		filename="config.here";
 	else
-		filename = DIR_PLUS_FILE(home_dir,"config");
+		filename = DIR_PLUS_FILE(home_dir,"config-nova");
 	LoadDefaults();
 	Read();
 	
@@ -54,7 +54,7 @@ ConfigManager::ConfigManager(wxString apath) : lang(LS_INIT) {
 		
 	lang.Log();
 	
-	er_init(temp_dir);
+	er_init(temp_dir.mb_str());
 }
 
 void ConfigManager::LoadDefaults() {
@@ -82,11 +82,13 @@ void ConfigManager::LoadDefaults() {
 	debug_port  =55374;
 	comm_port=55375;
 	big_icons = OSDep::GetDPI()>=120;
+	ui_zoom = 125;
+	ui_text = 100;
 	wxColour ref_color = wxSystemSettings::GetColour(wxSYS_COLOUR_BTNFACE);
 	use_dark_theme = (ref_color.Red()/255.f+ref_color.Green()/255.f+ref_color.Blue()/255.f)/3.f < 0.5f;
 	use_dark_psdraw = use_dark_theme;
 	use_dark_psterm = use_dark_theme;
-	check_for_updates = true;
+	check_for_updates = false; // las actualizaciones de PSeInt pisarian este fork
 	last_update_check = 0;
 	fixed_port = false;
 	rt_syntax = true;
@@ -184,6 +186,9 @@ void ConfigManager::Save() {
 	fil.AddLine(wxString("use_dark_psdraw=")<<(use_dark_psdraw?1:0));	
 	fil.AddLine(wxString("use_dark_psterm=")<<(use_dark_psterm?1:0));	
 	fil.AddLine(wxString("big_icons=")<<big_icons);
+	fil.AddLine(wxString("ui_zoom=")<<ui_zoom);
+	fil.AddLine(wxString("ui_text=")<<ui_text);
+	fil.AddLine(wxString("pane_zoom=")<<pane_zoom);
 	fil.AddLine(wxString("check_for_updates=")<<(check_for_updates?1:0));	
 	fil.AddLine(wxString("last_update_check=")<<last_update_check);	
 	fil.AddLine(wxString("fixed_port=")<<(fixed_port?1:0));	
@@ -229,6 +234,9 @@ void ConfigManager::Read() {
 			else if (key=="debug_port") { value.ToLong(&l); debug_port=l; }
 			else if (key=="comm_port") { value.ToLong(&l); comm_port=l; }
 			else if (key=="big_icons") big_icons=utils->IsTrue(value);
+			else if (key=="ui_text") { value.ToLong(&ui_text); if (ui_text<80) ui_text=80; if (ui_text>140) ui_text=140; }
+			else if (key=="pane_zoom") pane_zoom = value;
+			else if (key=="ui_zoom") { value.ToLong(&ui_zoom); if (ui_zoom<70) ui_zoom=70; if (ui_zoom>170) ui_zoom=170; }
 			else if (key=="use_dark_theme") use_dark_theme=utils->IsTrue(value);
 			else if (key=="use_dark_psdraw") use_dark_psdraw=utils->IsTrue(value);
 			else if (key=="use_dark_psterm") use_dark_psterm=utils->IsTrue(value);

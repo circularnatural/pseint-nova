@@ -3,6 +3,7 @@
 #include "mxMainWindow.h"
 #include <wx/imaglist.h>
 #include "ConfigManager.h"
+#include "ui_scale.h"
 #include "ids.h"
 #include "mxUtils.h"
 #include "DebugManager.h"
@@ -32,7 +33,7 @@ mxVarWindow::mxVarWindow(wxWindow *parent):wxPanel(parent,wxID_ANY,wxDefaultPosi
 	wxSizer *sizer=new wxBoxSizer(wxVERTICAL);
 	tree = new wxTreeCtrl(this,wxID_ANY,wxDefaultPosition,wxSize(150,50),wxTR_FULL_ROW_HIGHLIGHT|wxTR_NO_LINES|wxTR_HIDE_ROOT|wxTR_SINGLE|wxTR_NO_BUTTONS/*|wxTR_ROW_LINES*/);
 	
-	wxArrayString img_files(LV_MAX+2,""); // +2 por proc y sub
+	wxArrayString img_files; img_files.Add("",LV_MAX+2); // +2 por proc y sub
 	// tipos conocidos
 	img_files[             LV_LOGICA                        ] = "log.png";
 	img_files[LV_DEFINIDA| LV_LOGICA                        ] = "log_def.png";
@@ -60,10 +61,11 @@ mxVarWindow::mxVarWindow(wxWindow *parent):wxPanel(parent,wxID_ANY,wxDefaultPosi
 	img_files[LV_MAX+1] = "sub.png";
 	
 	int isize = config->big_icons ? 24 : 16;
-	wxImageList* imglist = new wxImageList(isize,isize,true,img_files.GetCount());
+	wxImageList* imglist = new wxImageList(UiPx(isize),UiPx(isize),true,img_files.GetCount());
 	for(unsigned int i=0;i<img_files.GetCount();i++)
-		imglist->Add(wxBitmap(DIR_PLUS_FILE_3(config->images_path,"vars",config->big_icons?"24":"16",img_files[i]),wxBITMAP_TYPE_PNG));
+		imglist->Add(UiBitmap(DIR_PLUS_FILE_3(config->images_path,"vars",config->big_icons?"24":"16",img_files[i])));
 	tree->AssignImageList(imglist);
+	tree->SetFont(UiFont());
 	tree_root=tree_current=tree->AddRoot("");
 	tree->SetToolTip(tooltip=utils->FixTooltip(_Z("En esta sección se listan las variables que utiliza un algoritmo. El ícono a la izquierda del nombre indica los potenciales tipos de datos que determina el intérprete en caso de que el tipo de variable pueda deducirse antes de ejecutar el algoritmo. Puede seleccionar una para resaltarla en el pseudocódigo.")));
 	sizer->Add(tree,wxSizerFlags().Proportion(1).Expand());

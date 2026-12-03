@@ -23,6 +23,7 @@
 #include "mxStatusBar.h"
 #include "osdep.h"
 #include "mxSplashScreen.h"
+#include "ui_scale.h"
 
 IMPLEMENT_APP(mxApplication)
 
@@ -42,7 +43,7 @@ bool mxApplication::OnInit() {
 //		wxMessageBox("foo fm");	
 	
 	utils = new mxUtils;
-	if (argc==3 && wxString(argv[1])=="--logger") new Logger(argv[2]);
+	if (argc==3 && wxString(argv[1])=="--logger") new Logger(wxString(argv[2]).mb_str());
 #ifdef FORCE_LOG
 	new Logger(DIR_PLUS_FILE(wxFileName::GetHomeDir(),"pseint-log.txt"));
 #endif
@@ -69,7 +70,7 @@ bool mxApplication::OnInit() {
 			zpath = DIR_PLUS_FILE(zpath,_T("../Resources"));
 			wxSetWorkingDirectory(zpath);
 		}
-#elif !defined(__WIN32__)
+#else // tambien en Windows: el ejecutable puede estar en la subcarpeta gui
 		else if ( (flag=(wxFileName::FileExists(DIR_PLUS_FILE(zpath,_T("../pseint.dir"))) ||wxFileName::FileExists(DIR_PLUS_FILE(zpath,_T("../PSeInt.dir")))) ) ) {
 			zpath = DIR_PLUS_FILE(zpath,_T(".."));
 			wxSetWorkingDirectory(zpath);
@@ -80,7 +81,7 @@ bool mxApplication::OnInit() {
 	}
 	if (!flag && !wxFileName::FileExists(_T("pseint.dir")) && !wxFileName::FileExists(_T("PSeInt.dir"))) {
 		_LOG("Error: pseint.dir not found");
-		wxMessageBox(_Z("PSeInt no pudo determinar el directorio donde fue instalado. Compruebe que el directorio de trabajo actual sea el correcto."),_T("Error"));
+		wxMessageBox(_Z("PSeInt Nova no pudo determinar el directorio donde fue instalado. Compruebe que el directorio de trabajo actual sea el correcto."),_T("Error"));
 	}
 	
 	srand(time(0));
@@ -91,6 +92,7 @@ bool mxApplication::OnInit() {
 	// load config
 	config = new ConfigManager(zpath);
 	if (logger) config->Log();
+	UiApplyTheme(config->use_dark_theme);
 
 	/*auto splash = */new mxSplashScreen();
 	
@@ -198,7 +200,7 @@ void mxApplication::RecoverFromError ( ) {
 	wxMessageBox(_Z("PSeInt no se cerró correctamente durante su última ejecución.\n"
 					"Algunos algoritmos en los que trabajaba fueron guardados,\n"
 					"automaticamente y ahora han sido recuperados."),
-				_Z("PSeInt - Recuperación ante errores"),wxOK|wxICON_WARNING);
+				_Z("PSeInt Nova - Recuperación ante errores"),wxOK|wxICON_WARNING);
 	
 	wxRemoveFile(er_get_recovery_fname());
 }

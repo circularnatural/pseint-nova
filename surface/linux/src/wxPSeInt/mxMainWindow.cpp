@@ -11,6 +11,9 @@
 #include "mxMainWindow.h"
 #include "ids.h"
 #include "ConfigManager.h"
+#include "ui_scale.h"
+#include "ui_art.h"
+#include <wx/stdpaths.h>
 #include "mxProcess.h"
 #include "version.h"
 #include "HelpManager.h"
@@ -49,6 +52,7 @@
 #include "mxIconInstaller.h"
 #include "mxTestPanel.h"
 #include "mxHtmlWindow.h"
+#include "nova_version.h"
 #include "error_recovery.h"
 #include "mxFontsConfig.h"
 #include <wx/button.h>
@@ -131,6 +135,13 @@ BEGIN_EVENT_TABLE(mxMainWindow, wxFrame)
 	EVT_MENU(mxID_CONFIG_USE_DARK_THEME, mxMainWindow::OnConfigUseDarkTheme)
 	EVT_MENU(mxID_CONFIG_FULLSCREEN, mxMainWindow::OnConfigFullScreen)
 	EVT_MENU(mxID_CONFIG_BIG_ICONS, mxMainWindow::OnConfigBigIcons)
+	EVT_MENU(mxID_CONFIG_ZOOM_IN, mxMainWindow::OnConfigZoom)
+	EVT_MENU(mxID_CONFIG_ZOOM_OUT, mxMainWindow::OnConfigZoom)
+	EVT_MENU(mxID_CONFIG_ZOOM_RESET, mxMainWindow::OnConfigZoom)
+	EVT_MENU(mxID_CONFIG_THEME, mxMainWindow::OnConfigZoom)
+	EVT_MENU(mxID_NOVA_THEME_LIGHT, mxMainWindow::OnConfigZoom)
+	EVT_MENU(mxID_NOVA_THEME_DARK, mxMainWindow::OnConfigZoom)
+	EVT_MENU_RANGE(mxID_NOVA_TEXT_85, mxID_NOVA_TEXT_130, mxMainWindow::OnConfigZoom)
 	EVT_MENU(mxID_CONFIG_USE_DARK_PSTERM, mxMainWindow::OnConfigUseDarkPSTerm)
 	EVT_MENU(mxID_CONFIG_USE_DARK_PSDRAW, mxMainWindow::OnConfigUseDarkPSDraw)
 	EVT_MENU(mxID_CONFIG_SELECT_FONTS, mxMainWindow::OnConfigSelectFonts)
@@ -189,9 +200,10 @@ BEGIN_EVENT_TABLE(mxMainWindow, wxFrame)
 END_EVENT_TABLE()
 
 mxMainWindow::mxMainWindow(wxPoint pos, wxSize size)
-	: wxFrame(NULL, wxID_ANY, "PSeInt", pos, size, wxDEFAULT_FRAME_STYLE)
+	: wxFrame(NULL, wxID_ANY, "PSeInt Nova", pos, size, wxDEFAULT_FRAME_STYLE)
 {
 	m_lambda_func = NULL; m_lambda_timer = new wxTimer(GetEventHandler(),mxID_LAMBDA_TIMER);
+	aui_manager.SetArtProvider(new UiDockArt());
 	aui_manager.GetArtProvider()->SetColour(wxAUI_DOCKART_BACKGROUND_COLOUR,wxSystemSettings::GetColour(wxSYS_COLOUR_FRAMEBK));
 	
 	wxTheColourDatabase->AddColour("Z LIGHT GRAY",wxColour(240,240,240));
@@ -232,6 +244,8 @@ mxMainWindow::mxMainWindow(wxPoint pos, wxSize size)
 	aui_manager.SetFlags(aui_manager.GetFlags() | wxAUI_MGR_TRANSPARENT_DRAG|wxAUI_MGR_LIVE_RESIZE);
 	aui_manager.GetArtProvider()->SetMetric(wxAUI_DOCKART_GRADIENT_TYPE,wxAUI_GRADIENT_NONE);
 	aui_manager.Update();
+
+	AddZoomButtons();
 
 	SetDropTarget(new mxDropTarget(NULL));
 	SetAccelerators();
@@ -360,6 +374,26 @@ void mxMainWindow::CreateMenus() {
 	help->AppendSeparator();
 	utils->AddItemToMenu(help,mxID_HELP_UPDATES, _Z("&Buscar actualizaciones...\t"),_Z("Comprueba a traves de Internet si hay versiones mas recientes de PSeInt disponibles..."),"updates.png");
 	utils->AddItemToMenu(help,mxID_HELP_ABOUT, _Z("Acerca de..."),"","acerca_de.png");
+	// Menu propio: aca van las funciones que el PSeInt original no tiene
+	wxMenu *nova = new wxMenu, *looks = new wxMenu;
+	looks->AppendRadioItem(mxID_NOVA_THEME_LIGHT, "Tema Claro");
+	looks->AppendRadioItem(mxID_NOVA_THEME_DARK, "Tema Oscuro");
+	looks->Check(config->use_dark_theme?mxID_NOVA_THEME_DARK:mxID_NOVA_THEME_LIGHT, true);
+	looks->AppendSeparator();
+	looks->Append(mxID_CONFIG_ZOOM_IN, "Acercar interfaz\tCtrl++");
+	looks->Append(mxID_CONFIG_ZOOM_OUT, "Alejar interfaz\tCtrl+-");
+	looks->Append(mxID_CONFIG_ZOOM_RESET, "Zoom normal\tCtrl+0");
+	nova->AppendSubMenu(looks, "Apariencia");
+	wxMenu *text = new wxMenu;
+	text->AppendRadioItem(mxID_NOVA_TEXT_85, "Chico");
+	text->AppendRadioItem(mxID_NOVA_TEXT_100, "Normal");
+	text->AppendRadioItem(mxID_NOVA_TEXT_115, "Grande");
+	text->AppendRadioItem(mxID_NOVA_TEXT_130, "Muy grande");
+	text->Check(config->ui_text<93?mxID_NOVA_TEXT_85:config->ui_text<108?mxID_NOVA_TEXT_100:config->ui_text<123?mxID_NOVA_TEXT_115:mxID_NOVA_TEXT_130, true);
+	nova->AppendSubMenu(text, "Texto de menus y paneles");
+	nova->Append(mxID_CONFIG_SELECT_FONTS, "Fuentes del editor y la terminal...");
+	menu->Append(nova, "&Nova");
+	
 	menu->Append(help, _Z("A&yuda"));
 	
 	SetMenuBar(menu);
@@ -370,7 +404,7 @@ void mxMainWindow::CreateToolbars() {
 	
 	toolbar = CreateToolBar(wxTB_FLAT | wxTB_NODIVIDER, wxID_ANY);
 	int isize = config->big_icons ? 32 : 24;
-	toolbar->SetToolBitmapSize(wxSize(isize,isize));
+	toolbar->SetToolBitmapSize(wxSize(UiPx(isize),UiPx(isize)));
 	utils->AddTool(toolbar,mxID_FILE_NEW,_Z("Nuevo"),"nuevo.png","");
 	utils->AddTool(toolbar,mxID_FILE_OPEN,_Z("Abrir..."),"abrir.png","");
 	utils->AddTool(toolbar,mxID_FILE_SAVE,_Z("Guardar"),"guardar.png","");
@@ -395,6 +429,7 @@ void mxMainWindow::CreateToolbars() {
 	utils->AddTool(toolbar,mxID_FILE_EDIT_FLOW,_Z("Dibujar Diagrama de Flujo..."),"flujo.png","");
 	toolbar->AddSeparator();
 	utils->AddTool(toolbar,mxID_HELP_INDEX,_Z("Ayuda..."),"ayuda.png","");
+utils->AddTool(toolbar,mxID_CONFIG_THEME, config->use_dark_theme?"Cambiar a tema claro":"Cambiar a tema oscuro", "tema.png","");
 //	utils->AddTool(toolbar,mxID_FILE_EXIT,"Salir","salir.png","");
 	toolbar->Realize();
 	wxAuiPaneInfo info; info.Name("toolbar").Caption("Toolbar").ToolbarPane().Top().Layer(ptlb[0]).Row(ptlb[1]).Position(ptlb[2]).LeftDockable(false).RightDockable(false).Layer(ptlb[0]).Row(ptlb[1]).Position(ptlb[2]);
@@ -437,6 +472,7 @@ void mxMainWindow::CreateCommandsPanel() {
 	} else {
 		info_win.Hide(); info_helper.Show();
 	}
+	info_win.BestSize(panel->GetSize()).MinSize(wxSize(panel->GetSize().GetWidth(),-1)); // sin esto AUI recorta las etiquetas
 	aui_manager.AddPane(commands, info_win);
 	aui_manager.AddPane(new mxPanelHelper(this,mxID_HELPER_COMMANDS,DIR_PLUS_FILE_3(config->images_path,"panels",config->big_icons?"24":"16","commands.png"),"Comandos y Estructuras"), info_helper);
 }
@@ -445,6 +481,7 @@ void mxMainWindow::CreateVarsPanel() {
 	vars_window=new mxVarWindow(this);
 	wxAuiPaneInfo info_helper,info_win;
 	info_win.Name("vars_panel").Caption(_Z("Variables")).Left().Layer(pvar[0]).Row(pvar[1]).Position(pvar[2]);
+	info_win.BestSize(UiPx(130),-1).MinSize(UiPx(130),-1); // que entren los nombres de las variables
 	info_helper.Name("helper_vars").CaptionVisible(false).PaneBorder(false).Resizable(false).Left().Layer(hvar[0]).Row(hvar[1]).Position(hvar[2]);
 	if (config->show_vars) {
 		info_win.Show(); info_helper.Hide();
@@ -498,6 +535,8 @@ void mxMainWindow::CreateDebugControlsPanel() {
 void mxMainWindow::CreateNotebook() {
 //	wxSize client_size = GetClientSize();
 	notebook = new wxAuiNotebook(this, wxID_ANY, wxDefaultPosition,wxDefaultSize, wxAUI_NB_DEFAULT_STYLE | wxAUI_NB_TAB_EXTERNAL_MOVE | wxNO_BORDER | wxAUI_NB_WINDOWLIST_BUTTON);
+	notebook->SetArtProvider(new UiTabArt());
+	notebook->SetFont(UiFont());
 //	wxBitmap page_bmp = wxArtProvider::GetBitmap(wxART_NORMAL_FILE, wxART_OTHER, wxSize(16,16));
 	aui_manager.AddPane(notebook, wxAuiPaneInfo().Name("notebook_sources").CenterPane().PaneBorder(false));
 }
@@ -532,7 +571,7 @@ mxSource *mxMainWindow::OpenTestPackage(const wxString &path) {
 	wxString key = "";
 	if (path.Lower().EndsWith(".psx")) {
 		aui_manager.Update(); wxYield();
-		key = wxGetTextFromUser(_Z("Ingrese la clave:"),_Z("PSeInt"),"",this);
+		key = wxGetTextFromUser(_Z("Ingrese la clave:"),_Z("PSeInt Nova"),"",this);
 	}
 	if (!test_panel->Load(path,key)) {
 		CloseTestPackage();
@@ -866,6 +905,7 @@ void mxMainWindow::OnClose(wxCloseEvent &evt) {
 		config->maximized=false;
 	}	
 	config->Save();
+	if (!m_restart_command.IsEmpty()) { wxExecute(m_restart_command, wxEXEC_ASYNC); m_restart_command.Clear(); }
 	er_uninit();
 	delete find_replace_dialog; find_replace_dialog=NULL;
 	delete help; help=NULL;
@@ -877,12 +917,13 @@ void mxMainWindow::OnClose(wxCloseEvent &evt) {
 void mxMainWindow::CreateResultsTree() {
 	results_tree_ctrl = new wxTreeCtrl(this, wxID_ANY, wxPoint(0,0), wxSize(160,250), wxTR_DEFAULT_STYLE | wxNO_BORDER );
 	int isize = config->big_icons?24:16;
-	wxImageList* imglist = new wxImageList(isize,isize, true, 2);
+	wxImageList* imglist = new wxImageList(UiPx(isize),UiPx(isize), true, 2);
 	wxString ipath = DIR_PLUS_FILE_2(config->images_path,"res",config->big_icons?"24":"16");
-	imglist->Add(wxBitmap(DIR_PLUS_FILE(ipath,"info.png"), wxBITMAP_TYPE_PNG));
-	imglist->Add(wxBitmap(DIR_PLUS_FILE(ipath,"error.png"),wxBITMAP_TYPE_PNG));
+	imglist->Add(UiBitmap(DIR_PLUS_FILE(ipath,"info.png")));
+	imglist->Add(UiBitmap(DIR_PLUS_FILE(ipath,"error.png")));
 	results_tree_ctrl->AssignImageList(imglist);
-	results_root = results_tree_ctrl->AddRoot(wxString(_Z("PSeInt "))<<VERSION, 0);
+	results_tree_ctrl->SetFont(UiFont());
+	results_root = results_tree_ctrl->AddRoot("PSeInt Nova " NOVA_VERSION, 0);
 	aui_manager.AddPane(results_tree_ctrl, wxAuiPaneInfo().Name("results_tree").Caption(_Z("Resultados")).Bottom().CloseButton(true).MaximizeButton(true).Hide().Layer(prtr[0]).Row(prtr[1]).Position(prtr[2]));	
 	
 }
@@ -921,7 +962,7 @@ void mxMainWindow::OnHelpQuickHelp(wxCommandEvent &evt) {
 
 void mxMainWindow::CreateQuickHelp() {
 	m_quick_help.m_ctrl = new mxHtmlWindow(this, wxID_ANY, wxDefaultPosition, wxSize(400,300));
-	m_quick_help.m_ctrl->SetPage(wxString(_Z("PSeInt "))<<VERSION);
+	m_quick_help.m_ctrl->SetPage("PSeInt Nova " NOVA_VERSION);
 	m_quick_help.m_aui = &aui_manager;
 	aui_manager.AddPane(m_quick_help.m_ctrl, wxAuiPaneInfo().Name("quick_html").Caption(_Z("Ayuda Rápida")).Bottom().CloseButton(true).MaximizeButton(true).Hide().Layer(phlp[0]).Row(phlp[1]).Position(phlp[2]));	
 }
@@ -2366,4 +2407,69 @@ void mxMainWindow::SetFullScreen(bool on) {
 	else    aui_manager.GetPane("status_bar").Show();
 	aui_manager.Update();
 	ShowFullScreen(on,wxFULLSCREEN_ALL&(~wxFULLSCREEN_NOMENUBAR));
+}
+
+// botones - + en la cabecera de los paneles de texto (el de comandos es de imagenes)
+void mxMainWindow::AddZoomButtons() {
+	UiDockArt *art = static_cast<UiDockArt*>(aui_manager.GetArtProvider());
+	for (wxWindow *w : { (wxWindow*)vars_window, (wxWindow*)opers_window, (wxWindow*)debug_panel })
+		if (w) art->zoomable[w] = true;
+	wxAuiPaneInfoArray &panes = aui_manager.GetAllPanes();
+	for (size_t i=0;i<panes.GetCount();i++) {
+		wxAuiPaneInfo &pane = panes.Item(i);
+		if (pane.name!="quick_html" && (UiDockArt::HasZoom(pane.name) || art->zoomable.count(pane.window)) && UiPaneZoom(pane.name)!=100)
+			UiZoomWindow(pane.window, UiPaneZoom(pane.name));
+	}
+	aui_manager.Bind(wxEVT_LEFT_DOWN, &mxMainWindow::OnPaneZoom, this);
+}
+
+void mxMainWindow::OnPaneZoom(wxMouseEvent &evt) {
+	UiDockArt *art = static_cast<UiDockArt*>(aui_manager.GetArtProvider());
+	for (auto &it : art->zoom) {
+		wxAuiPaneInfo &pane = aui_manager.GetPane(it.first);
+		int step = it.second.plus.Contains(evt.GetPosition()) ? 1 : it.second.minus.Contains(evt.GetPosition()) ? -1 : 0;
+		if (!step || !pane.IsOk() || !pane.IsShown()) continue;
+		if (pane.name=="quick_html") m_quick_help.m_ctrl->StepZoom(step);
+		else { UiStepPaneZoom(pane.name, step); UiZoomWindow(pane.window, UiPaneZoom(pane.name)); }
+		return;
+	}
+	evt.Skip();
+}
+
+void mxMainWindow::OnConfigZoom(wxCommandEvent &evt) {
+	long old_zoom = config->ui_zoom, zoom = old_zoom;
+	if (evt.GetId()==mxID_CONFIG_ZOOM_IN) zoom += 15;
+	else if (evt.GetId()==mxID_CONFIG_ZOOM_OUT) zoom -= 15;
+	else if (evt.GetId()==mxID_CONFIG_ZOOM_RESET) zoom = 125;
+	if (zoom<70) zoom = 70;
+	if (zoom>170) zoom = 170;
+	bool old_dark = config->use_dark_theme;
+	bool theme = evt.GetId()==mxID_CONFIG_THEME || evt.GetId()==(old_dark?mxID_NOVA_THEME_LIGHT:mxID_NOVA_THEME_DARK);
+	bool old_draw = config->use_dark_psdraw, old_term = config->use_dark_psterm;
+	long old_text = config->ui_text, text = old_text;
+	if (evt.GetId()==mxID_NOVA_TEXT_85) text = 85;
+	else if (evt.GetId()==mxID_NOVA_TEXT_100) text = 100;
+	else if (evt.GetId()==mxID_NOVA_TEXT_115) text = 115;
+	else if (evt.GetId()==mxID_NOVA_TEXT_130) text = 130;
+	if (!theme && zoom==old_zoom && text==old_text) return;
+	// los paneles se arman al iniciar, asi que se reinicia reabriendo los archivos guardados
+	wxString command = wxString("\"")+wxStandardPaths::Get().GetExecutablePath()+"\"";
+	for (unsigned int i=0;i<notebook->GetPageCount();i++) {
+		mxSource *source = (mxSource*)(notebook->GetPage(i));
+		if (!source->sin_titulo) command << " \"" << source->filename << "\"";
+	}
+	config->ui_zoom = zoom;
+	config->ui_text = text;
+	if (theme) config->use_dark_theme = config->use_dark_psdraw = config->use_dark_psterm = !old_dark;
+	// GTK solo toma bien el tema si lo recibe antes de arrancar: lo hereda el programa reiniciado
+	wxSetEnv("GTK_THEME", config->use_dark_theme ? "Breeze-Dark" : "Adwaita:light");
+	m_restart_command = command;
+	Close();
+	if (!m_restart_command.IsEmpty()) { // se cancelo el cierre
+		m_restart_command.Clear();
+		config->ui_zoom = old_zoom;
+		config->ui_text = old_text;
+		config->use_dark_theme = old_dark; config->use_dark_psdraw = old_draw; config->use_dark_psterm = old_term;
+		if (theme) GetMenuBar()->Check(old_dark?mxID_NOVA_THEME_DARK:mxID_NOVA_THEME_LIGHT, true);
+	}
 }

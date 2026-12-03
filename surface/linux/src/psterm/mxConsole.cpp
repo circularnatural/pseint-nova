@@ -349,7 +349,7 @@ void mxConsole::Process (wxString input, bool record/*, bool do_print*/) {
 			} else if (input[i+2]=='z' && input[i+3]=='t') { // change window title
 				int j=i+4; while (j<int(input.Len()) && input[j]!='\n') j++;
 				wxString title=input.SubString(i+4,j-1); if (title.Last()=='\r') title.RemoveLast();
-				parent->SetTitle(_ZZ("PSeInt - Ejecutando proceso ")+title);
+				parent->SetTitle(_ZZ("PSeInt Nova - Ejecutando proceso ")+title);
 				i=j;
 			} else if (input[i+2]=='z' && input[i+3]=='k') { // getKey
 				if (input_history_position>=int(input_history.size())) { 

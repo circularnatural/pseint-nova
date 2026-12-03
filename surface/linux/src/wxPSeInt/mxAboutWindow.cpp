@@ -6,9 +6,12 @@
 #include <wx/stattext.h>
 
 #include "mxAboutWindow.h"
+#include "mxHtmlWindow.h"
+#include "ui_scale.h"
 #include "ConfigManager.h"
 #include "mxUtils.h"
 #include "version.h"
+#include "nova_version.h"
 #include <wx/html/htmlwin.h>
 #include <wx/msgdlg.h>
 #include <wx/textfile.h>
@@ -46,7 +49,7 @@ mxAboutWindow::mxAboutWindow(wxWindow *parent)
 	
 	mySizer->Add(
 		//new wxStaticBitmap(this,wxID_ANY, wxBitmap(DIR_PLUS_FILE(config->Files.skin_dir,"about.png"), wxBITMAP_TYPE_PNG))
-		html = new wxHtmlWindow(this, wxID_ANY, wxDefaultPosition, wxSize(600,300))
+		html = new mxHtmlWindow(this, wxID_ANY, wxDefaultPosition, wxSize(UiTextPx(520),UiTextPx(380)))
 		,wxSizerFlags().Proportion(1).Expand());
 	mySizer->Add(ok_button,wxSizerFlags().Expand());
 	SetSizerAndFit(mySizer);
@@ -64,11 +67,12 @@ void mxAboutWindow::OnClose(wxCloseEvent &event){
 }
 
 wxString mxAboutWindow::MakePageText(bool full) {
-	wxString text("<HTML><HEAD><TITLE>PSeInt</TITLE></HEAD><BODY>");
+	wxString text("<HTML><HEAD><TITLE>PSeInt Nova</TITLE></HEAD><BODY>");
 	text<<_Z("<CENTER><TABLE><TR><TD>");
 	text<<_Z("<A href=\"lala\"><IMG src=\"")<<DIR_PLUS_FILE(config->images_path,"logo.png")<<_Z("\"/></A>");
 	text<<_Z("</TD><TD>");
-	text<<_Z("<CENTER><B>Copyleft 2003-2025<BR>por Pablo Novara<BR>");
+	text<<"<CENTER><B><FONT SIZE=\"+2\">PSeInt Nova " NOVA_VERSION "</FONT></B><BR>Interfaz derivada de PSeInt<BR><BR></CENTER>";
+	text<<_Z("<CENTER><B>PSeInt: Copyleft 2003-2025<BR>por Pablo Novara<BR>");
 	text<<_Z("zaskar_84@yahoo.com.ar<BR>");
 	text<<_Z("<A href=\"about\">(ver más...)</A><BR><BR>");
 	text<<_Z("Este software es Libre y gratuito.<BR>Se distribuye bajo licencia GPL</B><BR>(<A href=\"gpl\">General Public License</A>)");
@@ -90,6 +94,8 @@ wxString mxAboutWindow::MakePageText(bool full) {
 	}
 	text<<version_info;
 	version_info<<_Z("\n");
+	text<<"<BR><BR><B>" NOVA_LABEL "</B>";
+	version_info<<NOVA_LABEL "\n";
 	
 	if (!full) return text;
 	

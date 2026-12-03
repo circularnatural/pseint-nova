@@ -5,10 +5,12 @@
 #include <wx/textfile.h>
 #include <wx/msgdlg.h>
 #include "mxHelpWindow.h"
+#include "mxHtmlWindow.h"
 #include "ids.h"
 #include "mxMainWindow.h"
 #include "mxUtils.h"
 #include "ConfigManager.h"
+#include "ui_scale.h"
 #include "string_conversions.h"
 
 #define ERROR_PAGE(page) wxString("<I>ERROR</I>: La pagina \"")<<page<<"\" no se encuentra. <br><br> La ayuda de <I>PSeInt</I> aun esta en contruccion."
@@ -37,7 +39,7 @@ END_EVENT_TABLE();
 bool checkEgg(wxString keyword);
 
 mxHelpWindow::mxHelpWindow(wxString file)
-	: wxFrame (main_window,mxID_HELPW, "Ayuda de PSeInt", 
+	: wxFrame (main_window,mxID_HELPW, "Ayuda de PSeInt Nova", 
 			   wxDefaultPosition, wxSize(750,500),wxDEFAULT_FRAME_STYLE) 
 {
 
@@ -96,17 +98,17 @@ mxHelpWindow::mxHelpWindow(wxString file)
 	bottomSizer->Add(index_sash,wxSizerFlags().Proportion(0).Expand());
 	
 	wxString ipath = DIR_PLUS_FILE_2(config->images_path,"ayuda",config->big_icons?"30":"20");
-	m_button_tree = new wxBitmapButton(panel, mxID_HELPW_SHOWTREE, wxBitmap(DIR_PLUS_FILE(ipath,"tree.png"),wxBITMAP_TYPE_PNG));
-	m_button_index = new wxBitmapButton(panel, mxID_HELPW_HOME, wxBitmap(DIR_PLUS_FILE(ipath,"indice.png"),wxBITMAP_TYPE_PNG));
+	m_button_tree = new wxBitmapButton(panel, mxID_HELPW_SHOWTREE, UiBitmap(DIR_PLUS_FILE(ipath,"tree.png")));
+	m_button_index = new wxBitmapButton(panel, mxID_HELPW_HOME, UiBitmap(DIR_PLUS_FILE(ipath,"indice.png")));
 	m_button_tree->SetToolTip("Mostrar/Ocultar Indice");
 	m_button_index->SetToolTip("Ir al indice");
-	m_button_prev = new wxBitmapButton(panel, mxID_HELPW_PREV, wxBitmap(DIR_PLUS_FILE(ipath,"anterior.png"),wxBITMAP_TYPE_PNG));
+	m_button_prev = new wxBitmapButton(panel, mxID_HELPW_PREV, UiBitmap(DIR_PLUS_FILE(ipath,"anterior.png")));
 	m_button_prev->SetToolTip("Ir a la pagina anterior");
-	m_button_next = new wxBitmapButton(panel, mxID_HELPW_NEXT, wxBitmap(DIR_PLUS_FILE(ipath,"siguiente.png"),wxBITMAP_TYPE_PNG));
+	m_button_next = new wxBitmapButton(panel, mxID_HELPW_NEXT, UiBitmap(DIR_PLUS_FILE(ipath,"siguiente.png")));
 	m_button_next->SetToolTip("Ir a la pagina siguiente");
-	m_button_atop = new wxBitmapButton(panel, mxID_HELPW_ALWAYSONTOP, wxBitmap(DIR_PLUS_FILE(ipath,"atop.png"),wxBITMAP_TYPE_PNG));
+	m_button_atop = new wxBitmapButton(panel, mxID_HELPW_ALWAYSONTOP, UiBitmap(DIR_PLUS_FILE(ipath,"atop.png")));
 	m_button_atop->SetToolTip("Hacer que la ventana de ayuda permanezca siempre visible (siempre sobre las demás ventanas)");
-	wxBitmapButton *button_copy = new wxBitmapButton(panel, mxID_HELPW_COPY, wxBitmap(DIR_PLUS_FILE(ipath,"copiar.png"),wxBITMAP_TYPE_PNG));
+	wxBitmapButton *button_copy = new wxBitmapButton(panel, mxID_HELPW_COPY, UiBitmap(DIR_PLUS_FILE(ipath,"copiar.png")));
 	button_copy->SetToolTip("Copiar seleccion");
 	topSizer->Add(m_button_tree,wxSizerFlags().Border(wxALL,2));
 	topSizer->Add(m_button_index,wxSizerFlags().Border(wxALL,2));
@@ -117,11 +119,11 @@ mxHelpWindow::mxHelpWindow(wxString file)
 	search_text = new wxTextCtrl(panel,wxID_ANY);
 	topSizer->Add(search_text,wxSizerFlags().Border(wxALL,2).Proportion(1).Expand());
 
-	m_button_search = new wxBitmapButton(panel, mxID_HELPW_SEARCH, wxBitmap(DIR_PLUS_FILE(ipath,"buscar.png"),wxBITMAP_TYPE_PNG));
+	m_button_search = new wxBitmapButton(panel, mxID_HELPW_SEARCH, UiBitmap(DIR_PLUS_FILE(ipath,"buscar.png")));
 	m_button_search->SetToolTip("Buscar...");
 	topSizer->Add(m_button_search,wxSizerFlags().Border(wxALL,2));
 	panel->SetSizer(topSizer);
-	html = new wxHtmlWindow(this, wxID_ANY, wxDefaultPosition, wxSize(400,300));
+	html = new mxHtmlWindow(this, wxID_ANY, wxDefaultPosition, wxSize(400,300));
 	bottomSizer->Add(html,wxSizerFlags().Proportion(1).Expand());
 	sizer->Add(panel,wxSizerFlags().Proportion(0).Expand());
 	sizer->Add(bottomSizer,wxSizerFlags().Proportion(1).Expand());

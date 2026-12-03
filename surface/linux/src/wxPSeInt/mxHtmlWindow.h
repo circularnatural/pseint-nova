@@ -10,6 +10,11 @@ public:
 	DECLARE_EVENT_TABLE();
 	void OnRightClick(wxMouseEvent &evt);
 	void OnCopy(wxCommandEvent &evt);
+	public:
+	void StepZoom(int steps);
+	void ApplyZoom();
+	void OnWheel(wxMouseEvent &evt);
+	bool SetPage(const wxString &source) override;
 };
 
 #endif

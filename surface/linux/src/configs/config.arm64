@@ -1,0 +1,19 @@
+WINDOWS=1
+TEMP=temp/arm64_release
+BIN=bin
+EXT=.exe
+RM=rm -f
+MKDIR=mkdir -p
+
+GCC=clang
+GPP=clang++
+AR=ar
+WINDRES=windres -IC:/Dev/MSYS2/clangarm64/include/wx-3.2 -IC:/Dev/MSYS2/clangarm64/lib/wx/include/msw-unicode-3.2 -D__WXMSW__ -DWXUSINGDLL -DwxUSE_DPI_AWARE_MANIFEST=2
+
+CFLAGS=-O2 -DNDEBUG
+CXXFLAGS=-O2 -DNDEBUG -std=c++17 -DWIN32
+LDFLAGS=-s
+
+WX_DIR=C:/Dev/MSYS2/clangarm64/include/wx-3.2
+WX_CXXFLAGS=$(shell wx-config --cxxflags) -DWX3 -DUNICODE -D_UNICODE
+WX_LDFLAGS=$(shell wx-config --libs std,stc,aui) -mwindows -lwininet -lshlwapi

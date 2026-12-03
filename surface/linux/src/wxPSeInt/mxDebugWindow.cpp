@@ -8,6 +8,7 @@
 #include "DebugManager.h"
 #include "mxMainWindow.h"
 #include "ConfigManager.h"
+#include "ui_scale.h"
 #include "mxProcess.h"
 #include "mxHelpWindow.h"
 #include "mxDesktopTestPanel.h"
@@ -32,11 +33,11 @@ END_EVENT_TABLE()
 mxDebugWindow::mxDebugWindow(wxWindow *parent):wxPanel(parent,wxID_ANY) {
 	
 	wxString ipath = DIR_PLUS_FILE_2(config->images_path,"paso",config->big_icons?"30":"20");
-	wxBitmap bmp_pausar  (DIR_PLUS_FILE(ipath,"pausar.png"), wxBITMAP_TYPE_PNG), 
-		     bmp_comenzar(DIR_PLUS_FILE(ipath,"iniciar.png"),wxBITMAP_TYPE_PNG), 
-		     bmp_un_paso (DIR_PLUS_FILE(ipath,"un_paso.png"),wxBITMAP_TYPE_PNG), 
-		     bmp_detener (DIR_PLUS_FILE(ipath,"detener.png"),wxBITMAP_TYPE_PNG),
-		     bmp_cerrar  (DIR_PLUS_FILE(ipath,"cerrar.png"), wxBITMAP_TYPE_PNG);
+	wxBitmap bmp_pausar  (UiBitmap(DIR_PLUS_FILE(ipath,"pausar.png"))), 
+		     bmp_comenzar(UiBitmap(DIR_PLUS_FILE(ipath,"iniciar.png"))), 
+		     bmp_un_paso (UiBitmap(DIR_PLUS_FILE(ipath,"un_paso.png"))), 
+		     bmp_detener (UiBitmap(DIR_PLUS_FILE(ipath,"detener.png"))),
+		     bmp_cerrar  (UiBitmap(DIR_PLUS_FILE(ipath,"cerrar.png")));
 	
 	dp_bmps[BMP_COMENZAR]    = mxBitmapButton::GenerateButtonImage("Comenzar",&bmp_comenzar);
 	dp_bmps[BMP_PAUSAR]      = mxBitmapButton::GenerateButtonImage("Pausar",&bmp_pausar);

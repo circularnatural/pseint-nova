@@ -1,0 +1,95 @@
+// Cruces de cierre, titulos de panel y pestanas a la escala de la interfaz
+#ifndef UI_ART_H
+#define UI_ART_H
+#include <wx/aui/aui.h>
+#include <cmath>
+#include "ui_scale.h"
+#include <map>
+
+// Escala la letra de un panel y sus controles, partiendo siempre de la original
+inline void UiZoomWindow(wxWindow *w, int percent) {
+	static std::map<wxWindow*,wxFont> base;
+	if (!base.count(w)) base[w] = w->GetFont();
+	wxFont font = base[w];
+	font.SetFractionalPointSize(font.GetFractionalPointSize()*percent/100.0);
+	w->SetFont(font);
+	for (wxWindow *child : w->GetChildren()) UiZoomWindow(child, percent);
+	w->Layout();
+	w->Refresh();
+}
+
+// Cruz con transparencia real (con mascara quedaba un borde de color)
+inline wxBitmap UiCloseBitmap(const wxColour &colour) {
+	int s = UiPx(16);
+	double m = s/5.0, half = std::max(2.0, s/9.0)/2;
+	wxImage img(s,s);
+	img.SetRGB(wxRect(0,0,s,s), colour.Red(), colour.Green(), colour.Blue());
+	img.InitAlpha();
+	for (int y=0;y<s;y++) for (int x=0;x<s;x++) {
+		double px = x+0.5, py = y+0.5, a = 0;
+		if (px>=m && px<=s-m && py>=m && py<=s-m) {
+			double d = std::min(std::abs(px-py), std::abs(px+py-s)) / 1.41421356;
+			a = std::max(0.0, std::min(1.0, half+0.5-d));
+		}
+		img.SetAlpha(x,y,(unsigned char)(a*255));
+	}
+	return wxBitmap(img);
+}
+
+// Se impone en cada dibujo: al cambiar el tema, wx restaura sus cruces y fuentes chicas
+class UiDockArt : public wxAuiDefaultDockArt {
+	void Apply() {
+		m_activeCloseBitmap = m_inactiveCloseBitmap = UiCloseBitmap(wxSystemSettings::GetColour(wxSYS_COLOUR_BTNTEXT));
+		m_captionFont = UiSideFont();
+	}
+public:
+	struct Zoom { wxRect minus, plus; };
+	std::map<wxString,Zoom> zoom; // por nombre de panel
+	static bool HasZoom(const wxString &name) {
+		return name=="quick_html" || name=="results_tree" || name=="desktop_test_panel" || name.StartsWith("zoom:");
+	}
+	std::map<wxWindow*,bool> zoomable; // paneles sin nombre fijo
+	UiDockArt() {
+		Apply();
+		SetMetric(wxAUI_DOCKART_CAPTION_SIZE, UiPx(26));
+		SetMetric(wxAUI_DOCKART_PANE_BUTTON_SIZE, UiPx(20));
+	}
+	void DrawCaption(wxDC &dc, wxWindow *w, const wxString &text, const wxRect &rect, wxAuiPaneInfo &pane) override {
+		Apply();
+		wxAuiDefaultDockArt::DrawCaption(dc,w,text,rect,pane);
+		if (!HasZoom(pane.name) && !zoomable.count(pane.window)) return;
+		int side = UiPx(20), used = (pane.HasCloseButton()?side:0) + (pane.HasMaximizeButton()?side:0) + UiPx(8);
+		Zoom z;
+		z.plus = wxRect(rect.GetRight()-used-side, rect.y+(rect.height-side)/2, side, side);
+		z.minus = z.plus; z.minus.x -= side+UiPx(4);
+		wxColour ink = wxSystemSettings::GetColour(wxSYS_COLOUR_BTNTEXT);
+		dc.SetPen(wxPen(ink, std::max(2,UiPx(2))));
+		int arm = side/4;
+		for (const wxRect &r : { z.minus, z.plus }) dc.DrawLine(r.x+r.width/2-arm, r.y+r.height/2, r.x+r.width/2+arm, r.y+r.height/2);
+		dc.DrawLine(z.plus.x+side/2, z.plus.y+side/2-arm, z.plus.x+side/2, z.plus.y+side/2+arm);
+		zoom[pane.name] = z;
+	}
+	void DrawPaneButton(wxDC &dc, wxWindow *w, int button, int state, const wxRect &rect, wxAuiPaneInfo &pane) override {
+		if (button!=wxAUI_BUTTON_CLOSE) { wxAuiDefaultDockArt::DrawPaneButton(dc,w,button,state,rect,pane); return; }
+		wxBitmap x = UiCloseBitmap(wxSystemSettings::GetColour(wxSYS_COLOUR_BTNTEXT));
+		dc.DrawBitmap(x, rect.x+(rect.width-x.GetWidth())/2, rect.y+(rect.height-x.GetHeight())/2, true);
+	}
+};
+
+class UiTabArt : public wxAuiGenericTabArt {
+	void Apply() {
+		m_activeCloseBmp = m_disabledCloseBmp = UiCloseBitmap(wxSystemSettings::GetColour(wxSYS_COLOUR_BTNTEXT)); // "disabled" es la que se ve en reposo
+		m_normalFont = m_selectedFont = m_measuringFont = UiSideFont();
+	}
+public:
+	wxAuiTabArt *Clone() override { return new UiTabArt(*this); }
+	void DrawTab(wxDC &dc, wxWindow *w, const wxAuiNotebookPage &page, const wxRect &in, int close_state, wxRect *out_tab, wxRect *out_button, int *extent) override {
+		Apply();
+		wxAuiGenericTabArt::DrawTab(dc,w,page,in,close_state,out_tab,out_button,extent);
+	}
+	wxSize GetTabSize(wxDC &dc, wxWindow *w, const wxString &caption, const wxBitmapBundle &bmp, bool active, int close_state, int *extent) override {
+		Apply();
+		return wxAuiGenericTabArt::GetTabSize(dc,w,caption,bmp,active,close_state,extent);
+	}
+};
+#endif
