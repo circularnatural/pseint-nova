@@ -18,3 +18,4 @@ nova_version.h
 /surface/linux/src/bin/bin/
 /surface/linux/src/bin/pseint
 /surface/linux/src/bin/wxPSeInt
+dist/

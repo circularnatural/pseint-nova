@@ -1,38 +1,81 @@
+<div align="center">
+
+<img src="docs/img/icono.png" width="112" alt="Icono de PSeInt Nova">
+
 # PSeInt Nova
 
-Autor de PSeInt Nova: Circular Natural. PSeInt es obra de Pablo Novara y se distribuye bajo GPL v2 (`surface/linux/src/license.txt`).
+**La misma esencia, con una interfaz renovada.** 🌠
 
-Mejoras de interfaz para PSeInt 20250314 (GPL), recuperadas de Surface (`C:\Dev\pseint-nitido`) el 02/12/2026.
+![Versión](https://img.shields.io/badge/versi%C3%B3n-0.8.0-6C7BFF)
+![Base](https://img.shields.io/badge/base-PSeInt%2020250314-3FBF7F)
+![Licencia](https://img.shields.io/badge/licencia-GPL%20v2-555)
 
-- `zoom-hd.patch`: cambios sobre `wxPSeInt` y `psterm` (zoom con Ctrl +/-/0, imágenes en alta resolución, configuración propia `config-nova`).
-- `surface/linux/src`: fuentes vivas, versionadas. El commit `4827192` es el árbol original de PSeInt 20250314; `git diff 4827192 -- surface/linux/src` muestra los cambios de Nova.
-- También versionados: `surface/linux/app/imgs-hd`, `surface/extras` y `surface/build` (imágenes y scripts). Fuera de Git: la app armada, `build/src*` y la configuración personal.
-- Un clon compila con `sh build.sh`, pero no trae la app armada (`surface/linux/app`).
+[**Descargar**](#descargar) · [Qué es](#qué-es) · [Qué cambia](#qué-cambia) · [Compilar](#compilar-desde-el-código)
 
+<img src="docs/img/oscuro.png" width="880" alt="PSeInt Nova en tema oscuro, con un algoritmo que promedia notas">
 
-## Linux
+</div>
 
-Requiere `libwxgtk3.2-dev`. Desde la raíz del repo:
+## Qué es
+
+[PSeInt](https://pseint.sourceforge.net/) es una herramienta muy usada para aprender a programar: se escriben algoritmos en pseudocódigo en español, se ejecutan paso a paso y se ven como diagramas de flujo.
+
+**PSeInt Nova** es un *fork* de su interfaz. El lenguaje y la forma de trabajar son los de PSeInt; lo que cambia es cómo se ve y se lee.
+
+| Dato | Detalle |
+|---|---|
+| **De dónde parte** | PSeInt 20250314, de Pablo Novara |
+| **Objetivo** | Que se lea bien en pantallas actuales y resulte más agradable de usar |
+| **Quién lo hace** | Circular Natural |
+| **Estado** | Versión temprana (0.8.0), desarrollada y probada en Linux |
+
+No es una versión oficial de PSeInt.
+
+## Qué cambia
+
+- **Temas claro y oscuro**, con un botón en la barra.
+- **Interfaz escalable** (100, 125, 150 o 170 %) y zoom propio en los paneles.
+- **Iconos nuevos** y en alta resolución, nítidos en pantallas de alta densidad.
+- **Editor de diagramas, ayuda, pantalla de inicio y "Acerca de"** rediseñados.
+- **Configuración aparte** (`~/.pseint/config-nova`): no pisa la de un PSeInt ya instalado.
+
+<div align="center">
+<img src="docs/img/claro.png" width="880" alt="PSeInt Nova en tema claro">
+</div>
+
+## Descargar
+
+Los paquetes se publican en [**Releases**](https://github.com/circularnatural/pseint-nova/releases). Si la página está vacía, todavía no hay una versión publicada.
+
+| Sistema | Paquete | Estado |
+|---|---|---|
+| Linux x86_64 | `.tar.gz` portable | Probado solo en Ubuntu 26.04 |
+| Windows | `.zip` portable | Todavía no disponible |
+
+### Linux
+
+Portable: se descomprime y se abre, sin instalar.
+
+```bash
+tar -xzf PSeInt-Nova-0.8.0-linux-x86_64.tar.gz
+```
+
+```bash
+./PSeInt-Nova-0.8.0-linux-x86_64/pseint-nova
+```
+
+Incluye wxWidgets. Necesita GTK 3 y glibc 2.38 o posterior (por ejemplo, Ubuntu 24.04; esa versión todavía no se probó). Para desinstalar, borrá la carpeta.
+
+## Compilar desde el código
+
+Requiere `libwxgtk3.2-dev`:
 
 ```bash
 ./build.sh
 ```
 
-`build.sh` sella la versión (`VERSION`, SemVer), el commit y la fecha/hora en `nova_version.h` (se ven en el splash y en "Acerca de") y agrega `-lgtk-3 -lgobject-2.0` a `configs/config.lnx`. Para publicar: subir `VERSION`, commitear, compilar e instalar (`bin/bin/wxPSeInt`, `bin/bin/psterm` y `bin/bin/psdraw3` a `app/bin/`). El icono de la app se regenera con `python3 icono.py surface/linux/app`; los de menús y del editor de diagramas, con `python3 iconos_nova.py surface/linux/app`.
+Un clon compila los programas, pero no arma la app completa. Los detalles están en [docs/DESARROLLO.md](docs/DESARROLLO.md).
 
-`-DwxDEBUG_LEVEL=0` es necesario: sin él falla con las wx incluidas en PSeInt (`wxTheAssertHandler`).
+## Créditos y licencia
 
-App armada en `surface/linux/app` (copia del PSeInt instalado + binario + `imgs-hd` + perfiles de `src/bin/perfiles`); se abre con `./pseint`. Config: `~/.pseint/config-nova`.
-
-Estado: compila y abre en Linux. Cruces y fuentes mayores, tema claro/oscuro y zoom (menú Nova > Apariencia; las funciones propias van en ese menú), botón de tema en la barra, iconos con contraste en oscuro, icono propio (`icono.py`).
-
-Abrir con `surface/linux/app/pseint-nova` (menú: "PSeInt Nova"). Zoom actual: `ui_zoom=150`.
-Probado: ejecución de un algoritmo (acción de F9). Sin probar: pulsar la tecla F9, clic en el botón o menú de tema, "Acerca de", atajos de zoom, paso a paso, diálogos y diagrama de flujo. La ventana de ejecución abre chica para su letra.
-
-## Texto y paneles (v0.5.0)
-
-- Menú Nova > "Tamaño de la interfaz": escala todo (barra, íconos, comandos, paneles, menús y editor) vía `ui_zoom`: 100 / 125 / 150 / 170.
-- Ayuda Rápida, Resultados, Prueba de Escritorio, Variables, Operadores y Paso a Paso: botones − + en la cabecera (`pane_zoom`); la Ayuda también con Ctrl + rueda. Sin probar con clic real.
-- Búsqueda automática de actualizaciones desactivada por defecto.
-
-Auditoría y mejoras propuestas: `AUDITORIA.md`.
+PSeInt es obra de **Pablo Novara**. PSeInt Nova es un trabajo derivado de **Circular Natural**. Ambos se distribuyen bajo [GNU GPL v2](LICENSE).

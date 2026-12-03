@@ -9,3 +9,11 @@ Queda como "nice to have" para cuando Nova esté más pulida. Dónde compilar (G
 Se publica este repo con su historial, con la autoría "Circular Natural" y `LICENSE` (GPL v2) en la raíz. Se descartaron un repo limpio sin historial y dejarlo privado.
 
 Estado al 03/12/2026: sin ejecutar, el repo sigue privado (el cambio de visibilidad fue rechazado).
+
+## D-003 — Descargas portables para Linux y Windows (03/12/2026)
+
+Pedido del usuario: la página de GitHub debe ofrecer ejecutables para Linux y Windows, idealmente portables. Retoma Windows, que D-001 había postergado. Linux: `.tar.gz` portable (`surface/build/paquete-linux.sh`). Windows: pendiente de definir dónde se compila.
+
+## D-004 — Publicación y build de Windows (03/12/2026)
+
+Elegida A: commit, push, release con el paquete portable de Linux y build portable de Windows x64 en GitHub Actions. Se descartaron publicar solo Linux y compilar en la Surface (ARM64).

@@ -1,6 +1,6 @@
 # Handoff (03/12/2026, v0.7.0) — PSeInt Nova
 
-Estado, compilación y arranque: `README.md`. Lanzador: `surface/linux/app/pseint-nova`
+Estado, compilación y arranque: `docs/DESARROLLO.md`. Lanzador: `surface/linux/app/pseint-nova`
 (`~/.local/share/applications/pseint-nova.desktop`, fijado en el panel KDE junto al original).
 
 ## Ayuda (03/12/2026)
