@@ -72,5 +72,5 @@ td.ellipse((56, 56, 456, 456), fill=(255, 255, 255))
 td.pieslice((56, 56, 456, 456), 90, 270, fill=(245, 158, 11))
 td.pieslice((56, 56, 456, 456), 270, 90, fill=(99, 102, 241))
 td.ellipse((56, 56, 456, 456), outline=(100, 116, 139), width=24)
-for folder, n in (("24", 96), ("32", 128)):
+for folder, n in (("24", 192), ("32", 256)):
     t.resize((n, n), Image.LANCZOS).save(f"{app}/imgs-hd/tools/{folder}/tema.png")

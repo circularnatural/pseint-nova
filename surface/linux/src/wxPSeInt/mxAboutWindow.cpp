@@ -71,7 +71,7 @@ wxString mxAboutWindow::MakePageText(bool full) {
 	if (wxFileName::FileExists("imgs-hd/icon128.png"))
 		text<<"<IMG src=\"imgs-hd/icon128.png\"><BR>"; // tamano nativo: wxHtml pixela al escalar
 	text<<"<FONT SIZE=\"+2\"><B>PSeInt Nova " NOVA_VERSION "</B></FONT><BR>";
-	text<<_Z("Pseudocó""digo claro y legible<BR><BR>");
+	text<<_Z("La misma esencia, con una mirada renovada.<BR><BR>");
 	text<<_Z("Versión modificada de PSeInt, con interfaz propia.<BR>");
 	text<<_Z("PSeInt es obra de Pablo Novara, copyright 2003-2025.<BR>");
 	text<<_Z("Software libre bajo <A href=\"gpl\">licencia GPL</A>.<BR>");

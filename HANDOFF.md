@@ -6,6 +6,11 @@ Estado, compilación y arranque: `README.md`. Lanzador: `surface/linux/app/psein
 ## Hecho (03/12/2026, v0.1.0)
 Ejecución probada, iconos de variables, config `config-nova`, versionado (`build.sh`), splash nuevo, botón de tema.
 
+## v0.6.0 (03/12/2026)
+Splash vectorial (6 s, tarjeta sobre el centro, frase nueva, también en "Acerca de") e iconos de la barra a resolución real: la app corre en Wayland nativo con escala 2 y los bitmaps 1x se estiraban. `imgs-hd/tools` quedó a 8x.
+Reproducir sin capturar el escritorio: `GDK_BACKEND=x11 GDK_SCALE=2 ./bin/wxPSeInt` desde `surface/linux/app` y `import -window`.
+Pendiente: confirmar en Wayland la altura del splash; los demás bitmaps (barras laterales, comandos, menús, paneles) siguen a 1x.
+
 ## Cómo trabajar
 - Fuentes vivas: `surface/linux/src` (versionadas). `zoom-hd.patch` se regenera con
   `cd surface && for m in wxPSeInt psterm; do diff -ruN -x '*.o' -x '*.res' -x nova_version.h build/src-original/$m linux/src/$m; done > ../zoom-hd.patch`.

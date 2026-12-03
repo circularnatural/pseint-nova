@@ -108,6 +108,7 @@ bool mxApplication::OnInit() {
 		main_window = new mxMainWindow(wxPoint(config->pos_x,config->pos_y), wxSize(config->size_x,config->size_y));
 	main_window->Maximize(config->maximized);
 	main_window->Show(true);
+	if (splash_screen) splash_screen->KeepAbove(main_window);
 	if (logger || argc==1) {
 		if (config->version) main_window->NewProgram();
 	} else {

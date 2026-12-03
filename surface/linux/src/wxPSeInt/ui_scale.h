@@ -47,10 +47,12 @@ inline void UiDarken(wxImage &img, const wxString &path) {
 	bool para = path.EndsWith("/para.png") && path.Contains("/inst/");
 	bool inst = path.Contains("/inst/"); // adentro de las figuras blancas el azul no se toca
 	int w = img.GetWidth(), h = img.GetHeight();
+	bool disco = path.EndsWith("/guardar_como.png"); // el circulo blanco del lapiz ensucia en oscuro
 	unsigned char *d = img.GetData();
 	for (int y=0;y<h;y++) for (int x=0;x<w;x++) {
 		unsigned char *c = d+3*(y*w+x);
-		if (c[0]<70 && c[1]<85 && c[2]<110) { c[0]=203; c[1]=213; c[2]=225; }
+		if (disco && c[0]>120 && c[2]>120 && std::max(c[0],std::max(c[1],c[2]))-std::min(c[0],std::min(c[1],c[2]))<40) { c[0]=35; c[1]=38; c[2]=41; }
+		else if (c[0]<70 && c[1]<85 && c[2]<110) { c[0]=203; c[1]=213; c[2]=225; }
 		else if (c[0]>90 && c[0]<180 && c[1]<70 && c[2]<70) { c[0]=252; c[1]=129; c[2]=129; } // rojo oscuro
 		else if (!inst && c[2]>150 && c[0]<90 && c[1]<140) { c[0]=96; c[1]=175; c[2]=255; } // azul
 		else if (!inst && c[1]>110 && c[1]<190 && c[0]<60 && c[2]<110) { c[0]=74; c[1]=222; c[2]=128; } // verde
@@ -75,12 +77,13 @@ inline void UiApplyTheme(bool dark) {
 inline void UiApplyTheme(bool) {}
 #endif
 
-// Las imagenes de imgs-hd estan guardadas a 4 veces su tamano logico
-inline wxBitmap UiBitmap(const wxString &path, double extra = 1.0) {
+// Las imagenes de imgs-hd estan guardadas a 4 veces su tamano logico (las de la barra, a 8)
+inline wxBitmap UiBitmap(const wxString &path, double extra = 1.0, double device = 1.0) {
 	wxImage img;
 	if (!wxFileName::FileExists(path) || !img.LoadFile(path, wxBITMAP_TYPE_PNG)) return wxNullBitmap;
-	double f = std::min(1.0, UiFactor() * extra / 4.0); // nunca ampliar: pixela
+	double f = std::min(1.0, UiFactor() * extra * device / 4.0); // nunca ampliar: pixela
 	wxString p = path; p.Replace("\\", "/");
+	if (p.Contains("/tools/")) f = std::min(1.0, UiFactor() * extra * device / 8.0);
 	if (p.Contains("/menu/")) {
 		f = UiDpiFactor() * 0.8 / 4.0; // la barra de menus la dibuja Windows y no tiene zoom
 	} else if (p.Contains("/inst/")) {
@@ -90,7 +93,8 @@ inline wxBitmap UiBitmap(const wxString &path, double extra = 1.0) {
 	}
 	if (config->use_dark_theme && !p.Contains("/vars/")) UiDarken(img, p); // las etiquetas de variables ya traen su fondo
 	img.Rescale(std::max(1, int(img.GetWidth() * f + 0.5)), std::max(1, int(img.GetHeight() * f + 0.5)), wxIMAGE_QUALITY_HIGH);
-	return wxBitmap(img);
+	// device>1: mas pixeles para el mismo tamano logico (pantallas escaladas en Wayland)
+	return wxBitmap(img, -1, device);
 }
 
 // Fuente de la interfaz (9 pt) escalada

@@ -1,6 +1,6 @@
 #include <wx/dcclient.h>
-#include <wx/dcmemory.h>
-#include <wx/dcgraph.h>
+#include <wx/graphics.h>
+#include <memory>
 #include <wx/image.h>
 #include <wx/filename.h>
 
@@ -12,6 +12,12 @@
 
 mxSplashScreen *splash_screen = nullptr;
 
+static const int SPLASH_MS = 6000;
+
+#ifdef __WXGTK__
+extern "C" { struct _GtkWindow; void gtk_window_set_transient_for(_GtkWindow*, _GtkWindow*); }
+#endif
+
 BEGIN_EVENT_TABLE(mxSplashScreen, wxFrame)
 	EVT_PAINT(mxSplashScreen::OnPaint)
 	EVT_TIMER(wxID_ANY,mxSplashScreen::OnTimer)
@@ -19,44 +25,12 @@ BEGIN_EVENT_TABLE(mxSplashScreen, wxFrame)
 	EVT_CLOSE(mxSplashScreen::OnClose)
 END_EVENT_TABLE()
 
-// Se dibuja por codigo, a la escala de la pantalla (independiente del zoom)
-static wxBitmap DrawSplash(bool dark) {
-	auto px = [](int v) { return int(v*UiDpiFactor()+0.5); };
-	int w = px(640), h = px(360);
-	wxBitmap bmp(w,h,24);
-	{
-		wxMemoryDC mem(bmp);
-		wxGCDC dc(mem);
-		wxColour back = dark ? wxColour(24,32,44) : wxColour(248,250,252);
-		wxColour ink  = dark ? wxColour(248,250,252) : wxColour(15,23,42);
-		wxColour soft = dark ? wxColour(148,163,184) : wxColour(71,85,105);
-		wxColour blue(37,99,235);
-		dc.GradientFillLinear(wxRect(0,0,w,h), back, back.ChangeLightness(dark?108:96), wxSOUTH);
-		dc.SetPen(*wxTRANSPARENT_PEN);
-		dc.SetBrush(wxBrush(blue));
-		dc.DrawRectangle(0,h-px(8),w,px(8));
-		wxImage icon;
-		if (wxFileName::FileExists("icono.png") && icon.LoadFile("icono.png",wxBITMAP_TYPE_PNG))
-			dc.DrawBitmap(wxBitmap(icon.Rescale(px(160),px(160),wxIMAGE_QUALITY_HIGH)), px(48), px(72), true);
-		auto text = [&](const wxString &t, int pixels, const wxColour &c, int x, int y, bool bold) {
-			wxFont f(wxFontInfo(wxSize(0,px(pixels))).Family(wxFONTFAMILY_SWISS));
-			if (bold) f.MakeBold();
-			dc.SetFont(f); dc.SetTextForeground(c); dc.DrawText(t,x,y);
-		};
-		text("PSeInt", 66, ink, px(244), px(70), true);
-		text("Nova", 66, dark?wxColour(96,175,255):blue, px(244), px(144), true);
-		text(wxString::FromUTF8("Pseudoc\xc3\xb3" "digo claro y legible"), 20, soft, px(248), px(232), false);
-		text("v" NOVA_VERSION, 18, ink, px(48), px(286), true);
-		text("commit " NOVA_COMMIT "  |  " NOVA_DATE, 15, soft, px(48), px(314), false);
-		text("Basado en PSeInt (GPL)", 15, soft, px(448), px(314), false);
-	}
-	return bmp;
-}
+static int SplashPx(double v) { return int(v*UiDpiFactor()+0.5); }
 
-mxSplashScreen::mxSplashScreen() : 
-	wxFrame(nullptr,wxID_ANY,_T("Cargando PSeInt Nova..."),wxDefaultPosition,wxDefaultSize, wxNO_BORDER | wxSTAY_ON_TOP | wxFRAME_NO_TASKBAR),
-	m_timer(this->GetEventHandler(),wxID_ANY)
-{
+mxSplashScreen::mxSplashScreen() : m_timer(this,wxID_ANY) {
+	SetBackgroundStyle(wxBG_STYLE_TRANSPARENT);
+	Create(nullptr,wxID_ANY,"Cargando PSeInt Nova...",wxDefaultPosition,wxDefaultSize,
+	       wxNO_BORDER | wxSTAY_ON_TOP | wxFRAME_NO_TASKBAR);
 	// sin este estilo extra, los dialogos que crea mxMainWindow en su constructor
 	// (como el de buscar, o evaluar expresiones) no se van a ver en Windows (tampoco 
 	// genera un error, solo no se muestran)... aunque no deberían tener nada que ver 
@@ -67,29 +41,110 @@ mxSplashScreen::mxSplashScreen() :
 	SetExtraStyle(GetExtraStyle() | wxWS_EX_TRANSIENT);
 
 	splash_screen = this;
-	
-	m_bmp = DrawSplash(config->use_dark_theme);
-	SetSize(m_bmp.GetWidth(),m_bmp.GetHeight());
+	wxImage icon;
+	if (wxFileName::FileExists("icono.png") && icon.LoadFile("icono.png",wxBITMAP_TYPE_PNG))
+		m_icon = wxBitmap(icon);
+
+	// En Wayland el programa no puede elegir la posicion: el margen transparente
+	// de abajo hace que la tarjeta quede por encima del centro.
+	int lift = IsTransparentBackgroundSupported() ? SplashPx(220) : 0;
+	SetClientSize(SplashPx(640),SplashPx(360)+lift);
 	if (config->IsFirstRun() or config->maximized) CenterOnScreen(); 
-	else Move(config->pos_x+(config->size_x-m_bmp.GetWidth() )/2,
-			  config->pos_y +(config->size_y-m_bmp.GetHeight())/2 );
-	
-	
+	else Move(config->pos_x+(config->size_x-SplashPx(640))/2,
+			  config->pos_y +(config->size_y-SplashPx(360)-lift)/2 );
+
 	Show(true);
 	Update(); // Without this, you see a blank screen for an instant (from wxSplashScreen, for WIN32)
 	wxYield();
-	
-	m_timer.Start(3000,true);
+
+	m_start = wxGetLocalTimeMillis();
+	m_timer.Start(30);
 }
 
+// se dibuja en vectores sobre la ventana: queda nitido con cualquier escala
 void mxSplashScreen::OnPaint(wxPaintEvent& WXUNUSED(evt)) {
 	wxPaintDC dc(this);
-	PrepareDC(dc);
-	dc.DrawBitmap(m_bmp, 0, 0, true);
+	std::unique_ptr<wxGraphicsContext> gc(wxGraphicsContext::Create(dc));
+	if (!gc) return;
+	gc->SetCompositionMode(wxCOMPOSITION_SOURCE);
+	gc->SetBrush(wxBrush(wxColour(0,0,0,0)));
+	gc->DrawRectangle(0,0,GetClientSize().x,GetClientSize().y);
+	gc->SetCompositionMode(wxCOMPOSITION_OVER);
+
+	bool dark = config->use_dark_theme;
+	auto px = [](double v) { return v*UiDpiFactor(); };
+	const double w = px(640), h = px(360), r = px(22);
+	wxColour top  = dark ? wxColour(17,24,39)    : wxColour(255,255,255);
+	wxColour bot  = dark ? wxColour(30,27,75)    : wxColour(238,242,255);
+	wxColour ink  = dark ? wxColour(248,250,252) : wxColour(15,23,42);
+	wxColour soft = dark ? wxColour(165,180,210) : wxColour(71,85,105);
+	wxColour cyan(34,211,238), violet(139,92,246);
+
+	wxGraphicsPath card = gc->CreatePath();
+	card.AddRoundedRectangle(0,0,w,h,r);
+	gc->SetBrush(gc->CreateLinearGradientBrush(0,0,w,h,top,bot));
+	gc->FillPath(card);
+	gc->PushState();
+	gc->Clip(0,0,w,h);
+
+	// resplandor y motivo de diagrama de flujo
+	gc->SetBrush(gc->CreateRadialGradientBrush(w-px(90),px(60),w-px(90),px(60),px(250),
+	             wxColour(139,92,246,dark?95:55), wxColour(139,92,246,0)));
+	gc->FillPath(card);
+	gc->SetPen(wxPen(wxColour(125,160,255,dark?55:70), int(px(2)+0.5)));
+	gc->SetBrush(*wxTRANSPARENT_BRUSH);
+	const double cx = px(556);
+	gc->DrawRoundedRectangle(cx-px(44),px(34),px(88),px(32),px(16));
+	gc->StrokeLine(cx,px(66),cx,px(92));
+	wxGraphicsPath rombo = gc->CreatePath();
+	rombo.MoveToPoint(cx,px(92));
+	rombo.AddLineToPoint(cx+px(48),px(122));
+	rombo.AddLineToPoint(cx,px(152));
+	rombo.AddLineToPoint(cx-px(48),px(122));
+	rombo.CloseSubpath();
+	gc->StrokePath(rombo);
+	gc->StrokeLine(cx,px(152),cx,px(180));
+	gc->DrawRoundedRectangle(cx-px(46),px(180),px(92),px(36),px(4));
+
+	if (m_icon.IsOk()) gc->DrawBitmap(m_icon, px(44), px(62), px(132), px(132));
+
+	auto text = [&](const wxString &t, double pixels, const wxColour &c, double x, double y, bool bold) {
+		wxFont f(wxFontInfo(wxSize(0,int(px(pixels)+0.5))).Family(wxFONTFAMILY_SWISS));
+		if (bold) f.MakeBold();
+		gc->SetFont(f,c); gc->DrawText(t,x,y);
+		double tw = 0, th = 0; gc->GetTextExtent(t,&tw,&th);
+		return tw;
+	};
+	double tw = text("PSeInt ", 62, ink, px(204), px(70), true);
+	text("Nova", 62, dark?cyan:wxColour(37,99,235), px(204)+tw, px(70), true);
+	text(wxString::FromUTF8("Int\xc3\xa9rprete de pseudoc\xc3\xb3""digo en espa\xc3\xb1ol"), 20, soft, px(208), px(150), false);
+	text(wxString::FromUTF8("La misma esencia, con una mirada renovada."), 21, ink, px(44), px(232), false);
+
+	text("v" NOVA_VERSION, 16, ink, px(44), px(280), true);
+	text("commit " NOVA_COMMIT "  |  " NOVA_DATE, 13, soft, px(44), px(304), false);
+	text("Basado en PSeInt, de Pablo Novara (GPL)", 13, soft, px(356), px(304), false);
+
+	// progreso
+	double p = std::min(1.0, (wxGetLocalTimeMillis()-m_start).ToDouble()/SPLASH_MS);
+	gc->SetPen(*wxTRANSPARENT_PEN);
+	gc->SetBrush(wxBrush(wxColour(125,160,255,45)));
+	const double bx = px(44), bw = w-2*bx, by = h-px(18), bh = px(5);
+	gc->DrawRoundedRectangle(bx,by,bw,bh,bh/2);
+	gc->SetBrush(gc->CreateLinearGradientBrush(bx,0,bx+bw,0,cyan,violet));
+	gc->DrawRoundedRectangle(bx,by,std::max(bh,bw*p),bh,bh/2);
+	gc->PopState();
 }
 
 void mxSplashScreen::OnTimer(wxTimerEvent &evt) {
-	DestroyNow();
+	if (wxGetLocalTimeMillis()-m_start >= SPLASH_MS) DestroyNow();
+	else Refresh(false);
+}
+
+// En Wayland STAY_ON_TOP se ignora: como ventana hija queda sobre la principal
+void mxSplashScreen::KeepAbove(wxWindow *parent) {
+#ifdef __WXGTK__
+	gtk_window_set_transient_for((_GtkWindow*)GetHandle(), (_GtkWindow*)parent->GetHandle());
+#endif
 }
 
 void mxSplashScreen::OnMouse(wxMouseEvent &evt) {

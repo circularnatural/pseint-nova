@@ -36,14 +36,14 @@ wxString mxUtils::JoinDirAndFile(wxString dir, wxString fil) {
 void mxUtils::AddTool(wxToolBar *toolbar, wxWindowID id, wxString caption, wxString filename, wxString status_text) {
 	filename = DIR_PLUS_FILE_3(config->images_path,"tools",config->big_icons?"32":"24",filename);
 	if (wxFileName::FileExists(filename)) {
-		toolbar->AddTool(id, caption, UiBitmap(filename),caption);
+		toolbar->AddTool(id, caption, UiBitmap(filename, 1.0, toolbar->GetContentScaleFactor()),caption);
 		toolbar->SetToolLongHelp(id,status_text);
 	}
 }
 void mxUtils::AddCheckTool(wxToolBar *toolbar, wxWindowID id, wxString caption, wxString filename, wxString status_text, bool checked) {
 	filename = DIR_PLUS_FILE_3(config->images_path,"tools",config->big_icons?"32":"24",filename);
 	if (wxFileName::FileExists(filename)) {
-		toolbar->AddCheckTool(id, caption, UiBitmap(filename), wxBitmap(),caption);
+		toolbar->AddCheckTool(id, caption, UiBitmap(filename, 1.0, toolbar->GetContentScaleFactor()), wxBitmap(),caption);
 		toolbar->SetToolLongHelp(id,status_text);
 		toolbar->ToggleTool(id,checked);
 	}

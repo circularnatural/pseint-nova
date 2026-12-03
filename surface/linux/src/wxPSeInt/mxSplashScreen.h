@@ -9,7 +9,8 @@
 **/
 class mxSplashScreen : public wxFrame {
 private:
-	wxBitmap m_bmp;
+	wxBitmap m_icon;
+	wxLongLong m_start;
 	wxTimer m_timer;
 public:
 	mxSplashScreen();
@@ -18,6 +19,7 @@ public:
 	void OnTimer(wxTimerEvent &evt); 
 	void OnClose(wxCloseEvent &evt);
 	void DestroyNow();
+	void KeepAbove(wxWindow *parent);
 	DECLARE_EVENT_TABLE();
 };
 
