@@ -1,5 +1,7 @@
 # PSeInt Nova
 
+Autor de PSeInt Nova: Circular Natural. PSeInt es obra de Pablo Novara y se distribuye bajo GPL v2 (`surface/linux/src/license.txt`).
+
 Mejoras de interfaz para PSeInt 20250314 (GPL), recuperadas de Surface (`C:\Dev\pseint-nitido`) el 02/12/2026.
 
 - `zoom-hd.patch`: cambios sobre `wxPSeInt` y `psterm` (zoom con Ctrl +/-/0, imágenes en alta resolución, configuración propia `config-nova`).
