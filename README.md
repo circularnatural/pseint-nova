@@ -24,3 +24,11 @@ Estado: compila y abre en Linux. Cruces y fuentes mayores, tema claro/oscuro y z
 
 Abrir con `surface/linux/app/pseint-nova` (menú: "PSeInt Nova"). Zoom actual: `ui_zoom=150`.
 Probado: ejecución de un algoritmo (acción de F9). Sin probar: pulsar la tecla F9, clic en el botón o menú de tema, "Acerca de", atajos de zoom, paso a paso, diálogos y diagrama de flujo. La ventana de ejecución abre chica para su letra.
+
+## Texto y paneles (v0.5.0)
+
+- Menú Nova > "Texto de menus y paneles": menús, diálogos, paneles, ayuda y barra de estado (`ui_text`).
+- Ayuda Rápida, Resultados, Prueba de Escritorio, Variables, Operadores y Paso a Paso: botones − + en la cabecera (`pane_zoom`); la Ayuda también con Ctrl + rueda. Sin probar con clic real.
+- Búsqueda automática de actualizaciones desactivada por defecto.
+
+Auditoría y mejoras propuestas: `AUDITORIA.md`.
