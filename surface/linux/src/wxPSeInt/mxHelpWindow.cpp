@@ -18,6 +18,14 @@
 
 mxHelpWindow *helpw = NULL;
 
+// ancho del indice: acompana el tamano del texto para que no se corten los titulos
+static int IndexWidth() { return UiTextPx(270); }
+
+static wxBitmapButton *FlatButton(wxWindow *parent, wxWindowID id, const wxString &path) {
+	return new wxBitmapButton(parent, id, UiBitmap(path), wxDefaultPosition, 
+							  wxSize(UiPx(34),UiPx(34)), wxBORDER_NONE);
+}
+
 BEGIN_EVENT_TABLE(mxHelpWindow,wxFrame)
 	EVT_CLOSE(mxHelpWindow::OnClose)
 	EVT_BUTTON(mxID_HELPW_SHOWTREE, mxHelpWindow::OnShowTree)
@@ -40,16 +48,19 @@ bool checkEgg(wxString keyword);
 
 mxHelpWindow::mxHelpWindow(wxString file)
 	: wxFrame (main_window,mxID_HELPW, "Ayuda de PSeInt Nova", 
-			   wxDefaultPosition, wxSize(750,500),wxDEFAULT_FRAME_STYLE) 
+			   wxDefaultPosition, wxDefaultSize, wxDEFAULT_FRAME_STYLE) 
 {
 
+	wxSize screen = wxDisplay(0u).GetClientArea().GetSize();
+	SetSize(std::min(UiTextPx(920),screen.x*9/10), std::min(UiTextPx(620),screen.y*9/10));
+	
 	wxPanel *panel= new wxPanel(this);
 	wxBoxSizer *sizer = new wxBoxSizer(wxVERTICAL);
 	wxBoxSizer *topSizer = new wxBoxSizer(wxHORIZONTAL);
 	bottomSizer = new wxBoxSizer(wxHORIZONTAL);
 
 	index_sash = new wxSashLayoutWindow(this, wxID_ANY,
-		wxDefaultPosition, wxSize(200, 30),
+		wxDefaultPosition, wxSize(IndexWidth(), 30),
 		wxNO_BORDER | wxSW_3D | wxCLIP_CHILDREN);
 	index_sash->SetDefaultSize(wxSize(120, 1000));
 	index_sash->SetOrientation(wxLAYOUT_VERTICAL);
@@ -98,17 +109,17 @@ mxHelpWindow::mxHelpWindow(wxString file)
 	bottomSizer->Add(index_sash,wxSizerFlags().Proportion(0).Expand());
 	
 	wxString ipath = DIR_PLUS_FILE_2(config->images_path,"ayuda",config->big_icons?"30":"20");
-	m_button_tree = new wxBitmapButton(panel, mxID_HELPW_SHOWTREE, UiBitmap(DIR_PLUS_FILE(ipath,"tree.png")));
-	m_button_index = new wxBitmapButton(panel, mxID_HELPW_HOME, UiBitmap(DIR_PLUS_FILE(ipath,"indice.png")));
+	m_button_tree = FlatButton(panel, mxID_HELPW_SHOWTREE, DIR_PLUS_FILE(ipath,"tree.png"));
+	m_button_index = FlatButton(panel, mxID_HELPW_HOME, DIR_PLUS_FILE(ipath,"indice.png"));
 	m_button_tree->SetToolTip("Mostrar/Ocultar Indice");
 	m_button_index->SetToolTip("Ir al indice");
-	m_button_prev = new wxBitmapButton(panel, mxID_HELPW_PREV, UiBitmap(DIR_PLUS_FILE(ipath,"anterior.png")));
+	m_button_prev = FlatButton(panel, mxID_HELPW_PREV, DIR_PLUS_FILE(ipath,"anterior.png"));
 	m_button_prev->SetToolTip("Ir a la pagina anterior");
-	m_button_next = new wxBitmapButton(panel, mxID_HELPW_NEXT, UiBitmap(DIR_PLUS_FILE(ipath,"siguiente.png")));
+	m_button_next = FlatButton(panel, mxID_HELPW_NEXT, DIR_PLUS_FILE(ipath,"siguiente.png"));
 	m_button_next->SetToolTip("Ir a la pagina siguiente");
-	m_button_atop = new wxBitmapButton(panel, mxID_HELPW_ALWAYSONTOP, UiBitmap(DIR_PLUS_FILE(ipath,"atop.png")));
+	m_button_atop = FlatButton(panel, mxID_HELPW_ALWAYSONTOP, DIR_PLUS_FILE(ipath,"atop.png"));
 	m_button_atop->SetToolTip("Hacer que la ventana de ayuda permanezca siempre visible (siempre sobre las demás ventanas)");
-	wxBitmapButton *button_copy = new wxBitmapButton(panel, mxID_HELPW_COPY, UiBitmap(DIR_PLUS_FILE(ipath,"copiar.png")));
+	wxBitmapButton *button_copy = FlatButton(panel, mxID_HELPW_COPY, DIR_PLUS_FILE(ipath,"copiar.png"));
 	button_copy->SetToolTip("Copiar seleccion");
 	topSizer->Add(m_button_tree,wxSizerFlags().Border(wxALL,2));
 	topSizer->Add(m_button_index,wxSizerFlags().Border(wxALL,2));
@@ -117,18 +128,18 @@ mxHelpWindow::mxHelpWindow(wxString file)
 	topSizer->Add(m_button_atop,wxSizerFlags().Border(wxALL,2));
 	topSizer->Add(button_copy,wxSizerFlags().Border(wxALL,2));
 	search_text = new wxTextCtrl(panel,wxID_ANY);
-	topSizer->Add(search_text,wxSizerFlags().Border(wxALL,2).Proportion(1).Expand());
+	topSizer->Add(search_text,wxSizerFlags().Border(wxALL,4).Proportion(1).Center());
 
-	m_button_search = new wxBitmapButton(panel, mxID_HELPW_SEARCH, UiBitmap(DIR_PLUS_FILE(ipath,"buscar.png")));
+	m_button_search = FlatButton(panel, mxID_HELPW_SEARCH, DIR_PLUS_FILE(ipath,"buscar.png"));
 	m_button_search->SetToolTip("Buscar...");
 	topSizer->Add(m_button_search,wxSizerFlags().Border(wxALL,2));
 	panel->SetSizer(topSizer);
 	html = new mxHtmlWindow(this, wxID_ANY, wxDefaultPosition, wxSize(400,300));
 	bottomSizer->Add(html,wxSizerFlags().Proportion(1).Expand());
-	sizer->Add(panel,wxSizerFlags().Proportion(0).Expand());
+	sizer->Add(panel,wxSizerFlags().Proportion(0).Expand().Border(wxALL,UiPx(4)));
 	sizer->Add(bottomSizer,wxSizerFlags().Proportion(1).Expand());
 	SetSizer(sizer);
-	bottomSizer->SetItemMinSize(index_sash,200, 10);
+	bottomSizer->SetItemMinSize(index_sash,IndexWidth(), 10);
 	bottomSizer->Layout();
 	m_button_search->SetDefault();
 	ShowHelp(file);
@@ -155,7 +166,7 @@ void mxHelpWindow::OnClose(wxCloseEvent &evt) {
 
 void mxHelpWindow::OnShowTree(wxCommandEvent &event) {
 	if (bottomSizer->GetItem(index_sash)->GetMinSize().GetWidth()<10) {
-		bottomSizer->SetItemMinSize(index_sash,200, 10);	
+		bottomSizer->SetItemMinSize(index_sash,IndexWidth(), 10);	
 	} else {
 		bottomSizer->SetItemMinSize(index_sash,0, 10);
 	}
@@ -317,6 +328,7 @@ void mxHelpWindow::OnCharHook(wxKeyEvent &evt) {
 
 static void ButtonSetToggled(wxButton *button, bool value) {
 	button->SetBackgroundColour(wxSystemSettings::GetColour(value?wxSYS_COLOUR_3DSHADOW:wxSYS_COLOUR_BTNFACE));
+	if (!value) button->SetBackgroundColour(wxNullColour);
 }
 
 static void ButtonSetEnabled(wxButton *button, bool value) {

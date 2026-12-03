@@ -293,6 +293,41 @@ def abajo(c):
     c.linea(AZUL, 6, 13, 12, 19, 18, 13)
 
 
+# --- barra de la ventana de ayuda ---
+def indice_lateral(c):
+    c.forma(TINTA, 3, 4, 21, 4, 21, 20, 3, 20)
+    c.linea(TINTA, 10, 4, 10, 20)
+    for y in (8, 12, 16):
+        c.linea(AZUL, 5.5, y, 7.5, y)
+
+
+def inicio(c):
+    c.linea(TINTA, 3, 11.5, 12, 4, 21, 11.5)
+    c.linea(TINTA, 6, 10, 6, 20, 18, 20, 18, 10)
+    c.forma(AZUL, 10, 14, 14, 14, 14, 20, 10, 20)
+
+
+def atras(c):
+    c.linea(AZUL, 20, 12, 5, 12)
+    c.linea(AZUL, 11, 6, 5, 12, 11, 18)
+
+
+def adelante(c):
+    c.linea(AZUL, 4, 12, 19, 12)
+    c.linea(AZUL, 13, 6, 19, 12, 13, 18)
+
+
+def fijar(c):
+    c.forma(AZUL, 9, 3, 15, 3, 14.5, 10, 17.5, 14, 6.5, 14, 9.5, 10)
+    c.linea(TINTA, 12, 14, 12, 21)
+
+
+AYUDA = dict(
+    tree=indice_lateral, indice=inicio, anterior=atras, siguiente=adelante, atop=fijar,
+    copiar=copiar, buscar=lupa,
+)
+
+
 # --- barra del editor de diagramas ---
 def sub(c):
     c.forma(AZUL, 3, 3, 14, 3, 14, 9, 3, 9)
@@ -407,6 +442,9 @@ def main(app):
     for carpeta, lado in (("16", 64), ("24", 96)):
         for nombre, dibujo in MENU.items():
             guardar_png(dibujo, lado, f"{hd}/menu/{carpeta}/{nombre}.png")
+    for carpeta, lado in (("20", 80), ("30", 120)):
+        for nombre, dibujo in AYUDA.items():
+            guardar_png(dibujo, lado, f"{hd}/ayuda/{carpeta}/{nombre}.png")
     for carpeta in ("24", "32"):
         for nombre, dibujo in DIAGRAMA.items():
             guardar_png(dibujo, 128, f"{hd}/flow/{carpeta}/tb_{nombre}.png")

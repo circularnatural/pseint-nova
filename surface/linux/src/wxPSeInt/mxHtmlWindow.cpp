@@ -33,9 +33,13 @@ void mxHtmlWindow::OnWheel(wxMouseEvent &evt) {
 
 // wxHtmlWindow no sigue el tema GTK: en oscuro se le imponen los colores en el <body>
 bool mxHtmlWindow::SetPage(const wxString &source) {
-	if (!config->use_dark_theme) return wxHtmlWindow::SetPage(source);
+	// la ayuda original encuadra cada pagina con dos reglas dobles: queda una sola
+	wxString page = source;
+	page.Replace("<HR>\r\n<HR>", "<HR>");
+	page.Replace("<HR>\n<HR>", "<HR>");
+	if (!config->use_dark_theme) return wxHtmlWindow::SetPage(page);
 	const wxString body = "<body bgcolor=\"#202326\" text=\"#e2e8f0\" link=\"#60afff\">";
-	wxString html = source, lower = source.Lower();
+	wxString html = page, lower = page.Lower();
 	int from = lower.Find("<body");
 	if (from!=wxNOT_FOUND) {
 		size_t to = lower.find('>', from);
