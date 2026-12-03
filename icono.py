@@ -74,3 +74,17 @@ td.pieslice((56, 56, 456, 456), 270, 90, fill=(99, 102, 241))
 td.ellipse((56, 56, 456, 456), outline=(100, 116, 139), width=24)
 for folder, n in (("24", 192), ("32", 256)):
     t.resize((n, n), Image.LANCZOS).save(f"{app}/imgs-hd/tools/{folder}/tema.png")
+
+# Botones de la barra: agrandar y achicar la letra del codigo
+for nombre, mas in (("letra_mas", True), ("letra_menos", False)):
+    t = Image.new("RGBA", (512, 512))
+    td = ImageDraw.Draw(t)
+    azul = (59, 130, 246)
+    td.line(((48, 440), (176, 96), (304, 440)), fill=azul, width=52, joint="curve")
+    td.line(((100, 316), (252, 316)), fill=azul, width=44)
+    td.line(((316, 150), (468, 150)), fill=azul, width=48)
+    if mas:
+        td.line(((392, 74), (392, 226)), fill=azul, width=48)
+    for carpeta in ("imgs", "imgs-hd"):
+        for folder, n in (("24", 24 if carpeta == "imgs" else 192), ("32", 32 if carpeta == "imgs" else 256)):
+            t.resize((n, n), Image.LANCZOS).save(f"{app}/{carpeta}/tools/{folder}/{nombre}.png")

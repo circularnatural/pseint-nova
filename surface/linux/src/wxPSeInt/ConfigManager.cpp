@@ -67,7 +67,7 @@ void ConfigManager::LoadDefaults() {
 	reorganize_for_debug=true;
 	use_colors=true;
 	show_debug_panel = false;
-	maximized = false;
+	maximized = true; // en 800x600 la barra de herramientas no entra
 	psdraw_nocrop = false;
 	shape_colors = true;
 	unicode_opers = true;
@@ -89,6 +89,7 @@ void ConfigManager::LoadDefaults() {
 	ui_zoom = 0; // 0: se elige segun la pantalla
 	ui_text = 100;
 	opers_first = false;
+	code_zoom = 0;
 	wxColour ref_color = wxSystemSettings::GetColour(wxSYS_COLOUR_BTNFACE);
 	use_dark_theme = (ref_color.Red()/255.f+ref_color.Green()/255.f+ref_color.Blue()/255.f)/3.f < 0.5f;
 	use_dark_psdraw = use_dark_theme;
@@ -195,6 +196,7 @@ void ConfigManager::Save() {
 	fil.AddLine(wxString("ui_text=")<<ui_text);
 	fil.AddLine(wxString("opers_first=")<<(opers_first?1:0));
 	fil.AddLine(wxString("pane_zoom=")<<pane_zoom);
+	fil.AddLine(wxString("code_zoom=")<<code_zoom);
 	fil.AddLine(wxString("check_for_updates=")<<(check_for_updates?1:0));	
 	fil.AddLine(wxString("last_update_check=")<<last_update_check);	
 	fil.AddLine(wxString("fixed_port=")<<(fixed_port?1:0));	
@@ -242,6 +244,7 @@ void ConfigManager::Read() {
 			else if (key=="big_icons") big_icons=utils->IsTrue(value);
 			else if (key=="ui_text") { value.ToLong(&ui_text); if (ui_text<80) ui_text=80; if (ui_text>140) ui_text=140; }
 			else if (key=="pane_zoom") pane_zoom = value;
+			else if (key=="code_zoom") value.ToLong(&code_zoom);
 			else if (key=="opers_first") opers_first=utils->IsTrue(value);
 			else if (key=="ui_zoom") { value.ToLong(&ui_zoom); if (ui_zoom<70) ui_zoom=70; if (ui_zoom>170) ui_zoom=170; }
 			else if (key=="use_dark_theme") use_dark_theme=utils->IsTrue(value);

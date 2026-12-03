@@ -145,6 +145,8 @@ public:
 	void AddZoomButtons();
 		void OnPaneZoom(wxMouseEvent &evt);
 		void OnConfigZoom(wxCommandEvent &evt);
+		void OnNovaCodeZoom(wxCommandEvent &evt);
+		void StepCodeZoom(int step);
 	bool m_restart = false; ///< al cerrar, reabrir el programa (cambio de tema o tamano)
 	void OnConfigUseDarkTheme(wxCommandEvent &evt);
 	void OnConfigFullScreen(wxCommandEvent &evt);

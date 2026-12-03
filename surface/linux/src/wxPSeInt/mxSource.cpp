@@ -184,6 +184,7 @@ mxSource::mxSource (wxWindow *parent, wxString ptext, wxString afilename)
 	//	StyleSetBackground (wxSTC_STYLE_LINENUMBER, *wxWHITE);
 	
 	StyleSetFont (wxSTC_STYLE_DEFAULT, font);
+	SetZoom(config->code_zoom);
 	SetStyling(); // aplicarlo luego de definir las demas opciones de estilo, puede
 				  // modificar el resultado
 	
@@ -2098,11 +2099,7 @@ void mxSource::DoRTSyntaxChecking ( ) {
 
 void mxSource::OnMouseWheel (wxMouseEvent & event) {
 	if (event.ControlDown()) {
-		if (event.m_wheelRotation>0) {
-			ZoomIn();
-		} else {
-			ZoomOut();
-		}
+		main_window->StepCodeZoom(event.m_wheelRotation>0 ? 1 : -1);
 	} else
 		event.Skip();
 }

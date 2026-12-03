@@ -142,6 +142,7 @@ BEGIN_EVENT_TABLE(mxMainWindow, wxFrame)
 	EVT_MENU(mxID_CONFIG_ZOOM_RESET, mxMainWindow::OnConfigZoom)
 	EVT_MENU(mxID_CONFIG_THEME, mxMainWindow::OnConfigZoom)
 	EVT_MENU(mxID_NOVA_RESET, mxMainWindow::OnConfigZoom)
+	EVT_MENU_RANGE(mxID_NOVA_CODE_SMALLER, mxID_NOVA_CODE_BIGGER, mxMainWindow::OnNovaCodeZoom)
 	EVT_MENU_RANGE(mxID_NOVA_VARS_FIRST, mxID_NOVA_OPERS_FIRST, mxMainWindow::OnNovaSideOrder)
 	EVT_MENU(mxID_NOVA_THEME_LIGHT, mxMainWindow::OnConfigZoom)
 	EVT_MENU(mxID_NOVA_THEME_DARK, mxMainWindow::OnConfigZoom)
@@ -386,6 +387,8 @@ void mxMainWindow::CreateMenus() {
 	looks->Append(mxID_CONFIG_ZOOM_OUT, "Alejar interfaz\tCtrl+-");
 	looks->Append(mxID_CONFIG_ZOOM_RESET, "Zoom normal");
 	looks->AppendSeparator();
+	looks->Append(mxID_NOVA_CODE_BIGGER, "Agrandar la letra del codigo");
+	looks->Append(mxID_NOVA_CODE_SMALLER, "Achicar la letra del codigo");
 	looks->Append(mxID_NOVA_RESET, "Restablecer apariencia");
 	nova->AppendSubMenu(looks, "Apariencia");
 	wxMenu *side = new wxMenu;
@@ -436,6 +439,9 @@ void mxMainWindow::CreateToolbars() {
 	utils->AddTool(toolbar,mxID_RUN_RUN,_Z("Ejecutar..."),"ejecutar.png","");
 	utils->AddTool(toolbar,mxID_RUN_STEP_STEP,_Z("Ejecutar paso a paso..."),"paso.png","");
 	utils->AddTool(toolbar,mxID_FILE_EDIT_FLOW,_Z("Dibujar Diagrama de Flujo..."),"flujo.png","");
+	toolbar->AddSeparator();
+	utils->AddTool(toolbar,mxID_NOVA_CODE_SMALLER,"Achicar la letra del codigo (Ctrl+ruedita)","letra_menos.png","");
+	utils->AddTool(toolbar,mxID_NOVA_CODE_BIGGER,"Agrandar la letra del codigo (Ctrl+ruedita)","letra_mas.png","");
 	toolbar->AddSeparator();
 	utils->AddTool(toolbar,mxID_HELP_INDEX,_Z("Ayuda..."),"ayuda.png","");
 utils->AddTool(toolbar,mxID_CONFIG_THEME, config->use_dark_theme?"Cambiar a tema claro":"Cambiar a tema oscuro", "tema.png","");
@@ -2461,6 +2467,7 @@ void mxMainWindow::OnConfigZoom(wxCommandEvent &evt) {
 	bool old_dark = config->use_dark_theme;
 	bool theme = evt.GetId()==mxID_CONFIG_THEME || evt.GetId()==(old_dark?mxID_NOVA_THEME_LIGHT:mxID_NOVA_THEME_DARK);
 	bool old_draw = config->use_dark_psdraw, old_term = config->use_dark_psterm;
+	long old_code = config->code_zoom;
 	long old_text = config->ui_text, text = old_text;
 	// los tamanos del menu Nova escalan todo: barra, iconos, paneles, menus y editor
 	long preset = evt.GetId()==mxID_NOVA_TEXT_85 ? 100 : evt.GetId()==mxID_NOVA_TEXT_100 ? 125 :
@@ -2473,7 +2480,7 @@ void mxMainWindow::OnConfigZoom(wxCommandEvent &evt) {
 	bool old_big = config->big_icons;
 	if (reset) {
 		zoom = UiAutoZoom(); text = 100; theme = !old_dark; // vuelve al tema oscuro
-		config->opers_first = false; config->pane_zoom.Clear(); config->images_path = "imgs-hd"; config->big_icons = true;
+		config->opers_first = false; config->code_zoom = 0; config->pane_zoom.Clear(); config->images_path = "imgs-hd"; config->big_icons = true;
 	}
 	if (!reset && !theme && zoom==old_zoom && text==old_text) return;
 	// los paneles se arman al iniciar, asi que se reinicia reabriendo los archivos guardados (ver OnClose)
@@ -2489,8 +2496,18 @@ void mxMainWindow::OnConfigZoom(wxCommandEvent &evt) {
 		m_restart = false;
 		config->ui_zoom = old_zoom;
 		config->ui_text = old_text;
-		config->opers_first = old_order; config->pane_zoom = old_panes; config->images_path = old_images; config->big_icons = old_big;
+		config->opers_first = old_order; config->code_zoom = old_code; config->pane_zoom = old_panes; config->images_path = old_images; config->big_icons = old_big;
 		config->use_dark_theme = old_dark; config->use_dark_psdraw = old_draw; config->use_dark_psterm = old_term;
 		if (theme) GetMenuBar()->Check(old_dark?mxID_NOVA_THEME_DARK:mxID_NOVA_THEME_LIGHT, true);
 	}
+}
+
+void mxMainWindow::StepCodeZoom(int step) {
+	config->code_zoom = std::max(-6L, std::min(24L, config->code_zoom+step));
+	for (unsigned int i=0;i<notebook->GetPageCount();i++)
+		((mxSource*)(notebook->GetPage(i)))->SetZoom(config->code_zoom);
+}
+
+void mxMainWindow::OnNovaCodeZoom(wxCommandEvent &evt) {
+	StepCodeZoom(evt.GetId()==mxID_NOVA_CODE_BIGGER ? 2 : -2);
 }
