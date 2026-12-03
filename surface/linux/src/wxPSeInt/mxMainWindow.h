@@ -129,6 +129,7 @@ public:
 	void OnNovaUpdateNotify (wxCommandEvent &event);
 	void OnNovaReport (wxCommandEvent &event);
 	void OnNovaFormat (wxCommandEvent &event);
+	void OnNovaTemplate (wxCommandEvent &event);
 	void NovaRestart(); ///< cierra (preguntando por cambios) y vuelve a abrir
 
 	void OnViewNotebookNext (wxCommandEvent &event);

@@ -1,5 +1,6 @@
 #include "nova_update.h"
 #include "nova_format.h"
+#include "nova_templates.h"
 #include <wx/menu.h>
 #include <wx/aui/auibook.h>
 #include <wx/toolbar.h>
@@ -181,6 +182,7 @@ BEGIN_EVENT_TABLE(mxMainWindow, wxFrame)
 	EVT_MENU(mxID_NOVA_UPDATE_NOTIFY, mxMainWindow::OnNovaUpdateNotify)
 	EVT_MENU(mxID_NOVA_REPORT, mxMainWindow::OnNovaReport)
 	EVT_MENU(mxID_NOVA_FORMAT, mxMainWindow::OnNovaFormat)
+	EVT_MENU_RANGE(mxID_NOVA_TEMPLATE_FIRST, mxID_NOVA_TEMPLATE_LAST, mxMainWindow::OnNovaTemplate)
 //	EVT_MENU(mxID_HELP_LOGGER, mxMainWindow::OnHelpLogger)
 	
 	EVT_MENU(mxID_VIEW_NOTEBOOK_PREV, mxMainWindow::OnViewNotebookPrev)
@@ -384,6 +386,10 @@ void mxMainWindow::CreateMenus() {
 	utils->AddItemToMenu(help,mxID_HELP_ABOUT, _Z("Acerca de..."),"","acerca_de.png");
 	// Menu propio: aca van las funciones que el PSeInt original no tiene
 	wxMenu *nova = new wxMenu, *looks = new wxMenu;
+	wxMenu *templates = new wxMenu;
+	for (int i=0;i<NOVA_TEMPLATES_COUNT;i++)
+		templates->Append(mxID_NOVA_TEMPLATE_FIRST+i, wxString::FromUTF8(NOVA_TEMPLATES[i].menu));
+	nova->AppendSubMenu(templates, "Nuevo con plantilla");
 	nova->Append(mxID_NOVA_FORMAT, "Formatear algoritmo\tCtrl+Shift+I", "Corrige el sangrado y las mayusculas de las palabras clave");
 	nova->AppendSeparator();
 	looks->AppendRadioItem(mxID_NOVA_THEME_LIGHT, "Tema Claro");
@@ -1678,6 +1684,15 @@ void mxMainWindow::OnNovaFormat(wxCommandEvent &evt) {
 		source->GotoPos(source->GetLineEndPosition(line));
 		source->SetFocus();
 	}
+}
+
+void mxMainWindow::OnNovaTemplate(wxCommandEvent &evt) {
+	const int n = evt.GetId()-mxID_NOVA_TEMPLATE_FIRST;
+	if (n<0 || n>=NOVA_TEMPLATES_COUNT) return;
+	mxSource *source = NewProgram();
+	source->SetText(wxString::FromUTF8(NovaTemplateText(n, cfg_lang[LS_PREFER_ALGORITMO], cfg_lang[LS_BASE_ZERO_ARRAYS]).c_str()));
+	source->Analyze();
+	source->SetFocus();
 }
 
 void mxMainWindow::OnNovaReport(wxCommandEvent &evt) {
