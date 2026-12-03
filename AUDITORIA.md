@@ -28,7 +28,7 @@ Clic real en − +, Ctrl+rueda, submenú "Texto de menus y paneles" y su reinici
 
 ## Hallazgos
 
-- **Sin copia externa:** las fuentes ya están en Git (`4827192` base, `e71df5d` Nova), pero no hay remoto.
+- **Copia externa:** repo privado `circularnatural/pseint-nova` (`origin`).
 - **Build no reproducible:** `build.sh` modifica `configs/config.lnx` con `sed` y el parche no lo incluye. El sello `-dirty` ignora cambios dentro de `surface/`.
 - **Parche desactualizable a mano:** se regenera con un comando copiado de `HANDOFF.md`; nada comprueba que coincida con lo compilado.
 - **Sin instalación en script:** copiar los binarios a `app/bin` es manual. `app/bin/psterm.orig` es el original.
@@ -46,7 +46,7 @@ Clic real en − +, Ctrl+rueda, submenú "Texto de menus y paneles" y su reinici
 
 | # | Mejora | Evidencia | Esfuerzo | Beneficio |
 |---|---|---|---|---|
-| 1 | Remoto privado (las fuentes ya están versionadas) | `git remote` vacío | Bajo | Evita perder el trabajo |
+| 1 | Hecho: fuentes versionadas y repo privado | `git remote -v` | - | - |
 | 2 | `install.sh`: compilar, respaldar, instalar y regenerar el parche | pasos manuales en `HANDOFF.md` | Bajo | Menos errores |
 | 3 | Probar a mano la lista "Sin probar" | sección anterior | Bajo | Confianza en lo entregado |
 | 4 | Ventana de ejecución proporcional a su letra y que recuerde tamaño | captura 550x350 | Bajo | Uso diario |
