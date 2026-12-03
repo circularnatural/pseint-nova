@@ -1,4 +1,20 @@
-# Handoff (03/12/2026, v0.8.1 sin publicar) — PSeInt Nova
+# Handoff (03/12/2026, funciones chicas en `main`) — PSeInt Nova
+
+## Funciones chicas de la auditoría (después de v0.8.1, sin publicar)
+**Ojo al publicar v0.8.1:** `main` ya tiene estas funciones y `VERSION` sigue en 0.8.1. Para publicar 0.8.1 tal como se probó, usar el commit `6b557b4` (no `HEAD`) para `windows-build` y para `main`; o subir la versión (0.9.0) y rearmar los paquetes. Decide el usuario. `dist/` es el build de `0d402e6`.
+
+- 3, formatear: Nova > Formatear algoritmo (Ctrl+Shift+I). PSeInt solo corregía el sangrado (Ctrl+I). No toca "Y", "O", "No" (suelen ser variables). `84981b1`.
+- 4, plantillas: Nova > Nuevo con plantilla (7). PSeInt tiene ejemplos y comandos sueltos, no plantillas. `eed025e`.
+- 8, perfil en el primer arranque: **ya existe** en PSeInt (diálogo de bienvenida; `UTN-TUPAD-Ingreso2026` está en la lista). Sin cambios.
+- 9, importar: Nova > Importar fuentes y perfil de PSeInt... (lee `~/.pseint/config`, no lo modifica). `f580cdc`.
+- 12, tema: Nova > Apariencia > Seguir al sistema. PSeInt solo miraba el tema en el primer arranque. Se aplica al iniciar, no en vivo. `a95533f`.
+- 14, presentación: Nova > Modo presentación (Shift+F11). PSeInt tenía pantalla completa (F11). `4973306`.
+
+Probado (Linux, pantalla virtual, `./build.sh`): cada función en pantalla; plantillas ejecutadas con perfil estricto e índices 0 y 1; `test/nova` en verde; intérprete 195/195.
+
+Sin probar: Windows (nada compilado; el tema usa el registro y el importado lee `%USERPROFILE%\pseint\config`), Wayland real, GNOME, el paquete portable, cambiar el tema del sistema entre claro y oscuro desde el escritorio real, ejecutar y paso a paso dentro del modo presentación, F11 durante la presentación, importar un perfil personalizado, formatear con deshacer (Ctrl+Z), plantillas distintas de "Función propia" en pantalla. Las funciones nuevas no están en `README.md` ni en las notas de release. `app/bin` no se tocó.
+
+## Anterior
 
 ## Estado al 03/12/2026: v0.8.1 lista en local, falta publicar
 `main` local sin push. `PLAN-v0.9.md` y `AUDITORIA-v0.8.0.md` siguen sin commitear (repo público). Push y release solo con autorización.
@@ -31,7 +47,7 @@
 - 32 bits: no se hace (MSYS2 no mostró paquete de wxWidgets i686; Windows 11 no tiene 32 bits).
 
 ### Pendiente
-- Funciones de la auditoría, en el orden de `PLAN-v0.9.md`: B 3, 4, 8, 9, 12, 14; M 1, 2, 6, 7, 13, 15, 16, 17, 18; A 5, 10, 11 (diseñar y confirmar alcance). Antes de cada una, mirar si PSeInt ya la tiene.
+- Funciones de la auditoría, en el orden de `PLAN-v0.9.md` (las B ya están): M 1, 2, 6, 7, 13, 15, 16, 17, 18; A 5, 10, 11 (diseñar y confirmar alcance). Antes de cada una, mirar si PSeInt ya la tiene.
 - `app/bin` sigue en `b4b9f28` (hay un `wxPSeInt` del usuario abierto desde `app/`).
 - `surface/build/src` y `src-original` (no versionados) quedaron como estaban.
 
