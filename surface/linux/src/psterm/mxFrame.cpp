@@ -10,6 +10,11 @@
 #include "../wxPSeInt/string_conversions.h"
 #include "mxFrame.h"
 #include "mxConsole.h"
+#include <wx/display.h>
+#include <wx/ffile.h>
+#include <wx/filename.h>
+
+static wxString SizeFile() { return wxFileName::GetHomeDir()+wxFileName::GetPathSeparator()+".pseint"+wxFileName::GetPathSeparator()+"nova-psterm"; }
 using namespace std;
 
 enum { FRAME_ID_BASE=wxID_HIGHEST+1000, FRAME_ID_PLAY, FRAME_ID_RUN_AGAIN };
@@ -83,6 +88,15 @@ mxFrame::mxFrame(wxString command, int port, int id, bool debug, win_props props
 		socket->Connect(address,false);
 	}
 #endif
+	// el ultimo tamano elegido, salvo que el entorno pida una posicion (paso a paso, pruebas)
+	if (!(props.set_left||props.set_right||props.set_bottom||props.set_top)) {
+		wxString saved; long w=0,h=0;
+		if (wxFileName::FileExists(SizeFile()) && wxFFile(SizeFile()).ReadAll(&saved)
+		    && saved.BeforeFirst(' ').ToLong(&w) && saved.AfterFirst(' ').Trim().ToLong(&h) && w>=300 && h>=200) SetSize(w,h);
+		int n = wxDisplay::GetFromWindow(this);
+		wxRect area = wxDisplay(n==wxNOT_FOUND?0u:unsigned(n)).GetClientArea();
+		SetSize(std::min(GetSize().x,area.width), std::min(GetSize().y,area.height));
+	}
 	console->Run(command);
 	console->SetFocus();
 	if (props.set_left||props.set_right||props.set_bottom||props.set_top) {
@@ -173,6 +187,10 @@ void mxFrame::OnProcessTerminated ( ) {
 }
 
 void mxFrame::OnClose (wxCloseEvent & event) {
+	if (!IsMaximized() && !IsFullScreen() && wxFileName::DirExists(wxPathOnly(SizeFile()))) {
+		wxFFile f(SizeFile(),"w");
+		if (f.IsOpened()) f.Write(wxString::Format("%d %d\n",GetSize().x,GetSize().y));
+	}
 	console->KillProcess();
 	wxExit();
 }

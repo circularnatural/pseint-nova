@@ -348,7 +348,9 @@ int ConfigManager::GetDebugPort ( ) {
 
 wxString ConfigManager::GetTermCommand ( ) {
 	return psterm_command + (config->use_dark_psterm?" --darktheme":"")
-		+ " \"--font="<<config->term_font_name<<":"<<config->term_font_size<<"\"";
+		+ " \"--font="<<config->term_font_name<<":"<<config->term_font_size<<"\""
+		// proporcional a la letra; psterm prefiere el ultimo tamano que se le haya dado
+		<<" --width="<<UiPx(550*config->term_font_size/11)<<" --height="<<UiPx(350*config->term_font_size/11);
 }
 
 void ConfigManager::Log ( ) const {

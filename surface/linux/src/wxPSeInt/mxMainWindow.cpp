@@ -178,6 +178,7 @@ BEGIN_EVENT_TABLE(mxMainWindow, wxFrame)
 	EVT_MENU(mxID_HELP_EXAMPLES, mxMainWindow::OnHelpExamples)
 	EVT_MENU(mxID_HELP_UPDATES, mxMainWindow::OnHelpUpdates)
 	EVT_MENU(mxID_NOVA_UPDATE_NOTIFY, mxMainWindow::OnNovaUpdateNotify)
+	EVT_MENU(mxID_NOVA_REPORT, mxMainWindow::OnNovaReport)
 //	EVT_MENU(mxID_HELP_LOGGER, mxMainWindow::OnHelpLogger)
 	
 	EVT_MENU(mxID_VIEW_NOTEBOOK_PREV, mxMainWindow::OnViewNotebookPrev)
@@ -408,6 +409,7 @@ void mxMainWindow::CreateMenus() {
 	nova->Append(mxID_CONFIG_SELECT_FONTS, "Fuentes del editor y la terminal...");
 	nova->AppendCheckItem(mxID_NOVA_UPDATE_NOTIFY, "Avisar versiones nuevas al iniciar");
 	nova->Check(mxID_NOVA_UPDATE_NOTIFY, config->nova_update_check);
+	nova->Append(mxID_NOVA_REPORT, "Reportar un problema...");
 	menu->Append(nova, "&Nova");
 	
 	menu->Append(help, _Z("A&yuda"));
@@ -1650,6 +1652,11 @@ void mxMainWindow::ResetInLogMode() {
 void mxMainWindow::OnNovaUpdateNotify(wxCommandEvent &evt) {
 	config->nova_update_check = evt.IsChecked();
 	if (evt.IsChecked()) config->nova_update_skip = "";
+}
+
+void mxMainWindow::OnNovaReport(wxCommandEvent &evt) {
+	// abre el formulario del repo con la version cargada; el usuario lo revisa antes de enviarlo
+	wxLaunchDefaultBrowser("https://github.com/circularnatural/pseint-nova/issues/new?template=problema.yml&version=" NOVA_VERSION);
 }
 
 void mxMainWindow::NovaRestart() {

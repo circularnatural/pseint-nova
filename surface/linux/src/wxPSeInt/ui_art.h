@@ -20,6 +20,9 @@ inline void UiZoomWindow(wxWindow *w, int percent) {
 
 // Cruz con transparencia real (con mascara quedaba un borde de color)
 inline wxBitmap UiCloseBitmap(const wxColour &colour) {
+	static wxBitmap cache;
+	static unsigned long cached = 0;
+	if (cache.IsOk() && cached==colour.GetRGB()) return cache; // se pide en cada repintado
 	int s = UiPx(16);
 	double m = s/5.0, half = std::max(2.0, s/9.0)/2;
 	wxImage img(s,s);
@@ -33,7 +36,8 @@ inline wxBitmap UiCloseBitmap(const wxColour &colour) {
 		}
 		img.SetAlpha(x,y,(unsigned char)(a*255));
 	}
-	return wxBitmap(img);
+	cached = colour.GetRGB();
+	return cache = wxBitmap(img);
 }
 
 // Se impone en cada dibujo: al cambiar el tema, wx restaura sus cruces y fuentes chicas

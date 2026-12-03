@@ -7,6 +7,9 @@
 #include <wx/bitmap.h>
 #include <wx/image.h>
 #include <wx/font.h>
+#include <wx/app.h>
+#include <wx/utils.h>
+#include <wx/window.h>
 #include <wx/dcscreen.h>
 #include <wx/display.h>
 #include <wx/filename.h>
@@ -38,9 +41,16 @@ inline double UiDpiFactor() {
 	return f > 0 ? f : 1.0;
 }
 
+// area util de la pantalla en uso: la de la ventana, o la del puntero si todavia no hay ventana
+inline wxRect UiArea(const wxWindow *w = nullptr) {
+	if (!w && wxTheApp) w = wxTheApp->GetTopWindow();
+	int n = w ? wxDisplay::GetFromWindow(w) : wxDisplay::GetFromPoint(wxGetMousePosition());
+	return wxDisplay(n==wxNOT_FOUND ? 0u : unsigned(n)).GetClientArea();
+}
+
 // zoom recomendado segun el alto util en medidas logicas (720p/1080p: 100, 1440p: 125, 4K sin escalar: 170)
 inline long UiAutoZoom() {
-	double h = wxDisplay(0u).GetClientArea().GetHeight() / UiDpiFactor();
+	double h = UiArea().GetHeight() / UiDpiFactor();
 	return h<1250 ? 100 : (h<1850 ? 125 : 170);
 }
 
@@ -121,7 +131,7 @@ inline wxBitmap UiBitmap(const wxString &path, double extra = 1.0, double device
 		f = UiDpiFactor() * 0.8 / 4.0; // la barra de menus la dibuja Windows y no tiene zoom
 	} else if (p.Contains("/inst/")) {
 		// los 9 botones de comandos tienen que entrar en el alto de la pantalla
-		double max_h = wxDisplay(0u).GetClientArea().GetHeight() * 0.088;
+		double max_h = UiArea().GetHeight() * 0.088;
 		if (img.GetHeight() * f > max_h) f = max_h / img.GetHeight();
 	}
 	if (config->use_dark_theme && !p.Contains("/vars/")) UiDarken(img, p); // las etiquetas de variables ya traen su fondo

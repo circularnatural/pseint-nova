@@ -13,7 +13,7 @@
 #include "ui_scale.h"
 #include "string_conversions.h"
 
-#define ERROR_PAGE(page) wxString("<I>ERROR</I>: La pagina \"")<<page<<"\" no se encuentra. <br><br> La ayuda de <I>PSeInt</I> aun esta en contruccion."
+#define ERROR_PAGE(page) wxString("<I>ERROR</I>: La pagina \"")<<page<<"\" no se encuentra. <br><br> La ayuda de <I>PSeInt Nova</I> aun esta en contruccion."
 #include <wx/settings.h>
 
 mxHelpWindow *helpw = NULL;
@@ -51,7 +51,7 @@ mxHelpWindow::mxHelpWindow(wxString file)
 			   wxDefaultPosition, wxDefaultSize, wxDEFAULT_FRAME_STYLE) 
 {
 
-	wxSize screen = wxDisplay(0u).GetClientArea().GetSize();
+	wxSize screen = UiArea(main_window).GetSize();
 	SetSize(std::min(UiTextPx(920),screen.x*9/10), std::min(UiTextPx(620),screen.y*9/10));
 	
 	wxPanel *panel= new wxPanel(this);

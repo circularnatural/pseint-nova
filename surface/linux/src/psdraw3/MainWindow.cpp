@@ -68,7 +68,8 @@ END_EVENT_TABLE()
 
 MainWindow::MainWindow(wxString title):wxFrame(nullptr,wxID_ANY,title,wxDefaultPosition,wxSize(g_view.win_w,g_view.win_h),wxDEFAULT_FRAME_STYLE) {
 	
-	wxRect area = wxDisplay(0u).GetClientArea();
+	int screen = wxDisplay::GetFromPoint(wxGetMousePosition());
+	wxRect area = wxDisplay(screen==wxNOT_FOUND?0u:unsigned(screen)).GetClientArea();
 	SetSize(std::min(g_view.win_w,area.width), std::min(g_view.win_h,area.height));
 	
 	wxIconBundle bundle;
