@@ -31,3 +31,7 @@ Aprobado: bajar `appimagetool-x86_64.AppImage` y `runtime-x86_64` de github.com/
 ## D-007 — Publicar como v0.9.0 y alcance del idioma (03/12/2026)
 
 Pedido del usuario: sanear, commit, push y release con GitHub Actions antes de seguir. Supuesto: la versión es 0.9.0 (main ya tiene las funciones nuevas; 0.8.1 nunca se publicó). Idioma, elegida A: selector Español / English en Nova para diálogos y menú Nova, con español por defecto; se descartaron traducir toda la interfaz y solo los botones del sistema.
+
+## D-008 — Publicar 0.9.1 (03/12/2026)
+
+Elegida B: publicar ya idioma, barra y pestañas como v0.9.1. Se descartaron probarlo antes en el equipo y corregir primero el actualizador (límite de consultas, `**`, orden No / Sí).

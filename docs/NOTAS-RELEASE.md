@@ -12,6 +12,12 @@ Los `.sha256` sirven para verificar la descarga y los `Source code` son el códi
 Windows: **Extraer todo** y abrir `wxPSeInt`. ¿Primera vez? [Tu primer algoritmo](https://github.com/circularnatural/pseint-nova/blob/main/docs/PRIMER-ALGORITMO.md).
 
 ## Cambios
+- **Idioma:** Nova > Idioma / Language (español por defecto, o inglés) cambia el menú Nova, las preguntas y los títulos de los selectores de archivo. El resto de la app sigue en español.
+- Nova > Novedades de cada versión abre la lista de cambios.
+- Los botones propios de Nova quedaron al final de la barra: los originales no se mueven.
+- Botón de la lista de pestañas redibujado.
+
+Desde la 0.9.0:
 - **Plantillas** para empezar un algoritmo y **Formatear algoritmo** (Ctrl+Shift+I).
 - **Ayuda con los errores:** sugerencias en cada error y corrector de palabras clave mal escritas.
 - **Autoguardado** y recuperación de lo que no se guardó; **entradas de prueba** recordadas.

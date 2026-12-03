@@ -1,9 +1,9 @@
 # Cambios de PSeInt Nova
 
-## Sin publicar
+## 0.9.1 (03/12/2026)
 
-- **Idioma:** Nova > Idioma / Language (español por defecto, o inglés) cambia el menú Nova, las preguntas y los selectores de archivo. El resto de la app sigue en español.
-- Nova > Novedades de cada versión abre esta lista.
+- **Idioma:** Nova > Idioma / Language (español por defecto, o inglés) cambia el menú Nova, las preguntas y los títulos de los selectores de archivo. El resto de la app sigue en español.
+- Nova > Novedades de cada versión abre la lista de cambios.
 - Los botones propios de Nova quedaron al final de la barra: los originales no se mueven.
 - Botón de la lista de pestañas redibujado.
 

@@ -1,5 +1,8 @@
 # Handoff (03/12/2026, funciones medianas en `main`) — PSeInt Nova
 
+## Publicación v0.9.1 (03/12/2026, D-008)
+Push y release de idioma, barra y pestañas. Reemplaza el "sin push" de abajo. `app/` sigue en `832a400` (mismo código, rotulado 0.9.0).
+
 ## Estado tras publicar v0.9.0 (03/12/2026)
 - Release `v0.9.0` publicado desde `8522126` (CI Linux y Windows x64/ARM64 en verde). Los commits posteriores (idioma, barra, pestañas) están **sin push**.
 - `surface/linux/app` actualizado a `832a400`; respaldo en `dist/app-antes-de-0.9.0.tar.gz` y `app/bin/*.prev`.
