@@ -33,6 +33,15 @@ int main() {
 	assert(Changes("intro\n## Cambios\n- a\n")=="- a\n");
 	assert(Changes("- sin titulo")=="- sin titulo");
 
+	// sin API (limite de consultas): la version sale de la pagina releases/latest
+	assert(PageVersion("<a href=\"/x/releases/tag/*name\"><meta property=\"og:url\" content=\"/o/r/releases/tag/v0.9.1\" />")=="0.9.1");
+	assert(PageVersion("<meta property=\"og:url\" content=\"/o/r/releases\" />").empty());
+	assert(PageVersion("").empty());
+
+	// las notas se muestran en una caja de texto: sin marcas de markdown
+	assert(PlainText("- **Idioma:** Nova > `A-` ver [la guia](https://x/y.md).\n")=="- Idioma: Nova > A- ver la guia.\n");
+	assert(PlainText("[sin enlace] y 2*3")=="[sin enlace] y 2*3");
+
 	const std::string h(64,'a');
 	assert(FindSha256(h+"  PSeInt.tar.gz\n")==h);
 	assert(FindSha256("SHA256 hash of f:\r\n"+std::string(64,'A')+"\r\nCertUtil: ok\r\n")==h);

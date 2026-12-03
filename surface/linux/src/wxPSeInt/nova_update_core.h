@@ -81,6 +81,33 @@ inline std::string Changes(const std::string &body) {
 	return p==std::string::npos ? body : body.substr(p+mark.size());
 }
 
+// Version en la pagina releases/latest de GitHub (sin el limite de la API). Vacio si no hay.
+inline std::string PageVersion(const std::string &html) {
+	size_t p = html.find("property=\"og:url\" content=\"");
+	if (p==std::string::npos) return "";
+	const std::string mark = "/releases/tag/";
+	p = html.find(mark,p);
+	if (p==std::string::npos) return "";
+	p += mark.size();
+	size_t end = html.find('"',p);
+	return end==std::string::npos ? "" : CleanVersion(html.substr(p,end-p));
+}
+
+// Notas en markdown a texto: saca **, ` y deja solo el texto de los enlaces.
+inline std::string PlainText(const std::string &md) {
+	std::string out;
+	for (size_t i=0;i<md.size();i++) {
+		if (md[i]=='`' || md[i]=='\r') continue;
+		if (md.compare(i,2,"**")==0) { i++; continue; }
+		if (md[i]=='[') {
+			size_t mid = md.find("](",i), end = mid==std::string::npos ? mid : md.find(')',mid);
+			if (end!=std::string::npos && md.find('\n',i)>end) { out += PlainText(md.substr(i+1,mid-i-1)); i = end; continue; }
+		}
+		out += md[i];
+	}
+	return out;
+}
+
 // Hash en la salida de sha256sum ("hash  archivo") o de certutil (el hash solo en su renglon).
 inline std::string FindSha256(const std::string &text) {
 	std::istringstream in(text);

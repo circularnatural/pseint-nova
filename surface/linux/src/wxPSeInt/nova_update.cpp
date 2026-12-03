@@ -2,6 +2,7 @@
 // paquete de esta plataforma, verifica su SHA-256 y reemplaza los archivos. Usa curl (o wget), tar y
 // sha256sum/certutil del sistema; los comandos corren dentro de una carpeta propia con nombres fijos.
 #include "nova_lang.h"
+#include "nova_ask.h"
 #include <wx/wx.h>
 #include <wx/process.h>
 #include <wx/busyinfo.h>
@@ -123,12 +124,6 @@ wxString Install(const wxString &version) { // devuelve el error, o vacio si que
 	return "";
 }
 
-bool Ask(const wxString &message, const wxString &title, long icon) {
-	wxMessageDialog dlg(main_window, message, title, wxYES_NO|icon);
-	dlg.SetYesNoLabels(NovaT(U8("Sí"),"Yes"), "No");
-	return dlg.ShowModal()==wxID_YES;
-}
-
 void Offer(const wxString &version, const wxString &notes) {
 	const bool self = CanSelfUpdate();
 	wxDialog dlg(main_window, wxID_ANY, NovaT(U8("Actualización de PSeInt Nova"),"PSeInt Nova update"), wxDefaultPosition, wxDefaultSize, wxDEFAULT_DIALOG_STYLE|wxRESIZE_BORDER);
@@ -160,58 +155,76 @@ void Offer(const wxString &version, const wxString &notes) {
 		if (!self) { wxLaunchDefaultBrowser(RELEASES+"/latest"); return; }
 		const wxString error = Install(version);
 		if (!error.IsEmpty()) {
-			if (Ask(error+NovaT(U8("\n\n¿Abrir la página de descargas?"),"\n\nOpen the downloads page?"), NovaT(U8("No se actualizó"),"Not updated"), wxICON_WARNING))
+			if (NovaAsk(error+NovaT(U8("\n\n¿Abrir la página de descargas?"),"\n\nOpen the downloads page?"), NovaT(U8("No se actualizó"),"Not updated"), wxYES_NO|wxICON_WARNING, main_window)==wxYES)
 				wxLaunchDefaultBrowser(RELEASES+"/latest");
-		} else if (Ask(NovaT(U8("Listo: se instaló la versión "),"Done: installed version ")+version+NovaT(U8(".\n¿Reiniciar ahora? Si hay cambios sin guardar, se pregunta antes."),".\nRestart now? You will be asked about unsaved changes first."), "PSeInt Nova", wxICON_QUESTION)) {
+		} else if (NovaAsk(NovaT(U8("Listo: se instaló la versión "),"Done: installed version ")+version+NovaT(U8(".\n¿Reiniciar ahora? Si hay cambios sin guardar, se pregunta antes."),".\nRestart now? You will be asked about unsaved changes first."), "PSeInt Nova", wxYES_NO|wxICON_QUESTION, main_window)==wxYES) {
 			main_window->NovaRestart();
 		}
 	}
 }
 
+// Consulta en segundo plano. Primero la API; si no responde (sin clave da 60 consultas por hora por IP,
+// poco para un aula), la pagina releases/latest y las notas del archivo de ese tag.
 class CheckProcess : public wxProcess {
 public:
+	enum Step { API, PAGE, NOTES };
 	static bool running;
-	CheckProcess(bool manual, bool wget) : m_manual(manual), m_wget(wget) { running = true; }
-	static void Start(bool manual, bool wget) {
-		const wxString url = Setting("NOVA_UPDATE_URL", "https://api.github.com/repos/circularnatural/pseint-nova/releases/latest");
-		CheckProcess *p = new CheckProcess(manual,wget);
+	CheckProcess(bool manual, bool wget, Step step, const wxString &version) : m_manual(manual), m_wget(wget), m_step(step), m_version(version) { running = true; }
+	static void Start(bool manual, bool wget=false, Step step=API, const wxString &version=wxString()) {
+		wxString url;
+		if (step==API) url = Setting("NOVA_UPDATE_URL", "https://api.github.com/repos/circularnatural/pseint-nova/releases/latest");
+		else if (step==PAGE) url = Setting("NOVA_UPDATE_PAGE", RELEASES+"/latest");
+		else url = Setting("NOVA_UPDATE_NOTES", "https://raw.githubusercontent.com/circularnatural/pseint-nova") + "/v" + version + "/docs/NOTAS-RELEASE.md";
+		CheckProcess *p = new CheckProcess(manual,wget,step,version);
 		if (wxFileExists(File())) wxRemoveFile(File()); // sin la guarda, wx muestra un error
-		if (RunIn(config->temp_dir, DownloadCommand(wget,url,"nova-latest.json",20), wxEXEC_ASYNC, p)<=0) { delete p; Failed(manual); }
+		if (RunIn(config->temp_dir, DownloadCommand(wget,url,"nova-latest.txt",20), wxEXEC_ASYNC, p)<=0) { delete p; running = false; Failed(manual); }
 	}
 	void OnTerminate(int, int status) override {
 		const bool manual = m_manual, wget = m_wget;
+		const Step step = m_step;
+		wxString version = m_version;
 		delete this;
 		running = false;
 		if (!config || !main_window) return; // el programa se esta cerrando
-		const std::string json = status==0 ? ReadAll(File()) : std::string();
-		const std::string version = nova::CleanVersion(nova::JsonString(json,"tag_name"));
+		const std::string data = status==0 ? ReadAll(File()) : std::string();
+		if (step==NOTES) { Show(version,data); return; }
+		version = step==API ? nova::CleanVersion(nova::JsonString(data,"tag_name")) : nova::PageVersion(data);
+		if (version.empty()) {
 #ifndef __WXMSW__
-		if (version.empty() && !wget) { Start(manual,true); return; } // sin curl
+			if (!wget) { Start(manual,true,step); return; } // sin curl
 #endif
-		if (version.empty()) { Failed(manual); return; }
-		if (!nova::IsNewer(version,NOVA_VERSION)) {
+			if (step==API) Start(manual,false,PAGE); else Failed(manual);
+			return;
+		}
+		if (!nova::IsNewer(std::string(version.utf8_str()),NOVA_VERSION)) {
 			if (manual) wxMessageBox(NovaT(U8("Ya tenés la última versión ("),"You already have the latest version (")+NOVA_VERSION+U8(")."), U8("PSeInt Nova"), wxOK|wxICON_INFORMATION, main_window);
 			return;
 		}
 		if (!manual && (!config->nova_update_check || config->nova_update_skip==version)) return;
-		// fuera de OnTerminate: adentro, wx no detecta el fin de los programas que se lanzan despues
-		const wxString v(version), notes = U8(nova::Changes(nova::JsonString(json,"body")).c_str());
-		main_window->CallAfter([v,notes]() { Offer(v,notes); });
+		if (step==PAGE) Start(manual,wget,NOTES,version);
+		else Show(version,nova::JsonString(data,"body"));
 	}
 private:
-	static wxString File() { return config->temp_dir + wxFileName::GetPathSeparator() + "nova-latest.json"; }
+	static void Show(const wxString &version, const std::string &body) {
+		wxString notes = U8(nova::Changes(nova::PlainText(body)).c_str());
+		if (notes.IsEmpty()) notes = NovaT(U8("No se pudieron bajar las notas. Están en:\n"),"Could not download the notes. They are at:\n")+RELEASES;
+		// fuera de OnTerminate: adentro, wx no detecta el fin de los programas que se lanzan despues
+		main_window->CallAfter([version,notes]() { Offer(version,notes); });
+	}
+	static wxString File() { return config->temp_dir + wxFileName::GetPathSeparator() + "nova-latest.txt"; }
 	static void Failed(bool manual) {
-		running = false;
 		if (manual) wxMessageBox(NovaT(U8("No se pudo consultar si hay versiones nuevas. Revisá la conexión.\n"),"Could not check for new versions. Check your connection.\n")+RELEASES, U8("PSeInt Nova"), wxOK|wxICON_WARNING, main_window);
 	}
 	bool m_manual, m_wget;
+	Step m_step;
+	wxString m_version;
 };
 bool CheckProcess::running = false;
 
 }
 
 void NovaCheckUpdates(bool manual) {
-	if (!CheckProcess::running) CheckProcess::Start(manual,false);
+	if (!CheckProcess::running) CheckProcess::Start(manual);
 }
 
 void NovaCleanUpdate() {

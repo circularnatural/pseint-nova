@@ -1,5 +1,11 @@
 # Cambios de PSeInt Nova
 
+## Sin publicar
+
+- El aviso de versiones nuevas funciona aunque la API de GitHub rechace la consulta (muchas máquinas con la misma IP).
+- Las notas de la actualización se ven sin marcas de formato.
+- Las preguntas del actualizador salen en orden Sí / No.
+
 ## 0.9.1 (03/12/2026)
 
 - La pantalla de inicio dura 2 segundos.

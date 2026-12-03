@@ -141,7 +141,7 @@ ${OBJS_DIR}/Keywords.o: ../pseint/Keywords.cpp ../pseint/Keywords.hpp ../pseint/
 ${OBJS_DIR}/strFuncs.o: ../pseint/strFuncs.cpp ../pseint/strFuncs.hpp ../pseint/debug.h
 	${GPP} ${CXXFLAGS} -c ../pseint/strFuncs.cpp -o $@
 
-${OBJS_DIR}/nova_update.o: nova_update.cpp nova_update.h nova_update_core.h nova_version.h ConfigManager.h mxMainWindow.h ui_scale.h nova_lang.h
+${OBJS_DIR}/nova_update.o: nova_update.cpp nova_update.h nova_update_core.h nova_version.h ConfigManager.h mxMainWindow.h ui_scale.h nova_lang.h nova_ask.h
 	${GPP} ${CXXFLAGS} -c nova_update.cpp -o $@
 
 ${OBJS_DIR}/nova_autosave.o: nova_autosave.cpp nova_autosave.h ConfigManager.h mxMainWindow.h mxSource.h error_recovery.h nova_ask.h nova_lang.h
