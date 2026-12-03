@@ -4,30 +4,38 @@ Notas técnicas. Las rutas son relativas a la raíz del repo. Paquete portable L
 
 Mejoras de interfaz para PSeInt 20250314 (GPL), recuperadas de Surface (`C:\Dev\pseint-nitido`) el 02/12/2026.
 
-- `zoom-hd.patch`: cambios sobre `wxPSeInt` y `psterm` (zoom con Ctrl +/-/0, imágenes en alta resolución, configuración propia `config-nova`).
 - `surface/linux/src`: fuentes vivas, versionadas. El commit `4827192` es el árbol original de PSeInt 20250314; `git diff 4827192 -- surface/linux/src` muestra los cambios de Nova.
-- También versionados: `surface/linux/app/imgs-hd`, `surface/extras` y `surface/build` (imágenes y scripts). Fuera de Git: la app armada, `build/src*` y la configuración personal.
-- Un clon compila con `sh build.sh`, pero no trae la app armada (`surface/linux/app`).
+- `surface/linux/src/bin`: recursos que van en los paquetes (ayuda, ejemplos, perfiles, iconos `imgs` e `imgs-hd`, `icono.png`).
+- Fuera de Git: lo compilado (`src/bin/bin`, `src/temp`), la app instalada (`surface/linux/app`) y la configuración personal.
 
 
 ## Linux
 
-Requiere `libwxgtk3.2-dev`. Desde la raíz del repo:
+Requiere `g++`, `make` y `libwxgtk3.2-dev`. Desde la raíz del repo:
 
 ```bash
 ./build.sh
 ```
 
-`build.sh` sella la versión (`VERSION`, SemVer), el commit y la fecha/hora en `nova_version.h` (se ven en el splash y en "Acerca de") y agrega `-lgtk-3 -lgobject-2.0` a `configs/config.lnx`. Para publicar: subir `VERSION`, commitear, compilar e instalar (`bin/bin/wxPSeInt`, `bin/bin/psterm` y `bin/bin/psdraw3` a `app/bin/`). El icono de la app se regenera con `python3 icono.py surface/linux/app`; los de menús y del editor de diagramas, con `python3 iconos_nova.py surface/linux/app`.
+`build.sh` sella la versión (`VERSION`, SemVer), el commit y la fecha/hora en `nova_version.h` (se ven en el splash y en "Acerca de") y compila los siete módulos desde las fuentes. Los binarios quedan en `surface/linux/src/bin/bin`.
+
+Paquete portable: `sh surface/build/paquete-linux.sh` compila y deja el `.tar.gz` y su SHA-256 en `dist/`.
+
+Tests del intérprete (después de compilar): `sh surface/linux/src/test/interp/runall.sh`.
+
+Iconos: se regeneran solo si cambian los generadores. Requieren Python 3 con Pillow y la fuente DejaVu (`python3-pil`, `fonts-dejavu`):
+
+```bash
+python3 icono.py surface/linux/src/bin
+```
+
+```bash
+python3 iconos_nova.py surface/linux/src/bin
+```
+
+Config: `~/.pseint/config-nova`.
 
 `-DwxDEBUG_LEVEL=0` es necesario: sin él falla con las wx incluidas en PSeInt (`wxTheAssertHandler`).
-
-App armada en `surface/linux/app` (copia del PSeInt instalado + binario + `imgs-hd` + perfiles de `src/bin/perfiles`); se abre con `./pseint`. Config: `~/.pseint/config-nova`.
-
-Estado: compila y abre en Linux. Cruces y fuentes mayores, tema claro/oscuro y zoom (menú Nova > Apariencia; las funciones propias van en ese menú), botón de tema en la barra, iconos con contraste en oscuro, icono propio (`icono.py`).
-
-Abrir con `surface/linux/app/pseint-nova` (menú: "PSeInt Nova"). Zoom actual: `ui_zoom=150`.
-Probado: ejecución de un algoritmo (acción de F9). Sin probar: pulsar la tecla F9, clic en el botón o menú de tema, "Acerca de", atajos de zoom, paso a paso, diálogos y diagrama de flujo. La ventana de ejecución abre chica para su letra.
 
 ## Texto y paneles (v0.5.0)
 

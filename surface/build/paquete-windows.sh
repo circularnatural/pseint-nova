@@ -8,13 +8,12 @@ WXCFG=$(command -v wx-config-3.2 || command -v wx-config)
 mkdir -p "$SRC/bin" "$R/dist"
 for m in pseint psexport hoewrap wxPSeInt pseval psterm psdraw3 psdrawE; do
 	echo "== $m"
-	make -k -C "$SRC/$m" -f Makefile ARCH=winci WXCFG="$WXCFG" -j4
+	make -C "$SRC/$m" -f Makefile ARCH=winci WXCFG="$WXCFG" -j4
 done
 N=PSeInt-Nova-$V-windows-x64; P=$R/dist/$N
 rm -rf "$P" "$P.zip"; mkdir -p "$P"
 for b in wxPSeInt pseint psexport pseval psterm psdraw3 psdrawE; do cp "$SRC/bin/$b.exe" "$P/"; done
-for f in help ejemplos perfiles imgs creator.psz Inconsolata-Regular.ttf; do cp -r "$SRC/bin/$f" "$P/"; done
-cp -r "$R/surface/linux/app/imgs-hd" "$P/"
+for f in help ejemplos perfiles imgs imgs-hd creator.psz Inconsolata-Regular.ttf icono.png; do cp -r "$SRC/bin/$f" "$P/"; done
 cp "$R/LICENSE" "$P/"; echo 20250314 > "$P/version"; touch "$P/pseint.dir"
 for b in "$P"/*.exe; do ldd "$b"; done | awk -v p="$MSYSTEM_PREFIX/bin/" 'index($3,p)==1 {print $3}' | sort -u | while read -r l; do cp "$l" "$P/"; done
 (cd "$R/dist" && zip -qr "$N.zip" "$N" && sha256sum "$N.zip" > "$N.zip.sha256")

@@ -1,8 +1,9 @@
 #!/bin/sh
-# Arma dist/PSeInt-Nova-<version>-linux-x86_64.tar.gz desde la app instalada (surface/linux/app).
+# Arma dist/PSeInt-Nova-<version>-linux-x86_64.tar.gz compilando desde las fuentes del repo.
 # Incluye las bibliotecas wxWidgets; GTK 3 y el resto salen del sistema del usuario.
 set -e
-R=$(cd "$(dirname "$0")/../.." && pwd); A=$R/surface/linux/app
+R=$(cd "$(dirname "$0")/../.." && pwd); A=$R/surface/linux/src/bin
+"$R/build.sh"
 N=PSeInt-Nova-$(cat "$R/VERSION")-linux-x86_64
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; D=$T/$N
 mkdir -p "$D/bin" "$D/wxlib" "$R/dist"
