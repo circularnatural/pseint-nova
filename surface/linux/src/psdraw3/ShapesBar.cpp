@@ -32,7 +32,7 @@ ShapesBar::ShapesBar()
 							? g_constants.imgs_path+"shapes_ns.png"
 							: ( g_config.alternative_io 
 								  ? g_constants.imgs_path+"shapes_alt.png"
-								  : NovaShapes() ) ),
+								  : wxString(NovaShapes().c_str()) ) ),
 	  m_visible(true), m_extended(false), m_fixed(false), m_width(0),
 	  m_has_mouse(false), m_current_selection(NO_SELECTION)
 {

@@ -8,7 +8,7 @@ WXCFG=$(command -v wx-config-3.2 || command -v wx-config)
 mkdir -p "$SRC/bin" "$R/dist"
 for m in pseint psexport hoewrap wxPSeInt pseval psterm psdraw3 psdrawE; do
 	echo "== $m"
-	make -C "$SRC/$m" -f Makefile ARCH=winci WXCFG="$WXCFG" -j4
+	make -k -C "$SRC/$m" -f Makefile ARCH=winci WXCFG="$WXCFG" -j4
 done
 N=PSeInt-Nova-$V-windows-x64; P=$R/dist/$N
 rm -rf "$P" "$P.zip"; mkdir -p "$P"
