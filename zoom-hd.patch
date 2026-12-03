@@ -1224,28 +1224,31 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/string_conversions.h l
  
 diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/ui_art.h linux/src/wxPSeInt/ui_art.h
 --- build/src-original/wxPSeInt/ui_art.h	1969-12-31 21:00:00.000000000 -0300
-+++ linux/src/wxPSeInt/ui_art.h	2026-12-02 23:57:28.595387300 -0300
-@@ -0,0 +1,62 @@
++++ linux/src/wxPSeInt/ui_art.h	2026-12-02 23:58:16.468570200 -0300
+@@ -0,0 +1,65 @@
 +// Cruces de cierre, titulos de panel y pestanas a la escala de la interfaz
 +#ifndef UI_ART_H
 +#define UI_ART_H
 +#include <wx/aui/aui.h>
-+#include <wx/dcmemory.h>
++#include <cmath>
 +#include "ui_scale.h"
 +
++// Cruz con transparencia real (con mascara quedaba un borde de color)
 +inline wxBitmap UiCloseBitmap(const wxColour &colour) {
-+	int s = UiPx(16), m = s/5;
-+	wxColour mask(255,0,255);
-+	wxBitmap bmp(s,s,24);
-+	{
-+		wxMemoryDC dc(bmp);
-+		dc.SetBackground(wxBrush(mask)); dc.Clear();
-+		dc.SetPen(wxPen(colour,std::max(2,s/9)));
-+		dc.DrawLine(m,m,s-m,s-m);
-+		dc.DrawLine(s-m,m,m,s-m);
++	int s = UiPx(16);
++	double m = s/5.0, half = std::max(2.0, s/9.0)/2;
++	wxImage img(s,s);
++	img.SetRGB(wxRect(0,0,s,s), colour.Red(), colour.Green(), colour.Blue());
++	img.InitAlpha();
++	for (int y=0;y<s;y++) for (int x=0;x<s;x++) {
++		double px = x+0.5, py = y+0.5, a = 0;
++		if (px>=m && px<=s-m && py>=m && py<=s-m) {
++			double d = std::min(std::abs(px-py), std::abs(px+py-s)) / 1.41421356;
++			a = std::max(0.0, std::min(1.0, half+0.5-d));
++		}
++		img.SetAlpha(x,y,(unsigned char)(a*255));
 +	}
-+	bmp.SetMask(new wxMask(bmp,mask));
-+	return bmp;
++	return wxBitmap(img);
 +}
 +
 +// Se impone en cada dibujo: al cambiar el tema, wx restaura sus cruces y fuentes chicas
