@@ -197,7 +197,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxArt.cpp linux/src/wx
 +}
 diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxBitmapButton.cpp linux/src/wxPSeInt/mxBitmapButton.cpp
 --- build/src-original/wxPSeInt/mxBitmapButton.cpp	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/mxBitmapButton.cpp	2026-11-29 23:01:36.000000000 -0300
++++ linux/src/wxPSeInt/mxBitmapButton.cpp	2026-12-02 23:43:29.154172600 -0300
 @@ -3,6 +3,7 @@
  #include "mxBitmapButton.h"
  #include "mxUtils.h"
@@ -241,7 +241,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxBitmapButton.cpp lin
 -	full.SetWidth(r.width);
 -	full.SetHeight(r.height<bmp->GetHeight()?bmp->GetHeight():r.height);
 +	text.Replace("&","");
-+	wxFont font = UiFont();
++	wxFont font = UiSideFont();
 +	int tw = 0, th = 0;
 +	{
 +		wxBitmap probe(1,1); wxMemoryDC mdc(probe); mdc.SetFont(font);
@@ -822,7 +822,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxHelpWindow.cpp linux
  			s2[s.size()-1-( (s.size()/2)*(1-i%2)+i/2 )] = s[i];
 diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxMainWindow.cpp linux/src/wxPSeInt/mxMainWindow.cpp
 --- build/src-original/wxPSeInt/mxMainWindow.cpp	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/mxMainWindow.cpp	2026-11-29 23:01:37.000000000 -0300
++++ linux/src/wxPSeInt/mxMainWindow.cpp	2026-12-02 23:44:12.456171600 -0300
 @@ -11,6 +11,8 @@
  #include "mxMainWindow.h"
  #include "ids.h"
@@ -862,7 +862,15 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxMainWindow.cpp linux
  	utils->AddTool(toolbar,mxID_FILE_NEW,_Z("Nuevo"),"nuevo.png","");
  	utils->AddTool(toolbar,mxID_FILE_OPEN,_Z("Abrir..."),"abrir.png","");
  	utils->AddTool(toolbar,mxID_FILE_SAVE,_Z("Guardar"),"guardar.png","");
-@@ -498,6 +507,7 @@
+@@ -437,6 +446,7 @@
+ 	} else {
+ 		info_win.Hide(); info_helper.Show();
+ 	}
++	info_win.BestSize(panel->GetSize()).MinSize(wxSize(panel->GetSize().GetWidth(),-1)); // sin esto AUI recorta las etiquetas
+ 	aui_manager.AddPane(commands, info_win);
+ 	aui_manager.AddPane(new mxPanelHelper(this,mxID_HELPER_COMMANDS,DIR_PLUS_FILE_3(config->images_path,"panels",config->big_icons?"24":"16","commands.png"),"Comandos y Estructuras"), info_helper);
+ }
+@@ -498,6 +508,7 @@
  void mxMainWindow::CreateNotebook() {
  //	wxSize client_size = GetClientSize();
  	notebook = new wxAuiNotebook(this, wxID_ANY, wxDefaultPosition,wxDefaultSize, wxAUI_NB_DEFAULT_STYLE | wxAUI_NB_TAB_EXTERNAL_MOVE | wxNO_BORDER | wxAUI_NB_WINDOWLIST_BUTTON);
@@ -870,7 +878,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxMainWindow.cpp linux
  //	wxBitmap page_bmp = wxArtProvider::GetBitmap(wxART_NORMAL_FILE, wxART_OTHER, wxSize(16,16));
  	aui_manager.AddPane(notebook, wxAuiPaneInfo().Name("notebook_sources").CenterPane().PaneBorder(false));
  }
-@@ -866,6 +876,7 @@
+@@ -866,6 +877,7 @@
  		config->maximized=false;
  	}	
  	config->Save();
@@ -878,7 +886,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxMainWindow.cpp linux
  	er_uninit();
  	delete find_replace_dialog; find_replace_dialog=NULL;
  	delete help; help=NULL;
-@@ -877,11 +888,12 @@
+@@ -877,11 +889,12 @@
  void mxMainWindow::CreateResultsTree() {
  	results_tree_ctrl = new wxTreeCtrl(this, wxID_ANY, wxPoint(0,0), wxSize(160,250), wxTR_DEFAULT_STYLE | wxNO_BORDER );
  	int isize = config->big_icons?24:16;
@@ -894,7 +902,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxMainWindow.cpp linux
  	results_root = results_tree_ctrl->AddRoot(wxString(_Z("PSeInt "))<<VERSION, 0);
  	aui_manager.AddPane(results_tree_ctrl, wxAuiPaneInfo().Name("results_tree").Caption(_Z("Resultados")).Bottom().CloseButton(true).MaximizeButton(true).Hide().Layer(prtr[0]).Row(prtr[1]).Position(prtr[2]));	
  	
-@@ -2367,3 +2379,26 @@
+@@ -2367,3 +2380,26 @@
  	aui_manager.Update();
  	ShowFullScreen(on,wxFULLSCREEN_ALL&(~wxFULLSCREEN_NOMENUBAR));
  }
@@ -935,7 +943,7 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxMainWindow.h linux/s
  	void OnConfigUseDarkPSTerm(wxCommandEvent &evt);
 diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxPanelHelper.cpp linux/src/wxPSeInt/mxPanelHelper.cpp
 --- build/src-original/wxPSeInt/mxPanelHelper.cpp	2026-11-29 22:53:07.000000000 -0300
-+++ linux/src/wxPSeInt/mxPanelHelper.cpp	2026-11-29 23:01:34.000000000 -0300
++++ linux/src/wxPSeInt/mxPanelHelper.cpp	2026-12-02 23:43:29.153998600 -0300
 @@ -3,6 +3,7 @@
  #include <wx/settings.h>
  #include <wx/dcclient.h>
@@ -944,12 +952,12 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxPanelHelper.cpp linu
  
  BEGIN_EVENT_TABLE(mxPanelHelper,wxPanel)
  	EVT_ENTER_WINDOW(mxPanelHelper::OnEnter)
-@@ -13,14 +14,14 @@
+@@ -13,14 +14,19 @@
  	
  mxPanelHelper::mxPanelHelper(wxWindow *parent, wxWindowID id, wxString bitmap, wxString label)
  	: wxPanel(parent,wxID_ANY,wxDefaultPosition,wxDefaultSize),
 -	  font(wxSystemSettings::GetFont(wxSYS_DEFAULT_GUI_FONT))
-+	  font(UiFont())
++	  font(UiSideFont())
  {
  	
  //	if (config->big_icons) font.SetPointSize(font.GetPointSize()*1.4);
@@ -958,6 +966,11 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/mxPanelHelper.cpp linu
  	
 -	bmp.LoadFile(bitmap,wxBITMAP_TYPE_PNG);
 +	bmp = UiBitmap(bitmap);
++	if (bmp.IsOk()) {
++		wxImage img = bmp.ConvertToImage();
++		img.Rescale(int(img.GetWidth()*UI_SIDE), int(img.GetHeight()*UI_SIDE), wxIMAGE_QUALITY_HIGH);
++		bmp = wxBitmap(img);
++	}
  	
  	wxClientDC dc(this);
  	dc.SetFont(font);
@@ -1176,8 +1189,8 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/string_conversions.h l
  
 diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/ui_scale.h linux/src/wxPSeInt/ui_scale.h
 --- build/src-original/wxPSeInt/ui_scale.h	1969-12-31 21:00:00.000000000 -0300
-+++ linux/src/wxPSeInt/ui_scale.h	2026-12-02 23:42:19.288841000 -0300
-@@ -0,0 +1,66 @@
++++ linux/src/wxPSeInt/ui_scale.h	2026-12-02 23:43:29.153616700 -0300
+@@ -0,0 +1,74 @@
 +// Escalado de la interfaz (DPI de la pantalla x zoom elegido por el usuario).
 +#ifndef UI_SCALE_H
 +#define UI_SCALE_H
@@ -1237,6 +1250,14 @@ diff -ruN -x '*.o' -x '*.res' build/src-original/wxPSeInt/ui_scale.h linux/src/w
 +inline wxFont UiFont() {
 +	wxFont font = wxSystemSettings::GetFont(wxSYS_DEFAULT_GUI_FONT);
 +	font.SetPixelSize(wxSize(0, UiPx(12)));
++	return font;
++}
++
++// Las barras laterales (pestanas y panel de comandos) van mas grandes que el resto
++constexpr double UI_SIDE = 1.5;
++inline wxFont UiSideFont() {
++	wxFont font = UiFont();
++	font.SetPixelSize(wxSize(0, UiPx(int(12*UI_SIDE))));
 +	return font;
 +}
 +
