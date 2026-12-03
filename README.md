@@ -1,60 +1,66 @@
 <div align="center">
 
-<img src="docs/img/icono.png" width="112" alt="Icono de PSeInt Nova">
+<img src="docs/img/banner.svg" width="100%" alt="PSeInt Nova: la misma esencia, con una interfaz renovada">
 
-# PSeInt Nova
+<br>
 
-**La misma esencia, con una interfaz renovada.** 🌠
+[![Descargar para Linux](https://img.shields.io/badge/Descargar-Linux-7C3AED?style=for-the-badge)](https://github.com/circularnatural/pseint-nova/releases)
+[![Dejar tu opinión](https://img.shields.io/badge/Dejar-tu%20opini%C3%B3n-0891B2?style=for-the-badge)](https://github.com/circularnatural/pseint-nova/issues/new)
 
 ![Versión](https://img.shields.io/badge/versi%C3%B3n-0.8.0-6C7BFF)
 ![Base](https://img.shields.io/badge/base-PSeInt%2020250314-3FBF7F)
 ![Licencia](https://img.shields.io/badge/licencia-GPL%20v2-555)
 
-[**Descargar**](#descargar) · [Qué es](#qué-es) · [Qué cambia](#qué-cambia) · [Compilar](#compilar-desde-el-código)
-
-<img src="docs/img/oscuro.png" width="880" alt="PSeInt Nova en tema oscuro, con un algoritmo que promedia notas">
+[Por qué nace](#-por-qué-nace) · [Qué cambia](#-qué-cambia) · [Descargar](#-descargar) · [Hacia dónde va](#-hacia-dónde-va) · [Participar](#-participar)
 
 </div>
 
-## Qué es
+## 🌠 Por qué nace
 
-[PSeInt](https://pseint.sourceforge.net/) es una herramienta muy usada para aprender a programar: se escriben algoritmos en pseudocódigo en español, se ejecutan paso a paso y se ven como diagramas de flujo.
+Quería practicar ejercicios y aprender pseudocódigo. Al abrir PSeInt en mi computadora, todo se veía **muy chico y anticuado**: había que forzar la vista, y eso se interponía con lo importante, que era estudiar.
 
-**PSeInt Nova** es un *fork* de su interfaz. El lenguaje y la forma de trabajar son los de PSeInt; lo que cambia es cómo se ve y se lee.
+De ahí sale **PSeInt Nova**: la herramienta de siempre, con una interfaz **intuitiva, moderna y amigable**.
 
-| Dato | Detalle |
-|---|---|
-| **De dónde parte** | PSeInt 20250314, de Pablo Novara |
-| **Objetivo** | Que se lea bien en pantallas actuales y resulte más agradable de usar |
-| **Quién lo hace** | Circular Natural |
-| **Estado** | Versión temprana (0.8.0), desarrollada y probada en Linux |
+> [!NOTE]
+> [PSeInt](https://pseint.sourceforge.net/) es obra de **Pablo Novara**: permite escribir algoritmos en español, ejecutarlos paso a paso y verlos como diagramas de flujo. Nova parte de la versión 20250314 y no es una versión oficial.
 
-No es una versión oficial de PSeInt.
+<div align="center">
+<img src="docs/img/oscuro.png" width="880" alt="PSeInt Nova en tema oscuro, con un algoritmo que promedia notas">
+</div>
 
-## Qué cambia
+## 🏠 Como en casa
 
-- **Temas claro y oscuro**, con un botón en la barra.
-- **Interfaz escalable** (100, 125, 150 o 170 %) y zoom propio en los paneles.
-- **Iconos nuevos** y en alta resolución, nítidos en pantallas de alta densidad.
-- **Editor de diagramas, ayuda, pantalla de inicio y "Acerca de"** rediseñados.
-- **Configuración aparte** (`~/.pseint/config-nova`): no pisa la de un PSeInt ya instalado.
+**El funcionamiento de PSeInt se respeta al 100 %.** Si ya usabas la app original, no vas a encontrar todo cambiado de lugar: los extras de Nova viven aparte, en su propio menú **Nova**.
+
+## ✨ Qué cambia
+
+<table>
+<tr>
+<td width="50%" valign="top"><h3>🔍 Se lee mejor</h3>Interfaz escalable al 100, 125, 150 o 170 %, con zoom propio en los paneles.</td>
+<td width="50%" valign="top"><h3>🌗 Claro u oscuro</h3>Dos temas, a un clic desde la barra.</td>
+</tr>
+<tr>
+<td valign="top"><h3>🎨 Nítido</h3>Iconos nuevos en alta resolución, pensados para las pantallas actuales.</td>
+<td valign="top"><h3>🧩 Rediseñado</h3>Editor de diagramas, ayuda, pantalla de inicio y "Acerca de".</td>
+</tr>
+</table>
+
+Además, Nova guarda su configuración aparte (`~/.pseint/config-nova`): no pisa la de un PSeInt ya instalado.
 
 <div align="center">
 <img src="docs/img/claro.png" width="880" alt="PSeInt Nova en tema claro">
 </div>
 
-## Descargar
+## 📦 Descargar
 
-Los paquetes se publican en [**Releases**](https://github.com/circularnatural/pseint-nova/releases). Si la página está vacía, todavía no hay una versión publicada.
+Los paquetes están en [**Releases**](https://github.com/circularnatural/pseint-nova/releases).
 
 | Sistema | Paquete | Estado |
 |---|---|---|
-| Linux x86_64 | `.tar.gz` portable | Probado solo en Ubuntu 26.04 |
-| Windows | `.zip` portable | Todavía no disponible |
+| Linux x86_64 | `.tar.gz` portable | Versión 0.8.0, probada solo en Ubuntu 26.04 |
+| Windows | `.zip` portable | En preparación |
 
-### Linux
-
-Portable: se descomprime y se abre, sin instalar.
+Es portable: se descomprime y se abre, sin instalar.
 
 ```bash
 tar -xzf PSeInt-Nova-0.8.0-linux-x86_64.tar.gz
@@ -64,17 +70,29 @@ tar -xzf PSeInt-Nova-0.8.0-linux-x86_64.tar.gz
 ./PSeInt-Nova-0.8.0-linux-x86_64/pseint-nova
 ```
 
-Incluye wxWidgets. Necesita GTK 3 y glibc 2.38 o posterior (por ejemplo, Ubuntu 24.04; esa versión todavía no se probó). Para desinstalar, borrá la carpeta.
+Incluye wxWidgets; necesita GTK 3 y glibc 2.38 o posterior. Para desinstalar, borrá la carpeta.
 
-## Compilar desde el código
+## 🚀 Hacia dónde va
 
-Requiere `libwxgtk3.2-dev`:
+Son ideas, todavía sin fecha:
 
-```bash
-./build.sh
-```
+- [ ] Versión para Windows.
+- [ ] Retos y lecciones para practicar.
+- [ ] Mensajes de error con sugerencias para corregirlos.
+- [ ] Corrección de errores de tipeo en el editor.
+- [ ] Más temas.
 
-Un clon compila los programas, pero no arma la app completa. Los detalles están en [docs/DESARROLLO.md](docs/DESARROLLO.md).
+## 💬 Participar
+
+Nova busca ser algo nuevo que sume, y ojalá **inspire otra forma de mejorar** el software con el que aprendemos. Sirve para cualquiera que se beneficie de una interfaz modernizada, y crece con lo que cuenten quienes la usan.
+
+- **¿Algo se ve mal o falla?** [Abrí un issue](https://github.com/circularnatural/pseint-nova/issues/new), con tu sistema y una captura si podés.
+- **¿Tenés una idea?** También va como issue.
+- **¿Querés meter mano?** Empezá por las [notas de desarrollo](docs/DESARROLLO.md). Se compila con `./build.sh` (requiere `libwxgtk3.2-dev`).
+
+## 🤖 Cómo se hizo
+
+PSeInt Nova fue creado con ayuda de **inteligencia artificial**, a partir del código libre de PSeInt.
 
 ## Créditos y licencia
 
