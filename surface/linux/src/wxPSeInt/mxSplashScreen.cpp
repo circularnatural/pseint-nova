@@ -12,7 +12,7 @@
 
 mxSplashScreen *splash_screen = nullptr;
 
-static const int SPLASH_MS = 4000;
+static const int SPLASH_MS = 3000;
 
 #ifdef __WXGTK__
 extern "C" {
