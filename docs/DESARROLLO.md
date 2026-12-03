@@ -36,3 +36,5 @@ Probado: ejecución de un algoritmo (acción de F9). Sin probar: pulsar la tecla
 - Búsqueda automática de actualizaciones desactivada por defecto.
 
 Auditoría y mejoras propuestas: [`AUDITORIA.md`](../AUDITORIA.md).
+
+Paquete portable Windows x64: lo arma GitHub Actions (`.github/workflows/windows.yml`, se dispara a mano o con push a `windows-build`) con `surface/build/paquete-windows.sh`.

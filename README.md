@@ -4,7 +4,8 @@
 
 <br>
 
-[![Descargar para Linux](https://img.shields.io/badge/Descargar-Linux-7C3AED?style=for-the-badge)](https://github.com/circularnatural/pseint-nova/releases)
+[![Descargar para Linux](https://img.shields.io/badge/Descargar-Linux-7C3AED?style=for-the-badge)](https://github.com/circularnatural/pseint-nova/releases/latest)
+[![Descargar para Windows](https://img.shields.io/badge/Descargar-Windows-2563EB?style=for-the-badge)](https://github.com/circularnatural/pseint-nova/releases/latest)
 [![Dejar tu opinión](https://img.shields.io/badge/Dejar-tu%20opini%C3%B3n-0891B2?style=for-the-badge)](https://github.com/circularnatural/pseint-nova/issues/new)
 
 ![Versión](https://img.shields.io/badge/versi%C3%B3n-0.8.0-6C7BFF)
@@ -58,9 +59,19 @@ Los paquetes están en [**Releases**](https://github.com/circularnatural/pseint-
 | Sistema | Paquete | Estado |
 |---|---|---|
 | Linux x86_64 | `.tar.gz` portable | Versión 0.8.0, probada solo en Ubuntu 26.04 |
-| Windows | `.zip` portable | En preparación |
+| Windows x64 | `.zip` portable | Versión 0.8.0, **experimental**: probada con Wine, todavía no en un Windows real |
 
-Es portable: se descomprime y se abre, sin instalar.
+Son portables: se descomprimen y se abren, sin instalar.
+
+### Windows
+
+1. Bajá `PSeInt-Nova-0.8.0-windows-x64.zip`.
+2. Extraé **toda** la carpeta (clic derecho, "Extraer todo").
+3. Abrí `wxPSeInt.exe`.
+
+El programa no está firmado: Windows puede mostrar una advertencia o directamente bloquearlo (Smart App Control). Si te pasa, contalo en un issue.
+
+### Linux
 
 ```bash
 tar -xzf PSeInt-Nova-0.8.0-linux-x86_64.tar.gz
@@ -76,7 +87,7 @@ Incluye wxWidgets; necesita GTK 3 y glibc 2.38 o posterior. Para desinstalar, bo
 
 Son ideas, todavía sin fecha:
 
-- [ ] Versión para Windows.
+- [ ] Probar y pulir la versión para Windows.
 - [ ] Retos y lecciones para practicar.
 - [ ] Mensajes de error con sugerencias para corregirlos.
 - [ ] Corrección de errores de tipeo en el editor.
