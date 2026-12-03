@@ -2328,6 +2328,7 @@ void mxMainWindow::ShowPanel (wxString helper, wxWindow * panel, bool anim) {
 	wxAuiPaneInfo &pi=aui_manager.GetPane(panel);
 	if (pi.IsShown()) return;
 	int final_w = panel->GetSizer()->Fit(panel).GetWidth();
+	if (panel==debug_panel) final_w = NovaDebugWidth();
 	pi.Show(); 
 	if (anim && config->animate_gui) {
 		long w = 5; wxStopWatch sw;
@@ -2352,6 +2353,7 @@ void mxMainWindow::ShowPanel (wxString helper, wxWindow * panel, bool anim) {
 	} else {
 		pi.MinSize(final_w,_min_size);
 	}
+	if (panel==debug_panel) pi.MinSize(final_w,_min_size).BestSize(final_w,-1);
 	pi.Resizable(); 
 	if (helper.Len()) aui_manager.GetPane(helper).Hide();	
 //	IF_THERE_IS_SOURCE CURRENT_SOURCE->Thaw();
@@ -2723,8 +2725,25 @@ void mxMainWindow::AddZoomButtons() {
 		pane.MinSize(std::max(need,pane.min_size.x), pane.min_size.y);
 		if (pane.best_size.x<need) pane.BestSize(need, pane.best_size.y);
 	}
+	NovaFitDebugPanel();
 	aui_manager.Update();
 	aui_manager.Bind(wxEVT_LEFT_DOWN, &mxMainWindow::OnPaneZoom, this);
+}
+
+// ancho en el que entran enteros el titulo con sus botones y todas las etiquetas de Paso a paso
+int mxMainWindow::NovaDebugWidth() {
+	wxClientDC dc(this); dc.SetFont(UiSideFont());
+	for (wxWindow *child : debug_panel->GetChildren()) child->InvalidateBestSize();
+	wxAuiPaneInfo &pane = aui_manager.GetPane(debug_panel);
+	const int title = dc.GetTextExtent(pane.caption).x + UiDockArt::ButtonsWidth(pane) + UiPx(10);
+	return std::max(title, debug_panel->GetSizer()->CalcMin().GetWidth() + UiPx(6));
+}
+
+// el panel abre en ese ancho y no se puede achicar mas; se repite al cambiar su letra
+void mxMainWindow::NovaFitDebugPanel() {
+	wxAuiPaneInfo &pane = aui_manager.GetPane(debug_panel);
+	const int width = NovaDebugWidth();
+	pane.MinSize(width, pane.min_size.y).BestSize(width, pane.best_size.y);
 }
 
 // se aplica en el momento: se intercambian la fila de los paneles y el lugar de sus pestanias
@@ -2746,6 +2765,7 @@ void mxMainWindow::OnPaneZoom(wxMouseEvent &evt) {
 		if (!step || !pane.IsOk() || !pane.IsShown()) continue;
 		if (pane.name=="quick_html") m_quick_help.m_ctrl->StepZoom(step);
 		else { UiStepPaneZoom(pane.name, step); UiZoomWindow(pane.window, UiPaneZoom(pane.name)); }
+		if (pane.window==debug_panel) CallAfter([this]() { NovaFitDebugPanel(); aui_manager.Update(); }); // GTK mide la letra nueva despues
 		return;
 	}
 	evt.Skip();

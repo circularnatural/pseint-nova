@@ -260,6 +260,8 @@ public:
 	void ShowOpersPanel(bool show, bool anim=false);
 	void ShowVarsPanel(bool show, bool anim=false);
 	void ShowDebugPanel(bool show, bool anim=false);
+	int NovaDebugWidth(); ///< ancho minimo de Paso a paso sin cortar etiquetas
+	void NovaFitDebugPanel();
 	void ShowCommandsPanel(bool show, bool anim=false);
 	void ShowResults(bool show, bool no_error);
 	void ShowQuickHelp(bool show);

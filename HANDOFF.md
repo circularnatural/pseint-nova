@@ -1,10 +1,10 @@
-# Handoff (03/12/2026, pedido pendiente: panel Paso a paso) — PSeInt Nova
+# Handoff (03/12/2026, panel Paso a paso, en `origin/main`) — PSeInt Nova
 
-## Pedido sin empezar (03/12/2026)
-Textual: "hace que por defecto la pestaña paso a paso abra a un minimo donde entren comodo y se lean bien todas las etiquetas; permiti que se pueda colapsar, pero ofrece que al plegar / desplegar siempre se pueda leer".
-- Captura del usuario: panel angosto con − + × en la cabecera; las etiquetas más largas son "Entrar en subprocesos", "Prueba de Escritorio" y "Explicar con detalle cada paso" (esta parte en dos líneas). Entre el código (− + ⌄) y "Comandos".
-- Supuesto a confirmar: "siempre se pueda leer" = plegado muestra el rótulo vertical "Ejecución Paso a Paso" y desplegado ninguna etiqueta queda cortada, también con zoom del panel (− +) y de la interfaz.
-- Probar en pantalla virtual (`PLAN-v0.9.md`; en la sesión de la app agregar `GDK_BACKEND=x11` y `unset WAYLAND_DISPLAY`). Después, actualizar `app/bin` solo si lo pide.
+## Panel Paso a paso (03/12/2026)
+- Abre en el ancho mínimo donde entran título y etiquetas, se recalcula al cambiar su letra y no se achica más (`NovaDebugWidth`). Plegar (×) deja el rótulo vertical, como antes.
+- Visto en pantalla virtual: apertura, letra agrandada, plegado y desplegado.
+- Push autorizado; sin release (`VERSION` 0.9.1). `app/bin` sigue en `36f7968`, sin este cambio.
+- **No probado:** achicar la letra después de agrandarla, arrancar con la letra guardada agrandada, arrastrar el borde, zoom de interfaz 150/170, tema claro, Windows.
 
 # Handoff (03/12/2026, actualizador y barra, sin push) — PSeInt Nova
 
