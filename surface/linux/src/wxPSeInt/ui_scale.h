@@ -82,8 +82,20 @@ inline bool UiHasBreeze() {
 
 #ifdef __WXGTK__
 extern "C" { struct _GtkSettings; _GtkSettings *gtk_settings_get_default(void); void g_object_set(void*, const char*, ...); }
+
+extern "C" { struct _GdkScreen; _GdkScreen *gdk_screen_get_default(void); struct _GtkCssProvider; _GtkCssProvider *gtk_css_provider_new(void);
+	int gtk_css_provider_load_from_data(_GtkCssProvider*, const char*, long, void*); void gtk_style_context_add_provider_for_screen(_GdkScreen*, void*, unsigned int); }
 // menus, dialogos y paneles los dibuja GTK: se le pide la variante del tema para este programa
 inline void UiApplyTheme(bool dark) {
+
+	// con el relleno de Adwaita los ultimos botones de la barra no entran en una ventana de 800 px
+	static bool css_done = false;
+	if (!css_done && gdk_screen_get_default()) {
+		_GtkCssProvider *css = gtk_css_provider_new();
+		gtk_css_provider_load_from_data(css, "toolbar toolbutton button { padding: 3px; min-width: 0; min-height: 0; }", -1, nullptr);
+		gtk_style_context_add_provider_for_screen(gdk_screen_get_default(), css, 600); // prioridad "application"
+		css_done = true;
+	}
 	if (_GtkSettings *s = gtk_settings_get_default()) {
 		g_object_set(s, "gtk-theme-name", dark && UiHasBreeze() ? "Breeze-Dark" : "Adwaita", "gtk-application-prefer-dark-theme", dark?1:0, (const char*)nullptr);
 		// menus, desplegables y dialogos usan la misma medida que los paneles
