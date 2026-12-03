@@ -181,6 +181,7 @@ enum {
 		mxID_NOVA_TYPOS,
 		mxID_NOVA_HINTS,
 		mxID_NOVA_KEEP_INPUTS,
+		mxID_NOVA_CONTRAST,
 		mxID_LAST,
 };
 

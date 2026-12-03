@@ -36,13 +36,13 @@ wxSplashScreen *splash;
 
 // "seguir al sistema": se decide antes de crear ninguna ventana
 void mxApplication::NovaFollowSystem(const wxString &cmd_path) {
-	const int dark = NovaSystemDark();
-	if (dark<0) return;
-	if (config->use_dark_theme!=(dark==1))
+	const int dark = config->nova_theme_system ? NovaSystemDark() : -1;
+	if (dark>=0 && config->use_dark_theme!=(dark==1))
 		config->use_dark_theme = config->use_dark_psdraw = config->use_dark_psterm = dark==1;
 #ifdef __WXGTK__
 	// GTK solo toma bien el tema si lo recibe antes de arrancar: si no coincide, se vuelve a abrir
-	const wxString theme = !dark ? "Adwaita:light" : UiHasBreeze() ? "Breeze-Dark" : "Adwaita:dark";
+	if (dark<0 && !config->nova_contrast) return; // el lanzador ya puso el tema claro u oscuro
+	const wxString theme = UiGtkTheme(config->use_dark_theme);
 	wxString current;
 	if (wxGetEnv("GTK_THEME",&current) && current==theme) return;
 	wxSetEnv("GTK_THEME",theme);
@@ -121,7 +121,7 @@ bool mxApplication::OnInit() {
 	// load config
 	config = new ConfigManager(zpath);
 	if (logger) config->Log();
-	if (config->nova_theme_system) NovaFollowSystem(cmd_path);
+	if (config->nova_theme_system || config->nova_contrast) NovaFollowSystem(cmd_path);
 	UiApplyTheme(config->use_dark_theme);
 
 	/*auto splash = */new mxSplashScreen();

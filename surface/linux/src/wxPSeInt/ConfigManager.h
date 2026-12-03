@@ -24,6 +24,7 @@ public:
 	long nova_autosave_secs; ///< cada cuanto copiar los algoritmos sin guardar, 0 nunca
 	bool nova_hints; ///< agregar una sugerencia concreta a la explicacion de cada error
 	bool nova_keep_inputs; ///< recordar por algoritmo las entradas predefinidas
+	bool nova_contrast; ///< tema de alto contraste, sobre claro u oscuro
 	wxString nova_update_skip; ///< version que se pidio no volver a avisar
 	long last_update_check;
 	wxString pseint_dir;

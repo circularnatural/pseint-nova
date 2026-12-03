@@ -153,6 +153,7 @@ BEGIN_EVENT_TABLE(mxMainWindow, wxFrame)
 	EVT_MENU(mxID_NOVA_THEME_LIGHT, mxMainWindow::OnConfigZoom)
 	EVT_MENU(mxID_NOVA_THEME_DARK, mxMainWindow::OnConfigZoom)
 	EVT_MENU(mxID_NOVA_THEME_SYSTEM, mxMainWindow::OnConfigZoom)
+	EVT_MENU(mxID_NOVA_CONTRAST, mxMainWindow::OnConfigZoom)
 	EVT_MENU_RANGE(mxID_NOVA_TEXT_85, mxID_NOVA_TEXT_130, mxMainWindow::OnConfigZoom)
 	EVT_MENU(mxID_CONFIG_USE_DARK_PSTERM, mxMainWindow::OnConfigUseDarkPSTerm)
 	EVT_MENU(mxID_CONFIG_USE_DARK_PSDRAW, mxMainWindow::OnConfigUseDarkPSDraw)
@@ -413,6 +414,9 @@ void mxMainWindow::CreateMenus() {
 	looks->AppendRadioItem(mxID_NOVA_THEME_DARK, "Tema Oscuro");
 	looks->AppendRadioItem(mxID_NOVA_THEME_SYSTEM, "Seguir al sistema");
 	looks->Check(NovaThemeItem(), true);
+	looks->AppendSeparator(); // corta el grupo de los tres temas
+	looks->AppendCheckItem(mxID_NOVA_CONTRAST, "Alto contraste", "Colores fuertes para proyector; reinicia el programa");
+	looks->Check(mxID_NOVA_CONTRAST, config->nova_contrast);
 	looks->AppendSeparator();
 	looks->Append(mxID_CONFIG_ZOOM_IN, "Acercar interfaz\tCtrl++");
 	looks->Append(mxID_CONFIG_ZOOM_OUT, "Alejar interfaz\tCtrl+-");
@@ -2702,7 +2706,8 @@ void mxMainWindow::OnConfigZoom(wxCommandEvent &evt) {
 	bool old_dark = config->use_dark_theme;
 	bool theme = evt.GetId()==mxID_CONFIG_THEME || evt.GetId()==(old_dark?mxID_NOVA_THEME_LIGHT:mxID_NOVA_THEME_DARK);
 	bool old_draw = config->use_dark_psdraw, old_term = config->use_dark_psterm;
-	const bool old_system = config->nova_theme_system;
+	const bool old_system = config->nova_theme_system, old_contrast = config->nova_contrast;
+	const bool contrast = evt.GetId()==mxID_NOVA_CONTRAST ? !old_contrast : evt.GetId()==mxID_NOVA_RESET ? false : old_contrast;
 	bool system = old_system;
 	if (theme || evt.GetId()==mxID_NOVA_THEME_LIGHT || evt.GetId()==mxID_NOVA_THEME_DARK) system = false;
 	if (evt.GetId()==mxID_NOVA_THEME_SYSTEM) {
@@ -2730,14 +2735,15 @@ void mxMainWindow::OnConfigZoom(wxCommandEvent &evt) {
 		system = false; config->opers_first = false; config->code_zoom = 0; config->pane_zoom.Clear(); config->images_path = "imgs-hd"; config->big_icons = true;
 	}
 	config->nova_theme_system = system;
-	if (!reset && !theme && zoom==old_zoom && text==old_text) return;
+	config->nova_contrast = contrast;
+	if (!reset && !theme && contrast==old_contrast && zoom==old_zoom && text==old_text) return;
 	// los paneles se arman al iniciar, asi que se reinicia reabriendo los archivos guardados (ver OnClose)
 	config->ui_zoom = zoom;
 	config->ui_text = text;
 	if (theme) config->use_dark_theme = config->use_dark_psdraw = config->use_dark_psterm = !old_dark;
 	if (reset) config->use_dark_theme = config->use_dark_psdraw = config->use_dark_psterm = true;
 	// GTK solo toma bien el tema si lo recibe antes de arrancar: lo hereda el programa reiniciado
-	wxSetEnv("GTK_THEME", !config->use_dark_theme ? "Adwaita:light" : UiHasBreeze() ? "Breeze-Dark" : "Adwaita:dark");
+	wxSetEnv("GTK_THEME", UiGtkTheme(config->use_dark_theme));
 	m_restart = true;
 	Close();
 	if (m_restart) { // se cancelo el cierre
@@ -2747,6 +2753,8 @@ void mxMainWindow::OnConfigZoom(wxCommandEvent &evt) {
 		config->opers_first = old_order; config->code_zoom = old_code; config->pane_zoom = old_panes; config->images_path = old_images; config->big_icons = old_big;
 		config->use_dark_theme = old_dark; config->use_dark_psdraw = old_draw; config->use_dark_psterm = old_term;
 		config->nova_theme_system = old_system;
+		config->nova_contrast = old_contrast;
+		GetMenuBar()->Check(mxID_NOVA_CONTRAST, old_contrast);
 		GetMenuBar()->Check(NovaThemeItem(), true);
 	}
 }

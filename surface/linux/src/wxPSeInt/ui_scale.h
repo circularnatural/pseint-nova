@@ -96,6 +96,12 @@ extern "C" { struct _GtkSettings; _GtkSettings *gtk_settings_get_default(void); 
 extern "C" { struct _GdkScreen; _GdkScreen *gdk_screen_get_default(void); struct _GtkCssProvider; _GtkCssProvider *gtk_css_provider_new(void);
 	int gtk_css_provider_load_from_data(_GtkCssProvider*, const char*, long, void*); void gtk_style_context_add_provider_for_screen(_GdkScreen*, void*, unsigned int); }
 // menus, dialogos y paneles los dibuja GTK: se le pide la variante del tema para este programa
+// valor de GTK_THEME: lo hereda el programa reiniciado, la terminal y el editor de diagramas
+inline const char *UiGtkTheme(bool dark) {
+	if (config->nova_contrast) return dark ? "HighContrastInverse" : "HighContrast";
+	return !dark ? "Adwaita:light" : UiHasBreeze() ? "Breeze-Dark" : "Adwaita:dark";
+}
+
 inline void UiApplyTheme(bool dark) {
 
 	// con el relleno de Adwaita los ultimos botones de la barra no entran en una ventana de 800 px
@@ -107,7 +113,8 @@ inline void UiApplyTheme(bool dark) {
 		css_done = true;
 	}
 	if (_GtkSettings *s = gtk_settings_get_default()) {
-		g_object_set(s, "gtk-theme-name", dark && UiHasBreeze() ? "Breeze-Dark" : "Adwaita", "gtk-application-prefer-dark-theme", dark?1:0, (const char*)nullptr);
+		const char *name = config->nova_contrast ? UiGtkTheme(dark) : dark && UiHasBreeze() ? "Breeze-Dark" : "Adwaita";
+		g_object_set(s, "gtk-theme-name", name, "gtk-application-prefer-dark-theme", dark?1:0, (const char*)nullptr);
 		// menus, desplegables y dialogos usan la misma medida que los paneles
 		wxString font = wxSystemSettings::GetFont(wxSYS_DEFAULT_GUI_FONT).GetFaceName();
 		font << " " << UiTextPoints();

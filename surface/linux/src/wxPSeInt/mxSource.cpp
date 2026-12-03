@@ -306,6 +306,22 @@ void mxSource::SetStyling(bool colour) {
 	const char *CL_ANOT_FORE = config->use_dark_theme ? "#FA9999" : "#800000" ;
 	const char *CL_ANOT_BACK = config->use_dark_theme ? "#454545" : "#FAFAD7" ;
 	
+	if (config->nova_contrast) { // fondo y texto a tope; nada en gris
+		const bool dark = config->use_dark_theme;
+		CL_REG_BACK  = dark ? "#000000" : "#FFFFFF";
+		CL_REG_FORE  = CL_DIMM_FORE = dark ? "#FFFFFF" : "#000000";
+		CL_KEYWORD   = dark ? "#00FFFF" : "#00007F";
+		CL_STRING    = dark ? "#00FF00" : "#004B00";
+		CL_NUMBER    = dark ? "#FFFF00" : "#7F2A00";
+		CL_COMMENT_1 = dark ? "#D0D0D0" : "#303030";
+		CL_COMMENT_2 = dark ? "#7FFF7F" : "#0000B0";
+		CL_ALT_FORE  = dark ? "#FFFFFF" : "#000000";
+		CL_ALT_BACK  = dark ? "#00457F" : "#FFE000";
+		CL_HLG_BACK  = dark ? "#7F0000" : "#FFB0B0";
+		CL_ANOT_FORE = dark ? "#FFB0B0" : "#7F0000";
+		CL_ANOT_BACK = dark ? "#000000" : "#FFFFFF";
+	}
+	
 	StyleSetForeground (wxSTC_STYLE_LINENUMBER, CL_ALT_FORE);
 	StyleSetBackground (wxSTC_STYLE_LINENUMBER, CL_REG_BACK);
 	SetCaretForeground (CL_REG_FORE);
