@@ -14,7 +14,7 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 ## Pendiente
 
 - D-037 (barra de PSDraw, ayudas de Comandos) y D-038 (panel Variables): subidos a `main`, sin release. Instalados el 04/12/2026 en `surface/linux/app` (respaldo `dist/app-antes-de-D-037.tar.gz`); sin abrir la ventana después.
-- La barra de PSDraw de D-037 salía 1,6 veces más chica en Wayland escalado (psdraw3 corre en X11): corregido con `nova_x11.h` y `test_escala`, compilado en una copia. Sin instalar ni ver en la pantalla real; sin push. La pantalla virtual solo X11 no reproduce este caso.
+- La barra de PSDraw de D-037 salía 1,6 veces más chica en Wayland escalado (psdraw3 corre en X11): corregido con `nova_x11.h` y `test_escala`, compilado en una copia. Instalado el 04/12/2026 (`754a1f9`, respaldo `dist/app-antes-de-escala-psdraw.tar.gz`); sin ver en la pantalla real; sin push. La pantalla virtual solo X11 no reproduce este caso.
 
 - Revisión de lo que `docs/DIFERENCIAS.md` dejaba sin registro: terminada (D-021 a D-034; D-033 y D-034 aprobadas en bloque). Sigue lo "sin verificar"; la próxima decisión es D-039.
 - `main` subido a GitHub el 04/12/2026; sin release nuevo.
