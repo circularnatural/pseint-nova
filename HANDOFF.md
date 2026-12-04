@@ -1,7 +1,11 @@
 # Handoff (03/12/2026, 0.9.2 publicada) — PSeInt Nova
 
+## Autocompletado y mayúsculas (04/12/2026, arreglo en `2e52c87` local, instalado en `app/bin`, sin push. El PSeInt original sin alterar hace lo mismo; el caso del usuario no se reprodujo)
+- Si la variable aparece después en minúscula, la lista sugiere esa grafía y Enter reemplaza lo tipeado (`Leer Descuento` pasa a `Leer descuento`). Antes ganaba la última aparición; ahora la primera (mapa limpiado en cada análisis, `test/nova/test_grafia.sh`): `CaseMapFill` (`pseint/case_map.cpp`); sugiere `MakeCompletionFromIdentifiers` (`wxPSeInt/mxSource.cpp`).
+- Al probar en pantalla virtual: poner `nova_update_check=0` en la config temporal y un `xdg-open` falso en PATH (el aviso de versión nueva más teclas abrió una app del sistema).
+
 ## Estado
-- v0.9.2 publicada desde `97f928e` (6 archivos, CI linux y windows en verde, SHA-256 verificados). Reemplaza todo lo de abajo que diga "sin release". `app/bin` tiene el código de `46d16da` (rotulado 0.9.1).
+- v0.9.2 publicada desde `97f928e` (6 archivos, CI linux y windows en verde, SHA-256 verificados). Reemplaza todo lo de abajo que diga "sin release". `app/bin` en `2e52c87` (respaldo `dist/app-antes-de-2e52c87.tar.gz`).
 - **No probado:** Windows en ejecución, actualizador 0.9.1 a 0.9.2 desde la app.
 - Sigue (D-011): B ordenar `BACKLOG.md` (typos y sugerencias ya salieron en 0.9.0), después C prueba chica de un reto.
 - Para C: convertir ejercicios de cátedra a `.psz` empezando por Celsius a Kelvin, solo local; no publicar su texto sin permiso. `pseval` compara la salida completa exacta; formato en `surface/linux/src/pseval/formato_paquete.txt`.
