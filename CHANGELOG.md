@@ -1,5 +1,9 @@
 # Cambios de PSeInt Nova
 
+## Sin publicar
+
+- El autocompletado respeta cómo escribiste cada variable la primera vez: una aparición posterior en minúscula ya no cambia la sugerencia.
+
 ## 0.9.2 (03/12/2026)
 
 - El panel Paso a paso se abre siempre mostrando todas sus etiquetas, al iniciar y al desplegarlo; después se puede angostar arrastrando su borde.

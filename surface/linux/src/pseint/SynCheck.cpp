@@ -1417,6 +1417,7 @@ bool SynCheck(RunTime &rt) {
 	programa.PushBack(""); // linea en blanco al final, para que era?
 	programa.Insert(0,""); // linea en blanco al principio, para que era?
 	
+	if (case_map) case_map->clear(); // el analisis en vivo reutiliza el proceso
 	if (case_map) for(int i=0;i<programa.GetInstCount();i++) CaseMapFill(rt,programa[i].instruccion);
 	
 	// pasar todo a mayusculas, reemplazar tabs, comillas, word_operators, corchetes, y trimear

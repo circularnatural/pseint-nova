@@ -46,7 +46,7 @@ static void CaseMapAux(const RunTime &rt, std::string &s, bool fill, bool fix_pa
 						std::string s2=s1;
 						for(unsigned int i=0;i<keylen;i++) 
 							s1[i]=ToUpper(s2[i]);
-						(*case_map)[s1]=s2;
+						case_map->insert({s1,s2}); // vale la primera grafia (Definir), no la ultima
 					} else {
 						std::string s2=(*case_map)[s1];
 						if (s2.size()==keylen) {
