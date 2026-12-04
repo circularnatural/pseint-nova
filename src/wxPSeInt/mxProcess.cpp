@@ -271,7 +271,7 @@ bool mxProcess::DrawAndEdit(wxString file, bool check_first) {
 	command<<" --port="<<comm_manager->GetServerPort()<<" --id="<<source->GetId();
 	if (config->big_icons) command<<" --bigicons";
 	command<<" --uizoom="<<config->ui_zoom<<" --uitext="<<config->ui_text;
-	command<<" --toolside="<<UiPx(config->big_icons?32:24); // igual que la barra principal
+	command<<" --toolside="<<NovaToX11Px(UiPx(config->big_icons?32:24),UiOnWayland(),UiXftDpi()); // igual que la barra principal
 	if (config->use_dark_psdraw) command<<" --darktheme";
 	if (source->GetReadOnly()) command<<" --noedit";
 	command<<" "<<GetDrawPostArgs();

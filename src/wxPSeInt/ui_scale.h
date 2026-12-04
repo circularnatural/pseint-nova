@@ -15,25 +15,35 @@
 #include <wx/filename.h>
 #include <wx/settings.h>
 #include "ConfigManager.h"
+#include "nova_x11.h"
 
 #ifdef __WXGTK__
 // en X11 el DPI real esta en Xft.dpi; wxScreenDC no lo refleja
 extern "C" { struct _XDisplay; _XDisplay *XOpenDisplay(const char*); char *XGetDefault(_XDisplay*,const char*,const char*); int XCloseDisplay(_XDisplay*); }
 extern "C" { struct _GdkDisplay; _GdkDisplay *gdk_display_get_default(void); const char *gdk_display_get_name(_GdkDisplay*); }
-inline double UiReadDpi() {
-	// en Wayland el compositor ya escala la ventana: usar Xft.dpi escalaria dos veces
+inline bool UiOnWayland() {
 	_GdkDisplay *gd = gdk_display_get_default();
 	const char *name = gd ? gdk_display_get_name(gd) : nullptr;
-	if (name && std::string(name).compare(0,7,"wayland")==0) return 96;
+	return name && std::string(name).compare(0,7,"wayland")==0;
+}
+inline double UiXftDpi() {
 	double dpi = 0;
 	if (_XDisplay *d = XOpenDisplay(nullptr)) {
 		if (const char *v = XGetDefault(d,"Xft","dpi")) dpi = atof(v);
 		XCloseDisplay(d);
 	}
+	return dpi;
+}
+inline double UiReadDpi() {
+	// en Wayland el compositor ya escala la ventana: usar Xft.dpi escalaria dos veces
+	if (UiOnWayland()) return 96;
+	double dpi = UiXftDpi();
 	return dpi > 0 ? dpi : wxScreenDC().GetPPI().y;
 }
 #else
 inline double UiReadDpi() { return wxScreenDC().GetPPI().y; }
+inline bool UiOnWayland() { return false; }
+inline double UiXftDpi() { return 0; }
 #endif
 
 inline double UiDpiFactor() {
