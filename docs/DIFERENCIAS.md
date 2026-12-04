@@ -51,7 +51,7 @@ En el código que ejecuta algoritmos (`pseint`) cambian X-1 (cómo se muestran l
 | Q-2 | Busca actualizaciones de PSeInt al iniciar y desde Ayuda | Desactivado; Ayuda > Buscar actualizaciones consulta las de Nova (A-11). También se fue el aviso para Windows sobre antivirus | No | `e71df5d`, `85d9890`, `100eb82` · 0.8.0 y 0.9.0 | test actualizador | General |
 | Q-3 | "Acerca de" con "Copyleft 2003-2025 por Pablo Novara", su correo, versiones por módulo, enlace "ver más" (`about.html`) y un huevo de pascua con 42 clics en el logo | Ventana nueva: acredita a Pablo Novara, GPL v2, enlaces; sin correo, "ver más" ni huevo de pascua; versiones en "Copiar detalles" | No | `25d2c10`, `1f40b92` · 0.8.0 | Botones sin verificar | D-027 (la autoría "Circular Natural" es D-002) |
 | Q-4 | Pantalla de inicio original (3 s) | Pantalla nueva de 2 s, con crédito a Pablo Novara y el lema "La misma esencia, con una interfaz renovada." | No | `3a30cd2` a `f54433b` · 0.9.1 | Aspecto visto por el usuario (v0.7.0); duración sin verificar | D-028 (el lema, D-019) |
-| Q-5 | Ayuda con doble línea en cada página | Una sola línea | No | `f5c55d9` · 0.8.0 | Pantalla (índice, oscuro) | Pedido (rediseño de ayuda sin texto): Sin registro verificable |
+| Q-5 | Ayuda con doble línea en cada página | Una sola línea | No | `f5c55d9` · 0.8.0 | Pantalla (índice, oscuro) | D-029 |
 
 Los botones A−, A+ y "exportar diagrama" que se quitaron de la barra (`36f7968`, D-010) los había agregado Nova: respecto del original no se quitó ningún botón.
 
@@ -112,7 +112,7 @@ Salvo que se indique, están en el menú **Nova**.
 
 ## Pendiente de aprobación o verificación
 
-**Sin registro de aprobación (total o en parte):** Q-5, A-12 (Novedades), I-3, I-5 (paneles), I-9, B-3.
+**Sin registro de aprobación (total o en parte):** A-12 (Novedades), I-3, I-5 (paneles), I-9, B-3.
 
 **Solo cubierto por el pedido en bloque (`General`):** X-6, X-7, X-11, Q-2, A-2 a A-9, A-12, A-13, I-2 (figuras), I-3, I-4, I-10, B-5, B-6.
 

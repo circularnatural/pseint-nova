@@ -13,7 +13,7 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 
 ## Pendiente
 
-- Revisión de a uno de lo que `docs/DIFERENCIAS.md` deja sin registro: hechos X-2 (D-021), A-10 (D-022), X-4 (D-023), X-8 (D-024), X-10 (D-025), X-12 (D-026), Q-3 (D-027) y Q-4 (D-028). Faltan 6: Q-5, A-12, I-3, I-5 (paneles), I-9, B-3. Sigue Q-5; la próxima decisión es D-029. Después, lo "sin verificar".
+- Revisión de a uno de lo que `docs/DIFERENCIAS.md` deja sin registro: hechos X-2 (D-021), A-10 (D-022), X-4 (D-023), X-8 (D-024), X-10 (D-025), X-12 (D-026), Q-3 (D-027), Q-4 (D-028) y Q-5 (D-029). Faltan 5: A-12, I-3, I-5 (paneles), I-9, B-3. Sigue A-12; la próxima decisión es D-030. Después, lo "sin verificar".
 - Push de `main`: sin hacer.
 - Resto de la auditoría (notas locales, fuera del repo): `Para` con paso 0, guardado no atómico, actualizador que congela la ventana y no comprueba autoría.
 - Carpetas locales viejas en `surface/` (`build/src*`, `pseint-home`, respaldos) y mover la app instalada: requiere permiso.

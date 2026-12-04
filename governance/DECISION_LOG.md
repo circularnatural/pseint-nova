@@ -117,3 +117,7 @@ Revisión de cambios sin aprobación, 7 de 14 (Q-3). Elegida A: queda la ventana
 ## D-028 — La pantalla de inicio de Nova queda (04/12/2026)
 
 Revisión de cambios sin aprobación, 8 de 14 (Q-4). Elegida A: queda la pantalla de Nova de 2 segundos. Se descartaron volver a 3 segundos y a la imagen original. La duración sigue sin verificar.
+
+## D-029 — La raya única de la ayuda queda (04/12/2026)
+
+Revisión de cambios sin aprobación, 9 de 14 (Q-5). Elegida A: donde la ayuda original tiene doble raya, Nova muestra una. Se descartó volver a la doble.
