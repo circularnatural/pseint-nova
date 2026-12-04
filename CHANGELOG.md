@@ -1,6 +1,6 @@
 # Cambios de PSeInt Nova
 
-## Sin publicar
+## 0.9.2 (03/12/2026)
 
 - El panel Paso a paso se abre siempre mostrando todas sus etiquetas, al iniciar y al desplegarlo; después se puede angostar arrastrando su borde.
 - La letra del código se achica y agranda con − y + en la barra de pestañas; se fueron A− y A+ de la barra de herramientas.

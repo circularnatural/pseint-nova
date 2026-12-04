@@ -43,3 +43,7 @@ Elegida A: publicar la 0.9.1 con el menú Nova en submenús. Se descartaron ajus
 ## D-010 — Botones de letra y exportar fuera de la barra (03/12/2026)
 
 Pedido del usuario: − y + junto a las pestañas del código, como en los paneles; quitar A−, A+ y exportar diagrama de la barra de herramientas (exportar ya está en la ventana del diagrama). Se descartó sumar iconos repetidos.
+
+## D-011 — Publicar 0.9.2, ordenar backlog y probar un reto (03/12/2026)
+
+Elegido por el usuario, en este orden: A) publicar 0.9.2 (probada en su equipo), B) ordenar `BACKLOG.md`, C) prueba chica de un reto (función 5). 

@@ -8,7 +8,7 @@
 [![Tu primer algoritmo](https://img.shields.io/badge/Aprender-tu%20primer%20algoritmo-2563EB?style=for-the-badge)](docs/PRIMER-ALGORITMO.md)
 [![Dejar tu opinión](https://img.shields.io/badge/Dejar-tu%20opini%C3%B3n-0891B2?style=for-the-badge)](https://github.com/circularnatural/pseint-nova/issues/new/choose)
 
-![Versión](https://img.shields.io/badge/versi%C3%B3n-0.9.1-6C7BFF)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-0.9.2-6C7BFF)
 ![Base](https://img.shields.io/badge/base-PSeInt%2020250314-3FBF7F)
 ![Licencia](https://img.shields.io/badge/licencia-GPL%20v2-555)
 
