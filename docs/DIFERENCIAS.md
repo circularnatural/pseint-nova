@@ -82,7 +82,7 @@ Salvo que se indique, están en el menú **Nova**.
 |---|---|---|---|---|---|---|
 | I-1 | Tamaño fijo, iconos chicos | Toda la interfaz escala (menú "Tamaño de la interfaz", Ctrl++ / Ctrl+-), correcciones de doble escala en Wayland | No | `e71df5d`, `550600e`, `2d59671` · 0.8.0 | Vista por el usuario (v0.7.0); 150/170 en varios paneles sin verificar | Pedido (v0.7.0); "Zoom normal": D-005 |
 | I-2 | Iconos originales | Iconos nuevos en barra, menús, paneles, comandos, ayuda y figuras; ícono de la aplicación | No | `25d2c10`, `77ad980`, `f74ceb8`, `efe46a7`, `d65199f` · 0.8.0 y 0.9.0 | Pantalla, parcial | Pedido (v0.7.0 iconos); figuras: General |
-| I-3 | Tema según el sistema en el primer arranque | Claro / oscuro con botón al final de la barra y "Seguir al sistema" (se aplica al iniciar); reinicia reabriendo los archivos | No | `e71df5d`, `a95533f`, `832a400` · 0.8.0 a 0.9.1 | Cambio de tema del escritorio sin verificar | General (seguir al sistema); resto Sin registro |
+| I-3 | Tema según el sistema en el primer arranque | Claro / oscuro con botón al final de la barra y "Seguir al sistema" (se aplica al iniciar); reinicia reabriendo los archivos. El paquete de Linux arranca en oscuro (según el código, sin verificar) | No | `e71df5d`, `a95533f`, `832a400` · 0.8.0 a 0.9.1 | Cambio de tema del escritorio sin verificar | D-031 (el primer arranque, D-025) |
 | I-4 | No existe | Alto contraste | No | `ba272ab` · 0.9.0 | Activarlo desde el menú sin verificar | General |
 | I-5 | No existe | − y + por panel; − y + de la letra del código junto a las pestañas | No | `e71df5d`, `36f7968` · 0.8.0 y 0.9.2 | Pantalla; pestañas divididas sin verificar | D-010 (pestañas); paneles Sin registro |
 | I-6 | Variables y Operadores en orden fijo | Se puede elegir cuál va primero | No | `1df4de8` · 0.8.0 | Pantalla | Pedido (v0.7.0) |
@@ -112,9 +112,9 @@ Salvo que se indique, están en el menú **Nova**.
 
 ## Pendiente de aprobación o verificación
 
-**Sin registro de aprobación (total o en parte):** I-3, I-5 (paneles), I-9, B-3.
+**Sin registro de aprobación (total o en parte):** I-5 (paneles), I-9, B-3.
 
-**Solo cubierto por el pedido en bloque (`General`):** X-6, X-7, X-11, Q-2, A-2 a A-9, A-13, I-2 (figuras), I-3, I-4, I-10, B-5, B-6.
+**Solo cubierto por el pedido en bloque (`General`):** X-6, X-7, X-11, Q-2, A-2 a A-9, A-13, I-2 (figuras), I-4, I-10, B-5, B-6.
 
 **Sin verificar, en todo o en parte:** X-1, X-4, X-6, X-7, X-8, X-9, X-10, X-12, Q-3, Q-4, A-1, A-3 a A-12, A-13, A-14, I-1 a I-5, I-7, I-8, B-6 y todo Windows en ejecución.
 

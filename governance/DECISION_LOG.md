@@ -125,3 +125,7 @@ Revisión de cambios sin aprobación, 9 de 14 (Q-5). Elegida A: donde la ayuda o
 ## D-030 — Reportar un problema y Novedades quedan (04/12/2026)
 
 Revisión de cambios sin aprobación, 10 de 14 (A-12). Elegida A: quedan las dos opciones del menú Nova. Se descartaron quitar Novedades y quitar ambas. El clic sigue sin verificar.
+
+## D-031 — Las opciones de tema quedan (04/12/2026)
+
+Revisión de cambios sin aprobación, 11 de 14 (I-3). Elegida A: quedan el botón de la barra, Tema Claro / Oscuro y "Seguir al sistema". Se descartaron quitar el botón y quitar "Seguir al sistema". El primer arranque en oscuro del paquete de Linux sigue lo ya elegido en D-025; sin verificar.
