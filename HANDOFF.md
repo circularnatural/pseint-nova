@@ -1,3 +1,11 @@
+# Handoff (03/12/2026, 0.9.2 publicada) — PSeInt Nova
+
+## Estado
+- v0.9.2 publicada desde `97f928e` (6 archivos, CI linux y windows en verde, SHA-256 verificados). Reemplaza todo lo de abajo que diga "sin release". `app/bin` tiene el código de `46d16da` (rotulado 0.9.1).
+- **No probado:** Windows en ejecución, actualizador 0.9.1 a 0.9.2 desde la app.
+- Sigue (D-011): B ordenar `BACKLOG.md` (typos y sugerencias ya salieron en 0.9.0), después C prueba chica de un reto.
+- Para C: convertir ejercicios de cátedra a `.psz` empezando por Celsius a Kelvin, solo local; no publicar su texto sin permiso. `pseval` compara la salida completa exacta; formato en `surface/linux/src/pseval/formato_paquete.txt`.
+
 # Handoff (03/12/2026, panel Paso a paso, en `origin/main`) — PSeInt Nova
 
 ## Panel Paso a paso (03/12/2026)
