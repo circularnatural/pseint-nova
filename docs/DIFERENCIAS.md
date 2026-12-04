@@ -102,6 +102,7 @@ Salvo que se indique, están en el menú **Nova**.
 | B-8 | `Fin:Algoritmo` o `x:Proceso` hacen caer el análisis | Muestra los errores y termina normalmente (error 334 para la cabecera mal ubicada) | Solo se rechaza lo que antes se caía | 0.9.3 · test caídas | D-020 |
 | B-9 | `Redimensionar` achicando un arreglo lee memoria fuera de rango y libera mal | Corregido | No debería cambiar resultados | 0.9.3 · `test/interp` 195/195 también con AddressSanitizer | D-020 |
 | B-10 | Si no se puede abrir el archivo al guardar, escribe igual y aparece un `assert` de wx con botón "Stop" | Falla el guardado sin el `assert` (sin publicar) | No | test guardado; pantalla (04/12): solo el error de wx (en inglés), sin `assert`, y la pestaña sigue sin guardar | D-035 |
+| B-11 | Una pestaña nueva sin editar deja a la vista las variables de la anterior | El panel queda vacío; al volver a otra pestaña se llena de nuevo (sin publicar) | No | pantalla (04/12): pestaña nueva y vuelta a la anterior | D-038 |
 
 ## Compilación y paquetes
 

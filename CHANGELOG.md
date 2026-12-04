@@ -2,6 +2,8 @@
 
 ## Sin publicar
 
+- Una pestaña nueva ya no muestra las variables de la pestaña anterior.
+
 - La barra del editor de diagramas usa el mismo tamaño de íconos que la barra principal.
 - Cada botón del panel Comandos explica su instrucción; la explicación general aparece sobre el título.
 

@@ -1707,6 +1707,8 @@ void mxSource::OnTimer (wxTimerEvent & te) {
 		}
 		if (!just_created) {
 			DoRealTimeSyntax(); 
+		} else { // sin analizar: que no queden las variables de otra pestana
+			vars_window->BeginInput(); vars_window->EndInput();
 		}
 		HighLightBlock();
 	} else if (obj==reload_timer) {

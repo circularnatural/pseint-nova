@@ -159,3 +159,7 @@ Elegido para "Por qué existe": 🪧 (opción 4, "quizá").
 ## D-037 — Barra de PSDraw y ayudas de Comandos (04/12/2026)
 
 Pedido del usuario: la barra del diagrama respeta el tamaño y la lógica de la barra principal; cada botón de Comandos explica su función y la explicación general queda solo sobre el título "Comandos".
+
+## D-038 — Variables limpias en una pestaña nueva (04/12/2026)
+
+El usuario preguntó por qué quedaban variables viejas y pidió arreglarlo. Un archivo nuevo sin editar vacía el panel; al volver a otra pestaña se muestran las suyas. El comportamiento venía del original.
