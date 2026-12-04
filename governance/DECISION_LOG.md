@@ -105,3 +105,7 @@ Revisión de cambios sin aprobación, 4 de 14 (X-8). Elegida A: queda el diálog
 ## D-025 — El tema de Nova queda (04/12/2026)
 
 Revisión de cambios sin aprobación, 5 de 14 (X-10). Elegida A: Nova sigue fijando el tema (`Breeze-Dark` o `Adwaita`) y reabriéndose cuando hace falta. Se descartaron volver al tema del escritorio y que el primer arranque siga su claro u oscuro. El primer arranque sigue en I-3.
+
+## D-026 — Nombre, ícono y error grave quedan (04/12/2026)
+
+Revisión de cambios sin aprobación, 6 de 14 (X-12). Elegida A: quedan "PSeInt Nova" en títulos y mensajes, la versión en la barra de estado, el enlace a los issues de Nova en el error grave y el ícono propio. Se descartaron rediseñar el ícono y volver al nombre original. El texto del error grave sigue sin verificar.
