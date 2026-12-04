@@ -35,9 +35,9 @@ En el código que ejecuta algoritmos (`pseint`) cambian X-1 (cómo se muestran l
 | X-3 | Temporales en `~/.pseint` | Temporales en `~/.pseint/nova` | No | `b4b9f28` · 0.9.0 | Pantalla | D-005 |
 | X-4 | Abre sin maximizar; iconos `imgs`; zoom fijo | Primer arranque maximizado, iconos `imgs-hd`, tamaño según la pantalla | No | `e71df5d`, `2d59671`, `49cf71d` · 0.8.0 y 0.9.0 | Escala vista por el usuario (v0.7.0); maximizado sin verificar | D-023 |
 | X-5 | Paneles que se pueden dejar flotando | No flotan | No | `1df4de8` · 0.8.0 | Pantalla | Pedido (v0.7.0, "cinco pedidos", sin texto) |
-| X-6 | Ctrl+rueda en el código: zoom del editor, no se recuerda | Zoom de a pasos que queda guardado | No | `49cf71d` · 0.9.0 | Sin verificar con rueda | General |
-| X-7 | Si al salir fallaba el guardado, la pestaña se cerraba igual | Cancela la salida | No | `85d9890` · 0.9.0 | Sin verificar | General |
-| X-8 | Preguntas con `wxMessageBox`: botones en inglés y Cancelar en el medio (GTK) | Diálogo propio Sí / No / Cancelar; también en diagrama y ejercicios | No | `4eca0fd`, `832a400` · 0.9.0 y 0.9.1 | Pantalla: pregunta al cerrar y Escape; el resto sin verificar | D-024 (el idioma inglés es D-007) |
+| X-6 | Ctrl+rueda en el código: zoom del editor, no se recuerda | Zoom de a pasos que queda guardado | No | `49cf71d` · 0.9.0 | Pantalla (04/12): Ctrl+rueda agranda y queda guardado al salir | General |
+| X-7 | Si al salir fallaba el guardado, la pestaña se cerraba igual | Cancela la salida | No | `85d9890` · 0.9.0 | Pantalla (04/12): con un guardado forzado a fallar, la salida se cancela; antes aparecen un aviso técnico en inglés (`assert`, con botón "Stop") y el error de wx | General |
+| X-8 | Preguntas con `wxMessageBox`: botones en inglés y Cancelar en el medio (GTK) | Diálogo propio Sí / No / Cancelar; también en diagrama y ejercicios | No | `4eca0fd`, `832a400` · 0.9.0 y 0.9.1 | Pantalla: pregunta al cerrar, Escape y pregunta al salir (04/12); el resto sin verificar | D-024 (el idioma inglés es D-007) |
 | X-9 | Usa el idioma del sistema en diálogos GTK | Fija `LANGUAGE=es` (o `en`) para el programa y los que abre | No | `832a400` · 0.9.1 | Sin verificar | D-007 |
 | X-10 | Tema GTK del sistema | Fija el tema (`Breeze-Dark` o `Adwaita`) y puede reabrirse al iniciar para aplicarlo | No | `e71df5d`, `b4b9f28`, `a95533f` · 0.8.0 y 0.9.0 | Sin Breeze: sin verificar | D-005 (respaldo sin Breeze); D-025 |
 | X-11 | La ventana de ejecución abre con tamaño fijo | Escala con la letra y recuerda el tamaño (`~/.pseint/nova-psterm`) | No | `0d402e6` · 0.9.0 | Pantalla | General |
@@ -49,7 +49,7 @@ En el código que ejecuta algoritmos (`pseint`) cambian X-1 (cómo se muestran l
 |---|---|---|---|---|---|---|
 | Q-1 | Instala accesos directos (primer arranque y Configurar > "Actualizar accesos directos...") | Quitado: pisaba los del original | No | `b4b9f28` · 0.9.0 | Pantalla | D-005 |
 | Q-2 | Busca actualizaciones de PSeInt al iniciar y desde Ayuda | Desactivado; Ayuda > Buscar actualizaciones consulta las de Nova (A-11). También se fue el aviso para Windows sobre antivirus | No | `e71df5d`, `85d9890`, `100eb82` · 0.8.0 y 0.9.0 | test actualizador | General |
-| Q-3 | "Acerca de" con "Copyleft 2003-2025 por Pablo Novara", su correo, versiones por módulo, enlace "ver más" (`about.html`) y un huevo de pascua con 42 clics en el logo | Ventana nueva: acredita a Pablo Novara, GPL v2, enlaces; sin correo, "ver más" ni huevo de pascua; versiones en "Copiar detalles" | No | `25d2c10`, `1f40b92` · 0.8.0 | Botones sin verificar | D-027 (la autoría "Circular Natural" es D-002) |
+| Q-3 | "Acerca de" con "Copyleft 2003-2025 por Pablo Novara", su correo, versiones por módulo, enlace "ver más" (`about.html`) y un huevo de pascua con 42 clics en el logo | Ventana nueva: acredita a Pablo Novara, GPL v2, enlaces; sin correo, "ver más" ni huevo de pascua; versiones en "Copiar detalles" | No | `25d2c10`, `1f40b92` · 0.8.0 | Pantalla (04/12): los dos enlaces web, Licencia y Copiar detalles; Cerrar y contenido copiado sin verificar | D-027 (la autoría "Circular Natural" es D-002) |
 | Q-4 | Pantalla de inicio original (3 s) | Pantalla nueva de 2 s, con crédito a Pablo Novara y el lema "La misma esencia, con una interfaz renovada." | No | `3a30cd2` a `f54433b` · 0.9.1 | Aspecto visto por el usuario (v0.7.0); duración sin verificar | D-028 (el lema, D-019) |
 | Q-5 | Ayuda con doble línea en cada página | Una sola línea | No | `f5c55d9` · 0.8.0 | Pantalla (índice, oscuro) | D-029 |
 
@@ -61,9 +61,9 @@ Salvo que se indique, están en el menú **Nova**.
 
 | ID | Original | Nova | Algoritmo | Commit · versión | Verificación | Aprobación |
 |---|---|---|---|---|---|---|
-| A-1 | No existe | Menú Nova, con submenús | No | `8c31ac6` · 0.9.1 | Pantalla; dos submenús sin verificar | D-009 |
+| A-1 | No existe | Menú Nova, con submenús | No | `8c31ac6` · 0.9.1 | Pantalla; los cuatro submenús (04/12) | D-009 |
 | A-2 | Ejemplos y comandos sueltos | 7 plantillas que crean un algoritmo nuevo | Sí: escribe código | `eed025e` · 0.9.0 | test plantillas (las ejecuta) | General |
-| A-3 | Ctrl+I corrige sangrado | "Formatear algoritmo" (Ctrl+Shift+I): sangrado y mayúsculas de palabras clave | No debería cambiar resultados; reescribe el texto | `84981b1` · 0.9.0 (con el error de B-1) | test formato; deshacer sin verificar | General |
+| A-3 | Ctrl+I corrige sangrado | "Formatear algoritmo" (Ctrl+Shift+I): sangrado y mayúsculas de palabras clave | No debería cambiar resultados; reescribe el texto | `84981b1` · 0.9.0 (con el error de B-1) | test formato; deshacer en pantalla (04/12) | General |
 | A-4 | No existe | "Corregir palabras clave mal escritas": propone y pregunta | Sí, si se acepta. Puede dar falsos positivos | `8ed9dbe` · 0.9.0 | test sugerencias; algoritmos reales de cursada sin verificar | General |
 | A-5 | Explicación de cada error | Agrega "Sugerencia" (activado por defecto) | No | `fd811ae` · 0.9.0 | test sugerencias; no se contrastó cada número de error con el intérprete | General |
 | A-6 | Recupera archivos solo si el programa falla | Además copia cada 60 s lo no guardado (activado por defecto) y ofrece Recuperar / Descartar | No | `885bc1f` · 0.9.0 | Intervalo real, Descartar y dos instancias sin verificar | General |
@@ -72,7 +72,7 @@ Salvo que se indique, están en el menú **Nova**.
 | A-9 | Elegir perfil a mano | "Importar fuentes y perfil de PSeInt": lee la configuración original, no la modifica | Sí: cambia el perfil del lenguaje, con confirmación | `f580cdc` · 0.9.0 | Perfil personalizado sin verificar | General |
 | A-10 | Perfiles incluidos | Suma `UTN-TUPAD-Ingreso2026` con su ícono (logo de UTN) | Solo si se elige ese perfil | `133d971` · 0.8.0 | Sin verificar en la lista; no está contrastado con una fuente de la cátedra | D-022 (queda como un perfil más, con el logo) |
 | A-11 | Descarga manual (el original solo avisa) | **Consulta GitHub al iniciar (activado por defecto), descarga el paquete, comprueba SHA-256 y reemplaza los archivos del programa** | No; una versión nueva puede cambiar cosas | `100eb82`, `393bf7b` · 0.9.0 y 0.9.2 | test actualizador; 0.9.1 a 0.9.2 desde la app y Windows sin verificar. El SHA-256 sale del mismo release: no protege contra un repo comprometido | Pedido (actualizador) |
-| A-12 | No existe | "Reportar un problema" y "Novedades" abren GitHub en el navegador | No | `0d402e6`, `832a400` · 0.9.0 y 0.9.1 | Clic sin verificar | D-030 |
+| A-12 | No existe | "Reportar un problema" y "Novedades" abren GitHub en el navegador | No | `0d402e6`, `832a400` · 0.9.0 y 0.9.1 | Pantalla (04/12): ambas piden abrir la dirección correcta (navegador simulado) | D-030 |
 | A-13 | No existe | Modo presentación (Shift+F11) | No | `4973306` · 0.9.0 | Ejecutar dentro del modo sin verificar | General |
 | A-14 | Interfaz en español | Menú Nova, preguntas y selectores de archivo en inglés opcional | No | `832a400` · 0.9.1 | Cambio desde el menú sin verificar | D-007 |
 
@@ -82,7 +82,7 @@ Salvo que se indique, están en el menú **Nova**.
 |---|---|---|---|---|---|---|
 | I-1 | Tamaño fijo, iconos chicos | Toda la interfaz escala (menú "Tamaño de la interfaz", Ctrl++ / Ctrl+-), correcciones de doble escala en Wayland | No | `e71df5d`, `550600e`, `2d59671` · 0.8.0 | Vista por el usuario (v0.7.0); 150/170 en varios paneles sin verificar | Pedido (v0.7.0); "Zoom normal": D-005 |
 | I-2 | Iconos originales | Iconos nuevos en barra, menús, paneles, comandos, ayuda y figuras; ícono de la aplicación | No | `25d2c10`, `77ad980`, `f74ceb8`, `efe46a7`, `d65199f` · 0.8.0 y 0.9.0 | Pantalla, parcial | Pedido (v0.7.0 iconos); figuras: General |
-| I-3 | Tema según el sistema en el primer arranque | Claro / oscuro con botón al final de la barra y "Seguir al sistema" (se aplica al iniciar); reinicia reabriendo los archivos. El paquete de Linux arranca en oscuro (según el código, sin verificar) | No | `e71df5d`, `a95533f`, `832a400` · 0.8.0 a 0.9.1 | Cambio de tema del escritorio sin verificar | D-031 (el primer arranque, D-025) |
+| I-3 | Tema según el sistema en el primer arranque | Claro / oscuro con botón al final de la barra y "Seguir al sistema" (se aplica al iniciar); reinicia reabriendo los archivos. El paquete de Linux arranca en oscuro (visto en el primer arranque, 04/12) | No | `e71df5d`, `a95533f`, `832a400` · 0.8.0 a 0.9.1 | Cambio de tema del escritorio sin verificar | D-031 (el primer arranque, D-025) |
 | I-4 | No existe | Alto contraste | No | `ba272ab` · 0.9.0 | Activarlo desde el menú sin verificar | General |
 | I-5 | No existe | − y + por panel; − y + de la letra del código junto a las pestañas | No | `e71df5d`, `36f7968` · 0.8.0 y 0.9.2 | Pantalla; pestañas divididas sin verificar | D-010 (pestañas); D-032 (paneles) |
 | I-6 | Variables y Operadores en orden fijo | Se puede elegir cuál va primero | No | `1df4de8` · 0.8.0 | Pantalla | Pedido (v0.7.0) |
@@ -116,7 +116,7 @@ Salvo que se indique, están en el menú **Nova**.
 
 **Solo cubierto por el pedido en bloque (`General`):** X-6, X-7, X-11, Q-2, A-2 a A-9, A-13, I-2 (figuras), I-4, I-10, B-5, B-6.
 
-**Sin verificar, en todo o en parte:** X-1, X-4, X-6, X-7, X-8, X-9, X-10, X-12, Q-3, Q-4, A-1, A-3 a A-12, A-13, A-14, I-1 a I-5, I-7, I-8, B-6 y todo Windows en ejecución.
+**Sin verificar, en todo o en parte:** X-1, X-4, X-8, X-9, X-10, X-12, Q-3, Q-4, A-4 a A-11, A-13, A-14, I-1 a I-5, I-7, I-8, B-6 y todo Windows en ejecución.
 
 ## Índice de archivos
 

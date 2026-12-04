@@ -19,6 +19,9 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 - Carpetas locales viejas en `surface/` (`build/src*`, `pseint-home`, respaldos) y mover la app instalada: requiere permiso.
 - `AUDITORIA-v0.8.0.md` y `PLAN-v0.9.md` son locales: no commitear (repo público) ni borrar sin permiso.
 
+- Encontrado el 04/12: si `mxSource::WriteCopy` no puede abrir el archivo, escribe igual y wx muestra un `assert` en inglés con botón "Stop" (código heredado; `wxDisableAsserts` no lo tapa). Arreglo sin aprobar: devolver falso si `!file.IsOpened()`.
+- CI de Linux en verde para `0bb4448`.
+
 ## No probado
 
 - Windows en ejecución (incluido el actualizador).
