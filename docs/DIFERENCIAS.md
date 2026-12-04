@@ -30,7 +30,7 @@ En el código que ejecuta algoritmos (`pseint`) cambian X-1 (cómo se muestran l
 
 | ID | Original | Nova | Algoritmo | Commit · versión | Verificación | Aprobación |
 |---|---|---|---|---|---|---|
-| X-1 | Para sugerir y para el diagrama usa la última forma en que se escribió cada nombre; el análisis en vivo no vacía la lista | Usa la primera forma y vacía la lista en cada análisis | No cambia resultados. Cambia mayúsculas en autocompletado y diagrama; editar en el diagrama podría reescribirlas (sin verificar) | `2e52c87` · sin publicar | test grafía; diagrama sin verificar | D-012 |
+| X-1 | Para sugerir y para el diagrama usa la última forma en que se escribió cada nombre; el análisis en vivo no vacía la lista | Usa la primera forma y vacía la lista en cada análisis | No cambia resultados. Cambia mayúsculas en autocompletado y diagrama; editar en el diagrama podría reescribirlas (sin verificar) | `2e52c87` · 0.9.3 | test grafía; diagrama sin verificar | D-012 |
 | X-2 | Configuración en `~/.pseint/config` | Archivo propio `config-nova`; el original no se toca | No. Con perfil distinto del que usabas, sí puede cambiar qué se acepta | `e71df5d` · 0.8.0 | Pantalla | Sin registro |
 | X-3 | Temporales en `~/.pseint` | Temporales en `~/.pseint/nova` | No | `b4b9f28` · 0.9.0 | Pantalla | D-005 |
 | X-4 | Abre sin maximizar; iconos `imgs`; zoom fijo | Primer arranque maximizado, iconos `imgs-hd`, tamaño según la pantalla | No | `e71df5d`, `2d59671`, `49cf71d` · 0.8.0 y 0.9.0 | Escala vista por el usuario (v0.7.0); maximizado sin verificar | Sin registro |
@@ -91,15 +91,15 @@ Salvo que se indique, están en el menú **Nova**.
 | I-9 | Ayuda con botones con marco, fondo claro | Ayuda rediseñada y oscura en tema oscuro; ayuda rápida con Ctrl+rueda | No | `f5c55d9`, `e71df5d` · 0.8.0 | Pantalla (índice, oscuro) | Sin registro |
 | I-10 | Barra de herramientas original | Más compacta para entrar en 800 px; lo de Nova al final | No | `d65199f`, `832a400` · 0.9.0 y 0.9.1 | Pantalla | General |
 
-## Arreglos sin versión publicada
+## Arreglos de la 0.9.3
 
 | ID | Antes | Ahora | Algoritmo | Verificación | Aprobación |
 |---|---|---|---|---|---|
-| B-1 | "Formatear algoritmo" (de Nova) cambiaba las mayúsculas de variables llamadas como una palabra clave | Respeta los nombres del usuario | Solo el texto | `c2b9dc9` · test formato | Pedido (arreglo aprobado y commit del 04/12) |
-| B-2 | El lanzador de Linux no abría rutas relativas | Las abre | No | `c2b9dc9` · test lanzador | Pedido (arreglo aprobado y commit del 04/12) |
-| B-7 | Un subproceso que se llama sin fin cierra el intérprete (segmentation fault), sin mensaje | Error 335 "Demasiadas llamadas anidadas" poco antes de agotar la pila | Solo cuando antes se caía, y en un margen chico antes: en Linux con pila de 8 MB, el máximo de una función simple pasó de 2042 a unos 1960 niveles | test caídas; ventana de ejecución y Windows sin verificar | D-020 |
-| B-8 | `Fin:Algoritmo` o `x:Proceso` hacen caer el análisis | Muestra los errores y termina normalmente (error 334 para la cabecera mal ubicada) | Solo se rechaza lo que antes se caía | test caídas | D-020 |
-| B-9 | `Redimensionar` achicando un arreglo lee memoria fuera de rango y libera mal | Corregido | No debería cambiar resultados | `test/interp` 195/195 también con AddressSanitizer | D-020 |
+| B-1 | "Formatear algoritmo" (de Nova) cambiaba las mayúsculas de variables llamadas como una palabra clave | Respeta los nombres del usuario | Solo el texto | `c2b9dc9` · 0.9.3 · test formato | Pedido (arreglo aprobado y commit del 04/12) |
+| B-2 | El lanzador de Linux no abría rutas relativas | Las abre | No | `c2b9dc9` · 0.9.3 · test lanzador | Pedido (arreglo aprobado y commit del 04/12) |
+| B-7 | Un subproceso que se llama sin fin cierra el intérprete (segmentation fault), sin mensaje | Error 335 "Demasiadas llamadas anidadas" poco antes de agotar la pila | Solo cuando antes se caía, y en un margen chico antes: en Linux con pila de 8 MB, el máximo de una función simple pasó de 2042 a unos 1960 niveles | 0.9.3 · test caídas; ventana de ejecución y Windows sin verificar | D-020 |
+| B-8 | `Fin:Algoritmo` o `x:Proceso` hacen caer el análisis | Muestra los errores y termina normalmente (error 334 para la cabecera mal ubicada) | Solo se rechaza lo que antes se caía | 0.9.3 · test caídas | D-020 |
+| B-9 | `Redimensionar` achicando un arreglo lee memoria fuera de rango y libera mal | Corregido | No debería cambiar resultados | 0.9.3 · `test/interp` 195/195 también con AddressSanitizer | D-020 |
 
 ## Compilación y paquetes
 
