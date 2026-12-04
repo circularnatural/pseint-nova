@@ -1,4 +1,6 @@
 <!-- Texto de la página de descargas. Reemplazar la sección "Cambios" en cada versión. -->
+PSeInt, con una interfaz más cómoda para quien empieza. Además hay algunas correcciones y ayudas chicas. Edición no oficial, basada en PSeInt, de Pablo Novara (GPL v2).
+
 ## ¿Qué archivo bajo?
 
 | Tengo... | Archivo |

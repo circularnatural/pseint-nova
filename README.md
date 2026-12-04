@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/img/banner.svg" width="100%" alt="PSeInt Nova: la misma esencia, con una interfaz renovada">
+<img src="docs/img/banner.svg" width="100%" alt="PSeInt Nova: PSeInt, con una interfaz más cómoda para quien empieza. Edición no oficial, basada en PSeInt, de Pablo Novara (GPL v2)">
 
 <br>
 
@@ -12,26 +12,24 @@
 ![Base](https://img.shields.io/badge/base-PSeInt%2020250314-3FBF7F)
 ![Licencia](https://img.shields.io/badge/licencia-GPL%20v2-555)
 
-[Por qué nace](#-por-qué-nace) · [Qué cambia](#-qué-cambia) · [Descargar](#-descargar) · [Hacia dónde va](#-hacia-dónde-va) · [Participar](#-participar)
+[Por qué existe](#-por-qué-existe) · [Qué cambia](#-qué-cambia) · [Descargar](#-descargar) · [Hacia dónde va](#-hacia-dónde-va) · [Participar](#-participar)
 
 </div>
 
-## 🌠 Por qué nace
+## 🌠 Por qué existe
 
-Quería practicar ejercicios y aprender pseudocódigo. Al abrir PSeInt en mi computadora, todo se veía **muy chico y anticuado**: había que forzar la vista, y eso se interponía con lo importante, que era estudiar.
+Empecé a practicar con PSeInt y en mi monitor me costaba leerlo: los títulos de los paneles, los dibujos de los comandos y los íconos se veían muy chiquitos. Terminaba forzando la vista cuando lo que quería era concentrarme en el ejercicio.
 
-De ahí sale **PSeInt Nova**: la herramienta de siempre, con una interfaz **intuitiva, moderna y amigable**.
+Así que hice PSeInt Nova: PSeInt, con una interfaz más cómoda para quien empieza. Además hay algunas correcciones y ayudas chicas. Lo comparto por si a alguien más le pasa lo mismo.
+
+No es una versión oficial. Si tu cátedra pide PSeInt, comprobá tus entregas en el original.
 
 > [!NOTE]
-> [PSeInt](https://pseint.sourceforge.net/) es obra de **Pablo Novara**: permite escribir algoritmos en español, ejecutarlos paso a paso y verlos como diagramas de flujo. Nova parte de la versión 20250314 y no es una versión oficial.
+> [PSeInt](https://pseint.sourceforge.net/), de Pablo Novara, permite escribir algoritmos en español, ejecutarlos paso a paso y verlos como diagramas de flujo. Nova parte de la versión 20250314.
 
 <div align="center">
 <img src="docs/img/oscuro.png" width="880" alt="PSeInt Nova en tema oscuro, con un algoritmo que promedia notas">
 </div>
-
-## 🏠 Como en casa
-
-**El funcionamiento de PSeInt se respeta al 100 %.** Si ya usabas la app original, no vas a encontrar todo cambiado de lugar: los extras de Nova viven aparte, en su propio menú **Nova**.
 
 ## ✨ Qué cambia
 
@@ -52,7 +50,7 @@ Además, Nova guarda su configuración aparte (`~/.pseint/config-nova`): no pisa
 <img src="docs/img/claro.png" width="880" alt="PSeInt Nova en tema claro">
 </div>
 
-El menú **Nova** suma plantillas, formateo, ayuda con los errores, autoguardado y modo presentación: ver los [cambios de cada versión](CHANGELOG.md).
+Las funciones agregadas (plantillas, formateo, ayuda con los errores, autoguardado, modo presentación) están en el menú **Nova**. Todas las diferencias con el PSeInt original, incluidas las que no están verificadas, están en el [registro de diferencias](docs/DIFERENCIAS.md); lo nuevo de cada versión, en los [cambios](CHANGELOG.md).
 
 ## 📦 Descargar
 
@@ -100,20 +98,16 @@ Es portable: no se instala. Para quitarlo, borrá la carpeta.
 
 ## 🚀 Hacia dónde va
 
-Son ideas, todavía sin fecha:
+- Que PSeInt se lea y se use mejor.
+- Arreglar caídas y errores comprobados.
+- Probar la versión para Windows.
 
-- [ ] Probar y pulir la versión para Windows.
-- [ ] Retos y lecciones para practicar.
-- [ ] Mensajes de error con sugerencias para corregirlos.
-- [ ] Corrección de errores de tipeo en el editor.
-- [ ] Más temas.
+El lenguaje y los resultados de los algoritmos no son algo que Nova busque cambiar.
 
 ## 💬 Participar
 
-Nova busca ser algo nuevo que sume, y ojalá **inspire otra forma de mejorar** el software con el que aprendemos. Sirve para cualquiera que se beneficie de una interfaz modernizada, y crece con lo que cuenten quienes la usan.
-
 - **¿Algo se ve mal o falla?** [Abrí un issue](https://github.com/circularnatural/pseint-nova/issues/new/choose), con tu sistema y una captura si podés.
-- **¿Tenés una idea?** También va como issue.
+- **¿Algo se podría leer o usar mejor?** También va como issue.
 - **¿Querés meter mano?** Empezá por las [notas de desarrollo](docs/DESARROLLO.md). Se compila con `./build.sh` (requiere `libwxgtk3.2-dev`).
 
 ## 🤖 Cómo se hizo

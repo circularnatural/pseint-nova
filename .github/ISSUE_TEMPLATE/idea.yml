@@ -1,5 +1,5 @@
 name: Tengo una idea
-description: Algo que te gustaría que Nova haga o haga mejor
+description: Algo de PSeInt que se podría leer o usar mejor
 labels: [enhancement]
 body:
   - type: textarea

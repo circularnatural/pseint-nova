@@ -1,13 +1,13 @@
 # Desarrollo
 
-Notas técnicas. Las rutas son relativas a la raíz del repo. Paquete portable Linux: `sh surface/build/paquete-linux.sh` (deja el `.tar.gz` y su SHA-256 en `dist/`).
-
-Mejoras de interfaz para PSeInt 20250314 (GPL), recuperadas de Surface (`C:\Dev\pseint-nitido`) el 02/12/2026.
+Notas técnicas. Las rutas son relativas a la raíz del repo. Nova parte de PSeInt 20250314 (GPL). La carpeta `surface/` conserva el nombre del equipo donde empezó el trabajo.
 
 - `surface/linux/src`: fuentes vivas, versionadas. El commit `4827192` es el árbol original de PSeInt 20250314; `git diff 4827192 -- surface/linux/src` muestra los cambios de Nova.
 - `surface/linux/src/bin`: recursos que van en los paquetes (ayuda, ejemplos, perfiles, iconos `imgs` e `imgs-hd`, `icono.png`).
 - Fuera de Git: lo compilado (`src/bin/bin`, `src/temp`), la app instalada (`surface/linux/app`) y la configuración personal.
 
+
+Todo cambio respecto del original suma o actualiza su fila en [DIFERENCIAS.md](DIFERENCIAS.md) (D-015). El test que lo controla necesita el historial completo de Git.
 
 ## Linux
 
@@ -23,7 +23,7 @@ Paquete portable: `sh surface/build/paquete-linux.sh` compila y deja el `.tar.gz
 
 AppImage: `APPIMAGETOOL=... RUNTIME=... sh surface/build/appimage.sh dist/<paquete>.tar.gz` (parte del paquete portable; `appimagetool` y `runtime-x86_64` se bajan de github.com/AppImage y no se versionan). No se actualiza solo desde la app.
 
-Tests del intérprete (después de compilar): `sh surface/linux/src/test/interp/runall.sh`; los de las funciones Nova: `sh surface/linux/src/test/nova/run.sh`.
+Tests del intérprete (después de compilar): `sh surface/linux/src/test/interp/runall.sh`; los de Nova: `sh surface/linux/src/test/nova/run.sh`.
 
 Iconos: se regeneran solo si cambian los generadores (`tema.png` no lo genera ningún script: no borrarlo). Requieren Python 3 con Pillow y la fuente DejaVu (`python3-pil`, `fonts-dejavu`):
 
@@ -39,11 +39,11 @@ Config: `~/.pseint/config-nova`.
 
 `-DwxDEBUG_LEVEL=0` es necesario: sin él falla con las wx incluidas en PSeInt (`wxTheAssertHandler`).
 
-## Texto y paneles (v0.5.0)
+## Texto y paneles
 
 - Menú Nova > Apariencia > "Tamaño de la interfaz": escala todo (barra, íconos, comandos, paneles, menús y editor) vía `ui_zoom`: 100 / 125 / 150 / 170.
-- Ayuda Rápida, Resultados, Prueba de Escritorio, Variables, Operadores y Paso a Paso: botones − + en la cabecera (`pane_zoom`); la Ayuda también con Ctrl + rueda. Sin probar con clic real.
-- Búsqueda automática de actualizaciones desactivada por defecto.
+- Ayuda Rápida, Resultados, Prueba de Escritorio, Variables, Operadores y Paso a Paso: botones − + en la cabecera (`pane_zoom`); la Ayuda también con Ctrl + rueda.
+- La búsqueda de actualizaciones de PSeInt está desactivada (pisaría este fork); Nova avisa de sus propias versiones ([actualizador](ACTUALIZADOR.md)).
 
 Auditoría de la v0.5.0 (histórica): [`AUDITORIA-v0.5.0.md`](historico/AUDITORIA-v0.5.0.md).
 

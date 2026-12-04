@@ -70,6 +70,6 @@ FinAlgoritmo
 2. Pedí un número y mostrá su tabla de multiplicar.
 3. Sumá los números del 1 al 100.
 
-Si algo se pone rojo, leé el mensaje: dice en qué línea está el problema. Es parte de programar, no un fracaso.
+Si algo se pone rojo, leé el mensaje: dice en qué línea está el problema.
 
 Hay más algoritmos para curiosear en **Ayuda → Ejemplos**.

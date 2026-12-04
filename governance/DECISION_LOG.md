@@ -47,3 +47,37 @@ Pedido del usuario: − y + junto a las pestañas del código, como en los panel
 ## D-011 — Publicar 0.9.2, ordenar backlog y probar un reto (03/12/2026)
 
 Elegido por el usuario, en este orden: A) publicar 0.9.2 (probada en su equipo), B) ordenar `BACKLOG.md`, C) prueba chica de un reto (función 5). 
+
+## D-012 — Autocompletado con la primera grafía (04/12/2026)
+
+Elegida B: se queda `2e52c87` (la sugerencia usa la forma en que se escribió la variable la primera vez) como mejora chica, aunque el PSeInt original hace otra cosa. Se descartó revertirlo.
+
+## D-013 — Identidad de Nova (04/12/2026)
+
+Elegida A: misma ejecucion que PSeInt, mejor experiencia; el editor puede mejorar y el lenguaje no cambia. Sin frases hechas: el nombre ya promete lo nuevo. Se descartaron volver a solo rediseno visual y cambiar el lenguaje. README sin editar todavia.
+
+## D-014 — Regla de alcance de Nova (04/12/2026)
+
+Aprobado por el usuario, complementa D-013. Sí: que PSeInt se lea y se use mejor; arreglar caídas y errores comprobados. No: cambiar el lenguaje o los resultados, ni sumar funciones grandes "porque estaría bueno". Retos y lecciones quedan en pausa (deja sin efecto el paso C de D-011). En los textos: sin lemas ni frases hechas; se conservan créditos, GPL v2 y la nota de que se hizo con ayuda de IA. Presentación aprobada: "PSeInt Nova es PSeInt, de Pablo Novara, con la interfaz modernizada y algunas correcciones y mejoras chicas. Lo hice para estudiar con más comodidad. No es una versión oficial. Si tu cátedra pide PSeInt, comprobá tus entregas en el original."
+
+## D-015 — Frase de presentación y registro de diferencias (04/12/2026)
+
+Pedido del usuario (transmitido por la sesión de auditoría). Elegida la frase S: "PSeInt Nova es el PSeInt de Pablo Novara, con una interfaz más fácil de leer y algunas correcciones y ayudas chicas." Reemplaza la presentación de D-014; el resto de D-014 sigue. Las diferencias con el original se documentan taxativamente en `docs/DIFERENCIAS.md`: todo cambio nuevo suma o actualiza su fila, con su aprobación real ("sin registro" si no la hay). `test/nova/test_diferencias.sh` controla que ningún archivo modificado falte. El registro no aprueba nada de lo que lista.
+
+Nota (04/12/2026): la frase S volvió a discusión (suena básica); queda provisional. El registro y su regla siguen en pie.
+
+## D-016 — Frase de presentación aprobada (04/12/2026)
+
+Aprobada por el usuario ("va", transmitido por la sesión de auditoría): "PSeInt, con una interfaz más cómoda para quien empieza." Cierra la nota de D-015 y reemplaza la frase S. En README y notas de release la sigue la aclaración de que además hay algunas correcciones y ayudas chicas. Banner: la frase y "Edición no oficial · basada en PSeInt, de Pablo Novara · GPL v2".
+
+## D-017 — La frase de presentación no va dentro de la app (04/12/2026)
+
+Decisión del usuario: "PSeInt, con una interfaz más cómoda para quien empieza" va solo en la documentación y la página de GitHub. El splash queda como estaba, sin cambios.
+
+## D-018 — La frase también en el splash (04/12/2026)
+
+El usuario vio que el splash ya tenia una frase y pidio reemplazarla por la aprobada. Reemplaza lo de D-017 sobre el splash.
+
+## D-019 — Cada frase en su lugar (04/12/2026)
+
+Elegida A: el splash conserva "La misma esencia, con una interfaz renovada." y "PSeInt, con una interfaz más cómoda para quien empieza." va en README, banner, notas y GitHub. Se descartaron intercambiarlas y juntarlas en el banner. Anula D-018.

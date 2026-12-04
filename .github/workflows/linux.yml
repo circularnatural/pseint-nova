@@ -18,6 +18,8 @@ jobs:
     steps:
       - run: apt-get update && apt-get install -y git g++ make libwxgtk3.2-dev libgtk-3-dev libgl-dev libglu1-mesa-dev
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # test_diferencias compara contra 4827192
       - run: git config --global --add safe.directory "$(pwd)"
       - run: sh surface/build/paquete-linux.sh
       - run: sh surface/linux/src/test/interp/runall.sh
