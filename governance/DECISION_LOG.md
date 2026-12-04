@@ -109,3 +109,7 @@ Revisión de cambios sin aprobación, 5 de 14 (X-10). Elegida A: Nova sigue fija
 ## D-026 — Nombre, ícono y error grave quedan (04/12/2026)
 
 Revisión de cambios sin aprobación, 6 de 14 (X-12). Elegida A: quedan "PSeInt Nova" en títulos y mensajes, la versión en la barra de estado, el enlace a los issues de Nova en el error grave y el ícono propio. Se descartaron rediseñar el ícono y volver al nombre original. El texto del error grave sigue sin verificar.
+
+## D-027 — La ventana Acerca de queda (04/12/2026)
+
+Revisión de cambios sin aprobación, 7 de 14 (Q-3). Elegida A: queda la ventana de Nova, sin el correo de Pablo Novara, el enlace "ver más" ni el huevo de pascua, que no estaba anotado en el registro. Se descartaron sumar copyleft y correo, y volver a la original. Botones y enlaces sin verificar.
