@@ -1,21 +1,20 @@
-# Handoff (04/12/2026) — PSeInt Nova
+# Handoff (04/12/2026, 0.9.3) — PSeInt Nova
 
 Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y estructura: `docs/DESARROLLO.md`. Las notas de sesiones anteriores quedan en el historial (`git log -p HANDOFF.md`).
 
 ## Estado
 
-- Publicada: v0.9.2 desde `97f928e` (CI de Linux y Windows en verde, SHA-256 verificados).
-- 04/12: commit y push pedidos por el usuario: `2e52c87` (grafía, D-012), `c2b9dc9` (formatear y rutas relativas) y la documentación (D-012 a D-019, `docs/DIFERENCIAS.md`). Sin release: la v0.9.2 publicada no los tiene.
-- GitHub: descripción, topics (`pseint`, `pseudocodigo`, `algoritmos`, `educacion`, `wxwidgets`) y primera línea de las notas de v0.9.2 con la frase de D-016. Descripción anterior: "PSeInt Nova: fork de interfaz de PSeInt (GPL)".
+- Publicada: v0.9.3 desde `87a5f4d` (CI de Linux y Windows en verde, SHA-256 de los tres paquetes verificados). D-020.
+- Instalada en `surface/linux/app` la 0.9.3 compilada en este equipo; respaldo `dist/app-antes-de-0.9.3.tar.gz`. No se abrió la ventana después de instalar.
+- Fuentes en `src/`, empaquetado en `packaging/`. `surface/` quedó solo con cosas locales fuera de Git.
+- La base `4827192` es idéntica al código oficial de PSeInt 20250314 (ver `docs/DIFERENCIAS.md`).
 - Frases (D-019): el splash conserva "La misma esencia, con una interfaz renovada."; la de D-016 va en docs y GitHub.
-- `surface/linux/app` (instalada) tiene `2e52c87`; respaldo `dist/app-antes-de-2e52c87.tar.gz`.
 
 ## Pendiente
 
-- Auditoría: caídas heredadas del intérprete (`Fin:Algoritmo`, recursión sin fin, `Redimensionar`). Detalle en notas locales, fuera del repo.
-- Decidir sobre lo que `docs/DIFERENCIAS.md` deja sin registro de aprobación o sin verificar.
-- Comparar la base `4827192` con una descarga oficial de PSeInt 20250314 (requiere permiso para descargar).
-- Reorganizar `surface/`: propuesta sin aprobar.
+- Decidir, de a uno, sobre lo que `docs/DIFERENCIAS.md` deja sin registro de aprobación o sin verificar.
+- Resto de la auditoría (notas locales, fuera del repo): `Para` con paso 0, guardado no atómico, actualizador que congela la ventana y no comprueba autoría.
+- Carpetas locales viejas en `surface/` (`build/src*`, `pseint-home`, respaldos) y mover la app instalada: requiere permiso.
 - `AUDITORIA-v0.8.0.md` y `PLAN-v0.9.md` son locales: no commitear (repo público) ni borrar sin permiso.
 
 ## No probado
@@ -31,7 +30,7 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 - Fuentes: `src/`. Cambios de Nova: `git diff 4827192:surface/linux/src HEAD:src`.
 - Varios `.cpp` son Latin-1, a veces con CRLF: editar por bytes.
 - `./build.sh` hace clean y falla si hay un `wxPSeInt` abierto desde `src/bin` (NTFS): compilar en una copia.
-- Instalar: cerrar el programa y copiar `bin/bin/{wxPSeInt,psterm,psdraw3}` a `surface/linux/app/bin/`.
+- Instalar: cerrar el programa y copiar `bin/bin/{wxPSeInt,psterm,psdraw3}` a `surface/linux/app/bin/` (también `pseint`, `psexport`, `pseval` y `psdrawE` si cambian).
 - Pruebas en pantalla virtual: `nova_update_check=0` en una config temporal y un `xdg-open` falso en `PATH`.
 - Push y release solo con autorización.
 - Lo que PSeInt no tenía va en el menú Nova.
