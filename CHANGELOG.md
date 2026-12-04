@@ -2,6 +2,9 @@
 
 ## Sin publicar
 
+- La barra del editor de diagramas usa el mismo tamaño de íconos que la barra principal.
+- Cada botón del panel Comandos explica su instrucción; la explicación general aparece sobre el título.
+
 - Si no se puede guardar un archivo, ya no aparece un cartel técnico en inglés además del aviso de error.
 - En el primer arranque, si ya hay una configuración de PSeInt en el equipo, Nova pregunta si traer su perfil del lenguaje y sus fuentes.
 
