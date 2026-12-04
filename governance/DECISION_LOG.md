@@ -153,3 +153,5 @@ El usuario pidió quitar la estrella por cliché, evitar expresiones que suenen 
 Corrección del usuario (04/12/2026): la estrella del banner está bien; lo que sobraba era el emoji del título. El banner vuelve a como estaba y los títulos siguen con ◆.
 
 Segunda corrección (04/12/2026): 🌠 va en el título "Hacia dónde va". Pendiente de elección: el emoji de "Por qué existe".
+
+Elegido para "Por qué existe": 🪧 (opción 4, "quizá").

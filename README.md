@@ -16,7 +16,7 @@
 
 </div>
 
-## ◆ Por qué existe
+## 🪧 Por qué existe
 
 Empecé a practicar con PSeInt y en mi monitor me costaba leerlo: los títulos de los paneles, los dibujos de los comandos y los íconos se veían demasiado pequeños. Terminaba forzando la vista cuando lo que quería era concentrarme en el ejercicio.
 

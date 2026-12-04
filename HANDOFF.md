@@ -44,4 +44,4 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 - Push y release solo con autorización.
 - Lo que PSeInt no tenía va en el menú Nova.
 - Páginas públicas: tono formal, amigable y sobrio, sin emoji 🌠 en títulos ni expresiones infantiles; la estrella del banner se queda (D-036).
-- D-036 commiteado sin push. Falta, con autorización: push y reemplazar el texto de los releases v0.8.0 a v0.9.3 (siguen con emojis y "ayudas chicas").
+- D-036 (🪧 en "Por qué existe", 🌠 en "Hacia dónde va", ◆ en el resto) commiteado sin push. Falta, con autorización: push y reemplazar el texto de los releases v0.8.0 a v0.9.3 (siguen con emojis y "ayudas chicas").
