@@ -129,3 +129,15 @@ Revisión de cambios sin aprobación, 10 de 14 (A-12). Elegida A: quedan las dos
 ## D-031 — Las opciones de tema quedan (04/12/2026)
 
 Revisión de cambios sin aprobación, 11 de 14 (I-3). Elegida A: quedan el botón de la barra, Tema Claro / Oscuro y "Seguir al sistema". Se descartaron quitar el botón y quitar "Seguir al sistema". El primer arranque en oscuro del paquete de Linux sigue lo ya elegido en D-025; sin verificar.
+
+## D-032 — El zoom por panel queda (04/12/2026)
+
+Revisión de cambios sin aprobación, 12 de 14 (I-5). Elegida A: quedan los botones − y + de los paneles. Se descartó quitarlos.
+
+## D-033 — La ayuda rediseñada queda (04/12/2026)
+
+Revisión de cambios sin aprobación, 13 de 14 (I-9). El usuario: "apruebo todas (recomendada)". Queda la ayuda rediseñada, oscura en tema oscuro y con zoom por Ctrl+rueda en la ayuda rápida. Aprobada en bloque, sin explicación individual previa. En pantalla solo se verificó el índice en oscuro.
+
+## D-034 — Los ajustes de compilación quedan (04/12/2026)
+
+Revisión de cambios sin aprobación, 14 de 14 (B-3). Mismo pedido que D-033. Quedan los ajustes para compilar con las wxWidgets actuales. Aprobada en bloque, sin explicación individual previa. Verificado: compila en CI.

@@ -84,11 +84,11 @@ Salvo que se indique, están en el menú **Nova**.
 | I-2 | Iconos originales | Iconos nuevos en barra, menús, paneles, comandos, ayuda y figuras; ícono de la aplicación | No | `25d2c10`, `77ad980`, `f74ceb8`, `efe46a7`, `d65199f` · 0.8.0 y 0.9.0 | Pantalla, parcial | Pedido (v0.7.0 iconos); figuras: General |
 | I-3 | Tema según el sistema en el primer arranque | Claro / oscuro con botón al final de la barra y "Seguir al sistema" (se aplica al iniciar); reinicia reabriendo los archivos. El paquete de Linux arranca en oscuro (según el código, sin verificar) | No | `e71df5d`, `a95533f`, `832a400` · 0.8.0 a 0.9.1 | Cambio de tema del escritorio sin verificar | D-031 (el primer arranque, D-025) |
 | I-4 | No existe | Alto contraste | No | `ba272ab` · 0.9.0 | Activarlo desde el menú sin verificar | General |
-| I-5 | No existe | − y + por panel; − y + de la letra del código junto a las pestañas | No | `e71df5d`, `36f7968` · 0.8.0 y 0.9.2 | Pantalla; pestañas divididas sin verificar | D-010 (pestañas); paneles Sin registro |
+| I-5 | No existe | − y + por panel; − y + de la letra del código junto a las pestañas | No | `e71df5d`, `36f7968` · 0.8.0 y 0.9.2 | Pantalla; pestañas divididas sin verificar | D-010 (pestañas); D-032 (paneles) |
 | I-6 | Variables y Operadores en orden fijo | Se puede elegir cuál va primero | No | `1df4de8` · 0.8.0 | Pantalla | Pedido (v0.7.0) |
 | I-7 | Panel Paso a paso de ancho fijo, botones de ancho distinto | Se abre mostrando todas las etiquetas, se puede angostar; botones alineados | No | `95f2857`, `bbed067`, `8fa27c1`, `a69517d`, `46d16da` · 0.9.0 y 0.9.2 | Pantalla; ventana chica y tema claro sin verificar | Pedido (diseño del panel) |
 | I-8 | Editor de diagramas sin escala | Escala, tema, iconos, lienzo completo en pantallas escaladas, título propio, no excede la pantalla | No | `f74ceb8`, `1f40b92` · 0.8.0 | Insertar o mover figuras y Nassi-Shneiderman sin verificar | Pedido (diagrama) |
-| I-9 | Ayuda con botones con marco, fondo claro | Ayuda rediseñada y oscura en tema oscuro; ayuda rápida con Ctrl+rueda | No | `f5c55d9`, `e71df5d` · 0.8.0 | Pantalla (índice, oscuro) | Sin registro |
+| I-9 | Ayuda con botones con marco, fondo claro | Ayuda rediseñada y oscura en tema oscuro; ayuda rápida con Ctrl+rueda | No | `f5c55d9`, `e71df5d` · 0.8.0 | Pantalla (índice, oscuro) | D-033 |
 | I-10 | Barra de herramientas original | Más compacta para entrar en 800 px; lo de Nova al final | No | `d65199f`, `832a400` · 0.9.0 y 0.9.1 | Pantalla | General |
 
 ## Arreglos de la 0.9.3
@@ -106,13 +106,13 @@ Salvo que se indique, están en el menú **Nova**.
 | ID | Diferencia | Algoritmo | Commit · versión | Verificación | Aprobación |
 |---|---|---|---|---|---|
 | B-6 | Todos los programas, incluido el intérprete, se compilan de nuevo con `build.sh` (Linux) o MSYS2 (Windows): no son los binarios oficiales | No debería; **no se comparó contra el PSeInt oficial** | `e53f10e` · 0.9.0 | 195/195 casos de `test/interp` | General |
-| B-3 | Ajustes para compilar con las wxWidgets actuales (conversiones de texto, `.mb_str()`, guardado, enlaces de GTK) | No | `e71df5d`, `947d70d`, `cb07049` · 0.8.0 y 0.9.0 | Compila en CI | Sin registro |
+| B-3 | Ajustes para compilar con las wxWidgets actuales (conversiones de texto, `.mb_str()`, guardado, enlaces de GTK) | No | `e71df5d`, `947d70d`, `cb07049` · 0.8.0 y 0.9.0 | Compila en CI | D-034 |
 | B-4 | Paquetes portables Linux x64 y Windows x64/ARM64 con wxWidgets incluido, sin firma; AppImage solo local | No | `7e80308`, `bde8d16`, `b5a936a`, `b92d98e` · 0.8.0 y 0.9.0 | Linux probado en contenedores; Windows sin ejecutar | D-003, D-004, D-006; ARM64: Pedido |
 | B-5 | `runall.sh` ahora compara cada salida y falla si difiere | No | `2bfb655` · 0.9.0 | Corre en CI | General |
 
 ## Pendiente de aprobación o verificación
 
-**Sin registro de aprobación (total o en parte):** I-5 (paneles), I-9, B-3.
+**Sin registro de aprobación:** ninguna fila (revisión D-021 a D-034).
 
 **Solo cubierto por el pedido en bloque (`General`):** X-6, X-7, X-11, Q-2, A-2 a A-9, A-13, I-2 (figuras), I-4, I-10, B-5, B-6.
 
