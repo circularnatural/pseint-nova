@@ -2,6 +2,7 @@
 
 ## Sin publicar
 
+- Si no se puede guardar un archivo, ya no aparece un cartel técnico en inglés además del aviso de error.
 - En el primer arranque, si ya hay una configuración de PSeInt en el equipo, Nova pregunta si traer su perfil del lenguaje y sus fuentes.
 
 ## 0.9.3 (04/12/2026)

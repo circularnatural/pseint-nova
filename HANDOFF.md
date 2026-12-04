@@ -13,13 +13,13 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 
 ## Pendiente
 
-- Revisión de lo que `docs/DIFERENCIAS.md` dejaba sin registro: terminada (D-021 a D-034; D-033 y D-034 aprobadas en bloque). Sigue lo "sin verificar"; la próxima decisión es D-035.
+- Revisión de lo que `docs/DIFERENCIAS.md` dejaba sin registro: terminada (D-021 a D-034; D-033 y D-034 aprobadas en bloque). Sigue lo "sin verificar"; la próxima decisión es D-036.
 - `main` subido a GitHub el 04/12/2026; sin release nuevo.
 - Resto de la auditoría (notas locales, fuera del repo): `Para` con paso 0, guardado no atómico, actualizador que congela la ventana y no comprueba autoría.
 - Carpetas locales viejas en `surface/` (`build/src*`, `pseint-home`, respaldos) y mover la app instalada: requiere permiso.
 - `AUDITORIA-v0.8.0.md` y `PLAN-v0.9.md` son locales: no commitear (repo público) ni borrar sin permiso.
 
-- Encontrado el 04/12: si `mxSource::WriteCopy` no puede abrir el archivo, escribe igual y wx muestra un `assert` en inglés con botón "Stop" (código heredado; `wxDisableAsserts` no lo tapa). Arreglo sin aprobar: devolver falso si `!file.IsOpened()`.
+- Cartel `assert` al fallar el guardado: arreglado (D-035, B-10), sin publicar ni instalar; falta verlo en pantalla. La próxima decisión es D-036.
 - CI de Linux en verde para `0bb4448`.
 
 ## No probado

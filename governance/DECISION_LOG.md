@@ -141,3 +141,7 @@ Revisión de cambios sin aprobación, 13 de 14 (I-9). El usuario: "apruebo todas
 ## D-034 — Los ajustes de compilación quedan (04/12/2026)
 
 Revisión de cambios sin aprobación, 14 de 14 (B-3). Mismo pedido que D-033. Quedan los ajustes para compilar con las wxWidgets actuales. Aprobada en bloque, sin explicación individual previa. Verificado: compila en CI.
+
+## D-035 — Arreglar el assert al fallar el guardado (04/12/2026)
+
+Elegida A: comprobar que el archivo se abrió antes de escribir, con test (`src/test/nova/test_guardado.sh`). Se descartó dejarlo solo anotado. Encontrado al verificar X-7 en pantalla virtual; el código venía del original.

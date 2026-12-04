@@ -1,3 +1,4 @@
+#include "nova_write.h"
 #include "nova_ask.h"
 #include <iostream>
 #include <vector>
@@ -2402,9 +2403,7 @@ bool mxSource::WriteCopy (const wxString & fname) {
 	const auto data = cs.cWX2MB(s.wc_str());
 	bool write_ok = data;
 	if (data) {
-		wxFFile file(fname,_T("w"));
-		write_ok = file.Write(data,data.length());
-		file.Flush(); file.Close();
+		write_ok = NovaWriteFile(fname,data,data.length());
 	}
 	return write_ok;
 }

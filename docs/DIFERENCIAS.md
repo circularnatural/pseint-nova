@@ -36,7 +36,7 @@ En el código que ejecuta algoritmos (`pseint`) cambian X-1 (cómo se muestran l
 | X-4 | Abre sin maximizar; iconos `imgs`; zoom fijo | Primer arranque maximizado, iconos `imgs-hd`, tamaño según la pantalla | No | `e71df5d`, `2d59671`, `49cf71d` · 0.8.0 y 0.9.0 | Escala vista por el usuario (v0.7.0); maximizado sin verificar | D-023 |
 | X-5 | Paneles que se pueden dejar flotando | No flotan | No | `1df4de8` · 0.8.0 | Pantalla | Pedido (v0.7.0, "cinco pedidos", sin texto) |
 | X-6 | Ctrl+rueda en el código: zoom del editor, no se recuerda | Zoom de a pasos que queda guardado | No | `49cf71d` · 0.9.0 | Pantalla (04/12): Ctrl+rueda agranda y queda guardado al salir | General |
-| X-7 | Si al salir fallaba el guardado, la pestaña se cerraba igual | Cancela la salida | No | `85d9890` · 0.9.0 | Pantalla (04/12): con un guardado forzado a fallar, la salida se cancela; antes aparecen un aviso técnico en inglés (`assert`, con botón "Stop") y el error de wx | General |
+| X-7 | Si al salir fallaba el guardado, la pestaña se cerraba igual | Cancela la salida | No | `85d9890` · 0.9.0 | Pantalla (04/12): con un guardado forzado a fallar, la salida se cancela; antes aparecía un `assert` (B-10) además del error de wx | General |
 | X-8 | Preguntas con `wxMessageBox`: botones en inglés y Cancelar en el medio (GTK) | Diálogo propio Sí / No / Cancelar; también en diagrama y ejercicios | No | `4eca0fd`, `832a400` · 0.9.0 y 0.9.1 | Pantalla: pregunta al cerrar, Escape y pregunta al salir (04/12); el resto sin verificar | D-024 (el idioma inglés es D-007) |
 | X-9 | Usa el idioma del sistema en diálogos GTK | Fija `LANGUAGE=es` (o `en`) para el programa y los que abre | No | `832a400` · 0.9.1 | Sin verificar | D-007 |
 | X-10 | Tema GTK del sistema | Fija el tema (`Breeze-Dark` o `Adwaita`) y puede reabrirse al iniciar para aplicarlo | No | `e71df5d`, `b4b9f28`, `a95533f` · 0.8.0 y 0.9.0 | Sin Breeze: sin verificar | D-005 (respaldo sin Breeze); D-025 |
@@ -100,6 +100,7 @@ Salvo que se indique, están en el menú **Nova**.
 | B-7 | Un subproceso que se llama sin fin cierra el intérprete (segmentation fault), sin mensaje | Error 335 "Demasiadas llamadas anidadas" poco antes de agotar la pila | Solo cuando antes se caía, y en un margen chico antes: en Linux con pila de 8 MB, el máximo de una función simple pasó de 2042 a unos 1960 niveles | 0.9.3 · test caídas; ventana de ejecución y Windows sin verificar | D-020 |
 | B-8 | `Fin:Algoritmo` o `x:Proceso` hacen caer el análisis | Muestra los errores y termina normalmente (error 334 para la cabecera mal ubicada) | Solo se rechaza lo que antes se caía | 0.9.3 · test caídas | D-020 |
 | B-9 | `Redimensionar` achicando un arreglo lee memoria fuera de rango y libera mal | Corregido | No debería cambiar resultados | 0.9.3 · `test/interp` 195/195 también con AddressSanitizer | D-020 |
+| B-10 | Si no se puede abrir el archivo al guardar, escribe igual y aparece un `assert` de wx con botón "Stop" | Falla el guardado sin el `assert` (sin publicar) | No | test guardado; en pantalla sin verificar | D-035 |
 
 ## Compilación y paquetes
 
@@ -183,7 +184,7 @@ Cada archivo cambiado respecto de `4827192` y las filas que lo explican. Rutas d
 | `wxPSeInt/mxMainWindow.h` | A-1 |
 | `wxPSeInt/mxPanelHelper.cpp` | I-1 |
 | `wxPSeInt/mxProcess.cpp` | I-8, A-7, A-14 |
-| `wxPSeInt/mxSource.cpp` | I-1, I-4, X-6, B-3, A-6 |
+| `wxPSeInt/mxSource.cpp` | I-1, I-4, X-6, B-3, A-6, B-10 |
 | `wxPSeInt/mxSource.h` | A-6 |
 | `wxPSeInt/mxSplashScreen.cpp` | Q-4 |
 | `wxPSeInt/mxSplashScreen.h` | Q-4 |
@@ -194,6 +195,7 @@ Cada archivo cambiado respecto de `4827192` y las filas que lo explican. Rutas d
 | `wxPSeInt/mxWelcome.cpp` | X-12 |
 | `wxPSeInt/string_conversions.h` | B-3 |
 | `wxPSeInt/nova_ask.h` | X-8 |
+| `wxPSeInt/nova_write.h` | B-10 |
 | `wxPSeInt/nova_autosave.cpp` | A-6 |
 | `wxPSeInt/nova_autosave.h` | A-6 |
 | `wxPSeInt/nova_format.h` | A-3, B-1 |
