@@ -36,6 +36,7 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 - Varios `.cpp` son Latin-1, a veces con CRLF: editar por bytes.
 - `./build.sh` hace clean y falla si hay un `wxPSeInt` abierto desde `src/bin` (NTFS): compilar en una copia.
 - Instalar: cerrar el programa y copiar `bin/bin/{wxPSeInt,psterm,psdraw3}` a `surface/linux/app/bin/` (también `pseint`, `psexport`, `pseval` y `psdrawE` si cambian).
+- Pantalla virtual, antes de repetirla: ningún `dbus-run-session` con la configuración estándar. Usar `--config-file` con un conf propio sin `<standard_session_servicedirs/>` (en el de `kwin_wayland` y en el de la app). El 04/12 hubo 34 SIGABRT de `xdg-desktop-portal-kde` y `ksecretd` entre 14:50:15 y 14:51:47, coincidentes con esas pruebas (causa inferida). Verificar con `coredumpctl list --since "-5 min"`. Usar también un navegador simulado en `mimeapps.list`: un clic abrió la app real del manejador `https`.
 - Pruebas en pantalla virtual: `nova_update_check=0` en una config temporal y un `xdg-open` falso en `PATH`.
 - Push y release solo con autorización.
 - Lo que PSeInt no tenía va en el menú Nova.
