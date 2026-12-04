@@ -112,7 +112,7 @@ Salvo que se indique, están en el menú **Nova**.
 
 ## Pendiente de aprobación o verificación
 
-**Sin registro de aprobación (total o en parte):** X-10, X-12, Q-3, Q-4, Q-5, A-12 (Novedades), I-3, I-5 (paneles), I-9, B-3.
+**Sin registro de aprobación (total o en parte):** X-12, Q-3, Q-4, Q-5, A-12 (Novedades), I-3, I-5 (paneles), I-9, B-3.
 
 **Solo cubierto por el pedido en bloque (`General`):** X-6, X-7, X-11, Q-2, A-2 a A-9, A-12, A-13, I-2 (figuras), I-3, I-4, I-10, B-5, B-6.
 
