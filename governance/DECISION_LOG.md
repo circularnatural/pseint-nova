@@ -151,3 +151,5 @@ Elegida A: comprobar que el archivo se abrió antes de escribir, con test (`src/
 El usuario pidió quitar la estrella por cliché, evitar expresiones que suenen infantiles y dar a todo GitHub un aspecto formal, amigable y sobrio. Los títulos del README usan ◆; se quitan los demás emojis y la estrella fugaz del banner; insignias planas en gris. Supuesto: el ícono de la app y la pantalla de inicio no cambian. Reemplaza la preferencia de 🌠 como símbolo en las páginas públicas.
 
 Corrección del usuario (04/12/2026): la estrella del banner está bien; lo que sobraba era el emoji del título. El banner vuelve a como estaba y los títulos siguen con ◆.
+
+Segunda corrección (04/12/2026): 🌠 va en el título "Hacia dónde va". Pendiente de elección: el emoji de "Por qué existe".

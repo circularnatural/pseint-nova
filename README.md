@@ -96,7 +96,7 @@ Es portable: no se instala. Para quitarlo, borrá la carpeta.
 
 ¿Nunca escribiste un algoritmo? La guía [**Tu primer algoritmo**](docs/PRIMER-ALGORITMO.md) te lleva de cero a un programa que decide si aprobaste, en pocos minutos.
 
-## ◆ Hacia dónde va
+## 🌠 Hacia dónde va
 
 - Que PSeInt se lea y se use mejor.
 - Arreglar caídas y errores comprobados.
