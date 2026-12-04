@@ -43,5 +43,5 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 - `src/bin/bin` puede estar desactualizado: `test/nova` contra binarios viejos da SIGSEGV en `test_caidas` (pasó el 04/12 a las 14:56). Compilar en una copia antes de correrlo.
 - Push y release solo con autorización.
 - Lo que PSeInt no tenía va en el menú Nova.
-- Páginas públicas: tono formal, amigable y sobrio, sin 🌠 ni expresiones infantiles (D-036).
+- Páginas públicas: tono formal, amigable y sobrio, sin emoji 🌠 en títulos ni expresiones infantiles; la estrella del banner se queda (D-036).
 - D-036 commiteado sin push. Falta, con autorización: push y reemplazar el texto de los releases v0.8.0 a v0.9.3 (siguen con emojis y "ayudas chicas").
