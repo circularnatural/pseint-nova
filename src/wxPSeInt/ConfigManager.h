@@ -53,7 +53,7 @@ public:
 	bool LoadListedProfile(wxString name);
 	bool LoadProfileFromFile(wxString path);
 	wxString OriginalConfigFile() const; ///< configuracion del PSeInt original (Nova usa otro archivo)
-	bool ImportOriginal(); ///< copia de ahi las fuentes y el perfil del lenguaje, nada mas
+	bool ImportOriginal(bool *got_profile=nullptr); ///< copia de ahi las fuentes y el perfil del lenguaje, nada mas
 	bool SetProfile(LangSettings a_lang);
 	const LangSettings &GetLang() { return lang; }
 	LangSettings &GetWritableLang() { return lang; }

@@ -29,6 +29,7 @@
 #include "mxSplashScreen.h"
 #include "ui_scale.h"
 #include "nova_autosave.h"
+#include "nova_ask.h"
 
 IMPLEMENT_APP(mxApplication)
 
@@ -168,7 +169,17 @@ bool mxApplication::OnInit() {
 //			"o institución no aparece en la lista, notifica a tu profesor para "
 //			"que envíe sus datos a través del sitio web. "
 //			),_Z("Bienvenido a PSeInt"),wxOK,main_window);
-		mxWelcome(main_window).ShowModal();
+		// PSeInt Nova: si ya hay un PSeInt original configurado, se ofrece traer su perfil
+		bool got_profile = false;
+		if (wxFileName::FileExists(config->OriginalConfigFile()) &&
+			NovaAsk(NovaT(_Z("Hay una configuraci\363n de PSeInt en este equipo.\n"
+							 "\277Traer su perfil del lenguaje y sus fuentes a PSeInt Nova?\n\n"
+							 "El PSeInt original no se modifica."),
+						  "There is a PSeInt configuration on this computer.\nCopy its language profile and fonts into PSeInt Nova?\n\nThe original PSeInt is not modified."),
+					"PSeInt Nova", wxYES_NO|wxICON_QUESTION, main_window)==wxYES) {
+			if (config->ImportOriginal(&got_profile)) main_window->RestyleSources();
+		}
+		if (!got_profile) mxWelcome(main_window).ShowModal(); // sin perfil que traer, se elige como siempre
 		main_window->NewProgram();
 		main_window->ProfileChanged();
 	} else {

@@ -345,7 +345,7 @@ wxString ConfigManager::OriginalConfigFile() const {
 	return DIR_PLUS_FILE(home_dir,"config");
 }
 
-bool ConfigManager::ImportOriginal() {
+bool ConfigManager::ImportOriginal(bool *got_profile) {
 	wxTextFile fil(OriginalConfigFile());
 	if (!fil.Exists() || !fil.Open()) return false;
 	LangSettings imported(LS_INIT);
@@ -363,6 +363,7 @@ bool ConfigManager::ImportOriginal() {
 		else if (key.StartsWith("profile:")) { imported.ProcessConfigLine(_W2S(key.AfterFirst(':')),_W2S(value)); has_profile=true; }
 	}
 	fil.Close();
+	if (got_profile) *got_profile = has_profile;
 	if (!has_profile) return true; // configuracion muy vieja o sin perfil: queda el actual
 	lang = imported;
 	// como en Read(): los perfiles de la lista se releen, pueden haber cambiado

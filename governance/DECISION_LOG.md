@@ -85,3 +85,7 @@ Elegida A: el splash conserva "La misma esencia, con una interfaz renovada." y "
 ## D-020 — Hacer los pendientes (04/12/2026)
 
 Aprobado por el usuario ("hace todo lo que quedo", y las cuatro opciones marcadas): arreglar las tres caídas heredadas del intérprete (B-7 a B-9 de `docs/DIFERENCIAS.md`), publicar 0.9.3 e instalarla, comparar la base con el PSeInt oficial y reorganizar `surface/` sin borrar carpetas locales. Supuesto para la recursión: el corte depende de la pila disponible y no de un número fijo, para recortar lo menos posible.
+
+## D-021 — Configuración propia con oferta de importar (04/12/2026)
+
+Revisión de cambios sin aprobación, 1 de 14 (X-2). Elegida B: Nova sigue usando `config-nova` y no toca el original; en el primer arranque, si existe una configuración de PSeInt, pregunta si traer su perfil y fuentes. Si se dice que no, o no hay perfil que traer, aparece la bienvenida de siempre.

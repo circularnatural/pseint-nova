@@ -238,6 +238,7 @@ public:
 	void SelectSource(mxSource *s);
 	
 	void ProfileChanged(); // lo llama mxConfig para que actualice el menu configurar y reinicie el rtsyntax
+	void RestyleSources(); ///< Nova: vuelve a aplicar la fuente del editor a las pestanas abiertas
 	void UpdateRealTimeSyntax(); // lo llama rtsyntax despues de reiniciarse
 	void OnRTSyntaxAuxTimer(wxTimerEvent &event);
 	

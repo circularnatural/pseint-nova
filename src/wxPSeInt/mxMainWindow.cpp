@@ -1846,12 +1846,16 @@ void mxMainWindow::OnNovaImport(wxCommandEvent &evt) {
 		wxMessageBox(NovaT("No se pudo leer ","Could not read ")+file, title, wxOK|wxICON_ERROR, this);
 		return;
 	}
-	for (unsigned int i=0;i<notebook->GetPageCount();i++)
-		((mxSource*)(notebook->GetPage(i)))->SetStyling(true);
+	RestyleSources();
 	ProfileChanged();
 	wxMessageBox(NovaT(_Z("Listo.\n\nEditor: "),"Done.\n\nEditor: ")+config->wx_font_name+" "<<config->wx_font_size
 				 <<"\nTerminal: "<<config->term_font_name+" "<<config->term_font_size
 				 <<NovaT("\nPerfil: ","\nProfile: ")<<_S2W(cfg_lang.name), title, wxOK|wxICON_INFORMATION, this);
+}
+
+void mxMainWindow::RestyleSources() {
+	for (unsigned int i=0;i<notebook->GetPageCount();i++)
+		((mxSource*)(notebook->GetPage(i)))->SetStyling(true);
 }
 
 void mxMainWindow::OnNovaPresentation(wxCommandEvent &evt) {

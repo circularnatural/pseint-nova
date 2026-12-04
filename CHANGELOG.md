@@ -1,5 +1,9 @@
 # Cambios de PSeInt Nova
 
+## Sin publicar
+
+- En el primer arranque, si ya hay una configuración de PSeInt en el equipo, Nova pregunta si traer su perfil del lenguaje y sus fuentes.
+
 ## 0.9.3 (04/12/2026)
 
 - Tres caídas heredadas del intérprete: una recursión sin fin ahora da el error "Demasiadas llamadas anidadas"; `Fin:Algoritmo` o `x:Proceso` muestran sus errores sin cerrarse; `Redimensionar` ya no lee fuera del arreglo.
