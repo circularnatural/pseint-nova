@@ -39,7 +39,7 @@ En el código que ejecuta algoritmos (`pseint`) cambian X-1 (cómo se muestran l
 | X-7 | Si al salir fallaba el guardado, la pestaña se cerraba igual | Cancela la salida | No | `85d9890` · 0.9.0 | Sin verificar | General |
 | X-8 | Preguntas con `wxMessageBox`: botones en inglés y Cancelar en el medio (GTK) | Diálogo propio Sí / No / Cancelar; también en diagrama y ejercicios | No | `4eca0fd`, `832a400` · 0.9.0 y 0.9.1 | Pantalla: pregunta al cerrar y Escape; el resto sin verificar | D-024 (el idioma inglés es D-007) |
 | X-9 | Usa el idioma del sistema en diálogos GTK | Fija `LANGUAGE=es` (o `en`) para el programa y los que abre | No | `832a400` · 0.9.1 | Sin verificar | D-007 |
-| X-10 | Tema GTK del sistema | Fija el tema (`Breeze-Dark` o `Adwaita`) y puede reabrirse al iniciar para aplicarlo | No | `e71df5d`, `b4b9f28`, `a95533f` · 0.8.0 y 0.9.0 | Sin Breeze: sin verificar | D-005 solo el respaldo sin Breeze; resto Sin registro |
+| X-10 | Tema GTK del sistema | Fija el tema (`Breeze-Dark` o `Adwaita`) y puede reabrirse al iniciar para aplicarlo | No | `e71df5d`, `b4b9f28`, `a95533f` · 0.8.0 y 0.9.0 | Sin Breeze: sin verificar | D-005 (respaldo sin Breeze); D-025 |
 | X-11 | La ventana de ejecución abre con tamaño fijo | Escala con la letra y recuerda el tamaño (`~/.pseint/nova-psterm`) | No | `0d402e6` · 0.9.0 | Pantalla | General |
 | X-12 | Títulos y mensajes "PSeInt"; error grave sin enlace | "PSeInt Nova"; el error grave pide contarlo en los issues; barra de estado con versión; ícono propio | No | `e71df5d`, `0d402e6` · 0.8.0 y 0.9.0 | Texto del error fatal sin verificar | Sin registro (🌠 es preferencia del usuario; el ícono no se definió con eso) |
 
