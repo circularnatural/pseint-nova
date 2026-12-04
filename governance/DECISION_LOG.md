@@ -81,3 +81,7 @@ El usuario vio que el splash ya tenia una frase y pidio reemplazarla por la apro
 ## D-019 — Cada frase en su lugar (04/12/2026)
 
 Elegida A: el splash conserva "La misma esencia, con una interfaz renovada." y "PSeInt, con una interfaz más cómoda para quien empieza." va en README, banner, notas y GitHub. Se descartaron intercambiarlas y juntarlas en el banner. Anula D-018.
+
+## D-020 — Hacer los pendientes (04/12/2026)
+
+Aprobado por el usuario ("hace todo lo que quedo", y las cuatro opciones marcadas): arreglar las tres caídas heredadas del intérprete (B-7 a B-9 de `docs/DIFERENCIAS.md`), publicar 0.9.3 e instalarla, comparar la base con el PSeInt oficial y reorganizar `surface/` sin borrar carpetas locales. Supuesto para la recursión: el corte depende de la pila disponible y no de un número fijo, para recortar lo menos posible.

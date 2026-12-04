@@ -83,8 +83,10 @@ public:
 	}
 	
 	void RedimensionarAux(std::string nombre, int *odims, int *ndims, int idim, int cur=0) {
-		if (cur++==odims[0]) 
+		if (cur++==odims[0]) {
 			var_value.erase(nombre+")");
+			return;
+		}
 		for (int i = cur==idim+1?ndims[cur]:0; i < odims[cur]; ++i)
 			RedimensionarAux(nombre+(cur==1?"(":",")+std::to_string(i+1),odims,ndims,idim,cur);
 	}
@@ -101,7 +103,7 @@ public:
 			}
 		}
 		_expects(v.dims and v.dims[0]==dims[0]);
-		delete v.dims;
+		delete[] v.dims;
 		v.dims = dims;
 	}
 	// esta version de definir tipo se usa en las definiciones implicitas

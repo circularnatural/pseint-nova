@@ -24,7 +24,7 @@ Publicar una versión (D-007, D-008, D-011) no cuenta como aprobación de cada c
 
 ## Lo que toca algoritmos o archivos del usuario
 
-El código que ejecuta algoritmos (`pseint`) tiene un solo cambio, X-1, y es sobre cómo se muestran los nombres. Pueden cambiar lo que se ejecuta, lo que se acepta o lo que queda escrito: X-1, X-2, A-2, A-3, A-4, A-7, A-9, A-10, B-1 y B-6.
+En el código que ejecuta algoritmos (`pseint`) cambian X-1 (cómo se muestran los nombres) y B-7 a B-9 (casos que hacían caer al intérprete). Pueden cambiar lo que se ejecuta, lo que se acepta o lo que queda escrito: X-1, X-2, A-2, A-3, A-4, A-7, A-9, A-10, B-1, B-6, B-7, B-8 y B-9.
 
 ## Corrección y cambio de comportamiento
 
@@ -97,6 +97,9 @@ Salvo que se indique, están en el menú **Nova**.
 |---|---|---|---|---|---|
 | B-1 | "Formatear algoritmo" (de Nova) cambiaba las mayúsculas de variables llamadas como una palabra clave | Respeta los nombres del usuario | Solo el texto | `c2b9dc9` · test formato | Pedido (arreglo aprobado y commit del 04/12) |
 | B-2 | El lanzador de Linux no abría rutas relativas | Las abre | No | `c2b9dc9` · test lanzador | Pedido (arreglo aprobado y commit del 04/12) |
+| B-7 | Un subproceso que se llama sin fin cierra el intérprete (segmentation fault), sin mensaje | Error 335 "Demasiadas llamadas anidadas" poco antes de agotar la pila | Solo cuando antes se caía, y en un margen chico antes: en Linux con pila de 8 MB, el máximo de una función simple pasó de 2042 a unos 1960 niveles | test caídas; ventana de ejecución y Windows sin verificar | D-020 |
+| B-8 | `Fin:Algoritmo` o `x:Proceso` hacen caer el análisis | Muestra los errores y termina normalmente (error 334 para la cabecera mal ubicada) | Solo se rechaza lo que antes se caía | test caídas | D-020 |
+| B-9 | `Redimensionar` achicando un arreglo lee memoria fuera de rango y libera mal | Corregido | No debería cambiar resultados | `test/interp` 195/195 también con AddressSanitizer | D-020 |
 
 ## Compilación y paquetes
 
@@ -109,7 +112,7 @@ Salvo que se indique, están en el menú **Nova**.
 
 ## Pendiente de aprobación o verificación
 
-**Sin registro de aprobación (total o en parte):** X-2, X-4, X-8, X-10, X-12, Q-3, Q-4, Q-5, A-10, A-12 (Novedades), I-3, I-5 (paneles), I-9, B-1, B-2, B-3.
+**Sin registro de aprobación (total o en parte):** X-2, X-4, X-8, X-10, X-12, Q-3, Q-4, Q-5, A-10, A-12 (Novedades), I-3, I-5 (paneles), I-9, B-3.
 
 **Solo cubierto por el pedido en bloque (`General`):** X-6, X-7, X-11, Q-2, A-2 a A-9, A-12, A-13, I-2 (figuras), I-3, I-4, I-10, B-5, B-6.
 
@@ -133,7 +136,9 @@ Cada archivo cambiado respecto de `4827192` y las filas que lo explican. Rutas d
 | `configs/config.lnx` | B-3 |
 | `configs/config.arm64` | B-4 |
 | `configs/config.winci` | B-4 |
-| `pseint/SynCheck.cpp` | X-1 |
+| `pseint/SynCheck.cpp` | X-1, B-8 |
+| `pseint/Evaluar.cpp` | B-7 |
+| `pseint/new_memoria.h` | B-9 |
 | `pseint/case_map.cpp` | X-1 |
 | `pseval/Makefile.common` | X-8 |
 | `pseval/mxCreatorWindow.cpp` | X-8 |

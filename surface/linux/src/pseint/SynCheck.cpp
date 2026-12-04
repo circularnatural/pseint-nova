@@ -719,7 +719,7 @@ void Instrucciones(RunTime &rt) {
 					if (lang[LS_LAZY_SYNTAX]) {
 						programa.Insert(prog_idx,lang.keywords[KW_ENTONCES].get(true),inst.loc);
 						inst.setType(IT_ENTONCES);
-						if (bucles.back()==prog_idx) ++bucles.back(); // por si justo se habria otro bloque en la inst actual
+						if (!bucles.empty() && bucles.back()==prog_idx) ++bucles.back(); // por si justo se habria otro bloque en la inst actual
 						++prog_idx;
 					} else 
 						err_handler.SyntaxError(32,MkErrorMsg("Falta $.",kw2str(KW_ENTONCES)),Inter.GetPreviousLocation());
@@ -745,6 +745,12 @@ void Instrucciones(RunTime &rt) {
 			}
 			
 			// En esta parte, según cada instrucción se verifican si los argumentos están bien. Los argumentos quedaron solos en cadena, la instrucción ya fué cortada.
+			// una cabecera que no esta al principio de la linea ("x:Proceso") no se registro en la primera pasada
+			if (inst.type==IT_PROCESO && !rt.funcs.IsSub(SepararCabeceraDeSubProceso(cadena).nombre)) {
+				err_handler.SyntaxError(334,"La cabecera de un algoritmo o subproceso debe empezar la línea.");
+				inst.setType(IT_ERROR);
+			}
+			
 			if (inst.type==IT_PROCESO) {
 				auto &inst_impl = getImpl<IT_PROCESO>(inst);
 				if (in_process) InformUnclosedLoops(rt,bucles);
@@ -1116,7 +1122,7 @@ void Instrucciones(RunTime &rt) {
 					getImpl<IT_SEGUN>(programa[bucles.back()]).opciones.push_back(prog_idx);
 			}
 			if (inst.type==IT_OPCION) {  // ------------ opcion del SEGUN -----------//
-				if (programa[bucles.back()]!=IT_SEGUN) 
+				if (bucles.empty() || programa[bucles.back()]!=IT_SEGUN) 
 					err_handler.SyntaxError(241,MkErrorMsg("Opción fuera de $.",kw2str(KW_SEGUN)));
 				
 				auto &inst_impl = getImpl<IT_OPCION>(inst);

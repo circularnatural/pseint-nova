@@ -2,6 +2,7 @@
 
 ## Sin publicar
 
+- Tres caídas heredadas del intérprete: una recursión sin fin ahora da el error "Demasiadas llamadas anidadas"; `Fin:Algoritmo` o `x:Proceso` muestran sus errores sin cerrarse; `Redimensionar` ya no lee fuera del arreglo.
 - El autocompletado respeta cómo escribiste cada variable la primera vez: una aparición posterior en minúscula ya no cambia la sugerencia.
 - **Formatear algoritmo** ya no cambia las mayúsculas de tus variables aunque se llamen como una palabra clave (`numero`, `valor`, `texto`, `paso`).
 - Linux: `pseint-nova` abre archivos indicados con ruta relativa a la carpeta donde estás.

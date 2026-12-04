@@ -16,6 +16,31 @@
 #include <ctime>
 using namespace std;
 
+#ifndef _FOR_PSEXPORT
+#ifndef _WIN32
+#include <sys/resource.h>
+#endif
+// Cada llamada a un subproceso usa pila del interprete. Se corta poco antes de agotarla, para no
+// cambiar hasta donde llegaba una recursion que si terminaba.
+static bool NovaSinPila() {
+	static const char *base = nullptr;
+	static size_t tope = 0;
+	char aca;
+	if (!base) {
+		base = &aca;
+		size_t pila = 2*1024*1024; // reserva por defecto en Windows
+#ifndef _WIN32
+		rlimit r;
+		if (getrlimit(RLIMIT_STACK,&r)==0)
+			pila = r.rlim_cur==RLIM_INFINITY ? 64*1024*1024 : size_t(r.rlim_cur);
+#endif
+		const size_t margen = 192*1024;
+		tope = pila>2*margen ? pila-margen : pila/2;
+	}
+	return base>&aca && size_t(base-&aca)>tope;
+}
+#endif
+
 bool PalabraReservada(const string &str) {
 	// Comprobar que no sea palabra reservada
 	if (lang[LS_WORD_OPERATORS] && (str=="Y" || str=="O" || str=="NO" || str=="MOD"))
@@ -292,6 +317,10 @@ DataValue EvaluarFuncion(RunTime &rt, const Funcion *func, const string &argumen
 #ifndef _FOR_PSEXPORT
 	} else { // subprocesos del usuario
 		if (Inter.IsRunning()) {
+			if (NovaSinPila()) { // antes terminaba en segmentation fault
+				err_handler.ExecutionError(335,"Demasiadas llamadas anidadas: revise que la recursión tenga un caso que la corte.");
+				return DataValue(forced_tipo);
+			}
 			Memoria *caller_memoria = memoria;
 			auto sub_memory = std::make_unique<Memoria>(func);
 			memoria = sub_memory.get();
