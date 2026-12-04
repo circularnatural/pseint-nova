@@ -13,7 +13,7 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 
 ## Pendiente
 
-- D-037 (barra de PSDraw, ayudas de Comandos) y D-038 (panel Variables): commiteados, sin push ni release. Instalar en `surface/linux/app` pedido y pendiente: cerrar la app, compilar HEAD en una copia y copiar `wxPSeInt`, `psterm`, `psdraw3` (respaldo `dist/app-antes-de-D-037.tar.gz`).
+- D-037 (barra de PSDraw, ayudas de Comandos) y D-038 (panel Variables): commiteados, sin push ni release. Instalados el 04/12/2026 en `surface/linux/app` (respaldo `dist/app-antes-de-D-037.tar.gz`); sin abrir la ventana después.
 
 - Revisión de lo que `docs/DIFERENCIAS.md` dejaba sin registro: terminada (D-021 a D-034; D-033 y D-034 aprobadas en bloque). Sigue lo "sin verificar"; la próxima decisión es D-039.
 - `main` subido a GitHub el 04/12/2026; sin release nuevo.
