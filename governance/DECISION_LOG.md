@@ -97,3 +97,7 @@ Revisión de cambios sin aprobación, 2 de 14 (A-10). El usuario: "dejale el log
 ## D-023 — La apariencia del primer arranque queda (04/12/2026)
 
 Revisión de cambios sin aprobación, 3 de 14 (X-4). Elegida A: quedan el primer arranque maximizado, los iconos `imgs-hd` y el tamaño según la pantalla. Se descartaron abrir sin maximizar y volver a los iconos originales. El maximizado sigue sin verificar en pantalla.
+
+## D-024 — Los carteles de pregunta propios quedan (04/12/2026)
+
+Revisión de cambios sin aprobación, 4 de 14 (X-8). Elegida A: queda el diálogo propio Sí / No / Cancelar. Se descartaron volver al estándar y usarlo solo en Linux. En pantalla solo se verificaron la pregunta al cerrar y Escape; Windows sin ejecutar.

@@ -37,7 +37,7 @@ En el código que ejecuta algoritmos (`pseint`) cambian X-1 (cómo se muestran l
 | X-5 | Paneles que se pueden dejar flotando | No flotan | No | `1df4de8` · 0.8.0 | Pantalla | Pedido (v0.7.0, "cinco pedidos", sin texto) |
 | X-6 | Ctrl+rueda en el código: zoom del editor, no se recuerda | Zoom de a pasos que queda guardado | No | `49cf71d` · 0.9.0 | Sin verificar con rueda | General |
 | X-7 | Si al salir fallaba el guardado, la pestaña se cerraba igual | Cancela la salida | No | `85d9890` · 0.9.0 | Sin verificar | General |
-| X-8 | Preguntas con `wxMessageBox`: botones en inglés y Cancelar en el medio (GTK) | Diálogo propio Sí / No / Cancelar; también en diagrama y ejercicios | No | `4eca0fd`, `832a400` · 0.9.0 y 0.9.1 | Pantalla: pregunta al cerrar y Escape; el resto sin verificar | Sin registro (el idioma inglés es D-007) |
+| X-8 | Preguntas con `wxMessageBox`: botones en inglés y Cancelar en el medio (GTK) | Diálogo propio Sí / No / Cancelar; también en diagrama y ejercicios | No | `4eca0fd`, `832a400` · 0.9.0 y 0.9.1 | Pantalla: pregunta al cerrar y Escape; el resto sin verificar | D-024 (el idioma inglés es D-007) |
 | X-9 | Usa el idioma del sistema en diálogos GTK | Fija `LANGUAGE=es` (o `en`) para el programa y los que abre | No | `832a400` · 0.9.1 | Sin verificar | D-007 |
 | X-10 | Tema GTK del sistema | Fija el tema (`Breeze-Dark` o `Adwaita`) y puede reabrirse al iniciar para aplicarlo | No | `e71df5d`, `b4b9f28`, `a95533f` · 0.8.0 y 0.9.0 | Sin Breeze: sin verificar | D-005 solo el respaldo sin Breeze; resto Sin registro |
 | X-11 | La ventana de ejecución abre con tamaño fijo | Escala con la letra y recuerda el tamaño (`~/.pseint/nova-psterm`) | No | `0d402e6` · 0.9.0 | Pantalla | General |
@@ -112,7 +112,7 @@ Salvo que se indique, están en el menú **Nova**.
 
 ## Pendiente de aprobación o verificación
 
-**Sin registro de aprobación (total o en parte):** X-8, X-10, X-12, Q-3, Q-4, Q-5, A-12 (Novedades), I-3, I-5 (paneles), I-9, B-3.
+**Sin registro de aprobación (total o en parte):** X-10, X-12, Q-3, Q-4, Q-5, A-12 (Novedades), I-3, I-5 (paneles), I-9, B-3.
 
 **Solo cubierto por el pedido en bloque (`General`):** X-6, X-7, X-11, Q-2, A-2 a A-9, A-12, A-13, I-2 (figuras), I-3, I-4, I-10, B-5, B-6.
 
