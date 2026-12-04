@@ -19,8 +19,9 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 - Carpetas locales viejas en `surface/` (`build/src*`, `pseint-home`, respaldos) y mover la app instalada: requiere permiso.
 - `AUDITORIA-v0.8.0.md` y `PLAN-v0.9.md` son locales: no commitear (repo público) ni borrar sin permiso.
 
-- Cartel `assert` al fallar el guardado: arreglado (D-035, B-10), sin publicar ni instalar; falta verlo en pantalla. La próxima decisión es D-036.
+- Cartel `assert` al fallar el guardado: arreglado (D-035, B-10), visto en pantalla virtual; sin publicar ni instalar. La próxima decisión es D-036.
 - CI de Linux en verde para `0bb4448`.
+- Vistos en pantalla virtual el 04/12 (build de `08ace4c` en una copia): A-6 (intervalo real y Descartar), A-8 (png, bmp, jpg), A-10, A-13, A-14, I-4 y B-10. Sin caídas en `coredumpctl`. X-4 (maximizado) no se puede ver ahí: no hay gestor de ventanas.
 
 ## No probado
 
@@ -28,7 +29,7 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 - Actualizador 0.9.1 a 0.9.2 desde la app.
 - Wayland real y GNOME para la mayoría de las funciones; montaje FUSE del AppImage.
 - Panel Paso a paso con ventana chica, zoom 150/170 y tema claro; pestañas divididas.
-- Cambio de idioma desde el menú; autoguardado a intervalo real; deshacer tras formatear o corregir tipeos.
+- Deshacer tras formatear o corregir tipeos.
 
 ## Cómo trabajar
 
@@ -38,6 +39,8 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 - Instalar: cerrar el programa y copiar `bin/bin/{wxPSeInt,psterm,psdraw3}` a `surface/linux/app/bin/` (también `pseint`, `psexport`, `pseval` y `psdrawE` si cambian).
 - Pantalla virtual, antes de repetirla: ningún `dbus-run-session` con la configuración estándar. Usar `--config-file` con un conf propio sin `<standard_session_servicedirs/>` (en el de `kwin_wayland` y en el de la app). El 04/12 hubo 34 SIGABRT de `xdg-desktop-portal-kde` y `ksecretd` entre 14:50:15 y 14:51:47, coincidentes con esas pruebas (causa inferida). Verificar con `coredumpctl list --since "-5 min"`. Usar también un navegador simulado en `mimeapps.list`: un clic abrió la app real del manejador `https`.
 - Pruebas en pantalla virtual: `nova_update_check=0` en una config temporal y un `xdg-open` falso en `PATH`.
+- Receta que no dejó caídas: `kwin_wayland --virtual` bajo `dbus-run-session --config-file` propio, con `Xwayland :77` adentro y la app con otro bus igual. Entrada y capturas por XTEST. Sin gestor de ventanas, los diálogos de otro proceso necesitan `set_input_focus` antes de teclear, y el selector de archivos no responde al teclado sin eso.
+- `src/bin/bin` puede estar desactualizado: `test/nova` contra binarios viejos da SIGSEGV en `test_caidas` (pasó el 04/12 a las 14:56). Compilar en una copia antes de correrlo.
 - Push y release solo con autorización.
 - Lo que PSeInt no tenía va en el menú Nova.
 - Preferencia del usuario: 🌠 como símbolo de Nova.

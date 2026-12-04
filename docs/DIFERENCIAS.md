@@ -66,15 +66,15 @@ Salvo que se indique, están en el menú **Nova**.
 | A-3 | Ctrl+I corrige sangrado | "Formatear algoritmo" (Ctrl+Shift+I): sangrado y mayúsculas de palabras clave | No debería cambiar resultados; reescribe el texto | `84981b1` · 0.9.0 (con el error de B-1) | test formato; deshacer en pantalla (04/12) | General |
 | A-4 | No existe | "Corregir palabras clave mal escritas": propone y pregunta | Sí, si se acepta. Puede dar falsos positivos | `8ed9dbe` · 0.9.0 | test sugerencias; algoritmos reales de cursada sin verificar | General |
 | A-5 | Explicación de cada error | Agrega "Sugerencia" (activado por defecto) | No | `fd811ae` · 0.9.0 | test sugerencias; no se contrastó cada número de error con el intérprete | General |
-| A-6 | Recupera archivos solo si el programa falla | Además copia cada 60 s lo no guardado (activado por defecto) y ofrece Recuperar / Descartar | No | `885bc1f` · 0.9.0 | Intervalo real, Descartar y dos instancias sin verificar | General |
+| A-6 | Recupera archivos solo si el programa falla | Además copia cada 60 s lo no guardado (activado por defecto) y ofrece Recuperar / Descartar | No | `885bc1f` · 0.9.0 | Pantalla (04/12): copia al intervalo real, oferta tras cierre forzado y Descartar; Recuperar no se probó en esta pasada; dos instancias sin verificar | General |
 | A-7 | Entradas predefinidas que se cargan a mano y se pierden al cerrar | Se recuerdan por algoritmo en `~/.pseint/nova-entradas` y al reabrir quedan activadas (por defecto) | **Sí: `Leer` puede tomar los datos guardados sin preguntar** | `234c12a` · 0.9.0 | "Guardar como", apagar la opción y archivo renombrado sin verificar | General |
-| A-8 | No existe | Exportar el diagrama como imagen desde el menú (usa la exportación original) | No | `abe7aa9`, `36f7968` · 0.9.0 y 0.9.2 | Solo svg; png, bmp, jpg sin verificar | D-010 (ubicación); función General |
+| A-8 | No existe | Exportar el diagrama como imagen desde el menú (usa la exportación original) | No | `abe7aa9`, `36f7968` · 0.9.0 y 0.9.2 | Pantalla (04/12): png, bmp, jpg y svg | D-010 (ubicación); función General |
 | A-9 | Elegir perfil a mano | "Importar fuentes y perfil de PSeInt": lee la configuración original, no la modifica | Sí: cambia el perfil del lenguaje, con confirmación | `f580cdc` · 0.9.0 | Perfil personalizado sin verificar | General |
-| A-10 | Perfiles incluidos | Suma `UTN-TUPAD-Ingreso2026` con su ícono (logo de UTN) | Solo si se elige ese perfil | `133d971` · 0.8.0 | Sin verificar en la lista; no está contrastado con una fuente de la cátedra | D-022 (queda como un perfil más, con el logo) |
+| A-10 | Perfiles incluidos | Suma `UTN-TUPAD-Ingreso2026` con su ícono (logo de UTN) | Solo si se elige ese perfil | `133d971` · 0.8.0 | Pantalla (04/12): figura en la lista con ícono y descripción; no está contrastado con una fuente de la cátedra | D-022 (queda como un perfil más, con el logo) |
 | A-11 | Descarga manual (el original solo avisa) | **Consulta GitHub al iniciar (activado por defecto), descarga el paquete, comprueba SHA-256 y reemplaza los archivos del programa** | No; una versión nueva puede cambiar cosas | `100eb82`, `393bf7b` · 0.9.0 y 0.9.2 | test actualizador; 0.9.1 a 0.9.2 desde la app y Windows sin verificar. El SHA-256 sale del mismo release: no protege contra un repo comprometido | Pedido (actualizador) |
 | A-12 | No existe | "Reportar un problema" y "Novedades" abren GitHub en el navegador | No | `0d402e6`, `832a400` · 0.9.0 y 0.9.1 | Pantalla (04/12): ambas piden abrir la dirección correcta (navegador simulado) | D-030 |
-| A-13 | No existe | Modo presentación (Shift+F11) | No | `4973306` · 0.9.0 | Ejecutar dentro del modo sin verificar | General |
-| A-14 | Interfaz en español | Menú Nova, preguntas y selectores de archivo en inglés opcional | No | `832a400` · 0.9.1 | Cambio desde el menú sin verificar | D-007 |
+| A-13 | No existe | Modo presentación (Shift+F11) | No | `4973306` · 0.9.0 | Pantalla (04/12): ejecutar dentro del modo y salir | General |
+| A-14 | Interfaz en español | Menú Nova, preguntas y selectores de archivo en inglés opcional | No | `832a400` · 0.9.1 | Pantalla (04/12): cambio a inglés desde el menú y reinicio; la pregunta de reinicio sale en inglés con botones Sí / No | D-007 |
 
 ## Interfaz
 
@@ -83,7 +83,7 @@ Salvo que se indique, están en el menú **Nova**.
 | I-1 | Tamaño fijo, iconos chicos | Toda la interfaz escala (menú "Tamaño de la interfaz", Ctrl++ / Ctrl+-), correcciones de doble escala en Wayland | No | `e71df5d`, `550600e`, `2d59671` · 0.8.0 | Vista por el usuario (v0.7.0); 150/170 en varios paneles sin verificar | Pedido (v0.7.0); "Zoom normal": D-005 |
 | I-2 | Iconos originales | Iconos nuevos en barra, menús, paneles, comandos, ayuda y figuras; ícono de la aplicación | No | `25d2c10`, `77ad980`, `f74ceb8`, `efe46a7`, `d65199f` · 0.8.0 y 0.9.0 | Pantalla, parcial | Pedido (v0.7.0 iconos); figuras: General |
 | I-3 | Tema según el sistema en el primer arranque | Claro / oscuro con botón al final de la barra y "Seguir al sistema" (se aplica al iniciar); reinicia reabriendo los archivos. El paquete de Linux arranca en oscuro (visto en el primer arranque, 04/12) | No | `e71df5d`, `a95533f`, `832a400` · 0.8.0 a 0.9.1 | Cambio de tema del escritorio sin verificar | D-031 (el primer arranque, D-025) |
-| I-4 | No existe | Alto contraste | No | `ba272ab` · 0.9.0 | Activarlo desde el menú sin verificar | General |
+| I-4 | No existe | Alto contraste | No | `ba272ab` · 0.9.0 | Pantalla (04/12): activado desde el menú; reinicia reabriendo el archivo guardado | General |
 | I-5 | No existe | − y + por panel; − y + de la letra del código junto a las pestañas | No | `e71df5d`, `36f7968` · 0.8.0 y 0.9.2 | Pantalla; pestañas divididas sin verificar | D-010 (pestañas); D-032 (paneles) |
 | I-6 | Variables y Operadores en orden fijo | Se puede elegir cuál va primero | No | `1df4de8` · 0.8.0 | Pantalla | Pedido (v0.7.0) |
 | I-7 | Panel Paso a paso de ancho fijo, botones de ancho distinto | Se abre mostrando todas las etiquetas, se puede angostar; botones alineados | No | `95f2857`, `bbed067`, `8fa27c1`, `a69517d`, `46d16da` · 0.9.0 y 0.9.2 | Pantalla; ventana chica y tema claro sin verificar | Pedido (diseño del panel) |
@@ -100,7 +100,7 @@ Salvo que se indique, están en el menú **Nova**.
 | B-7 | Un subproceso que se llama sin fin cierra el intérprete (segmentation fault), sin mensaje | Error 335 "Demasiadas llamadas anidadas" poco antes de agotar la pila | Solo cuando antes se caía, y en un margen chico antes: en Linux con pila de 8 MB, el máximo de una función simple pasó de 2042 a unos 1960 niveles | 0.9.3 · test caídas; ventana de ejecución y Windows sin verificar | D-020 |
 | B-8 | `Fin:Algoritmo` o `x:Proceso` hacen caer el análisis | Muestra los errores y termina normalmente (error 334 para la cabecera mal ubicada) | Solo se rechaza lo que antes se caía | 0.9.3 · test caídas | D-020 |
 | B-9 | `Redimensionar` achicando un arreglo lee memoria fuera de rango y libera mal | Corregido | No debería cambiar resultados | 0.9.3 · `test/interp` 195/195 también con AddressSanitizer | D-020 |
-| B-10 | Si no se puede abrir el archivo al guardar, escribe igual y aparece un `assert` de wx con botón "Stop" | Falla el guardado sin el `assert` (sin publicar) | No | test guardado; en pantalla sin verificar | D-035 |
+| B-10 | Si no se puede abrir el archivo al guardar, escribe igual y aparece un `assert` de wx con botón "Stop" | Falla el guardado sin el `assert` (sin publicar) | No | test guardado; pantalla (04/12): solo el error de wx (en inglés), sin `assert`, y la pestaña sigue sin guardar | D-035 |
 
 ## Compilación y paquetes
 
@@ -117,7 +117,7 @@ Salvo que se indique, están en el menú **Nova**.
 
 **Solo cubierto por el pedido en bloque (`General`):** X-6, X-7, X-11, Q-2, A-2 a A-9, A-13, I-2 (figuras), I-4, I-10, B-5, B-6.
 
-**Sin verificar, en todo o en parte:** X-1, X-4, X-8, X-9, X-10, X-12, Q-3, Q-4, A-4 a A-11, A-13, A-14, I-1 a I-5, I-7, I-8, B-6 y todo Windows en ejecución.
+**Sin verificar, en todo o en parte:** X-1, X-4, X-8, X-9, X-10, X-12, Q-3, Q-4, A-4 a A-7, A-9 a A-11, I-1 a I-3, I-5, I-7, I-8, B-6 y todo Windows en ejecución.
 
 ## Índice de archivos
 
