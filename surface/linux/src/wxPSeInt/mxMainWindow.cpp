@@ -2728,6 +2728,7 @@ void mxMainWindow::AddZoomButtons() {
 	aui_manager.Update();
 	CallAfter([this]() { NovaFitDebugPanel(); aui_manager.Update(); }); // con zoom guardado, GTK mide la letra nueva despues
 	aui_manager.Bind(wxEVT_LEFT_DOWN, &mxMainWindow::OnPaneZoom, this);
+	aui_manager.Bind(wxEVT_LEFT_UP, &mxMainWindow::OnDebugSashUp, this);
 }
 
 // ancho en el que entran enteros el titulo con sus botones y todas las etiquetas de Paso a paso
@@ -2757,7 +2758,19 @@ void mxMainWindow::OnNovaSideOrder(wxCommandEvent &evt) {
 	aui_manager.Update();
 }
 
+// arrastrar el borde de Paso a paso hasta mas de la mitad lo pliega: nunca queda con etiquetas cortadas
+void mxMainWindow::OnDebugSashUp(wxMouseEvent &evt) {
+	if (m_debug_sash && aui_manager.GetPane(debug_panel).IsShown()) {
+		const wxRect r = debug_panel->GetRect();
+		if (evt.GetX() > r.x + r.width/2) CallAfter([this]() { ShowDebugPanel(false); });
+	}
+	m_debug_sash = false;
+	evt.Skip();
+}
+
 void mxMainWindow::OnPaneZoom(wxMouseEvent &evt) {
+	const wxRect dr = debug_panel->GetRect(); // el borde arrastrable queda a su izquierda
+	m_debug_sash = aui_manager.GetPane(debug_panel).IsShown() && evt.GetX()<dr.x && evt.GetX()>=dr.x-UiPx(12) && evt.GetY()>=dr.y && evt.GetY()<=dr.GetBottom();
 	UiDockArt *art = static_cast<UiDockArt*>(aui_manager.GetArtProvider());
 	for (auto &it : art->zoom) {
 		wxAuiPaneInfo &pane = aui_manager.GetPane(it.first);
