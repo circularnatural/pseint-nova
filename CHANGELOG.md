@@ -2,7 +2,7 @@
 
 ## Sin publicar
 
-- El panel Paso a paso abre en el ancho justo para leer todas sus etiquetas, también al agrandar su letra, y no se puede achicar hasta cortarlas; arrastrar su borde más de la mitad lo pliega al rótulo vertical.
+- El panel Paso a paso se abre siempre mostrando todas sus etiquetas, al iniciar y al desplegarlo; después se puede angostar arrastrando su borde.
 - La letra del código se achica y agranda con − y + en la barra de pestañas; se fueron A− y A+ de la barra de herramientas.
 - Exportar el diagrama salió de la barra de herramientas: queda en la ventana del diagrama, en Archivo > Exportar y en el menú Nova.
 - El aviso de versiones nuevas funciona aunque la API de GitHub rechace la consulta (muchas máquinas con la misma IP).

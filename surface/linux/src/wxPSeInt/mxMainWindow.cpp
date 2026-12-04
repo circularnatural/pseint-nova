@@ -2353,11 +2353,12 @@ void mxMainWindow::ShowPanel (wxString helper, wxWindow * panel, bool anim) {
 	} else {
 		pi.MinSize(final_w,_min_size);
 	}
-	if (panel==debug_panel) pi.MinSize(final_w,_min_size).BestSize(final_w,-1);
+	if (panel==debug_panel) pi.BestSize(final_w,-1);
 	pi.Resizable(); 
 	if (helper.Len()) aui_manager.GetPane(helper).Hide();	
 //	IF_THERE_IS_SOURCE CURRENT_SOURCE->Thaw();
 	aui_manager.Update(); 
+	if (panel==debug_panel) CallAfter([this]() { NovaFitDebugPanel(); }); // oculto, GTK no lo mide bien
 }
 
 void mxMainWindow::HidePanel(wxString helper, wxWindow * panel, bool anim) {
@@ -2726,9 +2727,8 @@ void mxMainWindow::AddZoomButtons() {
 		if (pane.best_size.x<need) pane.BestSize(need, pane.best_size.y);
 	}
 	aui_manager.Update();
-	CallAfter([this]() { NovaFitDebugPanel(); aui_manager.Update(); }); // con zoom guardado, GTK mide la letra nueva despues
+	CallAfter([this]() { NovaFitDebugPanel(); }); // con zoom guardado, GTK mide la letra nueva despues
 	aui_manager.Bind(wxEVT_LEFT_DOWN, &mxMainWindow::OnPaneZoom, this);
-	aui_manager.Bind(wxEVT_LEFT_UP, &mxMainWindow::OnDebugSashUp, this);
 }
 
 // ancho en el que entran enteros el titulo con sus botones y todas las etiquetas de Paso a paso
@@ -2740,11 +2740,16 @@ int mxMainWindow::NovaDebugWidth() {
 	return std::max(title, debug_panel->GetSizer()->CalcMin().GetWidth() + UiPx(6));
 }
 
-// el panel abre en ese ancho y no se puede achicar mas; se repite al cambiar su letra
+// al abrirse (o cambiar su letra) se ve entero; despues se puede angostar hasta su titulo
 void mxMainWindow::NovaFitDebugPanel() {
 	wxAuiPaneInfo &pane = aui_manager.GetPane(debug_panel);
 	const int width = NovaDebugWidth();
+	wxClientDC dc(this); dc.SetFont(UiSideFont());
+	const int title = dc.GetTextExtent(pane.caption).x + UiDockArt::ButtonsWidth(pane) + UiPx(10);
 	pane.MinSize(width, pane.min_size.y).BestSize(width, pane.best_size.y);
+	aui_manager.Update(); // fija el ancho del panel
+	pane.MinSize(title, pane.min_size.y);
+	aui_manager.Update();
 }
 
 // se aplica en el momento: se intercambian la fila de los paneles y el lugar de sus pestanias
@@ -2758,19 +2763,7 @@ void mxMainWindow::OnNovaSideOrder(wxCommandEvent &evt) {
 	aui_manager.Update();
 }
 
-// arrastrar el borde de Paso a paso hasta mas de la mitad lo pliega: nunca queda con etiquetas cortadas
-void mxMainWindow::OnDebugSashUp(wxMouseEvent &evt) {
-	if (m_debug_sash && aui_manager.GetPane(debug_panel).IsShown()) {
-		const wxRect r = debug_panel->GetRect();
-		if (evt.GetX() > r.x + r.width/2) CallAfter([this]() { ShowDebugPanel(false); });
-	}
-	m_debug_sash = false;
-	evt.Skip();
-}
-
 void mxMainWindow::OnPaneZoom(wxMouseEvent &evt) {
-	const wxRect dr = debug_panel->GetRect(); // el borde arrastrable queda a su izquierda
-	m_debug_sash = aui_manager.GetPane(debug_panel).IsShown() && evt.GetX()<dr.x && evt.GetX()>=dr.x-UiPx(12) && evt.GetY()>=dr.y && evt.GetY()<=dr.GetBottom();
 	UiDockArt *art = static_cast<UiDockArt*>(aui_manager.GetArtProvider());
 	for (auto &it : art->zoom) {
 		wxAuiPaneInfo &pane = aui_manager.GetPane(it.first);
@@ -2778,7 +2771,7 @@ void mxMainWindow::OnPaneZoom(wxMouseEvent &evt) {
 		if (!step || !pane.IsOk() || !pane.IsShown()) continue;
 		if (pane.name=="quick_html") m_quick_help.m_ctrl->StepZoom(step);
 		else { UiStepPaneZoom(pane.name, step); UiZoomWindow(pane.window, UiPaneZoom(pane.name)); }
-		if (pane.window==debug_panel) CallAfter([this]() { NovaFitDebugPanel(); aui_manager.Update(); }); // GTK mide la letra nueva despues
+		if (pane.window==debug_panel) CallAfter([this]() { NovaFitDebugPanel(); }); // GTK mide la letra nueva despues
 		return;
 	}
 	evt.Skip();

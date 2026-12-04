@@ -262,8 +262,6 @@ public:
 	void ShowDebugPanel(bool show, bool anim=false);
 	int NovaDebugWidth(); ///< ancho minimo de Paso a paso sin cortar etiquetas
 	void NovaFitDebugPanel();
-	void OnDebugSashUp(wxMouseEvent &evt);
-	bool m_debug_sash = false;
 	void ShowCommandsPanel(bool show, bool anim=false);
 	void ShowResults(bool show, bool no_error);
 	void ShowQuickHelp(bool show);
