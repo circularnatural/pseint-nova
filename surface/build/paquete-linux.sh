@@ -18,7 +18,8 @@ D=$(dirname "$(readlink -f "$0")")
 if grep -q '^use_dark_theme=0' "$HOME/.pseint/config-nova" 2>/dev/null; then T=Adwaita:light
 elif [ -d /usr/share/themes/Breeze-Dark ]; then T=Breeze-Dark
 else T=Adwaita:dark; fi
-cd "$D" && GTK_THEME=$T LD_LIBRARY_PATH="$D/wxlib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" exec bin/wxPSeInt "$@"
+# sin "cd": asi los archivos pasados con ruta relativa se encuentran; la app se ubica sola
+GTK_THEME=$T LD_LIBRARY_PATH="$D/wxlib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" exec "$D/bin/wxPSeInt" "$@"
 L
 chmod +x "$D/pseint-nova"
 tar -C "$T" -czf "$R/dist/$N.tar.gz" "$N"

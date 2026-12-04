@@ -3,6 +3,8 @@
 ## Sin publicar
 
 - El autocompletado respeta cómo escribiste cada variable la primera vez: una aparición posterior en minúscula ya no cambia la sugerencia.
+- **Formatear algoritmo** ya no cambia las mayúsculas de tus variables aunque se llamen como una palabra clave (`numero`, `valor`, `texto`, `paso`).
+- Linux: `pseint-nova` abre archivos indicados con ruta relativa a la carpeta donde estás.
 
 ## 0.9.2 (03/12/2026)
 

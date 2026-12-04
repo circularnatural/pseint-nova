@@ -1806,11 +1806,12 @@ void mxMainWindow::OnNovaFormat(wxCommandEvent &evt) {
 		mxSource *source = CURRENT_SOURCE;
 		if (source->GetReadOnly()) return source->MessageReadOnly();
 		const int line = source->GetCurrentLine(), last = source->GetLineCount()-1;
+		const std::set<std::wstring> names = NovaNames(source->GetText().ToStdWstring());
 		source->BeginUndoAction();
 		for (int i=0;i<=last;i++) {
 			const int from = source->PositionFromLine(i), to = source->GetLineEndPosition(i);
 			const wxString old = source->GetTextRange(from,to);
-			const wxString formatted(NovaFormatLine(old.ToStdWstring()));
+			const wxString formatted(NovaFormatLine(old.ToStdWstring(),names));
 			if (formatted==old) continue;
 			source->SetTargetStart(from);
 			source->SetTargetEnd(to);
