@@ -113,3 +113,7 @@ Revisión de cambios sin aprobación, 6 de 14 (X-12). Elegida A: quedan "PSeInt 
 ## D-027 — La ventana Acerca de queda (04/12/2026)
 
 Revisión de cambios sin aprobación, 7 de 14 (Q-3). Elegida A: queda la ventana de Nova, sin el correo de Pablo Novara, el enlace "ver más" ni el huevo de pascua, que no estaba anotado en el registro. Se descartaron sumar copyleft y correo, y volver a la original. Botones y enlaces sin verificar.
+
+## D-028 — La pantalla de inicio de Nova queda (04/12/2026)
+
+Revisión de cambios sin aprobación, 8 de 14 (Q-4). Elegida A: queda la pantalla de Nova de 2 segundos. Se descartaron volver a 3 segundos y a la imagen original. La duración sigue sin verificar.
