@@ -33,7 +33,7 @@ En el código que ejecuta algoritmos (`pseint`) cambian X-1 (cómo se muestran l
 | X-1 | Para sugerir y para el diagrama usa la última forma en que se escribió cada nombre; el análisis en vivo no vacía la lista | Usa la primera forma y vacía la lista en cada análisis | No cambia resultados. Cambia mayúsculas en autocompletado y diagrama; editar en el diagrama podría reescribirlas (sin verificar) | `2e52c87` · 0.9.3 | test grafía; diagrama sin verificar | D-012 |
 | X-2 | Configuración en `~/.pseint/config` | Archivo propio `config-nova`; el original no se toca. En el primer arranque, si hay una configuración del original, pregunta si traer su perfil y fuentes (sin publicar) | No. Con perfil distinto del que usabas, sí puede cambiar qué se acepta | `e71df5d` · 0.8.0 | Pantalla; primer arranque con y sin configuración previa (04/12) | D-021 |
 | X-3 | Temporales en `~/.pseint` | Temporales en `~/.pseint/nova` | No | `b4b9f28` · 0.9.0 | Pantalla | D-005 |
-| X-4 | Abre sin maximizar; iconos `imgs`; zoom fijo | Primer arranque maximizado, iconos `imgs-hd`, tamaño según la pantalla | No | `e71df5d`, `2d59671`, `49cf71d` · 0.8.0 y 0.9.0 | Escala vista por el usuario (v0.7.0); maximizado sin verificar | Sin registro |
+| X-4 | Abre sin maximizar; iconos `imgs`; zoom fijo | Primer arranque maximizado, iconos `imgs-hd`, tamaño según la pantalla | No | `e71df5d`, `2d59671`, `49cf71d` · 0.8.0 y 0.9.0 | Escala vista por el usuario (v0.7.0); maximizado sin verificar | D-023 |
 | X-5 | Paneles que se pueden dejar flotando | No flotan | No | `1df4de8` · 0.8.0 | Pantalla | Pedido (v0.7.0, "cinco pedidos", sin texto) |
 | X-6 | Ctrl+rueda en el código: zoom del editor, no se recuerda | Zoom de a pasos que queda guardado | No | `49cf71d` · 0.9.0 | Sin verificar con rueda | General |
 | X-7 | Si al salir fallaba el guardado, la pestaña se cerraba igual | Cancela la salida | No | `85d9890` · 0.9.0 | Sin verificar | General |
@@ -112,7 +112,7 @@ Salvo que se indique, están en el menú **Nova**.
 
 ## Pendiente de aprobación o verificación
 
-**Sin registro de aprobación (total o en parte):** X-4, X-8, X-10, X-12, Q-3, Q-4, Q-5, A-12 (Novedades), I-3, I-5 (paneles), I-9, B-3.
+**Sin registro de aprobación (total o en parte):** X-8, X-10, X-12, Q-3, Q-4, Q-5, A-12 (Novedades), I-3, I-5 (paneles), I-9, B-3.
 
 **Solo cubierto por el pedido en bloque (`General`):** X-6, X-7, X-11, Q-2, A-2 a A-9, A-12, A-13, I-2 (figuras), I-3, I-4, I-10, B-5, B-6.
 

@@ -93,3 +93,7 @@ Revisión de cambios sin aprobación, 1 de 14 (X-2). Elegida B: Nova sigue usand
 ## D-022 — El perfil UTN queda como uno más (04/12/2026)
 
 Revisión de cambios sin aprobación, 2 de 14 (A-10). El usuario: "dejale el logo, hay otras cosas cargadas con el logo, cargala como una mas". `UTN-TUPAD-Ingreso2026` queda sin cambios, con el logo, como los demás perfiles incluidos. Se descartaron quitar el logo, aclarar que no es oficial y sacarlo del paquete. Sigue sin contrastarse con una fuente de la cátedra.
+
+## D-023 — La apariencia del primer arranque queda (04/12/2026)
+
+Revisión de cambios sin aprobación, 3 de 14 (X-4). Elegida A: quedan el primer arranque maximizado, los iconos `imgs-hd` y el tamaño según la pantalla. Se descartaron abrir sin maximizar y volver a los iconos originales. El maximizado sigue sin verificar en pantalla.
