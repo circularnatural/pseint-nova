@@ -2725,8 +2725,8 @@ void mxMainWindow::AddZoomButtons() {
 		pane.MinSize(std::max(need,pane.min_size.x), pane.min_size.y);
 		if (pane.best_size.x<need) pane.BestSize(need, pane.best_size.y);
 	}
-	NovaFitDebugPanel();
 	aui_manager.Update();
+	CallAfter([this]() { NovaFitDebugPanel(); aui_manager.Update(); }); // con zoom guardado, GTK mide la letra nueva despues
 	aui_manager.Bind(wxEVT_LEFT_DOWN, &mxMainWindow::OnPaneZoom, this);
 }
 
