@@ -19,6 +19,7 @@ struct GConfig {
 	bool enable_partial_text = true; ///< acortar labels largos
 	bool show_comments = true; ///< mostrar entidades de tipo ET_COMENTARIO
 	bool big_icons = false;
+	int toolside = 0; ///< lado de los iconos de la barra principal; 0: abierto sin la ventana principal
 	double ui = 1.0; ///< zoom de interfaz de PSeInt Nova (ui_zoom/100)
 	double ui_text = 1.0; ///< tamano del texto de menus y dialogos (ui_text/100)
 	double px = 1.0; ///< pixeles reales por unidad logica (pantallas escaladas)

@@ -513,31 +513,46 @@ void mxMainWindow::CreateToolbars() {
 	
 }
 
-static void AddCommandButton(wxBoxSizer *sizer, wxPanel *panel, wxWindowID id, wxString image, wxString text) {
-	static wxString tooltip = utils->FixTooltip(
+// la explicacion general se muestra solo sobre el titulo "Comandos"
+static wxString CommandsHelp() {
+	return utils->FixTooltip(
 		_Z("Con estos botones puede insertar instrucciones o estructuras de control "
 		   "en el pseudocódigo. Al seleccionar uno se introduce en el algoritmo dicha "
 		   "instrucción o estructura, se marcan con recuadros los argumentos que debe "
 		   "completar, y se presenta en la parte inferior de la ventana una ayuda "
 		   "rápida acerca de la misma. Puede mantener presionada la tecla shift para "
 		   "insertar versiones alternativas o variantes de estos comandos y estructuras."));
+}
+
+static void AddCommandButton(wxBoxSizer *sizer, wxPanel *panel, wxWindowID id, wxString image, wxString text, wxString tooltip) {
 	wxButton *but = utils->AddImgButton(sizer,panel,id,DIR_PLUS_FILE_2("inst",config->big_icons?"52":"35",image),text);
-	but->SetToolTip(tooltip); but->SetMinSize(wxSize(but->GetMinSize().GetWidth(),10));
+	but->SetToolTip(utils->FixTooltip(tooltip)); but->SetMinSize(wxSize(but->GetMinSize().GetWidth(),10));
 }
 
 void mxMainWindow::CreateCommandsPanel() {
 	wxPanel *panel = commands = new wxPanel(this);
 	wxBoxSizer *sizer = new wxBoxSizer(wxVERTICAL);
-	AddCommandButton(sizer,panel,mxID_CMD_ESCRIBIR,"escribir.png",_Z("Escribir"));
-	AddCommandButton(sizer,panel,mxID_CMD_LEER,    "leer.png",    _Z("Leer"));
-	AddCommandButton(sizer,panel,mxID_CMD_ASIGNAR, "asignar.png", _Z("Asignar"));
-	AddCommandButton(sizer,panel,mxID_CMD_SI,      "si.png",      _Z("Si-Entonces"));
-	AddCommandButton(sizer,panel,mxID_CMD_SEGUN,   "segun.png",   _Z("Según"));
-	AddCommandButton(sizer,panel,mxID_CMD_MIENTRAS,"mientras.png",_Z("Mientras"));
-	AddCommandButton(sizer,panel,mxID_CMD_REPETIR, "repetir.png", _Z("Repetir"));
-	AddCommandButton(sizer,panel,mxID_CMD_PARA,    "para.png",    _Z("Para"));
+	AddCommandButton(sizer,panel,mxID_CMD_ESCRIBIR,"escribir.png",_Z("Escribir"),_Z("Muestra textos y valores en pantalla.\nCon Shift: escribe sin saltar de línea."));
+	AddCommandButton(sizer,panel,mxID_CMD_LEER,    "leer.png",    _Z("Leer"),_Z("Pide datos al usuario y los guarda en variables."));
+	AddCommandButton(sizer,panel,mxID_CMD_ASIGNAR, "asignar.png", _Z("Asignar"),_Z("Calcula una expresión y guarda el resultado en una variable."));
+	AddCommandButton(sizer,panel,mxID_CMD_SI,      "si.png",      _Z("Si-Entonces"),_Z("Ejecuta unas acciones u otras según se cumpla una condición.\nCon Shift: sin la parte SiNo."));
+	AddCommandButton(sizer,panel,mxID_CMD_SEGUN,   "segun.png",   _Z("Según"),_Z("Elige entre varias opciones según el valor de una variable."));
+	AddCommandButton(sizer,panel,mxID_CMD_MIENTRAS,"mientras.png",_Z("Mientras"),_Z("Repite acciones mientras la condición sea verdadera.\nLa condición se evalúa antes de cada vuelta."));
+	AddCommandButton(sizer,panel,mxID_CMD_REPETIR, "repetir.png", _Z("Repetir"),_Z("Repite acciones y evalúa la condición al final, así que se ejecutan al menos una vez.\nCon Shift: cambia entre Hasta Que y Mientras Que."));
+	AddCommandButton(sizer,panel,mxID_CMD_PARA,    "para.png",    _Z("Para"),_Z("Repite acciones una cantidad determinada de veces, con un contador.\nCon Shift: Para Cada, recorre un arreglo."));
 	button_subproc=NULL; CreateButtonSubProceso(panel,sizer);
 	panel->SetSizerAndFit(sizer);
+	// el titulo lo dibuja wxAUI sobre la ventana principal: se detecta por posicion
+	Bind(wxEVT_MOTION, [this](wxMouseEvent &evt) {
+		evt.Skip();
+		wxPoint p = ClientToScreen(evt.GetPosition());
+		wxRect r = commands->GetScreenRect();
+		int h = aui_manager.GetArtProvider()->GetMetric(wxAUI_DOCKART_CAPTION_SIZE)+4;
+		bool over = commands->IsShownOnScreen() && p.x>=r.x && p.x<r.GetRight() && p.y<r.y && p.y>=r.y-h;
+		if (over && !GetToolTip()) SetToolTip(CommandsHelp());
+		else if (!over && GetToolTip()) UnsetToolTip();
+	});
+	Bind(wxEVT_LEAVE_WINDOW, [this](wxMouseEvent &evt) { evt.Skip(); UnsetToolTip(); });
 	
 	wxAuiPaneInfo info_helper,info_win;
 	info_win.Name("commands").Caption(_Z("Comandos")).Right().Layer(pcmd[0]).Row(pcmd[1]).Position(pcmd[2]);
@@ -2071,6 +2086,7 @@ void mxMainWindow::CreateButtonSubProceso(wxPanel *panel, wxSizer *sizer){
 	if (cfg_lang[LS_ENABLE_USER_FUNCTIONS]) {
 		wxString but_label = cfg_lang[LS_PREFER_FUNCION]?_Z("Función"):(cfg_lang[LS_PREFER_ALGORITMO]?_Z("SubAlgoritmo"):_Z("SubProceso"));
 		button_subproc = utils->AddImgButton(sizer,panel,mxID_CMD_SUBPROCESO,DIR_PLUS_FILE_2("inst",config->big_icons?"52":"35","funcion.png"),but_label);
+		button_subproc->SetToolTip(utils->FixTooltip(_Z("Define un bloque de acciones con nombre, que puede recibir datos y devolver un resultado.\nCon Shift: sin valor de retorno.")));
 	} else 
 		button_subproc = NULL;
 }

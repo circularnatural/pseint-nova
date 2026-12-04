@@ -18,7 +18,7 @@
 #include <wx/display.h>
 
 // misma medida que los iconos de la ventana principal
-static int NovaToolSide() { return int(std::max(g_config.big_icons?28.0:22.0, 26*g_config.ui)+0.5); }
+static int NovaToolSide() { return g_config.toolside>0 ? g_config.toolside : int(std::max(g_config.big_icons?28.0:22.0, 26*g_config.ui)+0.5); }
 
 // icono de la barra: dibujo grande de imgs-hd reducido a la escala real de la pantalla
 static wxBitmap NovaToolBitmap(const wxString &name, double scale) {
@@ -41,9 +41,17 @@ MainWindow *g_main_window = nullptr;
 
 #ifdef __WXGTK__
 extern "C" { struct _GtkSettings; _GtkSettings *gtk_settings_get_default(void); void g_object_set(void*, const char*, ...); }
+extern "C" { struct _GdkScreen; _GdkScreen *gdk_screen_get_default(void); struct _GtkCssProvider; _GtkCssProvider *gtk_css_provider_new(void);
+	int gtk_css_provider_load_from_data(_GtkCssProvider*, const char*, long, void*); void gtk_style_context_add_provider_for_screen(_GdkScreen*, void*, unsigned int); }
 #endif
 static void NovaApplyTheme() {
 #ifdef __WXGTK__
+	// mismo relleno de botones que la barra principal
+	if (gdk_screen_get_default()) {
+		_GtkCssProvider *css = gtk_css_provider_new();
+		gtk_css_provider_load_from_data(css, "toolbar toolbutton button { padding: 3px 1px; min-width: 0; min-height: 0; }", -1, nullptr);
+		gtk_style_context_add_provider_for_screen(gdk_screen_get_default(), css, 600);
+	}
 	if (_GtkSettings *s = gtk_settings_get_default()) {
 		bool dark = g_config.dark_theme;
 		g_object_set(s, "gtk-theme-name", dark && wxFileName::DirExists("/usr/share/themes/Breeze-Dark") ? "Breeze-Dark" : "Adwaita", "gtk-application-prefer-dark-theme", dark?1:0, (const char*)nullptr);

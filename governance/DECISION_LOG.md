@@ -155,3 +155,7 @@ Corrección del usuario (04/12/2026): la estrella del banner está bien; lo que 
 Segunda corrección (04/12/2026): 🌠 va en el título "Hacia dónde va". Pendiente de elección: el emoji de "Por qué existe".
 
 Elegido para "Por qué existe": 🪧 (opción 4, "quizá").
+
+## D-037 — Barra de PSDraw y ayudas de Comandos (04/12/2026)
+
+Pedido del usuario: la barra del diagrama respeta el tamaño y la lógica de la barra principal; cada botón de Comandos explica su función y la explicación general queda solo sobre el título "Comandos".
