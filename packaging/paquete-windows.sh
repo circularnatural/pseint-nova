@@ -2,7 +2,7 @@
 # En MSYS2 UCRT64 (x64) o CLANGARM64 (ARM64): compila y arma el .zip portable en dist/.
 # En ARM64, gcc y windres son los alias de clang (paquetes gcc-compat y llvm-tools).
 set -e
-R=$(cd "$(dirname "$0")/../.." && pwd); SRC=$R/surface/linux/src
+R=$(cd "$(dirname "$0")/.." && pwd); SRC=$R/src
 V=$(cat "$R/VERSION"); H=$(git -C "$R" rev-parse --short HEAD); D=$(date '+%d/%m/%Y %H:%M')
 printf '#define NOVA_VERSION "%s"\n#define NOVA_COMMIT "%s"\n#define NOVA_DATE "%s"\n#define NOVA_LABEL "PSeInt Nova v%s (commit %s, %s)"\n' "$V" "$H" "$D" "$V" "$H" "$D" > "$SRC/wxPSeInt/nova_version.h"
 WXCFG=$(command -v wx-config-3.2 || command -v wx-config)

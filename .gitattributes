@@ -1,1 +1,2 @@
-surface/** -text
+src/** -text
+packaging/** -text

@@ -30,7 +30,7 @@ jobs:
           install: git make zip
           pacboy: ${{ matrix.toolchain }} wxwidgets3.2-msw:p
       - run: git config --global --add safe.directory "$(pwd)"
-      - run: sh surface/build/paquete-windows.sh
+      - run: sh packaging/paquete-windows.sh
       - uses: actions/upload-artifact@v4
         with:
           name: windows-${{ matrix.arch }}

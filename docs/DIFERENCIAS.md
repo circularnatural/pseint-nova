@@ -1,15 +1,15 @@
 # Diferencias entre PSeInt Nova y PSeInt 20250314
 
-Registro de lo que Nova cambia respecto del PSeInt de Pablo Novara. Se armó el 04/12/2026 leyendo `git diff 4827192` (código, scripts y configuración), no el changelog.
+Registro de lo que Nova cambia respecto del PSeInt de Pablo Novara. Se armó el 04/12/2026 leyendo `git diff 4827192` (código, scripts y configuración), no el changelog. Las fuentes que en ese commit estaban en `surface/linux/src` hoy están en `src/`.
 
 **Regla (D-015):** todo cambio nuevo suma o actualiza su fila acá. `test/nova/test_diferencias.sh` falla si un archivo modificado no figura en el índice del final. El test controla archivos, no que cada cambio de conducta esté descripto: eso se revisa a mano.
 
 ## Cómo leerlo
 
-- **Base de comparación:** el commit `4827192` de este repo, tomado como PSeInt 20250314 sin cambios. No se comparó contra una descarga oficial.
+- **Base de comparación:** el commit `4827192` de este repo, con PSeInt 20250314 sin cambios. El 04/12/2026 se comparó con `pseint-src-20250314.tgz` de SourceForge (SHA-256 `1132e4931ce6ce8b95c73ce3ca1406829f049bc0a3705dd88de51db2288eb527`): los 2546 archivos son idénticos; solo difiere una carpeta vacía (`bin/bin`).
 - **Algoritmo:** si puede cambiar la ejecución o el resultado de un algoritmo. "No" significa que el código que ejecuta no cambió; no que se haya probado en todos los casos.
 - **Versión:** primera versión publicada que lo incluye. "Sin publicar" = no está en ninguna descarga.
-- **Verificación:** `test X` = test de `surface/linux/src/test/nova` (todos en verde el 04/12/2026, Linux). "Pantalla" = se anotó que se vio en una pantalla virtual. Nada se verificó en Windows en ejecución.
+- **Verificación:** `test X` = test de `src/test/nova` (todos en verde el 04/12/2026, Linux). "Pantalla" = se anotó que se vio en una pantalla virtual. Nada se verificó en Windows en ejecución.
 
 ### Aprobación
 
@@ -120,15 +120,15 @@ Salvo que se indique, están en el menú **Nova**.
 
 ## Índice de archivos
 
-Cada archivo cambiado respecto de `4827192` y las filas que lo explican. Rutas desde `surface/linux/src` salvo las de la raíz.
+Cada archivo cambiado respecto de `4827192` y las filas que lo explican. Rutas desde `src/`, salvo `build.sh` y `packaging/`.
 
 | Archivo | Filas |
 |---|---|
 | `build.sh` | B-6 |
-| `surface/build/appimage.sh` | B-4 |
-| `surface/build/paquete-linux.sh` | B-4, B-2 |
-| `surface/build/paquete-windows.sh` | B-4 |
-| `surface/build/probar-paquete-linux.sh` | B-4 |
+| `packaging/appimage.sh` | B-4 |
+| `packaging/paquete-linux.sh` | B-4, B-2 |
+| `packaging/paquete-windows.sh` | B-4 |
+| `packaging/probar-paquete-linux.sh` | B-4 |
 | `bin/icono.png` | X-12, I-2 |
 | `bin/imgs/` | I-2, X-12 (íconos de la app; `letra_*` y `exportar_flujo` quedaron sin uso) |
 | `bin/imgs-hd/` | I-2 |

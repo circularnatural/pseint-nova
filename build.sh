@@ -1,7 +1,7 @@
 #!/bin/sh
 # Compila PSeInt Nova sellando version (VERSION, SemVer), commit, fecha y hora.
 set -e
-R=$(cd "$(dirname "$0")" && pwd); SRC=$R/surface/linux/src
+R=$(cd "$(dirname "$0")" && pwd); SRC=$R/src
 V=$(cat "$R/VERSION"); H=$(git -C "$R" rev-parse --short HEAD)
 git -C "$R" diff --quiet HEAD || H=$H-dirty
 D=$(date '+%d/%m/%Y %H:%M')

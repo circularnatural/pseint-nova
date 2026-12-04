@@ -1,10 +1,10 @@
 #!/bin/sh
 # Convierte el paquete portable (.tar.gz de paquete-linux.sh) en un AppImage, en dist/.
-# Uso: APPIMAGETOOL=ruta RUNTIME=ruta sh surface/build/appimage.sh dist/PSeInt-Nova-X-linux-x86_64.tar.gz
+# Uso: APPIMAGETOOL=ruta RUNTIME=ruta sh packaging/appimage.sh dist/PSeInt-Nova-X-linux-x86_64.tar.gz
 # appimagetool (github.com/AppImage/appimagetool) y runtime-x86_64 (AppImage/type2-runtime)
 # no se versionan. Para publicar, partir del paquete compilado en Debian 12.
 set -e
-R=$(cd "$(dirname "$0")/../.." && pwd)
+R=$(cd "$(dirname "$0")/.." && pwd)
 : "${APPIMAGETOOL:?falta APPIMAGETOOL}" "${RUNTIME:?falta RUNTIME}"
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; D=$T/PSeInt-Nova.AppDir
 mkdir -p "$D" "$R/dist"

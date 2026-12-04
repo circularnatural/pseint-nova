@@ -1,6 +1,6 @@
 # Actualizador
 
-Código: `surface/linux/src/wxPSeInt/nova_update*.{h,cpp}`. Pruebas: `sh surface/linux/src/test/nova/run.sh`.
+Código: `src/wxPSeInt/nova_update*.{h,cpp}`. Pruebas: `sh src/test/nova/run.sh`.
 
 ## Qué hace
 

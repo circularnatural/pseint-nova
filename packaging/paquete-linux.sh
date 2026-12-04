@@ -3,7 +3,7 @@
 # Incluye wxWidgets y las bibliotecas que cambian entre distribuciones; GTK 3, OpenGL y el resto
 # salen del sistema del usuario. Se compila en Debian 12; probar con probar-paquete-linux.sh.
 set -e
-R=$(cd "$(dirname "$0")/../.." && pwd); A=$R/surface/linux/src/bin
+R=$(cd "$(dirname "$0")/.." && pwd); A=$R/src/bin
 "$R/build.sh"
 N=PSeInt-Nova-$(cat "$R/VERSION")-linux-x86_64
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; D=$T/$N

@@ -28,7 +28,7 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 
 ## Cómo trabajar
 
-- Fuentes: `surface/linux/src`. Cambios de Nova: `git diff 4827192 -- surface/linux/src`.
+- Fuentes: `src/`. Cambios de Nova: `git diff 4827192:surface/linux/src HEAD:src`.
 - Varios `.cpp` son Latin-1, a veces con CRLF: editar por bytes.
 - `./build.sh` hace clean y falla si hay un `wxPSeInt` abierto desde `src/bin` (NTFS): compilar en una copia.
 - Instalar: cerrar el programa y copiar `bin/bin/{wxPSeInt,psterm,psdraw3}` a `surface/linux/app/bin/`.

@@ -21,9 +21,9 @@ jobs:
         with:
           fetch-depth: 0 # test_diferencias compara contra 4827192
       - run: git config --global --add safe.directory "$(pwd)"
-      - run: sh surface/build/paquete-linux.sh
-      - run: sh surface/linux/src/test/interp/runall.sh
-      - run: sh surface/linux/src/test/nova/run.sh
+      - run: sh packaging/paquete-linux.sh
+      - run: sh src/test/interp/runall.sh
+      - run: sh src/test/nova/run.sh
       - uses: actions/upload-artifact@v4
         with:
           name: linux-x86_64
@@ -46,4 +46,4 @@ jobs:
         with:
           name: linux-x86_64
           path: dist
-      - run: sh surface/build/probar-paquete-linux.sh dist/*.tar.gz
+      - run: sh packaging/probar-paquete-linux.sh dist/*.tar.gz
