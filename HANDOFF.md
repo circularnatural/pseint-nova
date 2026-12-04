@@ -13,7 +13,7 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 
 ## Pendiente
 
-- D-037 (barra de PSDraw, ayudas de Comandos) y D-038 (panel Variables): commiteados, sin push ni release. Instalados el 04/12/2026 en `surface/linux/app` (respaldo `dist/app-antes-de-D-037.tar.gz`); sin abrir la ventana después.
+- D-037 (barra de PSDraw, ayudas de Comandos) y D-038 (panel Variables): subidos a `main`, sin release. Instalados el 04/12/2026 en `surface/linux/app` (respaldo `dist/app-antes-de-D-037.tar.gz`); sin abrir la ventana después.
 
 - Revisión de lo que `docs/DIFERENCIAS.md` dejaba sin registro: terminada (D-021 a D-034; D-033 y D-034 aprobadas en bloque). Sigue lo "sin verificar"; la próxima decisión es D-039.
 - `main` subido a GitHub el 04/12/2026; sin release nuevo.
@@ -46,4 +46,4 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 - Push y release solo con autorización.
 - Lo que PSeInt no tenía va en el menú Nova.
 - Páginas públicas: tono formal, amigable y sobrio, sin emoji 🌠 en títulos ni expresiones infantiles; la estrella del banner se queda (D-036).
-- D-036 (🪧 en "Por qué existe", 🌠 en "Hacia dónde va", ◆ en el resto) subido a `main` el 04/12/2026. Textos de los releases v0.9.0 a v0.9.3 actualizados el 04/12/2026 (v0.8.0 no lo necesitaba); originales en `dist/releases-antes-D-036/`. El commit de esta nota está sin push.
+- D-036 (🪧 en "Por qué existe", 🌠 en "Hacia dónde va", ◆ en el resto) subido a `main` el 04/12/2026. Textos de los releases v0.9.0 a v0.9.3 actualizados el 04/12/2026 (v0.8.0 no lo necesitaba); originales en `dist/releases-antes-D-036/`.
