@@ -145,3 +145,7 @@ Revisión de cambios sin aprobación, 14 de 14 (B-3). Mismo pedido que D-033. Qu
 ## D-035 — Arreglar el assert al fallar el guardado (04/12/2026)
 
 Elegida A: comprobar que el archivo se abrió antes de escribir, con test (`src/test/nova/test_guardado.sh`). Se descartó dejarlo solo anotado. Encontrado al verificar X-7 en pantalla virtual; el código venía del original.
+
+## D-036 — Tono sobrio en las páginas de GitHub (04/12/2026)
+
+El usuario pidió quitar la estrella por cliché, evitar expresiones que suenen infantiles y dar a todo GitHub un aspecto formal, amigable y sobrio. Los títulos del README usan ◆; se quitan los demás emojis y la estrella fugaz del banner; insignias planas en gris. Supuesto: el ícono de la app y la pantalla de inicio no cambian. Reemplaza la preferencia de 🌠 como símbolo en las páginas públicas.

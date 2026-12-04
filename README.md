@@ -4,23 +4,23 @@
 
 <br>
 
-[![Descargar](https://img.shields.io/badge/Descargar-PSeInt%20Nova-7C3AED?style=for-the-badge)](#-descargar)
-[![Tu primer algoritmo](https://img.shields.io/badge/Aprender-tu%20primer%20algoritmo-2563EB?style=for-the-badge)](docs/PRIMER-ALGORITMO.md)
-[![Dejar tu opinión](https://img.shields.io/badge/Dejar-tu%20opini%C3%B3n-0891B2?style=for-the-badge)](https://github.com/circularnatural/pseint-nova/issues/new/choose)
+[![Descargar](https://img.shields.io/badge/Descargar-PSeInt%20Nova-374151?style=flat-square)](#-descargar)
+[![Tu primer algoritmo](https://img.shields.io/badge/Aprender-tu%20primer%20algoritmo-374151?style=flat-square)](docs/PRIMER-ALGORITMO.md)
+[![Dejar tu opinión](https://img.shields.io/badge/Dejar-tu%20opini%C3%B3n-374151?style=flat-square)](https://github.com/circularnatural/pseint-nova/issues/new/choose)
 
-![Versión](https://img.shields.io/badge/versi%C3%B3n-0.9.3-6C7BFF)
-![Base](https://img.shields.io/badge/base-PSeInt%2020250314-3FBF7F)
-![Licencia](https://img.shields.io/badge/licencia-GPL%20v2-555)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-0.9.3-4B5563)
+![Base](https://img.shields.io/badge/base-PSeInt%2020250314-4B5563)
+![Licencia](https://img.shields.io/badge/licencia-GPL%20v2-4B5563)
 
 [Por qué existe](#-por-qué-existe) · [Qué cambia](#-qué-cambia) · [Descargar](#-descargar) · [Hacia dónde va](#-hacia-dónde-va) · [Participar](#-participar)
 
 </div>
 
-## 🌠 Por qué existe
+## ◆ Por qué existe
 
-Empecé a practicar con PSeInt y en mi monitor me costaba leerlo: los títulos de los paneles, los dibujos de los comandos y los íconos se veían muy chiquitos. Terminaba forzando la vista cuando lo que quería era concentrarme en el ejercicio.
+Empecé a practicar con PSeInt y en mi monitor me costaba leerlo: los títulos de los paneles, los dibujos de los comandos y los íconos se veían demasiado pequeños. Terminaba forzando la vista cuando lo que quería era concentrarme en el ejercicio.
 
-Así que hice PSeInt Nova: PSeInt, con una interfaz más cómoda para quien empieza. Además hay algunas correcciones y ayudas chicas. Lo comparto por si a alguien más le pasa lo mismo.
+Así que hice PSeInt Nova: PSeInt, con una interfaz más cómoda para quien empieza. Además, incluye algunas correcciones y ayudas puntuales. Lo comparto por si a otras personas les resulta útil.
 
 No es una versión oficial. Si tu cátedra pide PSeInt, comprobá tus entregas en el original.
 
@@ -31,16 +31,16 @@ No es una versión oficial. Si tu cátedra pide PSeInt, comprobá tus entregas e
 <img src="docs/img/oscuro.png" width="880" alt="PSeInt Nova en tema oscuro, con un algoritmo que promedia notas">
 </div>
 
-## ✨ Qué cambia
+## ◆ Qué cambia
 
 <table>
 <tr>
-<td width="50%" valign="top"><h3>🔍 Se lee mejor</h3>Interfaz escalable al 100, 125, 150 o 170 %, con zoom propio en los paneles.</td>
-<td width="50%" valign="top"><h3>🌗 Claro u oscuro</h3>Dos temas, a un clic desde la barra.</td>
+<td width="50%" valign="top"><h3>Se lee mejor</h3>Interfaz escalable al 100, 125, 150 o 170 %, con zoom propio en los paneles.</td>
+<td width="50%" valign="top"><h3>Claro u oscuro</h3>Dos temas, a un clic desde la barra.</td>
 </tr>
 <tr>
-<td valign="top"><h3>🎨 Nítido</h3>Iconos nuevos en alta resolución, pensados para las pantallas actuales.</td>
-<td valign="top"><h3>🧩 Rediseñado</h3>Editor de diagramas, ayuda, pantalla de inicio y "Acerca de".</td>
+<td valign="top"><h3>Nítido</h3>Iconos nuevos en alta resolución, pensados para las pantallas actuales.</td>
+<td valign="top"><h3>Rediseñado</h3>Editor de diagramas, ayuda, pantalla de inicio y "Acerca de".</td>
 </tr>
 </table>
 
@@ -52,15 +52,15 @@ Además, Nova guarda su configuración aparte (`~/.pseint/config-nova`): no pisa
 
 Las funciones agregadas (plantillas, formateo, ayuda con los errores, autoguardado, modo presentación) están en el menú **Nova**. Todas las diferencias con el PSeInt original, incluidas las que no están verificadas, están en el [registro de diferencias](docs/DIFERENCIAS.md); lo nuevo de cada versión, en los [cambios](CHANGELOG.md).
 
-## 📦 Descargar
+## ◆ Descargar
 
 Entrá a [**la última versión**](https://github.com/circularnatural/pseint-nova/releases/latest) y bajá **un solo archivo**: el de tu computadora.
 
 | Tengo... | Bajá el archivo que termina en | Estado |
 |---|---|---|
-| 💻 **PC o notebook con Windows** (la más común) | `windows-x64.zip` | Experimental: probada con Wine, todavía no en un Windows real |
-| 📱 **Equipo Windows con procesador ARM** (Surface Pro / Laptop con Snapdragon y similares) | `windows-arm64.zip` | Experimental: todavía sin probar en un equipo |
-| 🐧 **Linux** de 64 bits | `linux-x86_64.tar.gz` | Probada en Ubuntu y Debian |
+| **PC o notebook con Windows** (la más común) | `windows-x64.zip` | Experimental: probada con Wine, todavía no en un Windows real |
+| **Equipo Windows con procesador ARM** (Surface Pro / Laptop con Snapdragon y similares) | `windows-arm64.zip` | Experimental: todavía sin probar en un equipo |
+| **Linux** de 64 bits | `linux-x86_64.tar.gz` | Probada en Ubuntu y Debian |
 
 > [!IMPORTANT]
 > **No es una app para celulares:** no funciona en Android, iPad ni iPhone. "ARM" acá significa computadoras y tablets **con Windows**.
@@ -78,7 +78,7 @@ Entrá a [**la última versión**](https://github.com/circularnatural/pseint-nov
 2. Entrá a la carpeta que se creó.
 3. Doble clic en `wxPSeInt` (o `wxPSeInt.exe`).
 
-El programa no está firmado: Windows puede mostrar una advertencia o directamente bloquearlo (Smart App Control). Si te pasa, contalo en un issue.
+El programa no está firmado: Windows puede mostrar una advertencia o directamente bloquearlo (Smart App Control). Si ocurre, podés informarlo en un issue.
 
 ### Abrirlo en Linux
 
@@ -92,11 +92,11 @@ Incluye wxWidgets; necesita GTK 3 y glibc 2.36 o posterior (Debian 12, Ubuntu 24
 
 Es portable: no se instala. Para quitarlo, borrá la carpeta.
 
-## 🎓 Empezá a programar
+## ◆ Empezá a programar
 
 ¿Nunca escribiste un algoritmo? La guía [**Tu primer algoritmo**](docs/PRIMER-ALGORITMO.md) te lleva de cero a un programa que decide si aprobaste, en pocos minutos.
 
-## 🚀 Hacia dónde va
+## ◆ Hacia dónde va
 
 - Que PSeInt se lea y se use mejor.
 - Arreglar caídas y errores comprobados.
@@ -104,16 +104,16 @@ Es portable: no se instala. Para quitarlo, borrá la carpeta.
 
 El lenguaje y los resultados de los algoritmos no son algo que Nova busque cambiar.
 
-## 💬 Participar
+## ◆ Participar
 
 - **¿Algo se ve mal o falla?** [Abrí un issue](https://github.com/circularnatural/pseint-nova/issues/new/choose), con tu sistema y una captura si podés.
 - **¿Algo se podría leer o usar mejor?** También va como issue.
-- **¿Querés meter mano?** Empezá por las [notas de desarrollo](docs/DESARROLLO.md). Se compila con `./build.sh` (requiere `libwxgtk3.2-dev`).
+- **¿Querés colaborar con el código?** Empezá por las [notas de desarrollo](docs/DESARROLLO.md). Se compila con `./build.sh` (requiere `libwxgtk3.2-dev`).
 
-## 🤖 Cómo se hizo
+## ◆ Cómo se hizo
 
 PSeInt Nova fue creado con ayuda de **inteligencia artificial**, a partir del código libre de PSeInt.
 
-## Créditos y licencia
+## ◆ Créditos y licencia
 
 PSeInt es obra de **Pablo Novara**. PSeInt Nova es un trabajo derivado de **Circular Natural**. Ambos se distribuyen bajo [GNU GPL v2](LICENSE).

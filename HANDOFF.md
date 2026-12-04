@@ -13,13 +13,13 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 
 ## Pendiente
 
-- Revisión de lo que `docs/DIFERENCIAS.md` dejaba sin registro: terminada (D-021 a D-034; D-033 y D-034 aprobadas en bloque). Sigue lo "sin verificar"; la próxima decisión es D-036.
+- Revisión de lo que `docs/DIFERENCIAS.md` dejaba sin registro: terminada (D-021 a D-034; D-033 y D-034 aprobadas en bloque). Sigue lo "sin verificar"; la próxima decisión es D-037.
 - `main` subido a GitHub el 04/12/2026; sin release nuevo.
 - Resto de la auditoría (notas locales, fuera del repo): `Para` con paso 0, guardado no atómico, actualizador que congela la ventana y no comprueba autoría.
 - Carpetas locales viejas en `surface/` (`build/src*`, `pseint-home`, respaldos) y mover la app instalada: requiere permiso.
 - `AUDITORIA-v0.8.0.md` y `PLAN-v0.9.md` son locales: no commitear (repo público) ni borrar sin permiso.
 
-- Cartel `assert` al fallar el guardado: arreglado (D-035, B-10), visto en pantalla virtual; sin publicar ni instalar. La próxima decisión es D-036.
+- Cartel `assert` al fallar el guardado: arreglado (D-035, B-10), visto en pantalla virtual; sin publicar ni instalar. La próxima decisión es D-037.
 - CI de Linux en verde para `0bb4448`.
 - Vistos en pantalla virtual el 04/12 (build de `08ace4c` en una copia): A-6 (intervalo real y Descartar), A-8 (png, bmp, jpg), A-10, A-13, A-14, I-4 y B-10. Sin caídas en `coredumpctl`. X-4 (maximizado) no se puede ver ahí: no hay gestor de ventanas.
 
@@ -43,4 +43,5 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 - `src/bin/bin` puede estar desactualizado: `test/nova` contra binarios viejos da SIGSEGV en `test_caidas` (pasó el 04/12 a las 14:56). Compilar en una copia antes de correrlo.
 - Push y release solo con autorización.
 - Lo que PSeInt no tenía va en el menú Nova.
-- Preferencia del usuario: 🌠 como símbolo de Nova.
+- Páginas públicas: tono formal, amigable y sobrio, sin 🌠 ni expresiones infantiles (D-036).
+- D-036 commiteado sin push. Falta, con autorización: push y reemplazar el texto de los releases v0.8.0 a v0.9.3 (siguen con emojis y "ayudas chicas").

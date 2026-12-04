@@ -1,8 +1,8 @@
-# 🌠 Tu primer algoritmo
+# Tu primer algoritmo
 
 Un **algoritmo** es una lista de pasos para resolver algo, como una receta. En PSeInt se escriben en español y la computadora los sigue en orden.
 
-No hace falta saber nada. Abrí PSeInt Nova y vení.
+No se necesitan conocimientos previos. Para empezar, abrí PSeInt Nova.
 
 ## 1. Saludar
 
@@ -16,7 +16,7 @@ Algoritmo saludo
 FinAlgoritmo
 ```
 
-Apretá **F9** (o el triángulo verde ▶). En la ventana que se abre, escribí tu nombre y apretá Enter.
+Presioná **F9** (o el triángulo verde ▶). En la ventana que se abre, escribí tu nombre y presioná Enter.
 
 - `Escribir` muestra algo en pantalla.
 - `Leer` espera lo que escribas y lo guarda en una **variable** (acá, `nombre`).
@@ -59,17 +59,17 @@ FinAlgoritmo
 
 `Para` repite lo de adentro mientras `i` va de 1 a 10.
 
-## 4. Mirar cómo piensa
+## 4. Seguir la ejecución
 
 - **F5** ejecuta paso a paso: ves qué línea corre en cada momento.
 - **F7** muestra el diagrama de flujo del algoritmo.
 
-## 5. Retos para vos
+## 5. Ejercicios propuestos
 
 1. Pedí dos números y mostrá cuál es el más grande.
 2. Pedí un número y mostrá su tabla de multiplicar.
 3. Sumá los números del 1 al 100.
 
-Si algo se pone rojo, leé el mensaje: dice en qué línea está el problema.
+Si algo aparece marcado en rojo, leé el mensaje: dice en qué línea está el problema.
 
-Hay más algoritmos para curiosear en **Ayuda → Ejemplos**.
+Hay más algoritmos de ejemplo en **Ayuda → Ejemplos**.

@@ -1,13 +1,13 @@
 <!-- Texto de la página de descargas. Reemplazar la sección "Cambios" en cada versión. -->
-PSeInt, con una interfaz más cómoda para quien empieza. Además hay algunas correcciones y ayudas chicas. Edición no oficial, basada en PSeInt, de Pablo Novara (GPL v2).
+PSeInt, con una interfaz más cómoda para quien empieza. Además, incluye algunas correcciones y ayudas puntuales. Edición no oficial, basada en PSeInt, de Pablo Novara (GPL v2).
 
 ## ¿Qué archivo bajo?
 
 | Tengo... | Archivo |
 |---|---|
-| 💻 PC o notebook con Windows | `...windows-x64.zip` |
-| 📱 Equipo **Windows** con procesador ARM (no es Android, iPad ni iPhone) | `...windows-arm64.zip` |
-| 🐧 Linux de 64 bits | `...linux-x86_64.tar.gz` |
+| PC o notebook con Windows | `...windows-x64.zip` |
+| Equipo **Windows** con procesador ARM (no es Android, iPad ni iPhone) | `...windows-arm64.zip` |
+| Linux de 64 bits | `...linux-x86_64.tar.gz` |
 
 Los `.sha256` sirven para verificar la descarga y los `Source code` son el código fuente: no hace falta bajarlos.
 

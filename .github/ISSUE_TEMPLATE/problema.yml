@@ -1,17 +1,17 @@
 name: Algo falla o se ve mal
-description: El programa no abre, da un error o algo se ve raro
+description: El programa no abre, da un error o algo se muestra mal
 labels: [bug]
 body:
   - type: textarea
     attributes:
       label: ¿Qué pasó?
-      description: Contalo con tus palabras. Podés pegar o arrastrar una captura de pantalla acá.
+      description: Describilo con tus palabras. Podés pegar o arrastrar una captura de pantalla acá.
     validations:
       required: true
   - type: textarea
     attributes:
       label: ¿Qué estabas haciendo?
-      placeholder: "1. Abrí un algoritmo  2. Apreté Ejecutar  3. ..."
+      placeholder: "1. Abrí un algoritmo  2. Presioné Ejecutar  3. ..."
   - type: dropdown
     attributes:
       label: ¿Dónde lo usás?
