@@ -89,3 +89,7 @@ Aprobado por el usuario ("hace todo lo que quedo", y las cuatro opciones marcada
 ## D-021 — Configuración propia con oferta de importar (04/12/2026)
 
 Revisión de cambios sin aprobación, 1 de 14 (X-2). Elegida B: Nova sigue usando `config-nova` y no toca el original; en el primer arranque, si existe una configuración de PSeInt, pregunta si traer su perfil y fuentes. Si se dice que no, o no hay perfil que traer, aparece la bienvenida de siempre.
+
+## D-022 — El perfil UTN queda como uno más (04/12/2026)
+
+Revisión de cambios sin aprobación, 2 de 14 (A-10). El usuario: "dejale el logo, hay otras cosas cargadas con el logo, cargala como una mas". `UTN-TUPAD-Ingreso2026` queda sin cambios, con el logo, como los demás perfiles incluidos. Se descartaron quitar el logo, aclarar que no es oficial y sacarlo del paquete. Sigue sin contrastarse con una fuente de la cátedra.

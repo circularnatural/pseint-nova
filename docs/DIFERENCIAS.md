@@ -70,7 +70,7 @@ Salvo que se indique, están en el menú **Nova**.
 | A-7 | Entradas predefinidas que se cargan a mano y se pierden al cerrar | Se recuerdan por algoritmo en `~/.pseint/nova-entradas` y al reabrir quedan activadas (por defecto) | **Sí: `Leer` puede tomar los datos guardados sin preguntar** | `234c12a` · 0.9.0 | "Guardar como", apagar la opción y archivo renombrado sin verificar | General |
 | A-8 | No existe | Exportar el diagrama como imagen desde el menú (usa la exportación original) | No | `abe7aa9`, `36f7968` · 0.9.0 y 0.9.2 | Solo svg; png, bmp, jpg sin verificar | D-010 (ubicación); función General |
 | A-9 | Elegir perfil a mano | "Importar fuentes y perfil de PSeInt": lee la configuración original, no la modifica | Sí: cambia el perfil del lenguaje, con confirmación | `f580cdc` · 0.9.0 | Perfil personalizado sin verificar | General |
-| A-10 | Perfiles incluidos | Suma `UTN-TUPAD-Ingreso2026` con su ícono (logo de UTN) | Solo si se elige ese perfil | `133d971` · 0.8.0 | Sin verificar en la lista; no está contrastado con una fuente de la cátedra | Sin registro |
+| A-10 | Perfiles incluidos | Suma `UTN-TUPAD-Ingreso2026` con su ícono (logo de UTN) | Solo si se elige ese perfil | `133d971` · 0.8.0 | Sin verificar en la lista; no está contrastado con una fuente de la cátedra | D-022 (queda como un perfil más, con el logo) |
 | A-11 | Descarga manual (el original solo avisa) | **Consulta GitHub al iniciar (activado por defecto), descarga el paquete, comprueba SHA-256 y reemplaza los archivos del programa** | No; una versión nueva puede cambiar cosas | `100eb82`, `393bf7b` · 0.9.0 y 0.9.2 | test actualizador; 0.9.1 a 0.9.2 desde la app y Windows sin verificar. El SHA-256 sale del mismo release: no protege contra un repo comprometido | Pedido (actualizador) |
 | A-12 | No existe | "Reportar un problema" y "Novedades" abren GitHub en el navegador | No | `0d402e6`, `832a400` · 0.9.0 y 0.9.1 | Clic sin verificar | General (reportar); Novedades Sin registro |
 | A-13 | No existe | Modo presentación (Shift+F11) | No | `4973306` · 0.9.0 | Ejecutar dentro del modo sin verificar | General |
@@ -112,7 +112,7 @@ Salvo que se indique, están en el menú **Nova**.
 
 ## Pendiente de aprobación o verificación
 
-**Sin registro de aprobación (total o en parte):** X-4, X-8, X-10, X-12, Q-3, Q-4, Q-5, A-10, A-12 (Novedades), I-3, I-5 (paneles), I-9, B-3.
+**Sin registro de aprobación (total o en parte):** X-4, X-8, X-10, X-12, Q-3, Q-4, Q-5, A-12 (Novedades), I-3, I-5 (paneles), I-9, B-3.
 
 **Solo cubierto por el pedido en bloque (`General`):** X-6, X-7, X-11, Q-2, A-2 a A-9, A-12, A-13, I-2 (figuras), I-3, I-4, I-10, B-5, B-6.
 

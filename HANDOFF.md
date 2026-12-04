@@ -8,11 +8,13 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 - Instalada en `surface/linux/app` la 0.9.3 compilada en este equipo; respaldo `dist/app-antes-de-0.9.3.tar.gz`. No se abrió la ventana después de instalar.
 - Fuentes en `src/`, empaquetado en `packaging/`. `surface/` quedó solo con cosas locales fuera de Git.
 - La base `4827192` es idéntica al código oficial de PSeInt 20250314 (ver `docs/DIFERENCIAS.md`).
+- Sin publicar ni instalar: `8443cc0`, que ofrece importar el perfil de PSeInt en el primer arranque (D-021); probado en pantalla virtual.
 - Frases (D-019): el splash conserva "La misma esencia, con una interfaz renovada."; la de D-016 va en docs y GitHub.
 
 ## Pendiente
 
-- Decidir, de a uno, sobre lo que `docs/DIFERENCIAS.md` deja sin registro de aprobación o sin verificar.
+- Revisión de a uno de lo que `docs/DIFERENCIAS.md` deja sin registro: hechos X-2 (D-021) y A-10 (D-022). Faltan 12: X-4, X-8, X-10, X-12, Q-3, Q-4, Q-5, A-12, I-3, I-5 (paneles), I-9, B-3. Sigue X-4; la próxima decisión es D-023. Después, lo "sin verificar".
+- Push de `main`: sin hacer.
 - Resto de la auditoría (notas locales, fuera del repo): `Para` con paso 0, guardado no atómico, actualizador que congela la ventana y no comprueba autoría.
 - Carpetas locales viejas en `surface/` (`build/src*`, `pseint-home`, respaldos) y mover la app instalada: requiere permiso.
 - `AUDITORIA-v0.8.0.md` y `PLAN-v0.9.md` son locales: no commitear (repo público) ni borrar sin permiso.
