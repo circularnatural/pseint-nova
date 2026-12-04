@@ -121,3 +121,7 @@ Revisión de cambios sin aprobación, 8 de 14 (Q-4). Elegida A: queda la pantall
 ## D-029 — La raya única de la ayuda queda (04/12/2026)
 
 Revisión de cambios sin aprobación, 9 de 14 (Q-5). Elegida A: donde la ayuda original tiene doble raya, Nova muestra una. Se descartó volver a la doble.
+
+## D-030 — Reportar un problema y Novedades quedan (04/12/2026)
+
+Revisión de cambios sin aprobación, 10 de 14 (A-12). Elegida A: quedan las dos opciones del menú Nova. Se descartaron quitar Novedades y quitar ambas. El clic sigue sin verificar.
