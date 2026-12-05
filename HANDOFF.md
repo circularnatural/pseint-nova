@@ -51,6 +51,13 @@ Pedido: título propio que persista y diga qué muestra; color en el texto; eval
 - Prueba: la composición del título en una función aparte con su `test/nova`; después, ver en pantalla virtual el caso reproducido y que la barra entre en 800 px.
 - Fuera de esta etapa: color, pestaña, contenido, fallos del autoguardado.
 
+## Pedido sin código: pestaña inferior y ajuste con doble clic (05/12/2026)
+
+- Pestaña de la Ayuda Rápida abajo, siempre visible al estar cerrada, imitando las pestañas laterales originales (ícono y rótulo desde el inicio de la franja), encima de la barra de estado y sin romperla. Supuesto: franja solo bajo el editor (opción A; el usuario no respondió A/B). Base: variante horizontal de `mxPanelHelper` y pane propio; la X vuelve a la pestaña; sincronizar con `NovaSyncQuickHelp`.
+- Doble clic sobre el borde de un panel lateral (Variables, Operadores y los demás): ensancharlo justo hasta que todo se lea, sin perder que se pueda angostar ni cerrar a pestaña. Reusar la lógica de `NovaDebugWidth` / `NovaFitDebugPanel`; el doble clic se puede enganchar como `OnPaneZoom` (`aui_manager.Bind`).
+- Capturas del usuario (fuera del repo): `/home/circularnatural/.config/Claude/side-session-notes/local_cb822d03-a8ac-4e28-ab64-3bc992960a1a/` (`pestanas-izquierda.png`, `pestanas-derecha.png`, `paneles-abiertos.webp`).
+- Instalar la etapa 1 en `surface/linux/app` está aprobado y sin hacer: la app estaba abierta. Copiar también `bin/imgs*/tools/*/ayuda_rapida.png`.
+
 ## No probado
 
 - Windows en ejecución (incluido el actualizador).
