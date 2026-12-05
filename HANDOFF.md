@@ -26,6 +26,14 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 - CI de Linux en verde para `0bb4448`.
 - Vistos en pantalla virtual el 04/12 (build de `08ace4c` en una copia): A-6 (intervalo real y Descartar), A-8 (png, bmp, jpg), A-10, A-13, A-14, I-4 y B-10. Sin caídas en `coredumpctl`. X-4 (maximizado) no se puede ver ahí: no hay gestor de ventanas.
 
+## Fallos encontrados el 05/12/2026 (sin arreglar)
+
+- Autoguardado: la pestaña recuperada queda como `<sin_titulo>**` (`nova_autosave.cpp` guarda el título de la pestaña con su `*`).
+- Autoguardado: al Recuperar se borra la copia vieja en el acto; hasta el próximo ciclo (hasta 60 s) lo recuperado solo está en memoria.
+- Ayuda Rápida: el título pasa a "Errores de Sintaxis" aunque siga mostrando la ayuda de un comando (`ShowRTResult` y `ShowRTError` cambian el título antes de decidir si cambian el contenido). Visto en pantalla virtual.
+- El usuario pidió enriquecer la Ayuda Rápida (título, color, pestaña plegable, botón en la barra): en diseño, sin código.
+- A-7 (entradas recordadas) sigue sin verificar.
+
 ## No probado
 
 - Windows en ejecución (incluido el actualizador).
