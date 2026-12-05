@@ -167,3 +167,9 @@ El usuario preguntó por qué quedaban variables viejas y pidió arreglarlo. Un 
 ## D-039 — Ayuda Rápida por etapas (05/12/2026)
 
 El usuario pidió que la Ayuda Rápida tenga título propio y sea más didáctica. Elegida A: por etapas (título y botón; después color y pestaña plegable; al final contenido). Se descartaron empezar por el contenido y rehacer el panel. El diseño de cada etapa requiere aprobación.
+
+## D-040 — Instaladores: Inno Setup y script (05/12/2026)
+
+El usuario pidió instaladores para Linux, Windows x64 y Windows ARM64 que ayuden a elegir la ubicación. Elegida A: un `.exe` de Inno Setup por arquitectura de Windows e `install.sh` en el paquete de Linux. Se descartaron MSI con WiX, sumar un `.deb` y seguir solo con portables. El diseño requiere aprobación.
+
+Aprobado el diseño (05/12/2026): `docs/superpowers/specs/2026-12-05-instaladores-design.md`.
