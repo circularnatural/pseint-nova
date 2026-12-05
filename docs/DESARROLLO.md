@@ -21,6 +21,8 @@ Requiere `g++`, `make` y `libwxgtk3.2-dev`. Desde la raíz del repo:
 
 Paquete portable: `sh packaging/paquete-linux.sh` compila y deja el `.tar.gz` y su SHA-256 en `dist/`. El que se publica se compila en Debian 12 (como el CI) y se verifica en un contenedor limpio con `packaging/probar-paquete-linux.sh`.
 
+Instalación (D-040): el paquete de Linux trae `install.sh` y `uninstall.sh` (fuentes en `packaging/linux/`, test `src/test/nova/test_instalador.sh`). `sh install.sh [--dir CARPETA] [--yes] [--psc]` instala por usuario, por defecto en `~/.local/share/pseint-nova`.
+
 AppImage: `APPIMAGETOOL=... RUNTIME=... sh packaging/appimage.sh dist/<paquete>.tar.gz` (parte del paquete portable; `appimagetool` y `runtime-x86_64` se bajan de github.com/AppImage y no se versionan). No se actualiza solo desde la app.
 
 Tests del intérprete (después de compilar): `sh src/test/interp/runall.sh`; los de Nova: `sh src/test/nova/run.sh`.
@@ -47,4 +49,4 @@ Config: `~/.pseint/config-nova`.
 
 Auditoría de la v0.5.0 (histórica): [`AUDITORIA-v0.5.0.md`](historico/AUDITORIA-v0.5.0.md).
 
-Paquetes portables Windows x64 y ARM64: los arma GitHub Actions (`.github/workflows/windows.yml`, se dispara a mano o con push a `windows-build`) con `packaging/paquete-windows.sh`.
+Paquetes portables Windows x64 y ARM64: los arma GitHub Actions (`.github/workflows/windows.yml`, se dispara a mano o con push a `windows-build`) con `packaging/paquete-windows.sh`. El mismo workflow compila `packaging/nova.iss` (Inno Setup, un `setup.exe` por arquitectura) y lo prueba con `packaging/probar-setup-windows.ps1`, que instala y desinstala: no correrlo en un equipo con Nova instalado. Los instaladores van sin firma.

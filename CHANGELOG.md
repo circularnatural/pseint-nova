@@ -2,6 +2,7 @@
 
 ## Sin publicar
 
+- Instalación por usuario, sin permisos de administrador: `install.sh` dentro del paquete de Linux y un instalador `setup.exe` para Windows x64 y ARM64 (todavía sin probar). Desinstalar no borra tu configuración ni tus archivos.
 - La Ayuda Rápida se abre y se cierra con un botón de la barra o desde el menú Nova, y su título dice qué está mostrando. El título ya no cambia a "Errores de Sintaxis" mientras muestra la ayuda de una instrucción.
 - Una pestaña nueva ya no muestra las variables de la pestaña anterior.
 
