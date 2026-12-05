@@ -43,7 +43,7 @@ Pedido: título propio que persista y diga qué muestra; color en el texto; eval
 - Código: `QuickHelpPanelPolicy` en `mxMainWindow.cpp` (`CreateQuickHelp`, `Show*`, `ShowQuickHelp`), `mxHtmlWindow.cpp`, `mxPanelHelper.cpp` (hoy dibuja solo vertical), `CreateToolbars`, `HelpManager.cpp`, `NovaAddHint`; textos en `src/bin/help/{comandos,errores}.hlp` (Latin-1).
 - Pantalla virtual: lista en el scratchpad de la sesión del 05/12 (temporal); la receta está en "Cómo trabajar".
 
-### Diseño de la etapa 1 (propuesto, sin aprobar)
+### Diseño de la etapa 1 (aprobado el 05/12/2026; implementar con test, ver en pantalla virtual, sin push)
 
 - Título "Ayuda Rápida — <contenido>": nombre de la instrucción o palabra buscada, "Error N", "Errores de sintaxis" o "Ejercicio". Cambia solo cuando cambia el contenido y respeta el idioma inglés (`NovaT`).
 - Botón con estado (abierto/cerrado) al final de la barra principal, después del de tema, y la misma opción en el menú Nova. La X del panel desmarca el botón. Ícono nuevo junto a los de Nova.
