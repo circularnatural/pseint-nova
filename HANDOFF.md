@@ -34,7 +34,7 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 - El usuario pidió enriquecer la Ayuda Rápida (título, color, pestaña plegable, botón en la barra): en diseño, sin código.
 - A-7 (entradas recordadas) sigue sin verificar.
 
-## En diseño: Ayuda Rápida (pedido del 05/12/2026), pendiente D-039
+## En diseño: Ayuda Rápida (pedido del 05/12/2026), D-039: elegida A
 
 Pedido: título propio que persista y diga qué muestra; color en el texto; evaluar pestaña que sube y baja como las laterales; botón en la barra principal; enriquecerla para que la app sea más didáctica. Sin código hasta que elija y apruebe el diseño (brainstorming).
 
@@ -42,6 +42,14 @@ Pedido: título propio que persista y diga qué muestra; color en el texto; eval
 - B: empezar por el contenido. C: panel nuevo (no recomendada).
 - Código: `QuickHelpPanelPolicy` en `mxMainWindow.cpp` (`CreateQuickHelp`, `Show*`, `ShowQuickHelp`), `mxHtmlWindow.cpp`, `mxPanelHelper.cpp` (hoy dibuja solo vertical), `CreateToolbars`, `HelpManager.cpp`, `NovaAddHint`; textos en `src/bin/help/{comandos,errores}.hlp` (Latin-1).
 - Pantalla virtual: lista en el scratchpad de la sesión del 05/12 (temporal); la receta está en "Cómo trabajar".
+
+### Diseño de la etapa 1 (propuesto, sin aprobar)
+
+- Título "Ayuda Rápida — <contenido>": nombre de la instrucción o palabra buscada, "Error N", "Errores de sintaxis" o "Ejercicio". Cambia solo cuando cambia el contenido y respeta el idioma inglés (`NovaT`).
+- Botón con estado (abierto/cerrado) al final de la barra principal, después del de tema, y la misma opción en el menú Nova. La X del panel desmarca el botón. Ícono nuevo junto a los de Nova.
+- Si se abre sin contenido, muestra una línea que explica cómo usarlo (Shift+F1, botones de Comandos, errores).
+- Prueba: la composición del título en una función aparte con su `test/nova`; después, ver en pantalla virtual el caso reproducido y que la barra entre en 800 px.
+- Fuera de esta etapa: color, pestaña, contenido, fallos del autoguardado.
 
 ## No probado
 

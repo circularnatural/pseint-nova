@@ -163,3 +163,7 @@ Pedido del usuario: la barra del diagrama respeta el tamaño y la lógica de la 
 ## D-038 — Variables limpias en una pestaña nueva (04/12/2026)
 
 El usuario preguntó por qué quedaban variables viejas y pidió arreglarlo. Un archivo nuevo sin editar vacía el panel; al volver a otra pestaña se muestran las suyas. El comportamiento venía del original.
+
+## D-039 — Ayuda Rápida por etapas (05/12/2026)
+
+El usuario pidió que la Ayuda Rápida tenga título propio y sea más didáctica. Elegida A: por etapas (título y botón; después color y pestaña plegable; al final contenido). Se descartaron empezar por el contenido y rehacer el panel. El diseño de cada etapa requiere aprobación.
