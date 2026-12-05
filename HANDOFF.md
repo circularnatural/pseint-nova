@@ -30,11 +30,11 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 
 - Autoguardado: la pestaña recuperada queda como `<sin_titulo>**` (`nova_autosave.cpp` guarda el título de la pestaña con su `*`).
 - Autoguardado: al Recuperar se borra la copia vieja en el acto; hasta el próximo ciclo (hasta 60 s) lo recuperado solo está en memoria.
-- Ayuda Rápida: el título pasa a "Errores de Sintaxis" aunque siga mostrando la ayuda de un comando (`ShowRTResult` y `ShowRTError` cambian el título antes de decidir si cambian el contenido). Visto en pantalla virtual.
-- El usuario pidió enriquecer la Ayuda Rápida (título, color, pestaña plegable, botón en la barra): en diseño, sin código.
+- Ayuda Rápida, título equivocado: arreglado con la etapa 1 (A-15).
+- Ayuda Rápida, etapa 1 (título, botón, menú, texto de uso): commiteada, sin push ni instalar; vista en pantalla virtual (05/12). Sin ver: inglés, tema claro, ejercicio, resultados sin errores y modo presentación. Faltan las etapas 2 y 3 (D-039).
 - A-7 (entradas recordadas) sigue sin verificar.
 
-## En diseño: Ayuda Rápida (pedido del 05/12/2026), D-039: elegida A
+## Ayuda Rápida: etapa 1 hecha (pedido del 05/12/2026), D-039: elegida A
 
 Pedido: título propio que persista y diga qué muestra; color en el texto; evaluar pestaña que sube y baja como las laterales; botón en la barra principal; enriquecerla para que la app sea más didáctica. Sin código hasta que elija y apruebe el diseño (brainstorming).
 
@@ -43,7 +43,7 @@ Pedido: título propio que persista y diga qué muestra; color en el texto; eval
 - Código: `QuickHelpPanelPolicy` en `mxMainWindow.cpp` (`CreateQuickHelp`, `Show*`, `ShowQuickHelp`), `mxHtmlWindow.cpp`, `mxPanelHelper.cpp` (hoy dibuja solo vertical), `CreateToolbars`, `HelpManager.cpp`, `NovaAddHint`; textos en `src/bin/help/{comandos,errores}.hlp` (Latin-1).
 - Pantalla virtual: lista en el scratchpad de la sesión del 05/12 (temporal); la receta está en "Cómo trabajar".
 
-### Diseño de la etapa 1 (aprobado el 05/12/2026; implementar con test, ver en pantalla virtual, sin push)
+### Diseño de la etapa 1 (aprobado el 05/12/2026; implementada el 05/12/2026)
 
 - Título "Ayuda Rápida — <contenido>": nombre de la instrucción o palabra buscada, "Error N", "Errores de sintaxis" o "Ejercicio". Cambia solo cuando cambia el contenido y respeta el idioma inglés (`NovaT`).
 - Botón con estado (abierto/cerrado) al final de la barra principal, después del de tema, y la misma opción en el menú Nova. La X del panel desmarca el botón. Ícono nuevo junto a los de Nova.

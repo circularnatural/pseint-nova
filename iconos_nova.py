@@ -529,6 +529,14 @@ def pestana(hd, lado):
         im.save(f"{hd}/flow/{lado}/commands{sufijo}.png")
 
 
+def ayuda_rapida(c):  # boton de la barra: panel inferior con un signo de pregunta
+    c.forma(TINTA, 3, 4, 21, 4, 21, 20, 3, 20)
+    c.linea(TINTA, 3, 13, 21, 13)
+    c.arco(AZUL, 12, 7.5, 1.8, 180, 90, w=1.8)
+    c.punto(AZUL, 12, 11.3, 0.9)
+    c.linea(AMBAR, 7, 16.5, 17, 16.5)
+
+
 def main(app):
     hd = os.path.join(app, "imgs-hd")
     for carpeta, lado in (("16", 64), ("24", 96)):
@@ -537,6 +545,9 @@ def main(app):
     for carpeta, lado in (("20", 80), ("30", 120)):
         for nombre, dibujo in AYUDA.items():
             guardar_png(dibujo, lado, f"{hd}/ayuda/{carpeta}/{nombre}.png")
+    for carpeta, lado in (("24", 192), ("32", 256)):
+        guardar_png(ayuda_rapida, lado, f"{hd}/tools/{carpeta}/ayuda_rapida.png")
+        guardar_png(ayuda_rapida, int(carpeta), f"{app}/imgs/tools/{carpeta}/ayuda_rapida.png")
     for carpeta in ("24", "32"):
         for nombre, dibujo in DIAGRAMA.items():
             guardar_png(dibujo, 128, f"{hd}/flow/{carpeta}/tb_{nombre}.png")

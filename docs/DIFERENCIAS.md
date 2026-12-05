@@ -75,6 +75,7 @@ Salvo que se indique, están en el menú **Nova**.
 | A-12 | No existe | "Reportar un problema" y "Novedades" abren GitHub en el navegador | No | `0d402e6`, `832a400` · 0.9.0 y 0.9.1 | Pantalla (04/12): ambas piden abrir la dirección correcta (navegador simulado) | D-030 |
 | A-13 | No existe | Modo presentación (Shift+F11) | No | `4973306` · 0.9.0 | Pantalla (04/12): ejecutar dentro del modo y salir | General |
 | A-14 | Interfaz en español | Menú Nova, preguntas y selectores de archivo en inglés opcional | No | `832a400` · 0.9.1 | Pantalla (04/12): cambio a inglés desde el menú y reinicio; la pregunta de reinicio sale en inglés con botones Sí / No | D-007 |
+| A-15 | La Ayuda Rápida se abre sola o con Shift+F1; su título no dice qué muestra | Botón al final de la barra y opción en el menú Nova para abrirla o cerrarla; título "Ayuda Rápida — <contenido>", que cambia solo con el contenido; texto de uso si está vacía (sin publicar) | No | pantalla (05/12): vacía, Función, el caso del título, error 106, Shift+F1, cierre con X, menú y botón, barra en 800 px; test ayuda rapida. Inglés, tema claro, ejercicio, resultados y modo presentación sin verificar | D-039 |
 
 ## Interfaz
 
@@ -182,8 +183,8 @@ Cada archivo cambiado respecto de `4827192` y las filas que lo explican. Rutas d
 | `wxPSeInt/mxHtmlWindow.h` | I-9 |
 | `wxPSeInt/mxInputDialog.cpp` | A-7, A-14 |
 | `wxPSeInt/mxInputDialog.h` | A-7 |
-| `wxPSeInt/mxMainWindow.cpp` | A-1 a A-14, I-1 a I-7, I-10, X-5, X-7, X-8, Q-1, Q-2 |
-| `wxPSeInt/mxMainWindow.h` | A-1 |
+| `wxPSeInt/mxMainWindow.cpp` | A-1 a A-15, I-1 a I-7, I-10, X-5, X-7, X-8, Q-1, Q-2 |
+| `wxPSeInt/mxMainWindow.h` | A-1, A-15 |
 | `wxPSeInt/mxPanelHelper.cpp` | I-1 |
 | `wxPSeInt/mxProcess.cpp` | I-8, A-7, A-14 |
 | `wxPSeInt/mxSource.cpp` | I-1, I-4, X-6, B-3, A-6, B-10 |
@@ -198,10 +199,12 @@ Cada archivo cambiado respecto de `4827192` y las filas que lo explican. Rutas d
 | `wxPSeInt/string_conversions.h` | B-3 |
 | `wxPSeInt/nova_ask.h` | X-8 |
 | `wxPSeInt/nova_write.h` | B-10 |
+| `wxPSeInt/nova_x11.h` | I-8 |
 | `wxPSeInt/nova_autosave.cpp` | A-6 |
 | `wxPSeInt/nova_autosave.h` | A-6 |
 | `wxPSeInt/nova_format.h` | A-3, B-1 |
 | `wxPSeInt/nova_lang.h` | A-14 |
+| `wxPSeInt/nova_quickhelp.h` | A-15 |
 | `wxPSeInt/nova_suggest.h` | A-4, A-5 |
 | `wxPSeInt/nova_templates.h` | A-2 |
 | `wxPSeInt/nova_theme.h` | X-10, I-3 |

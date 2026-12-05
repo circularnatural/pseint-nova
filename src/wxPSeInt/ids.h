@@ -185,6 +185,7 @@ enum {
 		mxID_NOVA_LANG_ES,
 		mxID_NOVA_LANG_EN,
 		mxID_NOVA_NEWS,
+		mxID_NOVA_QUICKHELP,
 		mxID_LAST,
 };
 

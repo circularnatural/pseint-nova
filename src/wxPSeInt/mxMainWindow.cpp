@@ -3,6 +3,7 @@
 #include "nova_update.h"
 #include "nova_format.h"
 #include "nova_theme.h"
+#include "nova_quickhelp.h"
 #include "nova_templates.h"
 #include <wx/menu.h>
 #include <wx/aui/auibook.h>
@@ -196,6 +197,7 @@ BEGIN_EVENT_TABLE(mxMainWindow, wxFrame)
 	EVT_MENU(mxID_NOVA_HINTS, mxMainWindow::OnNovaHints)
 	EVT_MENU_RANGE(mxID_NOVA_LANG_ES, mxID_NOVA_LANG_EN, mxMainWindow::OnNovaLanguage)
 	EVT_MENU(mxID_NOVA_NEWS, mxMainWindow::OnNovaNews)
+	EVT_MENU(mxID_NOVA_QUICKHELP, mxMainWindow::OnNovaQuickHelp)
 	EVT_MENU(mxID_NOVA_KEEP_INPUTS, mxMainWindow::OnNovaKeepInputs)
 	EVT_MENU_RANGE(mxID_NOVA_TEMPLATE_FIRST, mxID_NOVA_TEMPLATE_LAST, mxMainWindow::OnNovaTemplate)
 //	EVT_MENU(mxID_HELP_LOGGER, mxMainWindow::OnHelpLogger)
@@ -411,6 +413,7 @@ void mxMainWindow::CreateMenus() {
 	nova->Append(mxID_NOVA_TYPOS, NovaT("Corregir palabras clave mal escritas...","Fix misspelled keywords..."), NovaT("Busca errores de tipeo como Entonse y pregunta antes de cambiarlos","Finds typos in keywords and asks before changing them"));
 	nova->Append(mxID_FILE_EXPORT_PNG, NovaT("Exportar diagrama como imagen...","Export flowchart as image..."), NovaT("Guarda el diagrama de flujo como imagen (svg, png, bmp o jpg)","Saves the flowchart as an image (svg, png, bmp or jpg)"));
 	nova->AppendCheckItem(mxID_NOVA_PRESENTATION, NovaT(_Z("Modo presentaci\363n\tShift+F11"),"Presentation mode\tShift+F11"), NovaT("Pantalla completa, letra grande y sin paneles, para proyectar en clase","Full screen, big font and no panels, for projecting in class"));
+	nova->AppendCheckItem(mxID_NOVA_QUICKHELP, NovaT(_Z("Ayuda R\341pida"),"Quick help"), NovaT("Muestra u oculta el panel de ayuda","Shows or hides the help panel"));
 	nova->AppendSeparator();
 	tests->Append(mxID_RUN_SET_INPUT, NovaT("Entradas de prueba...","Test inputs..."), NovaT("Los datos que va a leer el algoritmo, para no tipearlos cada vez","The data the algorithm will read, so you don't retype it"));
 	tests->AppendCheckItem(mxID_NOVA_KEEP_INPUTS, NovaT("Recordar las entradas de prueba","Remember test inputs"), NovaT("Guarda las entradas de cada algoritmo y las repone al abrirlo","Saves each algorithm's inputs and restores them on open"));
@@ -505,6 +508,7 @@ void mxMainWindow::CreateToolbars() {
 	// lo de Nova va al final: lo original queda en su lugar
 	toolbar->AddSeparator();
 	utils->AddTool(toolbar,mxID_CONFIG_THEME, config->use_dark_theme?NovaT("Cambiar a tema claro","Switch to light theme"):NovaT("Cambiar a tema oscuro","Switch to dark theme"), "tema.png","");
+	utils->AddCheckTool(toolbar,mxID_NOVA_QUICKHELP, NovaT(_Z("Ayuda R\341pida"),"Quick help"), "ayuda_rapida.png","",false);
 //	utils->AddTool(toolbar,mxID_FILE_EXIT,"Salir","salir.png","");
 	toolbar->Realize();
 	wxAuiPaneInfo info; info.Name("toolbar").Caption("Toolbar").ToolbarPane().Top().Layer(ptlb[0]).Row(ptlb[1]).Position(ptlb[2]).LeftDockable(false).RightDockable(false).Layer(ptlb[0]).Row(ptlb[1]).Position(ptlb[2]);
@@ -1066,7 +1070,7 @@ void mxMainWindow::OnHelpQuickHelp(wxCommandEvent &evt) {
 		std::cout << *p;
 	}
 	// mostrar panel y cargar ayuda
-	if (key.Len()) QuickHelp().ShowHelpPage(help->GetQuickHelp(key));
+	if (key.Len()) QuickHelp().ShowHelpPage(key, help->GetQuickHelp(key));
 }
 
 
@@ -1079,9 +1083,10 @@ void mxMainWindow::OnHelpQuickHelp(wxCommandEvent &evt) {
 
 void mxMainWindow::CreateQuickHelp() {
 	m_quick_help.m_ctrl = new mxHtmlWindow(this, wxID_ANY, wxDefaultPosition, wxSize(400,300));
-	m_quick_help.m_ctrl->SetPage("PSeInt Nova " NOVA_VERSION);
+	m_quick_help.m_ctrl->SetPage(NovaT(_Z("Para ver ayuda: ponga el cursor sobre una palabra y presione Shift+F1, inserte una instrucci\363n con los botones de Comandos o haga clic sobre un error se\361alado en el pseudoc\363digo."),
+	                                   "To get help: put the cursor on a word and press Shift+F1, insert an instruction with the Commands buttons, or click an error marked in the pseudocode."));
 	m_quick_help.m_aui = &aui_manager;
-	aui_manager.AddPane(m_quick_help.m_ctrl, wxAuiPaneInfo().Name("quick_html").Caption(_Z("Ayuda Rápida")).Bottom().CloseButton(true).MaximizeButton(true).Hide().Layer(phlp[0]).Row(phlp[1]).Position(phlp[2]));	
+	aui_manager.AddPane(m_quick_help.m_ctrl, wxAuiPaneInfo().Name("quick_html").Caption(NovaQhTitle(NOVA_QH_EMPTY,L"",NovaEnglish())).Bottom().CloseButton(true).MaximizeButton(true).Hide().Layer(phlp[0]).Row(phlp[1]).Position(phlp[2]));	
 }
 
 void mxMainWindow::SelectError(wxString text) {
@@ -1106,7 +1111,7 @@ void mxMainWindow::SelectError(wxString text) {
 		long e=0;
 		text.Mid(7).ToLong(&e);
 		if (config->auto_quickhelp) 
-			QuickHelp().ShowOutput(NovaAddHint(help->GetErrorText(text,e),e,l));
+			QuickHelp().ShowOutput(NovaAddHint(help->GetErrorText(text,e),e,l),e);
 	}
 }
 
@@ -1118,7 +1123,7 @@ void mxMainWindow::OnSelectError(wxTreeEvent &evt) {
 
 void mxMainWindow::OnCmdAsignar(wxCommandEvent &evt) {
 	if (config->auto_quickhelp) 
-		QuickHelp().ShowHelpText(help->GetCommandText("ASIGNAR"));
+		QuickHelp().ShowHelpText("ASIGNAR", help->GetCommandText("ASIGNAR"));
 	wxArrayString toins;
 	if (cfg_lang[LS_FORCE_SEMICOLON])
 		toins.Add("{variable}<-{expresion};");
@@ -1129,7 +1134,7 @@ void mxMainWindow::OnCmdAsignar(wxCommandEvent &evt) {
 
 void mxMainWindow::OnCmdLeer(wxCommandEvent &evt) {
 	if (config->auto_quickhelp) 
-		QuickHelp().ShowHelpText(help->GetCommandText("LEER"));
+		QuickHelp().ShowHelpText("LEER", help->GetCommandText("LEER"));
 	wxArrayString toins;
 	if (cfg_lang[LS_FORCE_SEMICOLON])
 		toins.Add("Leer {lista_de_variables};");
@@ -1141,7 +1146,7 @@ void mxMainWindow::OnCmdLeer(wxCommandEvent &evt) {
 void mxMainWindow::OnCmdEscribir(wxCommandEvent &evt) {
 	bool alternative = wxGetKeyState(WXK_SHIFT);
 	if (config->auto_quickhelp) 
-		QuickHelp().ShowHelpText(help->GetCommandText("ESCRIBIR"));
+		QuickHelp().ShowHelpText("ESCRIBIR", help->GetCommandText("ESCRIBIR"));
 	wxArrayString toins;
 	wxString line = "Escribir {lista_de_expresiones}";
 	if (alternative) line<<" sin saltar";
@@ -1152,7 +1157,7 @@ void mxMainWindow::OnCmdEscribir(wxCommandEvent &evt) {
 
 void mxMainWindow::OnCmdMientras(wxCommandEvent &evt) {
 	if (config->auto_quickhelp) 
-		QuickHelp().ShowHelpText(help->GetCommandText("MIENTRAS"));
+		QuickHelp().ShowHelpText("MIENTRAS", help->GetCommandText("MIENTRAS"));
 	wxArrayString toins;
 	toins.Add("Mientras {expresion_logica} Hacer");
 	toins.Add("\t{secuencia_de_acciones}");
@@ -1163,7 +1168,7 @@ void mxMainWindow::OnCmdMientras(wxCommandEvent &evt) {
 void mxMainWindow::OnCmdRepetir(wxCommandEvent &evt) {
 	bool alternative = cfg_lang[LS_PREFER_REPEAT_WHILE]!=wxGetKeyState(WXK_SHIFT);
 	if (config->auto_quickhelp) 
-		QuickHelp().ShowHelpText(help->GetCommandText(alternative?"REPETIR - MIENTRAS QUE":"REPETIR - HASTA QUE"));
+		QuickHelp().ShowHelpText(alternative?"REPETIR - MIENTRAS QUE":"REPETIR - HASTA QUE", help->GetCommandText(alternative?"REPETIR - MIENTRAS QUE":"REPETIR - HASTA QUE"));
 	wxArrayString toins;
 	toins.Add("Repetir");
 	toins.Add("\t{secuencia_de_acciones}");
@@ -1177,7 +1182,7 @@ void mxMainWindow::OnCmdRepetir(wxCommandEvent &evt) {
 void mxMainWindow::OnCmdPara(wxCommandEvent &evt) {
 	bool alternative = wxGetKeyState(WXK_SHIFT);
 	if (config->auto_quickhelp) 
-		QuickHelp().ShowHelpText(help->GetCommandText(alternative?"PARA CADA":"PARA"));
+		QuickHelp().ShowHelpText(alternative?"PARA CADA":"PARA", help->GetCommandText(alternative?"PARA CADA":"PARA"));
 	wxArrayString toins;
 	if (alternative) {
 		toins.Add("Para Cada {id_elemento} de {id_arreglo} Hacer");
@@ -1193,7 +1198,7 @@ void mxMainWindow::OnCmdSubProceso(wxCommandEvent &evt) {
 	bool alternative = wxGetKeyState(WXK_SHIFT);
 	wxString funcion = cfg_lang[LS_PREFER_FUNCION]?"Funcion":(cfg_lang[LS_PREFER_ALGORITMO]?"SubAlgoritmo":"SubProceso");
 	if (config->auto_quickhelp) 
-		QuickHelp().ShowHelpText(help->GetCommandText(funcion.Upper()));
+		QuickHelp().ShowHelpText(funcion.Upper(), help->GetCommandText(funcion.Upper()));
 	wxArrayString toins;
 	toins.Add(funcion+(alternative?"":" {variable_de_retorno} <-")+" {Nombre} ( {Argumentos} )");
 	toins.Add("\t");
@@ -1210,7 +1215,7 @@ void mxMainWindow::OnCmdSubProceso(wxCommandEvent &evt) {
 void mxMainWindow::OnCmdSi(wxCommandEvent &evt) {
 	bool alternative = wxGetKeyState(WXK_SHIFT);
 	if (config->auto_quickhelp) 
-		QuickHelp().ShowHelpText(help->GetCommandText(alternative?"SI - ENTONCES":"SI - ENTONCES - SINO"));
+		QuickHelp().ShowHelpText(alternative?"SI - ENTONCES":"SI - ENTONCES - SINO", help->GetCommandText(alternative?"SI - ENTONCES":"SI - ENTONCES - SINO"));
 	wxArrayString toins;
 	toins.Add("Si {expresion_logica} Entonces");
 	toins.Add("\t{acciones_por_verdadero}");
@@ -1224,7 +1229,7 @@ void mxMainWindow::OnCmdSi(wxCommandEvent &evt) {
 
 void mxMainWindow::OnCmdSegun(wxCommandEvent &evt) {
 	if (config->auto_quickhelp) 
-		QuickHelp().ShowHelpText(help->GetCommandText("SEGUN"));
+		QuickHelp().ShowHelpText("SEGUN", help->GetCommandText("SEGUN"));
 	wxArrayString toins;
 	toins.Add("Segun {variable_numerica} Hacer");
 	toins.Add("\t{opcion_1}:");
@@ -1894,6 +1899,7 @@ void mxMainWindow::SetPresentation(bool on) {
 			pane.Hide();
 		}
 		aui_manager.Update();
+		NovaSyncQuickHelp();
 		StepCodeZoom(8);
 	} else {
 		for (wxWindow *window : m_presentation_hidden) {
@@ -1902,6 +1908,8 @@ void mxMainWindow::SetPresentation(bool on) {
 		}
 		m_presentation_hidden.clear();
 		SetFullScreen(m_presentation_was_fullscreen);
+		m_quick_help.m_visible = aui_manager.GetPane(m_quick_help.m_ctrl).IsShown();
+		NovaSyncQuickHelp();
 		mi_fullscreen->Check(m_fullscreen);
 		StepCodeZoom(m_presentation_code_zoom-config->code_zoom);
 	}
@@ -2207,7 +2215,11 @@ void mxMainWindow::ShowBacktrace(bool show) {
 void mxMainWindow::ShowResults(bool show, bool no_error) {
 	if (show) {
 		results_tree_ctrl->ExpandAll();
-		if (no_error) HidePanel(m_quick_help.m_ctrl,false);
+		if (no_error) {
+			HidePanel(m_quick_help.m_ctrl,false);
+			m_quick_help.m_visible = false; m_quick_help.m_mode = QuickHelpPanelPolicy::QHM_NULL;
+			NovaSyncQuickHelp();
+		}
 		ShowPanel(results_tree_ctrl,!aui_manager.GetPane(m_quick_help.m_ctrl).IsShown());
 	} else 
 		HidePanel(results_tree_ctrl,!aui_manager.GetPane(m_quick_help.m_ctrl).IsShown());
@@ -2221,6 +2233,23 @@ void mxMainWindow::ShowQuickHelp(bool show) {
 		HidePanel(m_quick_help.m_ctrl,!aui_manager.GetPane(results_tree_ctrl).IsShown());
 		m_quick_help.m_mode = QuickHelpPanelPolicy::QHM_NULL;
 		if (test_panel) test_panel->OnShowHideHelp(false);
+	}
+	NovaSyncQuickHelp();
+}
+
+void mxMainWindow::NovaSyncQuickHelp() {
+	const bool shown = aui_manager.GetPane(m_quick_help.m_ctrl).IsShown();
+	toolbar->ToggleTool(mxID_NOVA_QUICKHELP,shown);
+	GetMenuBar()->Check(mxID_NOVA_QUICKHELP,shown);
+}
+
+// boton y menu: abre con lo ultimo que mostro (o el texto de uso), o cierra
+void mxMainWindow::OnNovaQuickHelp(wxCommandEvent &evt) {
+	if (aui_manager.GetPane(m_quick_help.m_ctrl).IsShown()) return ShowQuickHelp(false);
+	ShowQuickHelp(true);
+	if (m_quick_help.m_shows_test && test_panel) {
+		m_quick_help.m_mode = QuickHelpPanelPolicy::QHM_TEST; // para que se cierre con el ejercicio
+		test_panel->OnShowHideHelp(true);
 	}
 }
 
@@ -2628,11 +2657,16 @@ void mxMainWindow::OnSourceClose (mxSource * src) {
 	}
 }
 
+void mxMainWindow::QuickHelpPanelPolicy::SetTitle (int kind, const wxString &detail) {
+	m_aui->GetPane(m_ctrl).Caption(NovaQhTitle(NovaQhKind(kind),detail.ToStdWstring(),NovaEnglish()));
+	m_shows_test = kind==NOVA_QH_EXERCISE;
+}
+
 void mxMainWindow::QuickHelpPanelPolicy::ShowRTResult (bool errors, bool force) {
-	m_aui->GetPane(m_ctrl).Caption("Errores de Sintaxis");
 	if ( (!m_visible || (m_mode!=QHM_RT_ERROR && m_mode!=QHM_RT_RESULT) ) && !force) return;
 	if (m_mode==QHM_RT_RESULT && errors==(m_last_code!=0)) return;
 	m_mode = QHM_RT_RESULT; m_last_code = errors?1:0;
+	SetTitle(NOVA_QH_SYNTAX);
 	if (errors) 
 		m_ctrl->SetPage(_Z("La sintaxis no es correcta. Haga click sobre los errores señalados en el pseudocódigo para más detalles."));
 	else
@@ -2640,18 +2674,17 @@ void mxMainWindow::QuickHelpPanelPolicy::ShowRTResult (bool errors, bool force) 
 	EnsureVisible();
 }
 
-void mxMainWindow::QuickHelpPanelPolicy::ShowHelpPage (wxString help_file) {
-	m_aui->GetPane(m_ctrl).Caption(_Z("Ayuda Rápida"));
-	m_mode = QHM_HELP; m_ctrl->LoadPage(help_file); EnsureVisible();
+void mxMainWindow::QuickHelpPanelPolicy::ShowHelpPage (wxString key, wxString help_file) {
+	m_mode = QHM_HELP; if (m_ctrl->LoadPage(help_file)) SetTitle(NOVA_QH_NAME,key); EnsureVisible();
 }
 
-void mxMainWindow::QuickHelpPanelPolicy::ShowHelpText (wxString html_text) {
-	m_aui->GetPane(m_ctrl).Caption(_Z("Ayuda Rápida"));
+void mxMainWindow::QuickHelpPanelPolicy::ShowHelpText (wxString name, wxString html_text) {
+	SetTitle(NOVA_QH_NAME,name);
 	m_mode = QHM_HELP; m_ctrl->SetPage(html_text); EnsureVisible();
 }
 
 void mxMainWindow::QuickHelpPanelPolicy::ShowTestHelp (wxString html_text) {
-	m_aui->GetPane(m_ctrl).Caption(_Z("Enunciado del Ejercicio"));
+	SetTitle(NOVA_QH_EXERCISE);
 	m_mode = QHM_TEST; m_ctrl->SetPage(html_text); EnsureVisible();
 }
 
@@ -2659,8 +2692,8 @@ void mxMainWindow::QuickHelpPanelPolicy::HideTestHelp () {
 	if (m_mode == QHM_TEST) Hide();
 }
 
-void mxMainWindow::QuickHelpPanelPolicy::ShowOutput (wxString html_text) {
-	m_aui->GetPane(m_ctrl).Caption(_Z("Ayuda Acerda del Error"));
+void mxMainWindow::QuickHelpPanelPolicy::ShowOutput (wxString html_text, int error) {
+	if (error<0) SetTitle(NOVA_QH_SYNTAX); else SetTitle(NOVA_QH_ERROR,wxString()<<error);
 	m_mode = QHM_OUTPUT; m_ctrl->SetPage(html_text); EnsureVisible();
 }
 
@@ -2683,10 +2716,10 @@ void mxMainWindow::QuickHelpPanelPolicy::EnsureVisible ( ) {
 }
 
 void mxMainWindow::QuickHelpPanelPolicy::ShowRTError (int code, wxString msg, bool force) {
-	m_aui->GetPane(m_ctrl).Caption("Errores de sintaxis");
 	if ( (!m_visible || (m_mode!=QHM_RT_ERROR && m_mode!=QHM_RT_RESULT) ) && !force) return;
 	if (m_mode==QHM_RT_ERROR && m_last_code==code) return;
 	m_mode = QHM_RT_ERROR; m_last_code = code;
+	SetTitle(NOVA_QH_ERROR,wxString()<<code);
 	msg = wxString("Error ")<<code<<": "<<(msg.Contains("\n")?msg.BeforeFirst('\n'):msg);
 	m_ctrl->SetPage(help->GetErrorText(msg,code)); EnsureVisible();
 }

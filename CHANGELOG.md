@@ -2,6 +2,7 @@
 
 ## Sin publicar
 
+- La Ayuda Rápida se abre y se cierra con un botón de la barra o desde el menú Nova, y su título dice qué está mostrando. El título ya no cambia a "Errores de Sintaxis" mientras muestra la ayuda de una instrucción.
 - Una pestaña nueva ya no muestra las variables de la pestaña anterior.
 
 - La barra del editor de diagramas usa el mismo tamaño de íconos que la barra principal.

@@ -32,23 +32,26 @@ public:
 			QHM_NULL 
 		} m_mode;
 		bool m_visible;
+		bool m_shows_test; // lo ultimo que se cargo es el enunciado
 		mxHtmlWindow *m_ctrl;
 		int m_last_code;
 		wxAuiManager *m_aui;
 	public:
-		QuickHelpPanelPolicy() : m_mode(QHM_NULL), m_visible(false), m_ctrl(NULL), m_last_code(-1), m_aui(NULL) {}
+		QuickHelpPanelPolicy() : m_mode(QHM_NULL), m_visible(false), m_shows_test(false), m_ctrl(NULL), m_last_code(-1), m_aui(NULL) {}
 		void ShowRTResult(bool errors, bool force=false);
 		void ShowRTError(int code, wxString msg, bool force=false);
-		void ShowHelpPage(wxString help_file);
-		void ShowHelpText(wxString html_text);
+		void ShowHelpPage(wxString key, wxString help_file);
+		void ShowHelpText(wxString name, wxString html_text);
 		void ShowTestHelp(wxString html_text);
 		void HideTestHelp();
-		void ShowOutput(wxString html_text);
+		void ShowOutput(wxString html_text, int error=-1); ///< error<0: lista de errores
 		void HideOutput();
 		void HideErrors();
 		void Hide();
 		bool IsVisible() const { return m_visible; }
 		void EnsureVisible();
+	private:
+		void SetTitle(int kind, const wxString &detail=""); ///< solo junto con un cambio de contenido
 	} m_quick_help;
 	QuickHelpPanelPolicy &QuickHelp() { return m_quick_help; }
 	
@@ -266,6 +269,8 @@ public:
 	void ShowCommandsPanel(bool show, bool anim=false);
 	void ShowResults(bool show, bool no_error);
 	void ShowQuickHelp(bool show);
+	void NovaSyncQuickHelp(); ///< marca el boton y el menu segun se vea o no el panel
+	void OnNovaQuickHelp(wxCommandEvent &evt);
 	void ShowSubtitles(bool show, bool anim=false);
 	void ShowBacktrace(bool show);
 	void ShowDesktopTestPanel(bool show, bool anim=false);
