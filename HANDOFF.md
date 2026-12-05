@@ -34,6 +34,15 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 - El usuario pidió enriquecer la Ayuda Rápida (título, color, pestaña plegable, botón en la barra): en diseño, sin código.
 - A-7 (entradas recordadas) sigue sin verificar.
 
+## En diseño: Ayuda Rápida (pedido del 05/12/2026), pendiente D-039
+
+Pedido: título propio que persista y diga qué muestra; color en el texto; evaluar pestaña que sube y baja como las laterales; botón en la barra principal; enriquecerla para que la app sea más didáctica. Sin código hasta que elija y apruebe el diseño (brainstorming).
+
+- Propuesta A (recomendada), por etapas: 1) título "Ayuda Rápida — <contenido>" (arregla el fallo de arriba) y botón con estado al final de la barra, más entrada en menú Nova; 2) color al mostrar (en `mxHtmlWindow::SetPage`, claro y oscuro, sin tocar los `.hlp`) y pestaña inferior plegable; 3) contenido por instrucción (qué hace, cómo se escribe, ejemplo probado con el intérprete, error común), en archivo propio de Nova.
+- B: empezar por el contenido. C: panel nuevo (no recomendada).
+- Código: `QuickHelpPanelPolicy` en `mxMainWindow.cpp` (`CreateQuickHelp`, `Show*`, `ShowQuickHelp`), `mxHtmlWindow.cpp`, `mxPanelHelper.cpp` (hoy dibuja solo vertical), `CreateToolbars`, `HelpManager.cpp`, `NovaAddHint`; textos en `src/bin/help/{comandos,errores}.hlp` (Latin-1).
+- Pantalla virtual: lista en el scratchpad de la sesión del 05/12 (temporal); la receta está en "Cómo trabajar".
+
 ## No probado
 
 - Windows en ejecución (incluido el actualizador).
