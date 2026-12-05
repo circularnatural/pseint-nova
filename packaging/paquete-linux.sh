@@ -22,6 +22,9 @@ else T=Adwaita:dark; fi
 GTK_THEME=$T LD_LIBRARY_PATH="$D/wxlib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" exec "$D/bin/wxPSeInt" "$@"
 L
 chmod +x "$D/pseint-nova"
+cp "$R/packaging/linux/install.sh" "$R/packaging/linux/uninstall.sh" "$D/"
+# ultimo paso: la lista de archivos del programa, para desinstalar sin tocar los del usuario
+(cd "$D" && { find . -type f -o -type l | sed 's|^\./||'; echo nova-archivos.txt; } | LC_ALL=C sort > nova-archivos.txt)
 tar -C "$T" -czf "$R/dist/$N.tar.gz" "$N"
 (cd "$R/dist" && sha256sum "$N.tar.gz" > "$N.tar.gz.sha256")
 echo "$R/dist/$N.tar.gz"
