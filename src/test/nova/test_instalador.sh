@@ -68,6 +68,38 @@ for f in bin x.nova-old .nova-update nuevo.so nova-paquete ejemplos/uno.psc unin
 [ -f "$XDG_DATA_HOME/fuera" ] && [ -f "$H/.pseint/config-nova" ] || fallo "borro fuera de la carpeta"
 [ ! -e "$E" ] && [ ! -e "$M" ] && [ ! -L "$L" ] || fallo "quedo el lanzador"
 
+nuevo cortada # una copia que falla a mitad se puede reintentar y desinstalar
+if [ "$(id -u)" != 0 ]; then
+	chmod a-r "$P/ejemplos/uno.psc"
+	instalar --yes && fallo "no aviso la copia fallida"
+	chmod u+r,go+r "$P/ejemplos/uno.psc"
+	instalar --yes || { cat "$T/salida"; fallo "no se pudo reintentar"; }
+	chmod a-r "$P/ejemplos/uno.psc"
+	instalar --yes && fallo "no aviso la reinstalacion fallida"
+	chmod u+r,go+r "$P/ejemplos/uno.psc"
+	sh "$A/uninstall.sh" --yes >/dev/null 2>&1 || fallo "no se pudo desinstalar tras una reinstalacion cortada"
+	[ ! -e "$A" ] || fallo "restos tras reinstalacion cortada"
+fi
+
+nuevo actualizado # el actualizador REEMPLAZA la lista: lo que la version nueva ya no trae igual se borra
+instalar --yes || fallo "instalar"
+grep -vx 'bin/x' "$P/nova-archivos.txt" > "$A/nova-archivos.txt"
+sh "$A/uninstall.sh" --yes >/dev/null 2>&1 || fallo "desinstalar"
+[ ! -e "$A" ] || fallo "huerfano tras actualizar"
+
+nuevo menos # reinstalar un paquete que trae un archivo menos lo quita
+instalar --yes || fallo "instalar"
+cp -r "$P" "$T/paquete2"; rm "$T/paquete2/bin/x"; sed -i '/^bin\/x$/d' "$T/paquete2/nova-archivos.txt"
+sh "$T/paquete2/install.sh" --yes >/dev/null 2>&1 || fallo "reinstalar"
+[ ! -e "$A/bin/x" ] || fallo "quedo un archivo viejo"
+
+nuevo enlazada # una carpeta del programa cambiada por un enlace: no se borra a traves de el
+instalar --yes || fallo "instalar"
+mkdir "$H/misejemplos"; echo mio > "$H/misejemplos/uno.psc"
+rm -r "$A/ejemplos"; ln -s "$H/misejemplos" "$A/ejemplos"
+sh "$A/uninstall.sh" --yes >/dev/null 2>&1 || fallo "desinstalar"
+[ -f "$H/misejemplos/uno.psc" ] || fallo "borro a traves de un enlace"
+
 nuevo sinlista
 instalar --yes || fallo "instalar"
 rm "$A/nova-archivos.txt"
@@ -79,5 +111,8 @@ instalar --yes || fallo "instalar"
 cp "$(readlink -f /bin/sh)" "$A/bin/ocupado"; "$A/bin/ocupado" -c "sleep 30; :" & PID=$!; sleep 1
 instalar --yes && { kill $PID; fallo "reinstalo con el programa abierto"; }
 sh "$A/uninstall.sh" --yes >/dev/null 2>&1 && { kill $PID; fallo "desinstalo con el programa abierto"; }
+rm "$A/nova-archivos.txt" "$A/uninstall.sh" # portable anterior a la lista
+instalar --yes && { kill $PID; fallo "copio sobre un portable abierto"; }
+[ ! -e "$A/uninstall.sh" ] || { kill $PID; fallo "copia a medias sobre un portable abierto"; }
 kill $PID
 echo "instalador: ok"

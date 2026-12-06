@@ -29,7 +29,8 @@ if ((Instalar $dir) -ne 0) { Fallo 'no reinstalo encima' }
 
 foreach ($f in 'mio.psc', 'ejemplos\mio.psc', 'nuevo.dll', 'x.nova-old', 'help\x.nova-old') { Set-Content (Join-Path $dir $f) y }
 Set-Content (Join-Path $base 'fuera') y
-Add-Content (Join-Path $dir 'nova-archivos.txt') @('nuevo.dll', '../fuera') # como tras actualizar
+Add-Content (Join-Path $dir 'nova-archivos.txt') @('nuevo.dll', '../fuera', 'enlazada/mio.txt') # como tras actualizar
+New-Item -ItemType Junction -Path (Join-Path $dir 'enlazada') -Target $ajena | Out-Null
 Start-Process (Join-Path $dir 'unins000.exe') -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait
 for ($i = 0; $i -lt 60 -and (Test-Path (Join-Path $dir 'unins000.exe')); $i++) { Start-Sleep 1 }
 foreach ($f in 'wxPSeInt.exe', 'nova-paquete', 'nuevo.dll', 'x.nova-old', 'help', 'unins000.exe') {
@@ -38,5 +39,7 @@ foreach ($f in 'wxPSeInt.exe', 'nova-paquete', 'nuevo.dll', 'x.nova-old', 'help'
 foreach ($f in 'mio.psc', 'ejemplos\mio.psc') { if (-not (Test-Path (Join-Path $dir $f))) { Fallo "borro $f" } }
 if (-not (Test-Path (Join-Path $base 'fuera'))) { Fallo 'borro fuera de la carpeta' }
 if (Test-Path $menu) { Fallo 'quedo el acceso del menu Inicio' }
+if (-not (Test-Path (Join-Path $ajena 'mio.txt'))) { Fallo 'borro a traves de un enlace' }
+[IO.Directory]::Delete((Join-Path $dir 'enlazada'))
 Remove-Item -Recurse -Force $base
 Write-Host 'setup: ok'

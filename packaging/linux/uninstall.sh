@@ -1,15 +1,14 @@
 #!/bin/sh
 # Desinstala PSeInt Nova: borra lo que figura en nova-archivos.txt, no los archivos propios ni ~/.pseint.
-# Uso: sh uninstall.sh [--yes]   (--solo-programa CARPETA lo usa install.sh al reinstalar)
+# Uso: sh uninstall.sh [--yes]
 set -e
 D=$(dirname "$(readlink -f "$0")")
 DATOS=${XDG_DATA_HOME:-$HOME/.local/share}
-SI='' SOLO=''
+SI=''
 error() { echo "uninstall.sh: $*" >&2; exit 1; }
 while [ $# -gt 0 ]; do
 	case $1 in
 		--yes) SI=1 ;;
-		--solo-programa) SOLO=1; D=$(readlink -f "$2"); shift ;;
 		*) error "uso: sh uninstall.sh [--yes]" ;;
 	esac
 	shift
@@ -25,16 +24,22 @@ if [ -z "$SI" ]; then
 fi
 
 # la lista se lee entera antes de borrar: ella misma y este script figuran
-LISTA=$(tr -d '\r' < "$D/nova-archivos.txt")
-printf '%s\n' "$LISTA" | while IFS= read -r f; do
+LISTA=$(cat "$D/nova-archivos.txt" "$D/nova-instalados.txt" 2>/dev/null | tr -d '\r' || true)
+printf '%s\n' "$LISTA" | LC_ALL=C sort -u | { carpeta='' dentro=''; while IFS= read -r f; do
 	case /$f/ in //*|*/../*) continue ;; esac
 	[ ! -d "$D/$f" ] || continue
+	# si una carpeta del programa se cambio por un enlace hacia afuera, no se borra a traves de el
+	c=${f%/*}; [ "$c" != "$f" ] || c=.
+	if [ "$c" != "$carpeta" ]; then # se resuelve una vez por carpeta
+		carpeta=$c dentro=''
+		case $(readlink -m "$D/$c")/ in "$D"/*) dentro=1 ;; esac
+	fi
+	[ -n "$dentro" ] || continue
 	rm -f -- "$D/$f"
-done
+done; }
 rm -rf -- "$D/.nova-update"
 find "$D" -type f -name '*.nova-old' -exec rm -f {} +
 find "$D" -mindepth 1 -depth -type d -empty -delete
-[ -z "$SOLO" ] || exit 0
 rmdir "$D" 2>/dev/null || echo "Quedaron archivos tuyos en $D"
 
 L=$HOME/.local/bin/pseint-nova

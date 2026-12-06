@@ -43,6 +43,9 @@ Root: HKA; Subkey: "Software\Classes\PSeIntNova.psc\DefaultIcon"; ValueType: str
 Root: HKA; Subkey: "Software\Classes\PSeIntNova.psc\shell\open\command"; ValueType: string; ValueData: """{app}\wxPSeInt.exe"" ""%1"""; Tasks: psc
 
 [Code]
+var
+  Viejos: TArrayOfString; // la lista de la version instalada, leida antes de copiar
+
 const
   REPARSE = $400;
   ABIERTO = 'PSeInt Nova está abierto. Cerralo y probá de nuevo.';
@@ -107,19 +110,48 @@ begin
   end;
 end;
 
-// borra los archivos de nova-archivos.txt; nunca rutas absolutas ni con ..
-procedure BorrarListados(Dir: String);
+// alguna carpeta entre Dir y el archivo es un enlace: no se borra a traves de ella
+function PorEnlace(Dir, F: String): Boolean;
 var
-  Lineas: TArrayOfString;
+  R: TFindRec;
+  P: Integer;
+begin
+  Result := False;
+  P := Pos('\', F);
+  while (P > 0) and not Result do
+  begin
+    Dir := Dir + '\' + Copy(F, 1, P - 1);
+    Delete(F, 1, P);
+    if FindFirst(Dir, R) then
+    begin
+      Result := R.Attributes and REPARSE <> 0;
+      FindClose(R);
+    end;
+    P := Pos('\', F);
+  end;
+end;
+
+function Figura(Lineas: TArrayOfString; Linea: String): Boolean;
+var
+  I: Integer;
+begin
+  Result := False;
+  for I := 0 to GetArrayLength(Lineas) - 1 do
+    if CompareText(Trim(Lineas[I]), Linea) = 0 then Result := True;
+end;
+
+// borra los archivos listados que no esten en Quedan; nunca rutas absolutas ni con ..
+procedure BorrarListados(Dir: String; Lineas, Quedan: TArrayOfString);
+var
   I: Integer;
   F: String;
 begin
-  if not LoadStringsFromFile(Dir + '\nova-archivos.txt', Lineas) then Exit;
   for I := 0 to GetArrayLength(Lineas) - 1 do
   begin
     F := Trim(Lineas[I]);
+    if Figura(Quedan, F) then continue;
     StringChangeEx(F, '/', '\', True);
-    if (F <> '') and (F[1] <> '\') and (Pos(':', F) = 0) and (Pos('\..\', '\' + F + '\') = 0) then
+    if (F <> '') and (F[1] <> '\') and (Pos(':', F) = 0) and (Pos('\..\', '\' + F + '\') = 0) and not PorEnlace(Dir, F) then
       DeleteFile(Dir + '\' + F);
   end;
 end;
@@ -158,7 +190,7 @@ begin
     Motivo := Rechazo(RemoveBackslashUnlessRoot(WizardDirValue));
     if Motivo <> '' then
     begin
-      MsgBox(Motivo, mbError, MB_OK);
+      SuppressibleMsgBox(Motivo, mbError, MB_OK, IDOK);
       Result := False;
     end;
   end;
@@ -171,8 +203,20 @@ var
 begin
   Dir := RemoveBackslashUnlessRoot(ExpandConstant('{app}'));
   Result := Rechazo(Dir);
-  // al reinstalar se quitan antes los archivos de la version anterior
-  if (Result = '') and FileExists(Dir + '\nova-paquete') then BorrarListados(Dir);
+  // nada se borra antes de copiar: si la instalacion se corta, queda la version anterior
+  SetArrayLength(Viejos, 0);
+  if (Result = '') and FileExists(Dir + '\nova-paquete') then LoadStringsFromFile(Dir + '\nova-archivos.txt', Viejos);
+end;
+
+// al reinstalar, quita lo que la version nueva ya no trae
+procedure CurStepChanged(CurStep: TSetupStep);
+var
+  Dir: String;
+  Nuevos: TArrayOfString;
+begin
+  Dir := ExpandConstant('{app}');
+  if (CurStep = ssPostInstall) and LoadStringsFromFile(Dir + '\nova-archivos.txt', Nuevos) then
+    BorrarListados(Dir, Viejos, Nuevos);
 end;
 
 function InitializeUninstall: Boolean;
@@ -184,11 +228,13 @@ end;
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
   Dir: String;
+  Lineas, Ninguno: TArrayOfString;
 begin
   Dir := ExpandConstant('{app}');
   if CurUninstallStep = usUninstall then
   begin
-    BorrarListados(Dir);
+    SetArrayLength(Ninguno, 0);
+    if LoadStringsFromFile(Dir + '\nova-archivos.txt', Lineas) then BorrarListados(Dir, Lineas, Ninguno);
     DelTree(Dir + '\.nova-update', True, True, True);
     Limpiar(Dir);
   end;

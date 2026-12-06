@@ -47,16 +47,28 @@ if [ -z "$SI" ]; then
 	case $r in s|S) ;; *) error "cancelado." ;; esac
 fi
 
-# la desinstalacion de la version anterior borra solo lo suyo y avisa si el programa esta abierto
-if [ -f "$D/nova-paquete" ] && [ -f "$D/nova-archivos.txt" ]; then
-	sh "$S/uninstall.sh" --yes --solo-programa "$D" || error "no se pudo reemplazar la versión instalada."
+if [ -f "$D/nova-paquete" ]; then
+	for e in /proc/[0-9]*/exe; do
+		x=$(readlink "$e" 2>/dev/null) || continue
+		case $x in "$D"/*) error "PSeInt Nova está abierto; cerralo y probá de nuevo." ;; esac
+	done
 fi
+
+# nova-instalados.txt es lo que puso este instalador: el actualizador no lo toca. Nada se borra antes
+# de copiar, y la lista cubre lo viejo y lo nuevo, asi una copia cortada se puede reintentar o desinstalar.
+NUEVOS=$(tr -d '\r' < "$S/nova-archivos.txt")
+VIEJOS=$(cat "$D/nova-instalados.txt" "$D/nova-archivos.txt" 2>/dev/null | tr -d '\r' || true)
 mkdir -p "$D"
-tr -d '\r' < "$S/nova-archivos.txt" | while IFS= read -r f; do
-	case /$f/ in //*|*/../*) continue ;; esac
-	mkdir -p "$D/$(dirname "$f")"
-	cp -p "$S/$f" "$D/$f"
+printf '%s\n%s\nnova-instalados.txt\n' "$VIEJOS" "$NUEVOS" | sed '/^$/d' | LC_ALL=C sort -u > "$D/nova-instalados.txt"
+cp "$S/nova-archivos.txt" "$S/nova-paquete" "$S/uninstall.sh" "$D/"
+seguras() { grep -Ev '^$|^/|(^|/)\.\.(/|$)'; }
+printf '%s\n' "$NUEVOS" | seguras | grep -vxE 'nova-archivos[.]txt|nova-paquete|uninstall[.]sh' | (cd "$S" && xargs -d '\n' cp -p --parents -t "$D")
+# lo que la version nueva ya no trae
+printf '%s\n' "$VIEJOS" | seguras | { grep -vxF -e "$NUEVOS" -e nova-instalados.txt || true; } | while IFS= read -r f; do
+	case $(readlink -m "$D/$(dirname "$f")")/ in "$D"/*) ;; *) continue ;; esac
+	[ -d "$D/$f" ] || rm -f -- "$D/$f"
 done
+printf '%s\nnova-instalados.txt\n' "$NUEVOS" | LC_ALL=C sort -u > "$D/nova-instalados.txt"
 
 L=$HOME/.local/bin/pseint-nova
 if [ -L "$L" ] && [ -f "$(dirname "$(readlink -m "$L")")/nova-paquete" ] || { [ ! -e "$L" ] && [ ! -L "$L" ]; }; then
