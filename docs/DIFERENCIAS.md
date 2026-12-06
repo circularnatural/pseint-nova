@@ -76,6 +76,8 @@ Salvo que se indique, están en el menú **Nova**.
 | A-13 | No existe | Modo presentación (Shift+F11) | No | `4973306` · 0.9.0 | Pantalla (04/12): ejecutar dentro del modo y salir | General |
 | A-14 | Interfaz en español | Menú Nova, preguntas y selectores de archivo en inglés opcional | No | `832a400` · 0.9.1 | Pantalla (04/12): cambio a inglés desde el menú y reinicio; la pregunta de reinicio sale en inglés con botones Sí / No | D-007 |
 | A-15 | La Ayuda Rápida se abre sola o con Shift+F1; su título no dice qué muestra | Botón al final de la barra y opción en el menú Nova para abrirla o cerrarla; título "Ayuda Rápida — <contenido>", que cambia solo con el contenido; texto de uso si está vacía (sin publicar) | No | pantalla (05/12): vacía, Función, el caso del título, error 106, Shift+F1, cierre con X, menú y botón, barra en 800 px; test ayuda rapida. Inglés, tema claro, ejercicio, resultados y modo presentación sin verificar | D-039 |
+| A-16 | La Ayuda Rápida cerrada no deja nada a la vista | Pestaña inferior solo bajo el editor, visible mientras el panel está cerrado y oculta en modo presentación | No | sin publicar | Pantalla virtual (05/12); test `test/nova/test_quickhelp.cpp` | D-040 |
+| A-17 | El ancho de los paneles laterales se ajusta solo arrastrando | Doble clic en el borde lo ensancha hasta que todo se lea (como mucho media ventana) | No | sin publicar | Pantalla virtual (05/12): Variables, Operadores y Paso a paso; test `test/nova/test_panelfit.cpp` | D-040 |
 
 ## Interfaz
 
@@ -168,7 +170,7 @@ Cada archivo cambiado respecto de `4827192` y las filas que lo explican. Rutas d
 | `wxPSeInt/ConfigManager.h` | X-2, A-9 |
 | `wxPSeInt/Makefile.common` | B-3 |
 | `wxPSeInt/error_recovery.cpp` | X-12 |
-| `wxPSeInt/ids.h` | A-1 |
+| `wxPSeInt/ids.h` | A-1, A-16 |
 | `wxPSeInt/mxAboutWindow.cpp` | Q-3 |
 | `wxPSeInt/mxAboutWindow.h` | Q-3 |
 | `wxPSeInt/mxArt.cpp` | I-1 |
@@ -183,9 +185,10 @@ Cada archivo cambiado respecto de `4827192` y las filas que lo explican. Rutas d
 | `wxPSeInt/mxHtmlWindow.h` | I-9 |
 | `wxPSeInt/mxInputDialog.cpp` | A-7, A-14 |
 | `wxPSeInt/mxInputDialog.h` | A-7 |
-| `wxPSeInt/mxMainWindow.cpp` | A-1 a A-15, I-1 a I-7, I-10, X-5, X-7, X-8, Q-1, Q-2 |
-| `wxPSeInt/mxMainWindow.h` | A-1, A-15 |
-| `wxPSeInt/mxPanelHelper.cpp` | I-1 |
+| `wxPSeInt/mxMainWindow.cpp` | A-1 a A-17, I-1 a I-7, I-10, X-5, X-7, X-8, Q-1, Q-2 |
+| `wxPSeInt/mxMainWindow.h` | A-1, A-15 a A-17 |
+| `wxPSeInt/mxPanelHelper.cpp` | I-1, A-16 |
+| `wxPSeInt/mxPanelHelper.h` | A-16 |
 | `wxPSeInt/mxProcess.cpp` | I-8, A-7, A-14 |
 | `wxPSeInt/mxSource.cpp` | I-1, I-4, X-6, B-3, A-6, B-10 |
 | `wxPSeInt/mxSource.h` | A-6 |
@@ -204,7 +207,8 @@ Cada archivo cambiado respecto de `4827192` y las filas que lo explican. Rutas d
 | `wxPSeInt/nova_autosave.h` | A-6 |
 | `wxPSeInt/nova_format.h` | A-3, B-1 |
 | `wxPSeInt/nova_lang.h` | A-14 |
-| `wxPSeInt/nova_quickhelp.h` | A-15 |
+| `wxPSeInt/nova_panelfit.h` | A-17 |
+| `wxPSeInt/nova_quickhelp.h` | A-15, A-16 |
 | `wxPSeInt/nova_suggest.h` | A-4, A-5 |
 | `wxPSeInt/nova_templates.h` | A-2 |
 | `wxPSeInt/nova_theme.h` | X-10, I-3 |

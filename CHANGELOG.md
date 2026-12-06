@@ -2,6 +2,8 @@
 
 ## Sin publicar
 
+- Cuando la Ayuda Rápida está cerrada queda una pestaña abajo del editor para abrirla, como las pestañas de los costados.
+- Doble clic en el borde de un panel lateral lo ensancha hasta que todo se lea.
 - La Ayuda Rápida se abre y se cierra con un botón de la barra o desde el menú Nova, y su título dice qué está mostrando. El título ya no cambia a "Errores de Sintaxis" mientras muestra la ayuda de una instrucción.
 - Una pestaña nueva ya no muestra las variables de la pestaña anterior.
 

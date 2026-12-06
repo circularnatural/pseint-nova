@@ -4,6 +4,7 @@
 #include "nova_format.h"
 #include "nova_theme.h"
 #include "nova_quickhelp.h"
+#include "nova_panelfit.h"
 #include "nova_templates.h"
 #include <wx/menu.h>
 #include <wx/aui/auibook.h>
@@ -219,6 +220,7 @@ BEGIN_EVENT_TABLE(mxMainWindow, wxFrame)
 	EVT_BUTTON(mxID_HELPER_OPERS,mxMainWindow::OnHelperOpers)
 	EVT_BUTTON(mxID_HELPER_DEBUG,mxMainWindow::OnHelperDebug)
 	EVT_BUTTON(mxID_HELPER_COMMANDS,mxMainWindow::OnHelperCommands)
+	EVT_BUTTON(mxID_HELPER_QUICKHELP,mxMainWindow::OnNovaQuickHelp)
 	
 	EVT_TIMER(mxID_RT_TIMER,mxMainWindow::OnRTSyntaxAuxTimer)
 	EVT_TIMER(mxID_LAMBDA_TIMER,mxMainWindow::OnLambdaTimer)
@@ -1086,7 +1088,12 @@ void mxMainWindow::CreateQuickHelp() {
 	m_quick_help.m_ctrl->SetPage(NovaT(_Z("Para ver ayuda: ponga el cursor sobre una palabra y presione Shift+F1, inserte una instrucci\363n con los botones de Comandos o haga clic sobre un error se\361alado en el pseudoc\363digo."),
 	                                   "To get help: put the cursor on a word and press Shift+F1, insert an instruction with the Commands buttons, or click an error marked in the pseudocode."));
 	m_quick_help.m_aui = &aui_manager;
-	aui_manager.AddPane(m_quick_help.m_ctrl, wxAuiPaneInfo().Name("quick_html").Caption(NovaQhTitle(NOVA_QH_EMPTY,L"",NovaEnglish())).Bottom().CloseButton(true).MaximizeButton(true).Hide().Layer(phlp[0]).Row(phlp[1]).Position(phlp[2]));	
+	aui_manager.AddPane(m_quick_help.m_ctrl, wxAuiPaneInfo().Name("quick_html").Caption(NovaQhTitle(NOVA_QH_EMPTY,L"",NovaEnglish())).Bottom().CloseButton(true).MaximizeButton(true).Hide().Layer(phlp[0]).Row(phlp[1]).Position(phlp[2]));
+	// pestania de abajo, como las laterales: capa 0 para quedar solo bajo el editor
+	mxPanelHelper *tab = new mxPanelHelper(this,mxID_HELPER_QUICKHELP,
+		DIR_PLUS_FILE_3(config->images_path,"tools",config->big_icons?"32":"24","ayuda_rapida.png"),
+		NovaQhTitle(NOVA_QH_EMPTY,L"",NovaEnglish()), true);
+	aui_manager.AddPane(tab, wxAuiPaneInfo().Name("helper_quickhelp").CaptionVisible(false).PaneBorder(false).Resizable(false).Bottom().Layer(0).Row(1).MinSize(10,tab->GetMinSize().GetHeight()));	
 }
 
 void mxMainWindow::SelectError(wxString text) {
@@ -2241,6 +2248,9 @@ void mxMainWindow::NovaSyncQuickHelp() {
 	const bool shown = aui_manager.GetPane(m_quick_help.m_ctrl).IsShown();
 	toolbar->ToggleTool(mxID_NOVA_QUICKHELP,shown);
 	GetMenuBar()->Check(mxID_NOVA_QUICKHELP,shown);
+	wxAuiPaneInfo &tab = aui_manager.GetPane("helper_quickhelp");
+	const bool show_tab = NovaQhTabShown(shown,m_presentation);
+	if (tab.IsShown()!=show_tab) { tab.Show(show_tab); aui_manager.Update(); }
 }
 
 // boton y menu: abre con lo ultimo que mostro (o el texto de uso), o cierra
@@ -2783,6 +2793,8 @@ void mxMainWindow::AddZoomButtons() {
 	aui_manager.Update();
 	CallAfter([this]() { NovaFitDebugPanel(); }); // con zoom guardado, GTK mide la letra nueva despues
 	aui_manager.Bind(wxEVT_LEFT_DOWN, &mxMainWindow::OnPaneZoom, this);
+	aui_manager.Bind(wxEVT_LEFT_DCLICK, &mxMainWindow::OnPaneEdgeDClick, this);
+	aui_manager.Bind(wxEVT_LEFT_UP, &mxMainWindow::OnPaneEdgeUp, this);
 }
 
 // ancho en el que entran enteros el titulo con sus botones y todas las etiquetas de Paso a paso
@@ -2803,6 +2815,74 @@ void mxMainWindow::NovaFitDebugPanel() {
 	pane.MinSize(width, pane.min_size.y).BestSize(width, pane.best_size.y);
 	aui_manager.Update(); // fija el ancho del panel
 	pane.MinSize(title, pane.min_size.y);
+	aui_manager.Update();
+}
+
+// doble clic en el borde de un panel lateral: se ensancha hasta que todo se lea
+void mxMainWindow::OnPaneEdgeDClick(wxMouseEvent &evt) {
+	m_fit_pane = NULL;
+	const int tol = aui_manager.GetArtProvider()->GetMetric(wxAUI_DOCKART_SASH_SIZE) + UiPx(3);
+	wxAuiPaneInfoArray &panes = aui_manager.GetAllPanes();
+	for (size_t i=0;i<panes.GetCount();i++) {
+		wxAuiPaneInfo &pane = panes.Item(i);
+		const bool left = pane.dock_direction==wxAUI_DOCK_LEFT;
+		if (!left && pane.dock_direction!=wxAUI_DOCK_RIGHT) continue;
+		if (!pane.IsShown() || pane.IsFloating() || !pane.IsResizable()) continue;
+		const wxRect &r = pane.rect;
+		if (NovaOnEdge(left, evt.GetX(), evt.GetY(), r.x, r.y, r.width, r.height, tol)) m_fit_pane = pane.window;
+	}
+	evt.Skip();
+}
+
+// recien al soltar: wxAUI termina su arrastre en ese momento y pisaria el ancho nuevo
+void mxMainWindow::OnPaneEdgeUp(wxMouseEvent &evt) {
+	evt.Skip();
+	if (!m_fit_pane) return;
+	wxWindow *window = m_fit_pane; m_fit_pane = NULL;
+	CallAfter([this,window]() { NovaFitSidePanel(window); });
+}
+
+// ancho que necesita el contenido de un panel lateral para leerse entero
+int mxMainWindow::NovaContentWidth(wxWindow *window) {
+	if (window==debug_panel) return NovaDebugWidth();
+	const int scrollbar = wxSystemSettings::GetMetric(wxSYS_VSCROLL_X, window);
+	if (window==vars_window) {
+		for (wxWindow *child : window->GetChildren()) {
+			wxTreeCtrl *tree = wxDynamicCast(child, wxTreeCtrl);
+			if (!tree || !tree->GetRootItem().IsOk()) continue;
+			int width = 0;
+			std::vector<wxTreeItemId> pending(1, tree->GetRootItem());
+			while (!pending.empty()) {
+				const wxTreeItemId item = pending.back(); pending.pop_back();
+				wxRect r;
+				const bool hidden_root = item==tree->GetRootItem() && tree->HasFlag(wxTR_HIDE_ROOT);
+				if (!hidden_root && tree->GetBoundingRect(item,r,true))
+					width = std::max(width, r.GetRight()+1+tree->GetScrollPos(wxHORIZONTAL)*10); // el arbol se desplaza de a 10 px
+				if (!hidden_root && !tree->IsExpanded(item)) continue;
+				wxTreeItemIdValue cookie;
+				for (wxTreeItemId c = tree->GetFirstChild(item,cookie); c.IsOk(); c = tree->GetNextChild(item,cookie))
+					pending.push_back(c);
+			}
+			return width + scrollbar + UiPx(8);
+		}
+	}
+	for (wxWindow *child : window->GetChildren()) child->InvalidateBestSize();
+	if (!window->GetSizer()) return 0;
+	return window->GetSizer()->CalcMin().GetWidth() + scrollbar + UiPx(6);
+}
+
+void mxMainWindow::NovaFitSidePanel(wxWindow *window) {
+	wxAuiPaneInfo &pane = aui_manager.GetPane(window);
+	if (!pane.IsOk() || !pane.IsShown()) return;
+	wxClientDC dc(this); dc.SetFont(UiSideFont());
+	const int title = dc.GetTextExtent(pane.caption).x + UiDockArt::ButtonsWidth(pane) + UiPx(10);
+	const int need = std::max(title, NovaContentWidth(window));
+	const int width = NovaFitWidth(pane.rect.width, need, GetClientSize().GetWidth());
+	if (width==pane.rect.width) return;
+	const wxSize min = pane.min_size;
+	pane.MinSize(width, min.y).BestSize(width, pane.best_size.y);
+	aui_manager.Update(); // fija el ancho del panel
+	pane.MinSize(min.x, min.y); // se puede volver a angostar
 	aui_manager.Update();
 }
 

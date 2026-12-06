@@ -13,5 +13,9 @@ int main() {
 	assert(NovaQhTitle(NOVA_QH_SYNTAX,L"",true)==L"Quick help — Syntax errors");
 	assert(NovaQhTitle(NOVA_QH_EXERCISE,L"",false)==L"Ayuda Rápida — Ejercicio");
 	assert(NovaQhTitle(NOVA_QH_EXERCISE,L"",true)==L"Quick help — Exercise");
+	// la pestania de abajo se ve cuando el panel esta cerrado, salvo en modo presentacion
+	assert(NovaQhTabShown(false,false));
+	assert(!NovaQhTabShown(true,false));
+	assert(!NovaQhTabShown(false,true));
 	puts("ayuda rapida: ok");
 }

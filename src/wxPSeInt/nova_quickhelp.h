@@ -15,4 +15,7 @@ inline std::wstring NovaQhTitle(NovaQhKind kind, const std::wstring &detail, boo
 	return what.empty() ? base : base + L" — " + what;
 }
 
+// la pestania de abajo reemplaza al panel mientras esta cerrado
+inline bool NovaQhTabShown(bool panel_shown, bool presentation) { return !panel_shown && !presentation; }
+
 #endif

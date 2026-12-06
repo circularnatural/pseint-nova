@@ -162,6 +162,11 @@ public:
 	void OnConfigBigIcons(wxCommandEvent &evt);
 	void AddZoomButtons();
 		void OnPaneZoom(wxMouseEvent &evt);
+		void OnPaneEdgeDClick(wxMouseEvent &evt);
+		void OnPaneEdgeUp(wxMouseEvent &evt);
+		int NovaContentWidth(wxWindow *window);
+		void NovaFitSidePanel(wxWindow *window);
+		wxWindow *m_fit_pane = NULL;
 		void OnConfigZoom(wxCommandEvent &evt);
 		void OnNovaCodeZoom(wxCommandEvent &evt);
 		void StepCodeZoom(int step);

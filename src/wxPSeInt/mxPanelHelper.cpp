@@ -12,7 +12,7 @@ BEGIN_EVENT_TABLE(mxPanelHelper,wxPanel)
 	EVT_LEFT_DOWN(mxPanelHelper::OnClick)
 END_EVENT_TABLE()
 	
-mxPanelHelper::mxPanelHelper(wxWindow *parent, wxWindowID id, wxString bitmap, wxString label)
+mxPanelHelper::mxPanelHelper(wxWindow *parent, wxWindowID id, wxString bitmap, wxString label, bool horizontal)
 	: wxPanel(parent,wxID_ANY,wxDefaultPosition,wxDefaultSize),
 	  font(UiSideFont())
 {
@@ -20,8 +20,11 @@ mxPanelHelper::mxPanelHelper(wxWindow *parent, wxWindowID id, wxString bitmap, w
 //	if (config->big_icons) font.SetPointSize(font.GetPointSize()*1.4);
 	this->label=label;
 	mid=id; selected=false;
+	this->horizontal=horizontal;
 	
-	bmp = UiBitmap(bitmap, UI_SIDE, parent->GetContentScaleFactor());
+	// el icono de la franja sale de la barra (24 o 32): se lleva al tamanio de los laterales (16 o 24)
+	const double extra = horizontal ? UI_SIDE*(config->big_icons?24./32:16./24) : UI_SIDE;
+	bmp = UiBitmap(bitmap, extra, parent->GetContentScaleFactor());
 	
 	wxClientDC dc(this);
 	dc.SetFont(font);
@@ -33,6 +36,11 @@ mxPanelHelper::mxPanelHelper(wxWindow *parent, wxWindowID id, wxString bitmap, w
 	text_x+=2;
 #endif
 	
+	if (horizontal) {
+		size = wxSize( int(bmp.GetScaledWidth())+text_size.GetWidth()+16,
+		               std::max(int(bmp.GetScaledHeight()),text_size.GetHeight())+6 );
+		text_x = int(bmp.GetScaledWidth())+10;
+	}
 	SetMinSize(size);
 	SetSize(size);
 }
@@ -55,8 +63,14 @@ void mxPanelHelper::OnPaint(wxPaintEvent &evt) {
 	PrepareDC(dc);
 	dc.SetBackground(wxSystemSettings::GetColour(selected?wxSYS_COLOUR_BTNHILIGHT:wxSYS_COLOUR_FRAMEBK));
 	dc.Clear();
-	dc.DrawBitmap(bmp,3,4,true);
 	dc.SetFont(font);
 	dc.SetTextForeground(wxSystemSettings::GetColour(wxSYS_COLOUR_BTNTEXT));
+	if (horizontal) {
+		const int h = GetClientSize().GetHeight();
+		dc.DrawBitmap(bmp,4,(h-int(bmp.GetScaledHeight()))/2,true);
+		dc.DrawText(label,text_x,(h-dc.GetTextExtent(label).GetHeight())/2);
+		return;
+	}
+	dc.DrawBitmap(bmp,3,4,true);
 	dc.DrawRotatedText(label,text_x,int(bmp.GetScaledHeight())+10,270);
 }

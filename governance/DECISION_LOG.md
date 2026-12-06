@@ -167,3 +167,7 @@ El usuario preguntó por qué quedaban variables viejas y pidió arreglarlo. Un 
 ## D-039 — Ayuda Rápida por etapas (05/12/2026)
 
 El usuario pidió que la Ayuda Rápida tenga título propio y sea más didáctica. Elegida A: por etapas (título y botón; después color y pestaña plegable; al final contenido). Se descartaron empezar por el contenido y rehacer el panel. El diseño de cada etapa requiere aprobación.
+
+## D-040 — Pestaña inferior de la Ayuda Rápida y ajuste con doble clic (05/12/2026)
+
+El usuario pidió las dos cosas con la opción A: la pestaña de abajo queda solo bajo el editor (capa 0 de AUI), visible mientras el panel está cerrado y oculta en modo presentación. El doble clic en el borde de un panel lateral solo lo ensancha, como mucho hasta media ventana; después se puede angostar. Se descartó la franja a todo el ancho.

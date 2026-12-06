@@ -13,8 +13,9 @@ class mxPanelHelper:public wxPanel {
 	bool selected;
 	wxFont font;
 	int text_x;
+	bool horizontal; ///< franja de abajo (Ayuda Rapida): icono y rotulo en linea
 public:
-	mxPanelHelper(wxWindow* parent, wxWindowID id, wxString bitmap, wxString label);
+	mxPanelHelper(wxWindow* parent, wxWindowID id, wxString bitmap, wxString label, bool horizontal=false);
 	void OnEnter(wxMouseEvent &evt);
 	void OnLeave(wxMouseEvent &evt);
 	void OnClick(wxMouseEvent &evt);
