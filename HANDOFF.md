@@ -53,6 +53,7 @@ Pedido: título propio que persista y diga qué muestra; color en el texto; eval
 
 ## Pestaña inferior y ajuste con doble clic (05/12/2026), D-040
 
+- Instalado en `surface/linux/app` el 05/12/2026 desde `e38d48a`, junto con la etapa 1 de la Ayuda Rápida (respaldo `dist/app-antes-de-D-040.tar.gz`); sin abrir la ventana después. Las notas de más arriba sobre la etapa 1 sin instalar quedan superadas.
 - Hechos: A-16 (pestaña bajo el editor) y A-17 (doble clic en el borde de un panel lateral). Vistos en pantalla virtual; sin push.
 - Sin ver: tema claro, inglés, ejercicio, Prueba de Escritorio, zoom distinto de 150, Wayland real.
 - El doble clic solo ensancha; Comandos ya abre con su ancho completo.
