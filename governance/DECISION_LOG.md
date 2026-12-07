@@ -171,3 +171,7 @@ El usuario pidió que la Ayuda Rápida tenga título propio y sea más didáctic
 ## D-040 — Pestaña inferior de la Ayuda Rápida y ajuste con doble clic (05/12/2026)
 
 El usuario pidió las dos cosas con la opción A: la pestaña de abajo queda solo bajo el editor (capa 0 de AUI), visible mientras el panel está cerrado y oculta en modo presentación. El doble clic en el borde de un panel lateral solo lo ensancha, como mucho hasta media ventana; después se puede angostar. Se descartó la franja a todo el ancho.
+
+## D-041 — IA en la Ayuda Rápida, después del contenido (07/12/2026)
+
+El usuario preguntó si se le podía sumar IA a la Ayuda Rápida y eligió A: primero se termina el contenido estático por instrucción (D-039); después, una IA opcional, apagada por defecto, que solo da pistas y explica errores, nunca el algoritmo resuelto. Se descartaron sumarla ya con un modelo local (instalación pesada), con una API en la nube (clave, costo y código del alumno fuera de la máquina) y una IA que resuelva ejercicios (contraria al propósito didáctico). El proveedor y el diseño se deciden más adelante, con un relevamiento de opciones con datos en vivo.
