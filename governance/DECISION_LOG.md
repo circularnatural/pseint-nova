@@ -175,3 +175,7 @@ El usuario pidió las dos cosas con la opción A: la pestaña de abajo queda sol
 ## D-041 — IA en la Ayuda Rápida, después del contenido (07/12/2026)
 
 El usuario preguntó si se le podía sumar IA a la Ayuda Rápida y eligió A: primero se termina el contenido estático por instrucción (D-039); después, una IA opcional, apagada por defecto, que solo da pistas y explica errores, nunca el algoritmo resuelto. Se descartaron sumarla ya con un modelo local (instalación pesada), con una API en la nube (clave, costo y código del alumno fuera de la máquina) y una IA que resuelva ejercicios (contraria al propósito didáctico). El proveedor y el diseño se deciden más adelante, con un relevamiento de opciones con datos en vivo.
+
+## D-042 — Ayuda Rápida: el contenido antes que el color (07/12/2026)
+
+La pestaña plegable de la etapa 2 de D-039 ya se hizo con D-040; quedaban el color y el contenido. El usuario eligió B: primero el contenido por instrucción (qué hace, cómo se escribe, ejemplo probado con el intérprete, error común), en un archivo propio de Nova, sin tocar los `.hlp` originales. El color va después. Se descartaron empezar por el color y hacer las dos cosas juntas. El diseño detallado de esta etapa requiere aprobación antes de implementar.
