@@ -2,6 +2,8 @@
 
 ## Sin publicar
 
+- La Ayuda Rápida de 12 instrucciones (Escribir, Leer, Asignar, Definir, Dimension, Si, Según, Mientras, Repetir, Para, Para Cada y Función) muestra una ficha: qué hace, cómo se escribe, un ejemplo con su salida, un error común y un enlace al manual. Aparece con los botones de Comandos y con Shift+F1.
+- Cada texto nuevo de la Ayuda Rápida arranca desde arriba, aunque el anterior hubiera quedado desplazado.
 - Cuando la Ayuda Rápida está cerrada queda una pestaña abajo del editor para abrirla, como las pestañas de los costados.
 - Doble clic en el borde de un panel lateral lo ensancha hasta que todo se lea.
 - La Ayuda Rápida se abre y se cierra con un botón de la barra o desde el menú Nova, y su título dice qué está mostrando. El título ya no cambia a "Errores de Sintaxis" mientras muestra la ayuda de una instrucción.

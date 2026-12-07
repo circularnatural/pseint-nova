@@ -2,6 +2,7 @@
 #include <wx/textfile.h>
 #include "ConfigManager.h"
 #include "string_conversions.h"
+#include "nova_instructions.h"
 
 HelpManager *help = NULL;
 
@@ -58,7 +59,16 @@ wxString HelpManager::GetErrorText(const wxString &text, int num) {
 	return ret;
 }
 
+wxString HelpManager::GetCard(const wxString &key) {
+	const NovaInstruction *card = NovaFindInstruction(std::string(key.Lower().ToUTF8()));
+	if (!card) return "";
+	return wxString("<HTML><HEAD><TITLE>PSeInt QuickHelp</TITLE></HEAD><BODY>")
+		+ wxString::FromUTF8(NovaInstructionHtml(*card).c_str()) + "</BODY></HTML>";
+}
+
 wxString HelpManager::GetCommandText(const wxString &com) {
+	wxString card = GetCard(com);
+	if (card.Len()) return card;
 	wxString ret(_Z("<HTML><HEAD><TITLE>PSeInt QuickHelp</TITLE></HEAD><BODY><B>"));
 	ret<<com<<_Z("</B><BR><BR>")<<commands[com]<<_Z("<BR><BR></BODY></HTML>");
 	return ret;

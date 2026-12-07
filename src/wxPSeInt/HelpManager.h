@@ -17,6 +17,7 @@ public:
 	wxString GetErrorText(const wxString &text, int num);
 	wxString GetCommandText(const wxString &command);
 	wxString GetQuickHelp(wxString key, wxString def_val="nohelp.html");
+	wxString GetCard(const wxString &key); ///< ficha de Nova de una instruccion (nova_instructions.h), o vacio
 };
 
 

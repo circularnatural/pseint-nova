@@ -1072,7 +1072,11 @@ void mxMainWindow::OnHelpQuickHelp(wxCommandEvent &evt) {
 		std::cout << *p;
 	}
 	// mostrar panel y cargar ayuda
-	if (key.Len()) QuickHelp().ShowHelpPage(key, help->GetQuickHelp(key));
+	if (key.Len()) {
+		wxString card = help->GetCard(key);
+		if (card.Len()) QuickHelp().ShowHelpText(key, card);
+		else QuickHelp().ShowHelpPage(key, help->GetQuickHelp(key));
+	}
 }
 
 
@@ -2690,7 +2694,7 @@ void mxMainWindow::QuickHelpPanelPolicy::ShowHelpPage (wxString key, wxString he
 
 void mxMainWindow::QuickHelpPanelPolicy::ShowHelpText (wxString name, wxString html_text) {
 	SetTitle(NOVA_QH_NAME,name);
-	m_mode = QHM_HELP; m_ctrl->SetPage(html_text); EnsureVisible();
+	m_mode = QHM_HELP; m_ctrl->SetPage(html_text); m_ctrl->Scroll(0,0); EnsureVisible(); // Scroll: si no, conserva el desplazamiento de la pagina anterior
 }
 
 void mxMainWindow::QuickHelpPanelPolicy::ShowTestHelp (wxString html_text) {

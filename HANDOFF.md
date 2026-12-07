@@ -18,7 +18,7 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 
 - Revisión de lo que `docs/DIFERENCIAS.md` dejaba sin registro: terminada (D-021 a D-034; D-033 y D-034 aprobadas en bloque). Sigue lo "sin verificar"; la próxima decisión es D-039.
 - `main` subido a GitHub el 07/12/2026 (hasta `6cf3baa`, D-039 etapa 1 y D-040); sin release nuevo.
-- Ayuda Rápida, contenido por instrucción (D-042, D-043): diseño aprobado el 07/12/2026, sin implementar. Ver "Fichas por instrucción".
+- Ayuda Rápida, fichas por instrucción (D-042, D-043, A-18): implementadas el 07/12/2026, sin push ni instalar. Ver "Fichas por instrucción".
 - IA en la Ayuda Rápida (D-041): elegida A, va después del contenido de D-039, opcional y apagada por defecto, solo pistas. Sin diseño ni proveedor elegidos.
 - Resto de la auditoría (notas locales, fuera del repo): `Para` con paso 0, guardado no atómico, actualizador que congela la ventana y no comprueba autoría.
 - Carpetas locales viejas en `surface/` (`build/src*`, `pseint-home`, respaldos) y mover la app instalada: requiere permiso.
@@ -53,7 +53,13 @@ Pedido: título propio que persista y diga qué muestra; color en el texto; eval
 - Prueba: la composición del título en una función aparte con su `test/nova`; después, ver en pantalla virtual el caso reproducido y que la barra entre en 800 px.
 - Fuera de esta etapa: color, pestaña, contenido, fallos del autoguardado.
 
-## Fichas por instrucción de la Ayuda Rápida: diseño aprobado (07/12/2026), D-042 y D-043
+## Fichas por instrucción de la Ayuda Rápida: implementadas (07/12/2026), D-042 y D-043
+
+- Hecho: `nova_instructions.h` (12 fichas), `HelpManager::GetCard` usado por `GetCommandText`, Shift+F1 y el menú contextual; `ShowHelpText` vuelve arriba al cambiar de texto. Test `test_instructions.cpp` con el intérprete. Visto en pantalla virtual: Comandos, Shift+F1, tema claro y oscuro, enlace al manual, palabra sin ficha. Sin ver: inglés, zoom distinto de 150, Wayland real, perfil con arreglos desde 0.
+- Repetir: la ficha muestra Hasta Que aunque el botón inserte Mientras Que (según perfil o Shift).
+- Lo que sigue (D-039): color; después, IA opcional (D-041).
+
+Diseño aprobado:
 
 - Hoy: los botones de Comandos muestran `comandos.hlp` (solo explica los marcadores de la plantilla) vía `HelpManager::GetCommandText`; Shift+F1 abre una página entera del manual vía `HelpManager::GetQuickHelp` (`mxMainWindow.cpp`, cerca de la línea 1075; botones cerca de 1133-1239). `HelpManager.cpp` y `mxMainWindow.cpp` son Latin-1: editarlos por bytes.
 - Ficha: Qué hace · Cómo se escribe · Ejemplo (con su salida real) · Error común (diciendo en qué perfil falla) · enlace "Más en el manual" a la página de siempre. Título con `NovaQhTitle`.

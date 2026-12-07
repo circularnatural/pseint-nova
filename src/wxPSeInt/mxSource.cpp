@@ -2150,7 +2150,7 @@ void mxSource::PopupMenu(wxMouseEvent &evt) {
 			menu.Append(mxID_VARS_ADD_ONE_TO_DESKTOP_TEST,_ZZ("Agregar variable \"")+key+_Z("\" a la prueba de escritorio"));
 		}
 	}
-	if (key.Len()!=0 && help->GetQuickHelp(key,"").Len())
+	if (key.Len()!=0 && (help->GetQuickHelp(key,"").Len() || help->GetCard(key).Len()))
 		menu.Append(mxID_HELP_QUICKHELP,_ZZ("Ayuda sobre \"")+key+"\"");
 	if (STYLE_IS_COMMENT(s)) menu.Append(mxID_EDIT_UNCOMMENT,_Z("Descomentar"));
 	else menu.Append(mxID_EDIT_COMMENT,_Z("Comentar"));
