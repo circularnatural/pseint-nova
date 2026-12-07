@@ -18,7 +18,7 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 
 - Revisión de lo que `docs/DIFERENCIAS.md` dejaba sin registro: terminada (D-021 a D-034; D-033 y D-034 aprobadas en bloque). Sigue lo "sin verificar"; la próxima decisión es D-039.
 - `main` subido a GitHub el 07/12/2026 (hasta `6cf3baa`, D-039 etapa 1 y D-040); sin release nuevo.
-- Ayuda Rápida, siguiente etapa (D-042): elegido el contenido por instrucción antes que el color. Falta proponer el diseño detallado (formato del archivo propio, lista de instrucciones, cómo se carga, inglés, cómo se prueban los ejemplos) y que el usuario lo apruebe.
+- Ayuda Rápida, contenido por instrucción (D-042, D-043): diseño aprobado el 07/12/2026, sin implementar. Ver "Fichas por instrucción".
 - IA en la Ayuda Rápida (D-041): elegida A, va después del contenido de D-039, opcional y apagada por defecto, solo pistas. Sin diseño ni proveedor elegidos.
 - Resto de la auditoría (notas locales, fuera del repo): `Para` con paso 0, guardado no atómico, actualizador que congela la ventana y no comprueba autoría.
 - Carpetas locales viejas en `surface/` (`build/src*`, `pseint-home`, respaldos) y mover la app instalada: requiere permiso.
@@ -52,6 +52,20 @@ Pedido: título propio que persista y diga qué muestra; color en el texto; eval
 - Si se abre sin contenido, muestra una línea que explica cómo usarlo (Shift+F1, botones de Comandos, errores).
 - Prueba: la composición del título en una función aparte con su `test/nova`; después, ver en pantalla virtual el caso reproducido y que la barra entre en 800 px.
 - Fuera de esta etapa: color, pestaña, contenido, fallos del autoguardado.
+
+## Fichas por instrucción de la Ayuda Rápida: diseño aprobado (07/12/2026), D-042 y D-043
+
+- Hoy: los botones de Comandos muestran `comandos.hlp` (solo explica los marcadores de la plantilla) vía `HelpManager::GetCommandText`; Shift+F1 abre una página entera del manual vía `HelpManager::GetQuickHelp` (`mxMainWindow.cpp`, cerca de la línea 1075; botones cerca de 1133-1239). `HelpManager.cpp` y `mxMainWindow.cpp` son Latin-1: editarlos por bytes.
+- Ficha: Qué hace · Cómo se escribe · Ejemplo (con su salida real) · Error común (diciendo en qué perfil falla) · enlace "Más en el manual" a la página de siempre. Título con `NovaQhTitle`.
+- Aparece con los botones de Comandos y con Shift+F1; si la palabra no tiene ficha, se muestra lo de antes.
+- 12 fichas: Escribir, Leer, Asignar, Definir, Dimensionar, Si, Según, Mientras, Repetir, Para, Para Cada, SubProceso/Función. Claves de búsqueda con y sin tilde, en minúscula.
+- Tabla en `src/wxPSeInt/nova_instructions.h` (UTF-8, sin wxWidgets), al estilo de `nova_templates.h`; la composición del HTML en una función pura testeable.
+- Test en `src/test/nova` (como `test_templates.cpp`): cada ejemplo corre con perfil estricto y flexible y su salida coincide con la de la ficha; cada error común falla de verdad en el perfil que declara (error de sintaxis, o corte por `timeout` si es un bucle infinito). Sin intérprete compilado, el test valida solo la estructura.
+- Solo en castellano; el título se traduce con `NovaT` (el manual tampoco está en inglés).
+- Muestras verificadas el 07/12/2026 con `bin/bin/pseint --fortest` compilado:
+  - Escribir: `Escribir "Hola, ", nombre, "!";` da `Hola, Ana!`. Error común: sin coma (`Escribir "Hola, " nombre;`) da `SynError 54` en estricto, pero el flexible lo acepta.
+  - Mientras: cuenta regresiva desde 3 da `3 2 1 Despegue`. Error común: no actualizar la variable, bucle infinito (corte por timeout, código 124).
+- Verificación final: pantalla virtual (botón de Comandos y Shift+F1, tema claro y oscuro), sin instalar hasta que el usuario lo pida.
 
 ## Pestaña inferior y ajuste con doble clic (05/12/2026), D-040
 

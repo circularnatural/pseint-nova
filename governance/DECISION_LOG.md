@@ -179,3 +179,7 @@ El usuario preguntó si se le podía sumar IA a la Ayuda Rápida y eligió A: pr
 ## D-042 — Ayuda Rápida: el contenido antes que el color (07/12/2026)
 
 La pestaña plegable de la etapa 2 de D-039 ya se hizo con D-040; quedaban el color y el contenido. El usuario eligió B: primero el contenido por instrucción (qué hace, cómo se escribe, ejemplo probado con el intérprete, error común), en un archivo propio de Nova, sin tocar los `.hlp` originales. El color va después. Se descartaron empezar por el color y hacer las dos cosas juntas. El diseño detallado de esta etapa requiere aprobación antes de implementar.
+
+## D-043 — Fichas de la Ayuda Rápida en una tabla en código (07/12/2026)
+
+El usuario aprobó el diseño del contenido por instrucción y eligió A: las fichas viven en `src/wxPSeInt/nova_instructions.h` (UTF-8), como `nova_templates.h`, y las prueba `test/nova` con el intérprete. Se descartaron un archivo de texto editable sin compilar (analizador, instalación y fallos en ejecución) y reescribir `comandos.hlp` (no se tocan los `.hlp` originales). El diseño aprobado está en `HANDOFF.md`.
