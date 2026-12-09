@@ -1,14 +1,13 @@
-# Handoff (04/12/2026, 0.9.3) — PSeInt Nova
+# Handoff (09/12/2026, 0.9.4) — PSeInt Nova
 
 Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y estructura: `docs/DESARROLLO.md`. Las notas de sesiones anteriores quedan en el historial (`git log -p HANDOFF.md`).
 
 ## Estado
 
-- Publicada: v0.9.3 desde `87a5f4d` (CI de Linux y Windows en verde, SHA-256 de los tres paquetes verificados). D-020.
-- Instalada en `surface/linux/app` la 0.9.3 compilada en este equipo; respaldo `dist/app-antes-de-0.9.3.tar.gz`. No se abrió la ventana después de instalar.
+- Publicada: v0.9.4 (solo Linux) desde `0de0352`, CI verde y SHA-256 verificado (09/12/2026). Trae la Ayuda Rápida con fichas (D-039 a D-043), `install.sh`/`uninstall.sh` (D-044) y el ícono/clase de ventana `pseint-nova` (D-045). Windows sigue en v0.9.3: el `setup.exe` no se probó en un Windows real (BACKLOG). Antes: v0.9.3 desde `87a5f4d` (D-020).
+- Instalada en `surface/linux/app` el código de la 0.9.4 compilado en este equipo (no el paquete publicado); respaldos en `dist/`. En KDE la ventana abre con clase `pseint-nova` y el ícono nuevo; para eso se cambió `StartupWMClass` en `~/.local/share/applications/pseint.desktop` (el PSeInt original, fuera del repo) a `wxPSeInt-original`. Causa exacta del emparejamiento sin determinar (D-045).
 - Fuentes en `src/`, empaquetado en `packaging/`. `surface/` quedó solo con cosas locales fuera de Git.
 - La base `4827192` es idéntica al código oficial de PSeInt 20250314 (ver `docs/DIFERENCIAS.md`).
-- Sin publicar ni instalar: `8443cc0`, que ofrece importar el perfil de PSeInt en el primer arranque (D-021); probado en pantalla virtual.
 - Frases (D-019): el splash conserva "La misma esencia, con una interfaz renovada."; la de D-016 va en docs y GitHub.
 
 ## Pendiente
@@ -17,8 +16,8 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 - La barra de PSDraw de D-037 salía 1,6 veces más chica en Wayland escalado (psdraw3 corre en X11): corregido con `nova_x11.h` y `test_escala`, compilado en una copia. Instalado el 04/12/2026 (`754a1f9`, respaldo `dist/app-antes-de-escala-psdraw.tar.gz`); el usuario confirmó en su pantalla que los íconos coinciden (05/12/2026). La pantalla virtual solo X11 no reproduce este caso.
 
 - Revisión de lo que `docs/DIFERENCIAS.md` dejaba sin registro: terminada (D-021 a D-034; D-033 y D-034 aprobadas en bloque). Sigue lo "sin verificar"; la próxima decisión es D-039.
-- `main` subido a GitHub el 07/12/2026 (hasta `6cf3baa`, D-039 etapa 1 y D-040); sin release nuevo.
-- Ayuda Rápida, fichas por instrucción (D-042, D-043, A-18): implementadas el 07/12/2026 (`ddec808`), sin push. Instaladas el 07/12/2026 en `surface/linux/app` (solo `bin/wxPSeInt`; respaldo `dist/app-antes-de-D-043.tar.gz`); el binario dice `e38d48a-dirty` porque se compiló en la copia del scratchpad con los fuentes de `ddec808`. Sin abrir la ventana después. Ver "Fichas por instrucción".
+- `main` en GitHub hasta `0de0352` (09/12/2026); la rama y el worktree `instaladores` se integraron y se borraron.
+- Ayuda Rápida, fichas por instrucción (D-042, D-043, A-18): implementadas el 07/12/2026 (`ddec808`), publicadas en 0.9.4. Instaladas el 07/12/2026 en `surface/linux/app` (solo `bin/wxPSeInt`; respaldo `dist/app-antes-de-D-043.tar.gz`); el binario dice `e38d48a-dirty` porque se compiló en la copia del scratchpad con los fuentes de `ddec808`. Sin abrir la ventana después. Ver "Fichas por instrucción".
 - IA en la Ayuda Rápida (D-041): elegida A, va después del contenido de D-039, opcional y apagada por defecto, solo pistas. Sin diseño ni proveedor elegidos.
 - Resto de la auditoría (notas locales, fuera del repo): `Para` con paso 0, guardado no atómico, actualizador que congela la ventana y no comprueba autoría.
 - Carpetas locales viejas en `surface/` (`build/src*`, `pseint-home`, respaldos) y mover la app instalada: requiere permiso.

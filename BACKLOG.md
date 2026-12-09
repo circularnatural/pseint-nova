@@ -6,7 +6,12 @@ Alcance (D-013 y D-014): que PSeInt se lea y se use mejor, y arreglar caídas y 
 
 - [ ] Probar los paquetes en un Windows real (x64 y ARM64). Los compila `.github/workflows/windows.yml` y se publican desde la 0.8.0, pero nadie los ejecutó ahí.
 - [ ] Instaladores (D-044): correr el workflow `windows` y probar el `setup.exe` en un Windows real antes de publicarlo. Recién con un release que traiga instaladores, ofrecerlos en la sección Descargar del README.
+- [ ] Release de Windows con la 0.9.4 o posterior: la 0.9.4 salió solo para Linux.
 - [ ] Firma: en un equipo ARM, Smart App Control bloqueó el ejecutable sin firmar.
+
+## Linux
+
+- [ ] KDE agrupaba la ventana de Nova con el lanzador del PSeInt original (`StartupWMClass=wxPSeInt`) aunque la clase ya era `pseint-nova`. Causa exacta sin determinar; solución general posible: renombrar el binario (D-045).
 
 ## En pausa
 
