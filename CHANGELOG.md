@@ -1,6 +1,6 @@
 # Cambios de PSeInt Nova
 
-## Sin publicar
+## 0.9.4 (09/12/2026)
 
 - La Ayuda Rápida de 12 instrucciones (Escribir, Leer, Asignar, Definir, Dimension, Si, Según, Mientras, Repetir, Para, Para Cada y Función) muestra una ficha: qué hace, cómo se escribe, un ejemplo con su salida, un error común y un enlace al manual. Aparece con los botones de Comandos y con Shift+F1.
 - Cada texto nuevo de la Ayuda Rápida arranca desde arriba, aunque el anterior hubiera quedado desplazado.
