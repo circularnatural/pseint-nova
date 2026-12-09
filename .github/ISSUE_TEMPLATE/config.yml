@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Tu primer algoritmo
+    url: https://github.com/circularnatural/pseint-nova/blob/main/docs/PRIMER-ALGORITMO.md
+    about: Una guía corta para empezar a escribir algoritmos en PSeInt.
+  - name: Cambios y diferencias con PSeInt
+    url: https://github.com/circularnatural/pseint-nova/blob/main/docs/DIFERENCIAS.md
+    about: Qué cambió Nova respecto del original, antes de reportar algo que ya está registrado.
