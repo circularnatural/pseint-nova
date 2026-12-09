@@ -12,6 +12,10 @@
 #ifndef _WIN32
 #include <unistd.h>
 #endif
+#ifdef __WXGTK__
+extern "C" void gdk_set_program_class(const char *program_class); // de GDK, que wx ya enlaza
+#include <dlfcn.h>
+#endif
 #include "nova_theme.h"
 #include "mxMainWindow.h"
 #include "version.h"
@@ -66,6 +70,12 @@ bool mxApplication::OnInit() {
 #endif
 	
 	_handle_version_query("wxPSeInt",false);
+#ifdef __WXGTK__
+	// D-045: con otro app_id, KDE no confunde la ventana con la entrada del PSeInt original (mismo "wxPSeInt")
+	SetClassName("pseint-nova");
+	gdk_set_program_class("pseint-nova");
+	if (void *f = dlsym(RTLD_DEFAULT,"g_set_prgname")) ((void(*)(const char*))f)("pseint-nova"); // GLib no se enlaza directo
+#endif
 	
 	OSDep::AppInit();
 	

@@ -191,3 +191,7 @@ El usuario pidió instaladores para Linux, Windows x64 y Windows ARM64 que ayude
 Numerada D-040 en su rama; renumerada D-044 al integrarla, porque `main` ya usaba D-040 (pestaña inferior de la Ayuda Rápida).
 
 Aprobado el diseño (05/12/2026): `docs/superpowers/specs/2026-12-05-instaladores-design.md`.
+
+## D-045 — Identificador propio de la ventana (09/12/2026)
+
+La barra de KDE mostraba el ícono viejo porque Nova y el PSeInt original se anunciaban con la misma clase, `wxPSeInt`, y KDE tomaba la entrada del original. Elegida A: Nova usa `pseint-nova` (`SetClassName`, `gdk_set_program_class` y el nombre de programa de GLib en `OnInit`) y el `.desktop` que escribe `install.sh` trae `StartupWMClass=pseint-nova`. Se descartó solo quitar la clase del `.desktop` original (no corrige a otros equipos). Verificado con `kdotool`: la ventana pasa a `pseint-nova`; el ícono en la barra lo debe confirmar el usuario.

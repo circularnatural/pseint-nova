@@ -85,7 +85,7 @@ mkdir -p "$DATOS/applications"
 	printf '[Desktop Entry]\nType=Application\nName=PSeInt Nova\nComment=Pseudocódigo para aprender a programar\n'
 	printf 'Exec="%s" %%F\n' "$(exec_ "$D/pseint-nova")"
 	printf 'Icon=%s\n' "$(texto "$D/icono.png")"
-	printf 'Categories=Development;Education;\nTerminal=false\n'
+	printf 'Categories=Development;Education;\nTerminal=false\nStartupWMClass=pseint-nova\n'
 	[ -z "$PSC" ] || printf 'MimeType=text/x-pseint;\n'
 } > "$DATOS/applications/pseint-nova.desktop"
 
