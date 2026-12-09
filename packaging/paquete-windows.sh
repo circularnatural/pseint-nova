@@ -18,4 +18,6 @@ for b in wxPSeInt pseint psexport pseval psterm psdraw3 psdrawE; do cp "$SRC/bin
 for f in help ejemplos perfiles imgs imgs-hd creator.psz Inconsolata-Regular.ttf icono.png; do cp -r "$SRC/bin/$f" "$P/"; done
 cp "$R/LICENSE" "$P/"; echo 20250314 > "$P/version"; touch "$P/pseint.dir" "$P/nova-paquete"
 for b in "$P"/*.exe; do ldd "$b"; done | awk -v p="$MSYSTEM_PREFIX/bin/" 'index($3,p)==1 {print $3}' | sort -u | while read -r l; do cp "$l" "$P/"; done
+# ultimo paso antes del zip: la lista de archivos del programa, para desinstalar sin tocar los del usuario
+(cd "$P" && { find . -type f | sed 's|^\./||'; echo nova-archivos.txt; } | LC_ALL=C sort > nova-archivos.txt)
 (cd "$R/dist" && zip -qr "$N.zip" "$N" && sha256sum "$N.zip" > "$N.zip.sha256")

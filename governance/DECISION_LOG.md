@@ -183,3 +183,11 @@ La pestaña plegable de la etapa 2 de D-039 ya se hizo con D-040; quedaban el co
 ## D-043 — Fichas de la Ayuda Rápida en una tabla en código (07/12/2026)
 
 El usuario aprobó el diseño del contenido por instrucción y eligió A: las fichas viven en `src/wxPSeInt/nova_instructions.h` (UTF-8), como `nova_templates.h`, y las prueba `test/nova` con el intérprete. Se descartaron un archivo de texto editable sin compilar (analizador, instalación y fallos en ejecución) y reescribir `comandos.hlp` (no se tocan los `.hlp` originales). El diseño aprobado está en `HANDOFF.md`.
+
+## D-044 — Instaladores: Inno Setup y script (05/12/2026)
+
+El usuario pidió instaladores para Linux, Windows x64 y Windows ARM64 que ayuden a elegir la ubicación. Elegida A: un `.exe` de Inno Setup por arquitectura de Windows e `install.sh` en el paquete de Linux. Se descartaron MSI con WiX, sumar un `.deb` y seguir solo con portables. El diseño requiere aprobación.
+
+Numerada D-040 en su rama; renumerada D-044 al integrarla, porque `main` ya usaba D-040 (pestaña inferior de la Ayuda Rápida).
+
+Aprobado el diseño (05/12/2026): `docs/superpowers/specs/2026-12-05-instaladores-design.md`.

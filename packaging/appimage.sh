@@ -9,6 +9,7 @@ R=$(cd "$(dirname "$0")/.." && pwd)
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; D=$T/PSeInt-Nova.AppDir
 mkdir -p "$D" "$R/dist"
 tar -C "$D" --strip-components=1 -xzf "$1"
+rm "$D/install.sh" "$D/uninstall.sh" "$D/nova-archivos.txt"
 rm "$D/nova-paquete" "$D/pseint-nova" # sin la marca no intenta actualizarse a si mismo (es de solo lectura)
 cp "$D/icono.png" "$D/pseint-nova.png"
 cat > "$D/pseint-nova.desktop" <<'L'

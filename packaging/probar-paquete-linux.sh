@@ -10,4 +10,9 @@ M=$(for f in "$D"/bin/* "$D"/wxlib/*; do LD_LIBRARY_PATH="$D/wxlib" ldd "$f"; do
 if [ -n "$M" ]; then echo "faltan bibliotecas:"; echo "$M"; exit 1; fi
 printf 'Algoritmo p\n\tEscribir "ok"\nFinAlgoritmo\n' > "$T/p.psc"
 LD_LIBRARY_PATH="$D/wxlib" "$D/bin/pseint" --nouser "$T/p.psc" | grep -q ok
+HOME=$T/casa sh "$D/install.sh" --yes >/dev/null
+I=$T/casa/.local/share/pseint-nova
+LD_LIBRARY_PATH="$I/wxlib" "$I/bin/pseint" --nouser "$T/p.psc" | grep -q ok
+HOME=$T/casa sh "$I/uninstall.sh" --yes >/dev/null
+[ ! -e "$I" ] || { echo "la desinstalacion dejo restos"; exit 1; }
 echo "paquete correcto"

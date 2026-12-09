@@ -6,6 +6,7 @@
 - Cada texto nuevo de la Ayuda Rápida arranca desde arriba, aunque el anterior hubiera quedado desplazado.
 - Cuando la Ayuda Rápida está cerrada queda una pestaña abajo del editor para abrirla, como las pestañas de los costados.
 - Doble clic en el borde de un panel lateral lo ensancha hasta que todo se lea.
+- Instalación por usuario, sin permisos de administrador: `install.sh` dentro del paquete de Linux y un instalador `setup.exe` para Windows x64 y ARM64 (todavía sin probar). Desinstalar no borra tu configuración ni tus archivos.
 - La Ayuda Rápida se abre y se cierra con un botón de la barra o desde el menú Nova, y su título dice qué está mostrando. El título ya no cambia a "Errores de Sintaxis" mientras muestra la ayuda de una instrucción.
 - Una pestaña nueva ya no muestra las variables de la pestaña anterior.
 

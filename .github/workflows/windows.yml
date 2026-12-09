@@ -31,9 +31,24 @@ jobs:
           pacboy: ${{ matrix.toolchain }} wxwidgets3.2-msw:p
       - run: git config --global --add safe.directory "$(pwd)"
       - run: sh packaging/paquete-windows.sh
+      - name: instalador
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function Iscc { Get-ChildItem "${env:ProgramFiles(x86)}\Inno Setup *\ISCC.exe", "$env:ProgramFiles\Inno Setup *\ISCC.exe" -ErrorAction SilentlyContinue | Select-Object -Last 1 }
+          if (-not (Iscc)) { choco install innosetup -y --no-progress }
+          $v = (Get-Content VERSION).Trim()
+          $nombre = "PSeInt-Nova-$v-windows-${{ matrix.arch }}"
+          & (Iscc).FullName "/DVersion=$v" "/DArch=${{ matrix.arch }}" "/DSource=$PWD\dist\$nombre" packaging\nova.iss
+          if ($LASTEXITCODE -ne 0) { throw 'ISCC fallo' }
+          $setup = "dist\$nombre-setup.exe"
+          ./packaging/probar-setup-windows.ps1 -Setup $setup
+          $hash = (Get-FileHash $setup -Algorithm SHA256).Hash.ToLower()
+          Set-Content "$setup.sha256" "$hash  $nombre-setup.exe"
       - uses: actions/upload-artifact@v4
         with:
           name: windows-${{ matrix.arch }}
           path: |
             dist/*.zip
+            dist/*-setup.exe
             dist/*.sha256

@@ -116,6 +116,7 @@ Salvo que se indique, están en el menú **Nova**.
 | B-3 | Ajustes para compilar con las wxWidgets actuales (conversiones de texto, `.mb_str()`, guardado, enlaces de GTK) | No | `e71df5d`, `947d70d`, `cb07049` · 0.8.0 y 0.9.0 | Compila en CI | D-034 |
 | B-4 | Paquetes portables Linux x64 y Windows x64/ARM64 con wxWidgets incluido, sin firma; AppImage solo local | No | `7e80308`, `bde8d16`, `b5a936a`, `b92d98e` · 0.8.0 y 0.9.0 | Linux probado en contenedores; Windows sin ejecutar | D-003, D-004, D-006; ARM64: Pedido |
 | B-5 | `runall.sh` ahora compara cada salida y falla si difiere | No | `2bfb655` · 0.9.0 | Corre en CI | General |
+| B-12 | Instaladores por usuario: `install.sh` en Linux y `setup.exe` (Inno Setup, sin firma) en Windows x64 y ARM64; `.psc` solo si se pide (sin publicar) | No | sin publicar | Linux: test instalador; Windows sin compilar ni ejecutar | D-044 |
 
 ## Pendiente de aprobación o verificación
 
@@ -132,10 +133,10 @@ Cada archivo cambiado respecto de `4827192` y las filas que lo explican. Rutas d
 | Archivo | Filas |
 |---|---|
 | `build.sh` | B-6 |
-| `packaging/appimage.sh` | B-4 |
-| `packaging/paquete-linux.sh` | B-4, B-2 |
-| `packaging/paquete-windows.sh` | B-4 |
-| `packaging/probar-paquete-linux.sh` | B-4 |
+| `packaging/appimage.sh` | B-4, B-12 |
+| `packaging/paquete-linux.sh` | B-4, B-2, B-12 |
+| `packaging/paquete-windows.sh` | B-4, B-12 |
+| `packaging/probar-paquete-linux.sh` | B-4, B-12 |
 | `bin/icono.png` | X-12, I-2 |
 | `bin/imgs/` | I-2, X-12 (íconos de la app; `letra_*` y `exportar_flujo` quedaron sin uso) |
 | `bin/imgs-hd/` | I-2 |

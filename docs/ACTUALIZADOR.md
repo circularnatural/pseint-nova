@@ -19,6 +19,8 @@ Código: `src/wxPSeInt/nova_update*.{h,cpp}`. Pruebas: `sh src/test/nova/run.sh`
 
 ## Límites
 
+- Los paquetes traen `nova-archivos.txt` (una ruta relativa por línea): los desinstaladores borran solo eso, y el actualizador la reemplaza con la de la versión nueva. En Linux `install.sh` guarda además `nova-instalados.txt`, que el actualizador no toca. Límite: un archivo agregado por una actualización y quitado por otra posterior queda en la carpeta.
+- Después de actualizar desde la app, "Aplicaciones instaladas" de Windows sigue mostrando la versión con la que se instaló.
 - Solo actualiza carpetas con la marca `nova-paquete` y escribibles; si no, abre la página de descargas.
 - El `.sha256` sale del mismo release: detecta descargas dañadas, no un repositorio comprometido.
 - No borra archivos que una versión nueva deje de usar, ni toca los que agregó el usuario.
