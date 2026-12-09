@@ -15,7 +15,7 @@ for y0, y1 in ((80, 200), (450, 590), (840, 950)):
     d.polygon([(458, y1 - 58), (566, y1 - 58), (512, y1)], fill=(248, 113, 113))
 
 app = sys.argv[1]
-for n in (16, 32, 64, 128):
+for n in (16, 32, 48, 64, 128):
     for folder in ("imgs", "imgs-hd"):
         im.resize((n, n), Image.LANCZOS).save(f"{app}/{folder}/icon{n}.png")
 im.resize((256, 256), Image.LANCZOS).save(f"{app}/icono.png")
