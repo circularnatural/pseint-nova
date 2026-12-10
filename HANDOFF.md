@@ -12,6 +12,10 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 
 ## Pendiente
 
+- D-048 (autoguardado: título sin `*` y copia inmediata al recuperar) y D-049 (guardado atómico): commiteados sin push, instalados el 09/12/2026 (respaldo `dist/wxPSeInt-antes-de-D-049`). Sin ver en pantalla.
+- Ayuda Rápida en color: propuesta en `docs/superpowers/specs/2026-12-09-ayuda-rapida-color-design.md`, esperando aprobación (D-039). Después, IA (D-041) con relevamiento en vivo.
+- Decisiones abiertas: `Para` con paso 0 (bucle infinito, heredado del original), actualizador (bloquea la ventana durante la descarga; el SHA-256 viene del mismo origen, sin firma) y solución general del agrupado en KDE.
+
 - D-047 (09/12/2026): Operadores y Funciones se ajusta al iniciar y al mostrarse (mismo ajuste que el doble clic). Pusheado; instalado en `surface/linux/app` (respaldo `dist/wxPSeInt-antes-de-D-047`). El usuario confirmó en pantalla que funciona (09/12/2026).
 - D-046: imagen social `docs/img/social.png` pendiente de subir a mano en Settings → Social preview.
 
@@ -32,8 +36,6 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 
 ## Fallos encontrados el 05/12/2026 (sin arreglar)
 
-- Autoguardado: la pestaña recuperada queda como `<sin_titulo>**` (`nova_autosave.cpp` guarda el título de la pestaña con su `*`).
-- Autoguardado: al Recuperar se borra la copia vieja en el acto; hasta el próximo ciclo (hasta 60 s) lo recuperado solo está en memoria.
 - Ayuda Rápida, título equivocado: arreglado con la etapa 1 (A-15).
 - Ayuda Rápida, etapa 1 (título, botón, menú, texto de uso): commiteada, sin push ni instalar; vista en pantalla virtual (05/12). Sin ver: inglés, tema claro, ejercicio, resultados sin errores y modo presentación. Faltan las etapas 2 y 3 (D-039).
 - A-7 (entradas recordadas) sigue sin verificar.
