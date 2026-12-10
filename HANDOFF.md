@@ -12,7 +12,7 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 
 ## Pendiente
 
-- D-047 (09/12/2026): Operadores y Funciones se ajusta al iniciar y al mostrarse (mismo ajuste que el doble clic). Commiteado sin push; instalado en `surface/linux/app` (respaldo `dist/wxPSeInt-antes-de-D-047`). Falta que el usuario lo vea al reabrir la app.
+- D-047 (09/12/2026): Operadores y Funciones se ajusta al iniciar y al mostrarse (mismo ajuste que el doble clic). Pusheado; instalado en `surface/linux/app` (respaldo `dist/wxPSeInt-antes-de-D-047`). El usuario confirmó en pantalla que funciona (09/12/2026).
 - D-046: imagen social `docs/img/social.png` pendiente de subir a mano en Settings → Social preview.
 
 - D-037 (barra de PSDraw, ayudas de Comandos) y D-038 (panel Variables): subidos a `main`, sin release. Instalados el 04/12/2026 en `surface/linux/app` (respaldo `dist/app-antes-de-D-037.tar.gz`); sin abrir la ventana después.

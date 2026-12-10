@@ -205,3 +205,5 @@ Pedido del usuario: actualizar el GitHub, auditarlo, hacerlo más atractivo y pr
 ## D-047 — Operadores se ajusta al iniciar (09/12/2026)
 
 Pedido del usuario: que al iniciar el panel Operadores y Funciones tome el ancho necesario para leer todas sus etiquetas, sin impedir angostarlo después. Se reusa el ajuste del doble clic de D-040 (`NovaFitSidePanel`: solo ensancha y como mucho hasta media ventana) al iniciar y al volver a mostrar el panel. Compilado, tests de Nova en verde e instalado en `surface/linux/app`; falta verlo en pantalla.
+
+Confirmado por el usuario en pantalla (09/12/2026): funciona bien.
