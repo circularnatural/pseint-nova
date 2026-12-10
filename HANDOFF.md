@@ -12,6 +12,9 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 
 ## Pendiente
 
+- D-047 (09/12/2026): Operadores y Funciones se ajusta al iniciar y al mostrarse (mismo ajuste que el doble clic). Commiteado sin push; instalado en `surface/linux/app` (respaldo `dist/wxPSeInt-antes-de-D-047`). Falta que el usuario lo vea al reabrir la app.
+- D-046: imagen social `docs/img/social.png` pendiente de subir a mano en Settings → Social preview.
+
 - D-037 (barra de PSDraw, ayudas de Comandos) y D-038 (panel Variables): subidos a `main`, sin release. Instalados el 04/12/2026 en `surface/linux/app` (respaldo `dist/app-antes-de-D-037.tar.gz`); sin abrir la ventana después.
 - La barra de PSDraw de D-037 salía 1,6 veces más chica en Wayland escalado (psdraw3 corre en X11): corregido con `nova_x11.h` y `test_escala`, compilado en una copia. Instalado el 04/12/2026 (`754a1f9`, respaldo `dist/app-antes-de-escala-psdraw.tar.gz`); el usuario confirmó en su pantalla que los íconos coinciden (05/12/2026). La pantalla virtual solo X11 no reproduce este caso.
 

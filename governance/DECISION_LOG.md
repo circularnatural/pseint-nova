@@ -201,3 +201,7 @@ Seguimiento (09/12/2026): no alcanzó. Faltaba regenerar `icon48.png` (`icono.py
 ## D-046 — Actualización del GitHub (09/12/2026)
 
 Pedido del usuario: actualizar el GitHub, auditarlo, hacerlo más atractivo y proponer mejoras para ejecutarlas. Hechos: README con insignias vivas (versión, descargas, CI de Linux), sección de ayudas para quien empieza, descarga corregida (la 0.9.4 es solo Linux: Windows enlaza a la 0.9.3), instalación con `install.sh` y preguntas frecuentes; `LICENSE` pasa al texto canónico de la GPL v2 para que GitHub la reconozca; `CONTRIBUTING.md`, `SECURITY.md`, plantilla de pull request y `issue config`; temas del repo; imagen social en `docs/img/social.png` (se sube a mano en Settings). Se descartaron Discussions y un sitio con GitHub Pages (más mantenimiento que valor para el tamaño actual) y fotos nuevas de la ventana. Tono sobrio de D-036.
+
+## D-047 — Operadores se ajusta al iniciar (09/12/2026)
+
+Pedido del usuario: que al iniciar el panel Operadores y Funciones tome el ancho necesario para leer todas sus etiquetas, sin impedir angostarlo después. Se reusa el ajuste del doble clic de D-040 (`NovaFitSidePanel`: solo ensancha y como mucho hasta media ventana) al iniciar y al volver a mostrar el panel. Compilado, tests de Nova en verde e instalado en `surface/linux/app`; falta verlo en pantalla.

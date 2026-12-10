@@ -2423,6 +2423,7 @@ void mxMainWindow::ShowPanel (wxString helper, wxWindow * panel, bool anim) {
 //	IF_THERE_IS_SOURCE CURRENT_SOURCE->Thaw();
 	aui_manager.Update(); 
 	if (panel==debug_panel) CallAfter([this]() { NovaFitDebugPanel(); }); // oculto, GTK no lo mide bien
+	if (panel==opers_window) CallAfter([this]() { NovaFitSidePanel(opers_window); }); // D-047
 }
 
 void mxMainWindow::HidePanel(wxString helper, wxWindow * panel, bool anim) {
@@ -2796,6 +2797,7 @@ void mxMainWindow::AddZoomButtons() {
 	}
 	aui_manager.Update();
 	CallAfter([this]() { NovaFitDebugPanel(); }); // con zoom guardado, GTK mide la letra nueva despues
+	CallAfter([this]() { NovaFitSidePanel(opers_window); }); // D-047: al iniciar, Operadores se ve entero; despues se puede angostar
 	aui_manager.Bind(wxEVT_LEFT_DOWN, &mxMainWindow::OnPaneZoom, this);
 	aui_manager.Bind(wxEVT_LEFT_DCLICK, &mxMainWindow::OnPaneEdgeDClick, this);
 	aui_manager.Bind(wxEVT_LEFT_UP, &mxMainWindow::OnPaneEdgeUp, this);
