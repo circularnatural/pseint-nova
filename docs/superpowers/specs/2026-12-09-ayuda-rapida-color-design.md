@@ -1,4 +1,4 @@
-# Ayuda Rápida en color (D-042, etapa de color) — propuesta, sin aprobar
+# Ayuda Rápida en color (D-042, etapa de color) — aprobado (D-050)
 
 Pedido del usuario (09/12/2026): que la Ayuda Rápida quede colorida, atractiva y moderna, con los mismos colores que usa PSeInt para cada elemento del código, respetando la paleta de cada tema (hoy claro y oscuro) y dejando abierta la puerta a temas personalizables.
 

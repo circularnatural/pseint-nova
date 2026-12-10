@@ -215,3 +215,7 @@ Pedido del usuario ("hace todo" sobre los pendientes). Los dos fallos del 05/12:
 ## D-049 — Guardado atómico (09/12/2026)
 
 Resto de la auditoría, verificado vigente: `NovaWriteFile` abría el archivo con "w" y escribía encima. Ahora escribe `<archivo>.nova-<pid>.tmp` y lo renombra encima, copiando los permisos; un enlace simbólico se resuelve para no reemplazarlo; si la carpeta no deja crear el temporal, guarda directo como antes. Test `test_guardado.sh` (cambio de inodo, permisos, enlace y sin temporales). Supuesto: en Windows no se copian permisos ni se resuelven enlaces.
+
+## D-050 — Ayuda Rápida en color: diseño aprobado (09/12/2026)
+
+El usuario aprobó ("Sí, implementalo") la propuesta `docs/superpowers/specs/2026-12-09-ayuda-rapida-color-design.md`: paleta única `NovaPalette` compartida con el editor, código coloreado como en el editor, ficha nueva, redibujo al cambiar de tema y temas personalizados a futuro (solo el punto de entrada). Prioridad pedida: que quede colorida, atractiva y moderna, con los colores de PSeInt para cada elemento.
