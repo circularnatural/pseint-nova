@@ -1,5 +1,9 @@
 # Cambios de PSeInt Nova
 
+## Sin publicar
+
+- Autoguardado: un algoritmo recuperado conserva su nombre sin asteriscos de más y queda copiado de nuevo en el momento, sin esperar al próximo ciclo.
+
 ## 0.9.4 (09/12/2026)
 
 - La Ayuda Rápida de 12 instrucciones (Escribir, Leer, Asignar, Definir, Dimension, Si, Según, Mientras, Repetir, Para, Para Cada y Función) muestra una ficha: qué hace, cómo se escribe, un ejemplo con su salida, un error común y un enlace al manual. Aparece con los botones de Comandos y con Shift+F1.

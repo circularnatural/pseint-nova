@@ -95,9 +95,10 @@ void NovaAutosaveRecover(mxMainWindow *window, bool already_recovered) {
 		if (answer==wxCANCEL) return;
 		if (answer==wxYES)
 			for (const wxString &base : copies) {
-				wxString title = "recuperado";
+				wxString title;
 				wxTextFile meta(base+".txt");
 				if (meta.Exists() && meta.Open(wxConvUTF8) && meta.GetLineCount()) title = meta.GetFirstLine();
+				title = NovaAutosaveTitle(title);
 				mxSource *source = window->NewProgram(title);
 				source->LoadFile(base+".psc");
 				source->sin_titulo = true;
@@ -105,6 +106,8 @@ void NovaAutosaveRecover(mxMainWindow *window, bool already_recovered) {
 				source->Analyze();
 			}
 	}
+	// lo recuperado se copia ya a la carpeta de esta ejecucion: si no, hasta el proximo ciclo solo estaria en memoria
+	if (!copies.empty()) NovaAutosave(window->GetNotebook());
 	// si ya actuo la recuperacion por fallo, estas copias estarian repetidas
 	for (const wxString &dir : dead) wxFileName::Rmdir(dir, wxPATH_RMDIR_RECURSIVE);
 }

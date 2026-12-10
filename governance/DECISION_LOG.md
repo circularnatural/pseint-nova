@@ -207,3 +207,7 @@ Pedido del usuario: actualizar el GitHub, auditarlo, hacerlo más atractivo y pr
 Pedido del usuario: que al iniciar el panel Operadores y Funciones tome el ancho necesario para leer todas sus etiquetas, sin impedir angostarlo después. Se reusa el ajuste del doble clic de D-040 (`NovaFitSidePanel`: solo ensancha y como mucho hasta media ventana) al iniciar y al volver a mostrar el panel. Compilado, tests de Nova en verde e instalado en `surface/linux/app`; falta verlo en pantalla.
 
 Confirmado por el usuario en pantalla (09/12/2026): funciona bien.
+
+## D-048 — Arreglos del autoguardado (09/12/2026)
+
+Pedido del usuario ("hace todo" sobre los pendientes). Los dos fallos del 05/12: el título guardado incluía el `*` de modificado y al recuperar se sumaba otro (`<sin_titulo>**`); se quita con `NovaAutosaveTitle` (test `test_autosave.sh`). Al Recuperar se borraba la copia vieja en el acto; ahora lo recuperado se copia a la carpeta de esta ejecución antes de borrarla. Supuesto: con Descartar o Más tarde el comportamiento no cambia. La copia inmediata no se vio en pantalla.

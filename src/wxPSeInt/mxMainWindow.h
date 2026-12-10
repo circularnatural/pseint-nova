@@ -87,6 +87,7 @@ private:
 	bool m_fullscreen = false;
 	
 public:
+	wxAuiNotebook *GetNotebook() const { return notebook; } ///< para el autoguardado (D-048)
 	
 	mxSource *NewProgram(const wxString &title="<sin_titulo>");
 	mxSource *OpenProgram(wxString path, bool is_example=false);
