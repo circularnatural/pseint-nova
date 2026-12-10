@@ -63,7 +63,9 @@ wxString HelpManager::GetCard(const wxString &key) {
 	const NovaInstruction *card = NovaFindInstruction(std::string(key.Lower().ToUTF8()));
 	if (!card) return "";
 	return wxString("<HTML><HEAD><TITLE>PSeInt QuickHelp</TITLE></HEAD><BODY>")
-		+ wxString::FromUTF8(NovaInstructionHtml(*card).c_str()) + "</BODY></HTML>";
+			+ wxString::FromUTF8(NovaInstructionHtml(*card, NovaBuiltinPalette(config->use_dark_theme, config->nova_contrast),
+			std::string(wxString(_Z(cfg_lang.GetKeywords().c_str())).ToUTF8()), std::string(wxString(_Z(cfg_lang.GetFunctions().c_str())).ToUTF8())).c_str())
+		+ "</BODY></HTML>"; // D-051: colores del tema y palabras del perfil, como en el editor
 }
 
 wxString HelpManager::GetCommandText(const wxString &com) {

@@ -219,3 +219,7 @@ Resto de la auditoría, verificado vigente: `NovaWriteFile` abría el archivo co
 ## D-050 — Ayuda Rápida en color: diseño aprobado (09/12/2026)
 
 El usuario aprobó ("Sí, implementalo") la propuesta `docs/superpowers/specs/2026-12-09-ayuda-rapida-color-design.md`: paleta única `NovaPalette` compartida con el editor, código coloreado como en el editor, ficha nueva, redibujo al cambiar de tema y temas personalizados a futuro (solo el punto de entrada). Prioridad pedida: que quede colorida, atractiva y moderna, con los colores de PSeInt para cada elemento.
+
+## D-051 — Ayuda Rápida en color, implementada (09/12/2026)
+
+Implementa D-050. `nova_palette.h`: `NovaPalette` y `NovaBuiltinPalette(oscuro, contraste)` con los valores de siempre del editor; `mxSource::SetColours` lee de ahí (ningún color cambia). `NovaLoadPalette` queda como punto de entrada para temas personalizados (`~/.pseint/temas/<nombre>.ini`), sin implementar. `nova_highlight.h`: coloreo con las palabras clave y funciones del perfil. Ficha nueva en `NovaInstructionHtml`: franja de acento, código con el fondo del editor, salida con el fondo alternativo, error común con los colores de las anotaciones. El cambio de tema de la app reinicia la ventana, así que la ficha sale con el tema nuevo; el cambio de fondo solo del editor redibuja la ficha abierta. Tests `test_palette`, `test_highlight` y `test_instructions` ampliado. Falta verlo en pantalla.

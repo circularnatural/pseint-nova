@@ -1600,6 +1600,7 @@ void mxMainWindow::OnConfigUseDarkTheme(wxCommandEvent &evt) {
 	for(unsigned int i=0;i<notebook->GetPageCount();i++) { 
 		((mxSource*)notebook->GetPage(i))->SetStyling(true);
 	}
+	QuickHelp().RefreshCard(help->GetCard(QuickHelp().m_help_name)); // D-051: la ficha sigue los colores del editor
 }
 
 void mxMainWindow::OnConfigFullScreen(wxCommandEvent &evt) {
@@ -2695,7 +2696,12 @@ void mxMainWindow::QuickHelpPanelPolicy::ShowHelpPage (wxString key, wxString he
 
 void mxMainWindow::QuickHelpPanelPolicy::ShowHelpText (wxString name, wxString html_text) {
 	SetTitle(NOVA_QH_NAME,name);
+	m_help_name = name; // D-051: para redibujar la ficha si cambia el tema
 	m_mode = QHM_HELP; m_ctrl->SetPage(html_text); m_ctrl->Scroll(0,0); EnsureVisible(); // Scroll: si no, conserva el desplazamiento de la pagina anterior
+}
+
+void mxMainWindow::QuickHelpPanelPolicy::RefreshCard (const wxString &card) {
+	if (m_mode==QHM_HELP && card.Len()) { m_ctrl->SetPage(card); m_ctrl->Scroll(0,0); }
 }
 
 void mxMainWindow::QuickHelpPanelPolicy::ShowTestHelp (wxString html_text) {

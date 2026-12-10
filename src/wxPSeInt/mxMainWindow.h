@@ -35,6 +35,7 @@ public:
 		bool m_shows_test; // lo ultimo que se cargo es el enunciado
 		mxHtmlWindow *m_ctrl;
 		int m_last_code;
+		wxString m_help_name; ///< ultima ficha o ayuda mostrada (D-051)
 		wxAuiManager *m_aui;
 	public:
 		QuickHelpPanelPolicy() : m_mode(QHM_NULL), m_visible(false), m_shows_test(false), m_ctrl(NULL), m_last_code(-1), m_aui(NULL) {}
@@ -42,6 +43,7 @@ public:
 		void ShowRTError(int code, wxString msg, bool force=false);
 		void ShowHelpPage(wxString key, wxString help_file);
 		void ShowHelpText(wxString name, wxString html_text);
+		void RefreshCard(const wxString &card); ///< vuelve a dibujar la ficha abierta con los colores actuales
 		void ShowTestHelp(wxString html_text);
 		void HideTestHelp();
 		void ShowOutput(wxString html_text, int error=-1); ///< error<0: lista de errores

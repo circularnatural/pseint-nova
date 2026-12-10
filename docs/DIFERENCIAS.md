@@ -79,6 +79,7 @@ Salvo que se indique, están en el menú **Nova**.
 | A-16 | La Ayuda Rápida cerrada no deja nada a la vista | Pestaña inferior solo bajo el editor, visible mientras el panel está cerrado y oculta en modo presentación | No | 0.9.4 | Pantalla virtual (05/12); test `test/nova/test_quickhelp.cpp` | D-040 |
 | A-17 | El ancho de los paneles laterales se ajusta solo arrastrando | Doble clic en el borde lo ensancha hasta que todo se lea (como mucho media ventana) | No | 0.9.4 | Pantalla virtual (05/12): Variables, Operadores y Paso a paso; test `test/nova/test_panelfit.cpp` | D-040 |
 | A-18 | La Ayuda Rápida de una instrucción solo explica los marcadores de la plantilla o abre una página entera del manual | Ficha por instrucción: qué hace, cómo se escribe, ejemplo con su salida real, error común (con el perfil en que falla) y enlace al manual; 12 instrucciones, con los botones de Comandos y Shift+F1 | No | 0.9.4 | Test `test/nova/test_instructions.cpp` corre cada ejemplo y cada error con el intérprete en perfil estricto y flexible; pantalla virtual (07/12): Comandos y Shift+F1, tema claro y oscuro, enlace al manual, palabra sin ficha. Además, cada texto nuevo arranca desde arriba (antes conservaba el desplazamiento) | D-042, D-043 |
+| A-19 | La Ayuda Rápida muestra el código en blanco y negro | Fichas en color: título con franja de acento, código coloreado como en el editor (palabras clave, funciones, operadores, cadenas, números, comentarios), salida con otro fondo y error común con los colores de las anotaciones de error; sigue el tema claro, oscuro o de alto contraste y se redibuja al cambiar el fondo del editor. El editor y la ayuda leen una sola paleta (`nova_palette.h`), preparada para temas personalizados (sin publicar) | No | test paleta, test highlight, test fichas; sin ver en pantalla | D-050, D-051 |
 
 ## Interfaz
 
@@ -172,7 +173,7 @@ Cada archivo cambiado respecto de `4827192` y las filas que lo explican. Rutas d
 | `wxPSeInt/Application.h` | X-10 |
 | `wxPSeInt/ConfigManager.cpp` | X-2, X-3, X-4, X-11, A-9 |
 | `wxPSeInt/ConfigManager.h` | X-2, A-9 |
-| `wxPSeInt/HelpManager.cpp` | A-18 |
+| `wxPSeInt/HelpManager.cpp` | A-18, A-19 |
 | `wxPSeInt/HelpManager.h` | A-18 |
 | `wxPSeInt/Makefile.common` | B-3 |
 | `wxPSeInt/error_recovery.cpp` | X-12 |
@@ -191,12 +192,12 @@ Cada archivo cambiado respecto de `4827192` y las filas que lo explican. Rutas d
 | `wxPSeInt/mxHtmlWindow.h` | I-9 |
 | `wxPSeInt/mxInputDialog.cpp` | A-7, A-14 |
 | `wxPSeInt/mxInputDialog.h` | A-7 |
-| `wxPSeInt/mxMainWindow.cpp` | A-1 a A-18, I-1 a I-7, I-10, X-5, X-7, X-8, Q-1, Q-2 |
-| `wxPSeInt/mxMainWindow.h` | A-1, A-15 a A-17, B-13 |
+| `wxPSeInt/mxMainWindow.cpp` | A-1 a A-19, I-1 a I-7, I-10, X-5, X-7, X-8, Q-1, Q-2 |
+| `wxPSeInt/mxMainWindow.h` | A-1, A-15 a A-17, A-19, B-13 |
 | `wxPSeInt/mxPanelHelper.cpp` | I-1, A-16 |
 | `wxPSeInt/mxPanelHelper.h` | A-16 |
 | `wxPSeInt/mxProcess.cpp` | I-8, A-7, A-14 |
-| `wxPSeInt/mxSource.cpp` | I-1, I-4, X-6, B-3, A-6, B-10, A-18 |
+| `wxPSeInt/mxSource.cpp` | I-1, I-4, X-6, B-3, A-6, B-10, A-18, A-19 |
 | `wxPSeInt/mxSource.h` | A-6 |
 | `wxPSeInt/mxSplashScreen.cpp` | Q-4 |
 | `wxPSeInt/mxSplashScreen.h` | Q-4 |
@@ -213,7 +214,9 @@ Cada archivo cambiado respecto de `4827192` y las filas que lo explican. Rutas d
 | `wxPSeInt/nova_autosave.h` | A-6, B-13 |
 | `wxPSeInt/nova_format.h` | A-3, B-1 |
 | `wxPSeInt/nova_lang.h` | A-14 |
-| `wxPSeInt/nova_instructions.h` | A-18 |
+| `wxPSeInt/nova_highlight.h` | A-19 |
+| `wxPSeInt/nova_instructions.h` | A-18, A-19 |
+| `wxPSeInt/nova_palette.h` | A-19 |
 | `wxPSeInt/nova_panelfit.h` | A-17 |
 | `wxPSeInt/nova_quickhelp.h` | A-15, A-16 |
 | `wxPSeInt/nova_suggest.h` | A-4, A-5 |

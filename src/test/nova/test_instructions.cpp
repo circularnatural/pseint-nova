@@ -41,6 +41,13 @@ int main() {
 	assert(html.find("Qué hace")!=std::string::npos && html.find("Error común")!=std::string::npos);
 	assert(html.find("&lt;-")!=std::string::npos && html.find("<-")==std::string::npos);
 	assert(html.find("href=\"asignacion.html\"")!=std::string::npos);
+	// D-051: con los colores del tema que se le pase
+	const NovaPalette dark = NovaBuiltinPalette(true,false);
+	const std::string colored = NovaInstructionHtml(*NovaFindInstruction("asignar"), dark);
+	assert(colored.find(std::string("bgcolor=\"")+dark.back+"\"")!=std::string::npos);
+	assert(colored.find(std::string("color=\"")+dark.keyword+"\"")!=std::string::npos);
+	assert(colored.find(std::string("bgcolor=\"")+dark.annot_back+"\"")!=std::string::npos);
+	assert(colored.find("#000080")==std::string::npos); // nada del tema claro
 
 	const char *pseint = "bin/bin/pseint";
 	const bool run = access(pseint, X_OK)==0;

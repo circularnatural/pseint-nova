@@ -13,7 +13,7 @@ Alcance del proyecto: D-013 a D-016 en `governance/DECISION_LOG.md`. Compilar y 
 ## Pendiente
 
 - D-048 (autoguardado: título sin `*` y copia inmediata al recuperar) y D-049 (guardado atómico): commiteados sin push, instalados el 09/12/2026 (respaldo `dist/wxPSeInt-antes-de-D-049`). Sin ver en pantalla.
-- Ayuda Rápida en color: propuesta en `docs/superpowers/specs/2026-12-09-ayuda-rapida-color-design.md`, esperando aprobación (D-039). Después, IA (D-041) con relevamiento en vivo.
+- Ayuda Rápida en color (D-050 aprobado, D-051 implementado): commiteada sin push, instalada el 09/12/2026 (respaldo `dist/wxPSeInt-antes-de-D-051`). Falta que el usuario la vea en claro y oscuro. Después, IA (D-041) con relevamiento en vivo.
 - Decisiones abiertas: `Para` con paso 0 (bucle infinito, heredado del original), actualizador (bloquea la ventana durante la descarga; el SHA-256 viene del mismo origen, sin firma) y solución general del agrupado en KDE.
 
 - D-047 (09/12/2026): Operadores y Funciones se ajusta al iniciar y al mostrarse (mismo ajuste que el doble clic). Pusheado; instalado en `surface/linux/app` (respaldo `dist/wxPSeInt-antes-de-D-047`). El usuario confirmó en pantalla que funciona (09/12/2026).

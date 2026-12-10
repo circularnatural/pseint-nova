@@ -19,6 +19,7 @@
 #include "error_recovery.h"
 #include "mxUtils.h"
 #include "mxSource.h"
+#include "nova_palette.h"
 #include "mxStatusBar.h"
 #include "ConfigManager.h"
 #include "ui_scale.h"
@@ -294,35 +295,12 @@ void mxSource::SetStyling(bool colour) {
 	MarkerDefine(MARKER_BLOCK_HIGHLIGHT,wxSTC_MARK_BACKGROUND, CL_BLOCK_BACK, CL_BLOCK_BACK);
 
 	
-	const char *CL_REG_BACK  = config->use_dark_theme ? "#333333" : "#FFFFFF" ;
-	const char *CL_REG_FORE  = config->use_dark_theme ? "#FAFAFA" : "#000000" ;
-	const char *CL_DIMM_FORE = config->use_dark_theme ? "#888888" : "#888888" ;
-	const char *CL_KEYWORD   = config->use_dark_theme ? "#9999FA" : "#000080" ;
-	const char *CL_STRING    = config->use_dark_theme ? "#99FA99" : "#006400" ;
-	const char *CL_NUMBER    = config->use_dark_theme ? "#FAFA99" : "#A0522D" ;
-	const char *CL_COMMENT_1 = config->use_dark_theme ? "#999999" : "#969696" ;
-	const char *CL_COMMENT_2 = config->use_dark_theme ? "#33FA33" : "#5050FF" ;
-	const char *CL_ALT_FORE  = config->use_dark_theme ? "#999999" : "#969696" ;
-	const char *CL_ALT_BACK  = config->use_dark_theme ? "#606060" : "#D3D3D3" ;
-	const char *CL_HLG_BACK  = config->use_dark_theme ? "#335050" : "#AACCFF" ;
-	const char *CL_ANOT_FORE = config->use_dark_theme ? "#FA9999" : "#800000" ;
-	const char *CL_ANOT_BACK = config->use_dark_theme ? "#454545" : "#FAFAD7" ;
-	
-	if (config->nova_contrast) { // fondo y texto a tope; nada en gris
-		const bool dark = config->use_dark_theme;
-		CL_REG_BACK  = dark ? "#000000" : "#FFFFFF";
-		CL_REG_FORE  = CL_DIMM_FORE = dark ? "#FFFFFF" : "#000000";
-		CL_KEYWORD   = dark ? "#00FFFF" : "#00007F";
-		CL_STRING    = dark ? "#00FF00" : "#004B00";
-		CL_NUMBER    = dark ? "#FFFF00" : "#7F2A00";
-		CL_COMMENT_1 = dark ? "#D0D0D0" : "#303030";
-		CL_COMMENT_2 = dark ? "#7FFF7F" : "#0000B0";
-		CL_ALT_FORE  = dark ? "#FFFFFF" : "#000000";
-		CL_ALT_BACK  = dark ? "#00457F" : "#FFE000";
-		CL_HLG_BACK  = dark ? "#7F0000" : "#FFB0B0";
-		CL_ANOT_FORE = dark ? "#FFB0B0" : "#7F0000";
-		CL_ANOT_BACK = dark ? "#000000" : "#FFFFFF";
-	}
+	const NovaPalette pal = NovaBuiltinPalette(config->use_dark_theme, config->nova_contrast); // D-051: la misma que usa la Ayuda Rapida
+	const char *CL_REG_BACK = pal.back, *CL_REG_FORE = pal.fore, *CL_DIMM_FORE = pal.dimm;
+	const char *CL_KEYWORD = pal.keyword, *CL_STRING = pal.string, *CL_NUMBER = pal.number;
+	const char *CL_COMMENT_1 = pal.comment, *CL_COMMENT_2 = pal.comment2;
+	const char *CL_ALT_FORE = pal.alt_fore, *CL_ALT_BACK = pal.alt_back, *CL_HLG_BACK = pal.highlight;
+	const char *CL_ANOT_FORE = pal.annot_fore, *CL_ANOT_BACK = pal.annot_back;
 	
 	StyleSetForeground (wxSTC_STYLE_LINENUMBER, CL_ALT_FORE);
 	StyleSetBackground (wxSTC_STYLE_LINENUMBER, CL_REG_BACK);

@@ -5,6 +5,7 @@
 #define NOVA_INSTRUCTIONS_H
 #include <cstring>
 #include <string>
+#include "nova_highlight.h"
 
 struct NovaInstruction {
 	const char *keys;            // claves en minuscula entre barras: "|escribir|mostrar|"
@@ -134,26 +135,45 @@ inline const NovaInstruction *NovaFindInstruction(std::string key) {
 	return dash==std::string::npos ? nullptr : NovaFindInstruction(key.substr(0,dash));
 }
 
-inline std::string NovaHtmlCode(const char *code) {
-	std::string out = "<pre>";
-	for (const char *p=code; *p; ++p) {
-		if (*p=='<') out += "&lt;";
-		else if (*p=='>') out += "&gt;";
-		else if (*p=='&') out += "&amp;";
-		else if (*p=='\t') out += "    ";
-		else out += *p;
-	}
-	while (out.size()>5 && out.back()=='\n') out.pop_back();
-	return out + "</pre>";
+// lista de palabras clave para cuando no hay un perfil a mano (tests); la app pasa la del perfil
+static const char *NOVA_DEFAULT_KEYWORDS = "algoritmo finalgoritmo proceso finproceso subproceso finsubproceso funcion finfuncion"
+	" escribir leer definir como entero real logico caracter texto cadena numero numerico dimension"
+	" si entonces sino finsi segun hacer de otro modo finsegun mientras finmientras repetir hasta que"
+	" para con paso finpara cada por valor referencia y o no mod verdadero falso";
+static const char *NOVA_DEFAULT_FUNCTIONS = "raiz rc abs ln exp sen cos tan asen acos atan trunc redon azar aleatorio"
+	" longitud subcadena concatenar convertiranumero convertiratexto mayusculas minusculas";
+
+// bloque de codigo con el fondo y los colores del editor (wxHtmlWindow: sin CSS)
+inline std::string NovaCodeBlock(const char *code, const char *back, const NovaPalette &pal, const std::string &kw, const std::string &fn) {
+	std::string text(code);
+	while (!text.empty() && text.back()=='\n') text.pop_back();
+	return std::string("<table width=\"100%\" cellspacing=\"0\" cellpadding=\"8\"><tr><td bgcolor=\"") + back + "\"><pre>"
+		+ NovaHighlight(text, pal, kw, fn) + "</pre></td></tr></table>";
 }
 
-inline std::string NovaInstructionHtml(const NovaInstruction &c) {
-	return std::string("<p><b>Qué hace</b><br>") + c.what + "</p>"
-		+ "<p><b>Cómo se escribe</b></p>" + NovaHtmlCode(c.syntax)
-		+ "<p><b>Ejemplo</b></p>" + NovaHtmlCode(c.example)
-		+ "<p><b>Salida</b></p>" + NovaHtmlCode(c.output)
-		+ "<p><b>Error común</b></p>" + NovaHtmlCode(c.mistake) + "<p>" + c.mistake_note + "</p>"
-		+ "<p><a href=\"" + c.manual + "\">Más en el manual</a></p>";
+inline std::string NovaSectionTitle(const char *title, const NovaPalette &pal) {
+	return std::string("<p><font color=\"") + pal.keyword + "\"><b>" + title + "</b></font></p>";
+}
+
+// ficha con los colores del tema: titulo con franja de acento, codigo como en el editor,
+// salida como en la terminal y error comun con los colores de las anotaciones de error (D-051)
+inline std::string NovaInstructionHtml(const NovaInstruction &c, const NovaPalette &pal = NovaBuiltinPalette(false,false),
+		const std::string &kw = NOVA_DEFAULT_KEYWORDS, const std::string &fn = NOVA_DEFAULT_FUNCTIONS) {
+	std::string out = std::string("<table width=\"100%\" cellspacing=\"0\" cellpadding=\"6\"><tr>")
+		+ "<td width=\"6\" bgcolor=\"" + pal.keyword + "\"></td>"
+		+ "<td><font size=\"+2\" color=\"" + pal.keyword + "\"><b>" + c.name + "</b></font></td></tr></table>";
+	out += NovaSectionTitle("Qué hace", pal) + "<p>" + c.what + "</p>";
+	out += NovaSectionTitle("Cómo se escribe", pal) + NovaCodeBlock(c.syntax, pal.back, pal, kw, fn);
+	out += NovaSectionTitle("Ejemplo", pal) + NovaCodeBlock(c.example, pal.back, pal, kw, fn);
+	std::string output(c.output);
+	while (!output.empty() && output.back()=='\n') output.pop_back();
+	out += NovaSectionTitle("Salida", pal) + "<table width=\"100%\" cellspacing=\"0\" cellpadding=\"8\"><tr><td bgcolor=\""
+		+ pal.alt_back + "\"><pre><font color=\"" + pal.fore + "\">" + NovaHtmlEscape(output) + "</font></pre></td></tr></table>";
+	out += std::string("<p><font color=\"") + pal.annot_fore + "\"><b>Error común</b></font></p>"
+		+ NovaCodeBlock(c.mistake, pal.annot_back, pal, kw, fn)
+		+ "<p><font color=\"" + pal.annot_fore + "\"><i>" + c.mistake_note + "</i></font></p>";
+	out += std::string("<p><a href=\"") + c.manual + "\"><font color=\"" + pal.keyword + "\">Más en el manual</font></a></p>";
+	return out;
 }
 
 #endif
