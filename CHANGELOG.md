@@ -2,6 +2,7 @@
 
 ## Sin publicar
 
+- Guardar ya no puede dejar un algoritmo vacío o a medias si se corta la luz o se llena el disco: se escribe aparte y se reemplaza al final.
 - Autoguardado: un algoritmo recuperado conserva su nombre sin asteriscos de más y queda copiado de nuevo en el momento, sin esperar al próximo ciclo.
 
 ## 0.9.4 (09/12/2026)

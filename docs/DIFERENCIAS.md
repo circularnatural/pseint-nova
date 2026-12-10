@@ -108,6 +108,7 @@ Salvo que se indique, están en el menú **Nova**.
 | B-10 | Si no se puede abrir el archivo al guardar, escribe igual y aparece un `assert` de wx con botón "Stop" | Falla el guardado sin el `assert` (0.9.4) | No | test guardado; pantalla (04/12): solo el error de wx (en inglés), sin `assert`, y la pestaña sigue sin guardar | D-035 |
 | B-11 | Una pestaña nueva sin editar deja a la vista las variables de la anterior | El panel queda vacío; al volver a otra pestaña se llena de nuevo (0.9.4) | No | pantalla (04/12): pestaña nueva y vuelta a la anterior | D-038 |
 | B-13 | Autoguardado (A-6): la pestaña recuperada se llamaba `<sin_titulo>**` y, al Recuperar, la copia vieja se borraba en el acto: hasta el próximo ciclo (hasta 60 s) lo recuperado solo estaba en memoria | Título sin los `*` y copia inmediata de lo recuperado antes de borrar la vieja (sin publicar) | No | test autoguardado (título); la copia inmediata, por código, sin ver en pantalla | D-048 |
+| B-14 | Guardar escribe directo sobre el archivo: un corte o un disco lleno a mitad de camino lo deja vacío o incompleto | Escribe un temporal al lado y lo renombra encima, con los mismos permisos; un enlace se resuelve y sigue siendo enlace; si la carpeta no deja escribir, guarda como antes (sin publicar) | No | test guardado (renombre, permisos, enlace, sin temporales) | D-049 |
 
 ## Compilación y paquetes
 
@@ -206,7 +207,7 @@ Cada archivo cambiado respecto de `4827192` y las filas que lo explican. Rutas d
 | `wxPSeInt/mxWelcome.cpp` | X-12 |
 | `wxPSeInt/string_conversions.h` | B-3 |
 | `wxPSeInt/nova_ask.h` | X-8 |
-| `wxPSeInt/nova_write.h` | B-10 |
+| `wxPSeInt/nova_write.h` | B-10, B-14 |
 | `wxPSeInt/nova_x11.h` | I-8 |
 | `wxPSeInt/nova_autosave.cpp` | A-6, B-13 |
 | `wxPSeInt/nova_autosave.h` | A-6, B-13 |

@@ -211,3 +211,7 @@ Confirmado por el usuario en pantalla (09/12/2026): funciona bien.
 ## D-048 — Arreglos del autoguardado (09/12/2026)
 
 Pedido del usuario ("hace todo" sobre los pendientes). Los dos fallos del 05/12: el título guardado incluía el `*` de modificado y al recuperar se sumaba otro (`<sin_titulo>**`); se quita con `NovaAutosaveTitle` (test `test_autosave.sh`). Al Recuperar se borraba la copia vieja en el acto; ahora lo recuperado se copia a la carpeta de esta ejecución antes de borrarla. Supuesto: con Descartar o Más tarde el comportamiento no cambia. La copia inmediata no se vio en pantalla.
+
+## D-049 — Guardado atómico (09/12/2026)
+
+Resto de la auditoría, verificado vigente: `NovaWriteFile` abría el archivo con "w" y escribía encima. Ahora escribe `<archivo>.nova-<pid>.tmp` y lo renombra encima, copiando los permisos; un enlace simbólico se resuelve para no reemplazarlo; si la carpeta no deja crear el temporal, guarda directo como antes. Test `test_guardado.sh` (cambio de inodo, permisos, enlace y sin temporales). Supuesto: en Windows no se copian permisos ni se resuelven enlaces.
